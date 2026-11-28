@@ -13,11 +13,12 @@
    "kind": "ers",
    "tag": "ERS outlook",
    "key_points": [
-    "For 2026/27, U.S. sugar supply is reduced 238,000 short tons, raw value (STRV) from last month to 14.149 million STRV.",
-    "Domestic sugar production is down almost 250,000 STRV to 8.520 million, the lowest since the weather-reduced 2019/20 output.",
-    "U.S. 2026/27 sugar use is decreased 96,000 STRV to 12.426 million, solely on a reduction to sugar deliveries for human consumption, in line with the adjusted 2025/26 volume."
+    "US 2026/27 supply cut 238k STRV to 14.15m: beet sugar −190k to 4.55m on a 29.8 t/acre yield (4-year low; dry, warm Michigan and Idaho); total output 8.52m, lowest since 2019/20.",
+    "Imports for 2026/27 raised 43k to 3.43m; 2025/26 imports trimmed 35k (high-tier raw), beginning stocks −32k.",
+    "Use −96k to 12.43m (food deliveries); ending stocks −142k to 1.72m, stocks/use 13.9% (−1 pt) — reverses last month's build.",
+    "Tight beet supply shows in price: no refined beet offers in October; November quotes 60–63¢/lb, ~14–15¢ above a year ago."
    ],
-   "auto": true
+   "auto": false
   },
   {
    "date": "2026-11-10",
@@ -1575,5 +1576,5 @@
    }
   ]
  },
- "built": "2026-11-28 04:49 UTC"
+ "built": "2026-11-28 19:46 UTC"
 }

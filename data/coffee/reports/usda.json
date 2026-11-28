@@ -14,11 +14,15 @@
    "country": "Colombia",
    "tag": "FAS attaché",
    "key_points": [
+    "Post now in line with USDA at 13.4m bags for 2026/27 (+~6% y/y) as last year's La Niña rain damage to flowering fades.",
+    "Risk flagged: a strong El Niño is expected to keep coffee zones dry into early 2027, which threatens the flowering for the 2027 crop; wet MJO spells could soften it.",
+    "Post's own revisions: 2025/26 output raised 150k to 12.65m; 2025/26 total exports cut to ~12.1m and imports to ~1.7m.",
+    "Post well under USDA on trade: 2026/27 total exports 12.64m vs 13.4m official (green 11.5m vs 12.2m) and imports 1.4m vs 2.0m — less re-export business.",
     "MY 2026/27, Post vs USDA official: exports 12.64m bags vs 13.40m bags (−760k bags); ending stocks 918k bags vs 670k bags (+248k bags).",
     "MY 2025/26, Post vs USDA: production 12.65m bags vs 12.50m bags; exports 12.12m bags vs 12.81m bags; ending stocks 955k bags vs 866k bags.",
     "Post's own revision since its Coffee Annual (May 2026), MY 2026/27: exports 12.64m bags from 13.40m bags (−5.7%); ending stocks 918k bags from 670k bags (+37.0%)."
    ],
-   "auto": true,
+   "auto": false,
    "post_vs_usda": [
     {
      "my": "2026/27",
@@ -1830,5 +1834,5 @@
    }
   ]
  },
- "built": "2026-11-28 04:49 UTC"
+ "built": "2026-11-28 19:46 UTC"
 }
