@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28 11:01 UTC",
+ "generated": "2026-11-29 03:52 UTC",
  "today": "2026-11-28",
  "sources": [
   {
@@ -341,9 +341,9 @@
   {
    "group": "Cotton",
    "source": "India",
-   "latest": "2026-11-27",
+   "latest": "2026-11-28",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -353,7 +353,7 @@
   {
    "group": "Cotton",
    "source": "Australia (synced from US desk)",
-   "latest": "2026-11-28",
+   "latest": "2026-11-29",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -1133,9 +1133,9 @@
   {
    "group": "Macro",
    "source": "Events calendar",
-   "latest": "2026-11-27",
+   "latest": "2026-11-28",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1229,12 +1229,12 @@
   {
    "group": "Embedded dashboards",
    "source": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update",
-   "latest": null,
+   "latest": "2026-11-28",
    "cadence": "monthly",
-   "age": null,
+   "age": 0,
    "age_unit": "days",
    "limit": 40,
-   "state": "missing",
+   "state": "ok",
    "manual": false,
    "used_in": "Cotton: WASDE tab (full dashboard)"
   },
@@ -1263,7 +1263,7 @@
    "used_in": "options terminal"
   }
  ],
- "late": 23,
+ "late": 22,
  "inbox": {
   "updated": "2026-11-28 04:57 UTC",
   "last": [
