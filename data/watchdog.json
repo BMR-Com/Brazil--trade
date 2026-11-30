@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-29 10:59 UTC",
+ "checked": "2026-11-30 12:20 UTC",
  "repo": "BMR-Com/Brazil--trade",
  "mode": "wait+recheck",
  "late_or_failed_at_start": [
@@ -273,41 +273,41 @@
    "workflow": "BMR-Com/Brazil--trade/cotton_loan.yml",
    "file": "cotton_loan.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-11-29T10:59+00:00",
+   "at": "2026-11-30T12:20+00:00",
    "ok": true,
    "for": "fsa_loan",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46254982389"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46417732490"
   },
   {
    "workflow": "BMR-Com/Brazil--trade/coffee.yml",
    "file": "coffee.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-11-29T10:59+00:00",
+   "at": "2026-11-30T12:20+00:00",
    "ok": true,
    "for": "coffee_certs_profile",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46254984029"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46417735900"
   },
   {
    "workflow": "BMR-Com/Brazil--trade/sugar.yml",
    "file": "sugar.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-11-29T10:59+00:00",
+   "at": "2026-11-30T12:20+00:00",
    "ok": true,
    "for": "mapa",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46254985806"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46417739776"
   },
   {
    "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
    "file": "coffee_diffs.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-11-29T10:59+00:00",
+   "at": "2026-11-30T12:20+00:00",
    "ok": true,
    "for": "safras_en",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46254987688"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46417743274"
   }
  ],
  "still_late": [
@@ -602,36 +602,6 @@
    "workflow": "BMR-Com/Brazil--trade/cotton_loan.yml",
    "file": "cotton_loan.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-11-23T11:17+00:00",
-   "ok": true,
-   "for": "fsa_loan",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/45163869898"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/softs_contracts.yml",
-   "file": "softs_contracts.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-11-23T11:17+00:00",
-   "ok": true,
-   "for": "cc_certs_profile",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/45163873465"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/desk_watch.yml",
-   "file": "desk_watch.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-11-23T11:17+00:00",
-   "ok": true,
-   "for": "what_changed",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/45163876792"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/cotton_loan.yml",
-   "file": "cotton_loan.yml",
-   "repo": "BMR-Com/Brazil--trade",
    "at": "2026-11-24T12:56+00:00",
    "ok": true,
    "for": "fsa_loan",
@@ -897,6 +867,46 @@
    "for": "safras_en",
    "result": "success",
    "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46254987688"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/cotton_loan.yml",
+   "file": "cotton_loan.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-11-30T12:20+00:00",
+   "ok": true,
+   "for": "fsa_loan",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46417732490"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/coffee.yml",
+   "file": "coffee.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-11-30T12:20+00:00",
+   "ok": true,
+   "for": "coffee_certs_profile",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46417735900"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/sugar.yml",
+   "file": "sugar.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-11-30T12:20+00:00",
+   "ok": true,
+   "for": "mapa",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46417739776"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
+   "file": "coffee_diffs.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-11-30T12:20+00:00",
+   "ok": true,
+   "for": "safras_en",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46417743274"
   }
  ],
  "last_email": null
