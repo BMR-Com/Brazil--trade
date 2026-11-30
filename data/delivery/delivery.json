@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-28 11:57 UTC",
- "asof": "2026-11-27",
+ "generated": "2026-11-30 22:53 UTC",
+ "asof": "2026-11-30",
  "markets": [
   {
    "sym": "CT",
@@ -13,17 +13,17 @@
     {
      "event": "First notice",
      "date": "2026-11-23",
-     "bd": -3
+     "bd": -4
     },
     {
      "event": "Last trading day",
      "date": "2026-12-08",
-     "bd": 7
+     "bd": 6
     },
     {
      "event": "Last notice",
      "date": "2026-12-17",
-     "bd": 14
+     "bd": 13
     }
    ],
    "index_roll": {
@@ -46,17 +46,17 @@
     "unit": "¢/lb",
     "sign": "front minus next; negative = carry",
     "carry": {
-     "date": "2026-11-27",
-     "next_over_front": 3.17,
-     "full_carry": 5.54,
-     "pct_of_full_carry": 57.3,
+     "date": "2026-11-30",
+     "next_over_front": 2.36,
+     "full_carry": 5.56,
+     "pct_of_full_carry": 42.4,
      "pct_1w_ago": 70.6,
      "storage": 3.01,
-     "financing": 1.08,
-     "penalties": 1.44,
+     "financing": 1.1,
+     "penalties": 1.45,
      "cert_premium_pts": 552.0,
      "basis": "certs on board",
-     "shortfall": 2.37,
+     "shortfall": 3.2,
      "src": "data/cotton/carry_history.csv (certs tab)"
     }
    },
@@ -173,21 +173,21 @@
     "src": "CFTC cotton on-call (weekly, as of Friday)"
    },
    "mm": {
-    "date": "2026-11-17",
-    "long": 60876,
-    "short": 15086,
-    "net": 45790,
-    "spreading": 44241,
-    "spreading_chg": 3748,
-    "spreading_pct3y": 87.0,
-    "spreading_share_oi": 13.0,
+    "date": "2026-11-24",
+    "long": 56755,
+    "short": 13412,
+    "net": 43343,
+    "spreading": 42931,
+    "spreading_chg": -1310,
+    "spreading_pct3y": 85.0,
+    "spreading_share_oi": 13.8,
     "src": "CFTC disaggregated, futures only"
    },
    "options": {
     "series": "Jan 27",
     "underlying": "Mar 27",
     "expiry": "2026-12-18",
-    "bd_to_expiry": 15,
+    "bd_to_expiry": 14,
     "F": 82.05,
     "call_oi": 11377,
     "put_oi": 13484,
@@ -252,8 +252,8 @@
    },
    "index_roll_past": true,
    "read": [
-    "Dec 26 is in its delivery period (first notice was 2026-11-23); last trading day 2026-12-08 (7 business days).",
-    "Dec 26/Mar 27 pays +3.17¢, 57.3% of full carry (5.54¢) on 2026-11-27, down from 70.6% a week earlier. Taking certs and redelivering does not cover storage, financing and penalties (2.37¢ short), and the certs on board carry an average ICE premium of +552 pts that a taker pays.",
+    "Dec 26 is in its delivery period (first notice was 2026-11-23); last trading day 2026-12-08 (6 business days).",
+    "Dec 26/Mar 27 pays +2.36¢, 42.4% of full carry (5.56¢) on 2026-11-30, down from 70.6% a week earlier. Taking certs and redelivering does not cover storage, financing and penalties (3.20¢ short), and the certs on board carry an average ICE premium of +552 pts that a taker pays.",
     "On-call against December 2026 (2026-11-20): 345 lots unfixed sales (mills still to buy futures to fix) and 1,007 lots unfixed purchases (sellers still to fix by selling); net -662 lots."
    ]
   },
@@ -268,17 +268,17 @@
     {
      "event": "First notice",
      "date": "2026-11-19",
-     "bd": -5
+     "bd": -6
     },
     {
      "event": "Last trading day",
      "date": "2026-12-18",
-     "bd": 15
+     "bd": 14
     },
     {
      "event": "Last notice",
      "date": "2026-12-21",
-     "bd": 16
+     "bd": 15
     }
    ],
    "index_roll": {
@@ -312,21 +312,21 @@
    },
    "oncall": null,
    "mm": {
-    "date": "2026-11-17",
-    "long": 29982,
-    "short": 20959,
-    "net": 9023,
-    "spreading": 18455,
-    "spreading_chg": 114,
-    "spreading_pct3y": 12.0,
-    "spreading_share_oi": 13.2,
+    "date": "2026-11-24",
+    "long": 28915,
+    "short": 23225,
+    "net": 5690,
+    "spreading": 17472,
+    "spreading_chg": -983,
+    "spreading_pct3y": 7.0,
+    "spreading_share_oi": 12.5,
     "src": "CFTC disaggregated, futures only"
    },
    "options": {
     "series": "Mar 27",
     "underlying": "Mar 27",
     "expiry": "2027-02-10",
-    "bd_to_expiry": 50,
+    "bd_to_expiry": 49,
     "F": 262.6,
     "call_oi": 26730,
     "put_oi": 44881,
@@ -391,7 +391,7 @@
    },
    "index_roll_past": true,
    "read": [
-    "Dec 26 is in its delivery period (first notice was 2026-11-19); last trading day 2026-12-18 (15 business days).",
+    "Dec 26 is in its delivery period (first notice was 2026-11-19); last trading day 2026-12-18 (14 business days).",
     "Dec 26/Mar 27 +5.30¢ (inverted) on 2026-11-27; certified stock 285,269 bags on 2026-11-27, +60,050 on the week.",
     "Read: front premium with certs not falling: the inversion depends on who holds the certs, not on stock size alone."
    ]
@@ -407,17 +407,17 @@
     {
      "event": "First notice",
      "date": "2026-11-16",
-     "bd": -8
+     "bd": -9
     },
     {
      "event": "Last trading day",
      "date": "2026-12-15",
-     "bd": 12
+     "bd": 11
     },
     {
      "event": "Last notice",
      "date": "2026-12-16",
-     "bd": 13
+     "bd": 12
     }
    ],
    "index_roll": {
@@ -444,21 +444,21 @@
    "certs": null,
    "oncall": null,
    "mm": {
-    "date": "2026-11-17",
-    "long": 15912,
-    "short": 35125,
-    "net": -19213,
-    "spreading": 25705,
-    "spreading_chg": 38,
-    "spreading_pct3y": 64.0,
-    "spreading_share_oi": 15.1,
+    "date": "2026-11-24",
+    "long": 17139,
+    "short": 33113,
+    "net": -15974,
+    "spreading": 22211,
+    "spreading_chg": -3494,
+    "spreading_pct3y": 51.0,
+    "spreading_share_oi": 13.8,
     "src": "CFTC disaggregated, futures only"
    },
    "options": {
     "series": "Jan 27",
     "underlying": "Mar 27",
     "expiry": "2026-12-11",
-    "bd_to_expiry": 10,
+    "bd_to_expiry": 9,
     "F": 5413.0,
     "call_oi": 3795,
     "put_oi": 1449,
@@ -523,7 +523,7 @@
    },
    "index_roll_past": true,
    "read": [
-    "Dec 26 is in its delivery period (first notice was 2026-11-16); last trading day 2026-12-15 (12 business days).",
+    "Dec 26 is in its delivery period (first notice was 2026-11-16); last trading day 2026-12-15 (11 business days).",
     "Dec 26/Mar 27 -114 $/t on 2026-11-27 (carry). Certified stocks are not on the desk, so delivery economics cannot be read here."
    ]
   },
@@ -538,7 +538,7 @@
     {
      "event": "Last trading day",
      "date": "2027-02-26",
-     "bd": 61
+     "bd": 60
     }
    ],
    "index_roll": {
@@ -565,21 +565,21 @@
    "certs": null,
    "oncall": null,
    "mm": {
-    "date": "2026-11-17",
-    "long": 276084,
-    "short": 89041,
-    "net": 187043,
-    "spreading": 136405,
-    "spreading_chg": -4488,
-    "spreading_pct3y": 86.0,
-    "spreading_share_oi": 11.9,
+    "date": "2026-11-24",
+    "long": 247456,
+    "short": 92856,
+    "net": 154600,
+    "spreading": 144730,
+    "spreading_chg": 8325,
+    "spreading_pct3y": 92.0,
+    "spreading_share_oi": 12.9,
     "src": "CFTC disaggregated, futures only"
    },
    "options": {
     "series": "Jan 27",
     "underlying": "Mar 27",
     "expiry": "2026-12-15",
-    "bd_to_expiry": 12,
+    "bd_to_expiry": 11,
     "F": 17.61,
     "call_oi": 53148,
     "put_oi": 54127,
@@ -644,7 +644,7 @@
    },
    "index_roll_past": false,
    "read": [
-    "Mar 27 expires 2027-02-26 (61 business days); No. 11 has no notice period and delivers FOB origin. Mar 27/May 27 +0.57¢ on 2026-11-27 (front premium). Index roll out of Mar 27: GSCI 2027-02-05 to 2027-02-11."
+    "Mar 27 expires 2027-02-26 (60 business days); No. 11 has no notice period and delivers FOB origin. Mar 27/May 27 +0.57¢ on 2026-11-27 (front premium). Index roll out of Mar 27: GSCI 2027-02-05 to 2027-02-11."
    ]
   }
  ]
