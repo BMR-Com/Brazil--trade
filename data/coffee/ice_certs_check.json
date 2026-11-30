@@ -214,5 +214,27 @@
   "certified": 219436,
   "certified_auto": 219436,
   "differences": []
+ },
+ "2026-11-24": {
+  "status": "match",
+  "certified": 272868,
+  "certified_auto": 272868,
+  "differences": []
+ },
+ "2026-11-25": {
+  "status": "match",
+  "certified": 283036,
+  "certified_auto": 283036,
+  "differences": []
+ },
+ "2026-11-27": {
+  "status": "match",
+  "certified": 285269,
+  "certified_auto": 285269,
+  "differences": []
+ },
+ "2026-11-30": {
+  "status": "filled from upload",
+  "certified": 293883
  }
 }
