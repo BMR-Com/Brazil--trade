@@ -1,56 +1,60 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
   "markets": {
     "cotton": {
-      "date": "2026-11-27",
-      "by": "bot",
-      "time": "22:14 CT",
-      "claude_date": "2026-11-27",
-      "fundamental": "1 headline in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 1 up, 0 down by keyword).",
+      "date": "2026-11-30",
+      "by": "claude",
+      "time": "07:55 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "Old-crop Mar eased to ~83.4 Monday after Friday's holiday-session rally, sitting right on the 83.40 support. The firmer Brazilian real after the finance-minister pick makes Brazil's dollar-priced lint dearer, a modest plus for US export competitiveness; no fresh supply data, and high-grade certificates remain a risk to watch for nearby longs.",
       "events": [
-        "Cotton Rallying on Friday (Barchart.com, 2026-11-27)"
+        "Cotton rallied in the short post-Thanksgiving session (Barchart)",
+        "Real jumped ~5.5% after Bradesco's Trabuco was named finance minister (Reuters)",
+        "Mar cotton ~83.4 Monday morning, testing S1 83.40 (TradingView)"
       ]
     },
     "sugar": {
-      "date": "2026-11-27",
-      "by": "bot",
-      "time": "22:14 CT",
-      "claude_date": "2026-11-27",
-      "fundamental": "2 headlines in the last 30 hours; the news flow leans bearish (bigger supplies or weaker demand outnumber supply risks), prices mostly reported higher (0 supply-tight, 1 supply-loose, 1 up, 0 down by keyword).",
+      "date": "2026-11-30",
+      "by": "claude",
+      "time": "07:55 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "Brazil first: the sharply stronger real reduces Brazilian mills' incentive to price and ship sugar, which supported Mar into the 18.8-18.9 area. Against that, headlines on rising Indian output keep export competition from India on the table; net, a slight bullish tilt while the real holds.",
       "events": [
-        "Sugar Prices Settle Higher on Supply Conccerns and Brazilian Real Strength (Barchart.com, 2026-11-27)",
-        "Supply Fears and Brazilian Real Strength Boost Sugar Prices (Barchart.com, 2026-11-27)"
+        "Sugar settled higher Friday on supply worries and the firmer real (Barchart)",
+        "Real +5.5% on the Trabuco finance-minister pick (Reuters)",
+        "Indian production gains flagged as a headwind (Barchart)"
       ],
-      "claude_fund_score": 0.05,
-      "fund_score": -0.12
+      "fund_score": 0.05,
+      "claude_fund_score": 0.05
     },
     "coffee": {
-      "date": "2026-11-27",
-      "by": "bot",
-      "time": "22:14 CT",
-      "claude_date": "2026-11-27",
-      "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
+      "date": "2026-11-30",
+      "by": "claude",
+      "time": "07:55 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "Mar arabica slipped ~1.5% to ~271 Monday, near the 270 support, even with the real firm. What matters most is the certified pile: ICE arabica certs have rebuilt to ~285k bags (+28% in a month), easing nearby deliverable tightness, while Cecafé November registrations to the 27th (4.31m bags) trail October's pace.",
       "events": [
-        "Brazilian Real Strength Lifts Coffee Prices (Barchart.com, 2026-11-27)",
-        "Coffee Prices Strengthen with the Brazilian Real (Barchart.com, 2026-11-27)"
+        "ICE certified arabica ~285k bags, up ~28% over a month (ICE via desk data)",
+        "Cecafé November export registrations 4.31m bags to Nov 27 vs 4.65m in October (Cecafé)",
+        "Coffee firmed Friday with the real; Mar ~271 Monday morning (Barchart, TradingView)"
       ],
-      "claude_fund_score": -0.25,
-      "fund_score": -0.25
+      "fund_score": -0.3,
+      "claude_fund_score": -0.3
     },
     "cocoa": {
-      "date": "2026-11-27",
-      "by": "bot",
-      "time": "22:14 CT",
-      "claude_date": "2026-11-27",
-      "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 1 up, 0 down by keyword).",
+      "date": "2026-11-30",
+      "by": "claude",
+      "time": "07:55 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "Mar cocoa gave back Friday's move to three-week highs, down ~3.5% to ~5,300 early Monday. The supply story is unchanged: worries about a weaker Ivory Coast mid-crop after poor rains versus port arrivals and EU-rule logistics; no new ICCO quarterly bulletin yet.",
       "events": [
-        "Cocoa Climbs on Supply Concerns (ADMIS, 2026-11-27)",
-        "Supply Woes Push Cocoa Prices to 3-Week Highs (Barchart.com, 2026-11-27)"
+        "Cocoa hit 3-week highs Friday on West Africa supply concerns (Barchart, ADMIS)",
+        "Mar cocoa ~5,306 (-3.5%) Monday morning (TradingView)",
+        "Ivory Coast crop delays could congest ports ahead of EU rules (Reuters via MyJoyOnline)"
       ],
-      "claude_fund_score": -0.05,
-      "fund_score": -0.05
+      "fund_score": 0.0,
+      "claude_fund_score": 0.0
     }
-  },
-  "bot_note": "Automatic backup read (GitHub Actions) at 2026-11-27 22:14 CT: Claude's desk read had not run for 5+ hours."
+  }
 }
