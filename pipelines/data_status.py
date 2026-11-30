@@ -123,6 +123,7 @@ SOURCES = [
     ("Prices", "Per-contract settlements (TradingView)", "daily", 2, B, False, lambda: max_csv_date("data/contracts/CT.csv"), "spreads, seasonality, carry history"),
     ("Prices", "ICE options settlements (uploaded ICE files)", "daily", 2, B, True, lambda: J("data/options/CT.json")["date"], "options pricer, vol, trade ideas"),
     ("Positions", "CFTC COT, positions date", "weekly (Tue, out Fri)", 10, C, False, lambda: J("data/cot_desk/CT.json")["date"], "COT sections, overview"),
+    ("Positions", "COT (full) tab, positions date", "weekly (Tue, out Fri)", 10, C, False, lambda: J("cot/data/latest_summary.json")["report_date"], "COT (full) tab"),
     ("Positions", "CFTC cotton on-call (as of Fri, out next Thu)", "weekly", 13, C, False, oncall, "on-call tab, WASDE brief"),
     ("Cotton", "ICE quality grid (AMS daily spot quotes)", "daily", 2, B, False, lambda: J("data/cotton/ice_diffs.json")["date"], "certs tab"),
     ("Cotton", "ICE certs: stock by warehouse (upload)", "weekly (Mon)", 9, C, True, lambda: J("data/cotton/ice/latest.json").get("warehouse_date"), "certs tab"),

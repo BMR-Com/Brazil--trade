@@ -108,6 +108,30 @@
    "season": null
   },
   {
+   "id": "cot_full_tab",
+   "status_source": "COT (full) tab, positions date",
+   "age_limit": 10,
+   "age_unit": "days",
+   "tab": "COT (full) tab",
+   "report": "CFTC COT (disaggregated, CIT) for the COT (full) tab",
+   "publisher": "CFTC",
+   "release_et": "Fri 15:30 (federal holiday in the week: following Monday)",
+   "release": {
+    "type": "weekly",
+    "weekday": 4,
+    "time": "15:30",
+    "data_offset_days": -3,
+    "shift": "week_to_monday"
+   },
+   "late_after_hours": 6,
+   "workflow": {
+    "repo": "BMR-Com/Brazil--trade",
+    "file": "cot_full.yml"
+   },
+   "manual": false,
+   "season": null
+  },
+  {
    "id": "cot_dashboard",
    "status_source": "COT positioning dashboard (BMR-Com/cftc-cot-full), positions date",
    "age_limit": 10,
