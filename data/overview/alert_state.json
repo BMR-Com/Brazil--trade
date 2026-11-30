@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30 13:58 UTC",
+ "updated": "2026-11-30 17:50 UTC",
  "by": "claude",
  "views": {
   "cotton": {
@@ -24,10 +24,16 @@
   }
  },
  "alerts": {
-  "cotton": [],
+  "cotton": [
+   "Mar broke above R1 84.26 (~84.9)"
+  ],
   "sugar": [],
-  "coffee": [],
-  "cocoa": []
+  "coffee": [
+   "Mar broke below S1 270 and S2 268.2 (~267.8)"
+  ],
+  "cocoa": [
+   "Mar broke below S1 5,236 and S2 5,226 (~5,175)"
+  ]
  },
  "news": [
   "2026-11-12 Arabica Dec up ~4% intraday to ~280, through old resistance 276.5/278.15",
@@ -76,6 +82,7 @@
   "2026-11-26 Cotton view to strongly bullish (Mar ~83.0; COT and technicals improve); sugar Mar 18.42 above 18.35/18.38",
   "2026-11-26 Real +2% to ~5.77/USD; ICE US closed for Thanksgiving",
   "2026-11-27 Bradesco chairman Trabuco agrees to be Brazil finance minister: real +5.5% to ~5.50/USD, Bovespa +6%; sugar Mar ~18.82 (+2.6%) (Reuters)",
-  "2026-11-30 Cocoa Mar ~5,306 (-3.5%) gives back Friday's 3-week high; coffee Mar ~271 (-1.5%) testing S1 270; cotton Mar ~83.4 on S1 83.40"
+  "2026-11-30 Cocoa Mar ~5,306 (-3.5%) gives back Friday's 3-week high; coffee Mar ~271 (-1.5%) testing S1 270; cotton Mar ~83.4 on S1 83.40",
+  "2026-11-30 Midday: cocoa Mar ~5,175 (-5.9%) below 5,236/5,226; coffee Mar ~267.8 (-2.8%) below 270/268.2; cotton Mar ~84.9 through R1 84.26"
  ]
 }
