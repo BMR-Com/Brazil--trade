@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30 12:28 UTC",
+ "generated": "2026-11-30 22:48 UTC",
  "today": "2026-11-30",
  "sources": [
   {
@@ -49,6 +49,18 @@
    "state": "late",
    "manual": false,
    "used_in": "COT sections, overview"
+  },
+  {
+   "group": "Positions",
+   "source": "COT (full) tab, positions date",
+   "latest": "2026-11-17",
+   "cadence": "weekly (Tue, out Fri)",
+   "age": 13,
+   "age_unit": "days",
+   "limit": 10,
+   "state": "late",
+   "manual": false,
+   "used_in": "COT (full) tab"
   },
   {
    "group": "Positions",
@@ -329,7 +341,7 @@
   {
    "group": "Cotton",
    "source": "China",
-   "latest": "2026-11-28",
+   "latest": "2026-11-30",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -1169,12 +1181,12 @@
   {
    "group": "Embedded dashboards",
    "source": "COT positioning dashboard (BMR-Com/cftc-cot-full), positions date",
-   "latest": "2026-11-17",
+   "latest": "2026-11-24",
    "cadence": "weekly (Tue, out Fri)",
-   "age": 13,
+   "age": 6,
    "age_unit": "days",
    "limit": 10,
-   "state": "late",
+   "state": "ok",
    "manual": false,
    "used_in": "Cotton: Futures, options & COT (COT desk link)"
   },
