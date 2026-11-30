@@ -1,12 +1,12 @@
 {
- "run": "2026-11-28 04:10 UTC",
- "last_run_date": "2026-11-28",
+ "run": "2026-11-30 23:09 UTC",
+ "last_run_date": "2026-11-30",
  "direct_sources": {
   "ISMA": 200,
   "Maharashtra Sugar Commissionerate": 200
  },
  "news_via": "wp-json",
- "news_posts_checked": 39,
+ "news_posts_checked": 40,
  "rows_parsed": 0,
  "rows_added": 0,
  "rows_total": 4,
@@ -15,6 +15,7 @@
  },
  "disallowed": 0,
  "seen_urls": [
+  "https://www.chinimandi.com/a-deficit-year-india-must-manage-the-shortage-without-losing-the-long-game/",
   "https://www.chinimandi.com/back-to-the-calendar-what-the-monthly-sugar-quota-tells-us-about-the-season/",
   "https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-11-2026/",
   "https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-17-11-2026/",
@@ -22,6 +23,7 @@
   "https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-11-2026/",
   "https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-11-2026/",
   "https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-11-2026/",
+  "https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-11-2026/",
   "https://www.chinimandi.com/dhananjay-mahadik-seeks-rs-500-700-per-tonne-central-aid-for-drought-hit-maharashtra-sugar-mills/",
   "https://www.chinimandi.com/drought-raises-concerns-over-marathwadas-expanding-sugarcane-area-and-water-consumption/",
   "https://www.chinimandi.com/early-domestic-sugar-output-surges-to-12-85-lakh-tonnes-as-184-mills-start-operations-isma/",
@@ -42,6 +44,7 @@
   "https://www.chinimandi.com/maharashtra-may-see-sharp-decline-in-sugarcane-pulses-and-oilseeds-output-in-2026-27/",
   "https://www.chinimandi.com/maharashtra-panel-to-explore-zero-waste-bio-refinery-model-for-sugar-mills-with-201070-funding/",
   "https://www.chinimandi.com/maharashtra-sugar-production-reaches-28-25-lakh-tonnes-as-of-november-24/",
+  "https://www.chinimandi.com/maharashtra-sugarcane-planting-falls-sharply-raising-concerns-over-cane-shortage-in-2027-28/",
   "https://www.chinimandi.com/no-sugar-diversion-for-ethanol-in-2026-27-against-32-42-lakh-tonnes-last-season-isma/",
   "https://www.chinimandi.com/odisha-amit-shah-assures-steps-to-revive-defunct-baragada-cooperative-sugar-mill-in-odisha/",
   "https://www.chinimandi.com/pralhad-joshi-urges-karnataka-to-announce-additional-support-for-sugarcane-farmers/",
