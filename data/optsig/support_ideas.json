@@ -1,31 +1,31 @@
 {
- "generated": "2026-12-01 00:12 UTC",
+ "generated": "2026-12-01 10:58 UTC",
  "note": "Support tests in tight markets: a selloff down to the active contract's own 200-day average while the market still looks tight. Research only, not investment advice; option prices are model values from settlement vols, check live prices.",
  "markets": {
   "SB": {
    "name": "Sugar No. 11",
    "unit": "¢/lb",
-   "asof": "2026-11-27",
+   "asof": "2026-11-30",
    "contract": "Mar 27",
    "ticker": "SBH2027",
-   "px": 18.77,
-   "ma200": 16.93,
-   "dist_pct": 10.9,
-   "off_60d_high_pct": -11.2,
+   "px": 18.66,
+   "ma200": 16.95,
+   "dist_pct": 10.1,
+   "off_60d_high_pct": -11.7,
    "spread": {
     "label": "Mar 27/May 27",
-    "now": 0.57,
-    "pct_1y": 84.0,
-    "chg_5d": -0.04
+    "now": 0.6,
+    "pct_1y": 91.0,
+    "chg_5d": -0.06
    },
    "confirm_kind": "parity",
    "brazil": {
-    "ethanol_parity": 16.34,
-    "cushion": 2.43,
-    "sp_cristal_over_ny": 2.76,
-    "sp_cristal_over_ny_pct_1y": 59.0,
-    "santos_fob_over_ny": 3.84,
-    "santos_fob_over_ny_pct_1y": 16.0
+    "ethanol_parity": 16.37,
+    "cushion": 2.29,
+    "sp_cristal_over_ny": 2.87,
+    "sp_cristal_over_ny_pct_1y": 62.0,
+    "santos_fob_over_ny": 3.95,
+    "santos_fob_over_ny_pct_1y": 22.0
    },
    "state": "fired",
    "fired": "2026-11-19",
@@ -42,7 +42,7 @@
     "side": "Long",
     "instrument": "Mar 27 (SBH2027)",
     "entry": 17.16,
-    "now": 18.77,
+    "now": 18.66,
     "stop": 16.35,
     "target": 18.99,
     "horizon": "4 weeks",
@@ -54,39 +54,39 @@
       18.75,
       21.0
      ],
-     "debit": 0.617,
-     "max_gain": 1.633,
-     "usd_debit_per_lot": 691,
-     "why": "implied vol 28.4% is below 20-day realized 34.4%, so buying options is the cheaper side",
-     "vol_date": "2026-11-23",
-     "dte": 85
+     "debit": 0.621,
+     "max_gain": 1.629,
+     "usd_debit_per_lot": 695,
+     "why": "implied vol 30.4% is below 20-day realized 34.1%, so buying options is the cheaper side",
+     "vol_date": "2026-11-27",
+     "dte": 81
     }
    },
    "evidence": "Setup with a confirming filter that has tested better than plain 200-day tests on this desk's history (small sample). Size small; the stop is the 200-day average failing.",
    "why": [
     "Fired 19 Nov: Mar 27 closed 17.16, +1.8% from its 200-day average 16.85, spread +0.61 (95th pct of the year), 1.63 c/lb over ethanol parity, São Paulo crystal premium 64th pct of the year",
-    "Mar 27 is 11% off its 60-day high",
-    "200-day average 16.93 (+10.9% from price)",
-    "Mar 27/May 27 spread +0.57 (84th percentile of the past year, -0.04 over 5 sessions)",
-    "No. 11 is 2.43 c/lb over Brazil hydrous-ethanol parity (16.34)",
-    "CEPEA São Paulo crystal sugar +2.76 c/lb over No. 11 (59th percentile of the year; not rich, which has marked the weaker selloff buys); Santos FOB +3.84 (16th pct)"
+    "Mar 27 is 12% off its 60-day high",
+    "200-day average 16.95 (+10.1% from price)",
+    "Mar 27/May 27 spread +0.60 (91st percentile of the past year, -0.06 over 5 sessions)",
+    "No. 11 is 2.29 c/lb over Brazil hydrous-ethanol parity (16.37)",
+    "CEPEA São Paulo crystal sugar +2.87 c/lb over No. 11 (62nd percentile of the year; rich, which has backed the better selloff buys); Santos FOB +3.95 (22nd pct)"
    ]
   },
   "CT": {
    "name": "Cotton",
    "unit": "¢/lb",
-   "asof": "2026-11-27",
+   "asof": "2026-11-30",
    "contract": "Mar 27",
    "ticker": "CTH2027",
-   "px": 84.24,
-   "ma200": 81.13,
-   "dist_pct": 3.8,
-   "off_60d_high_pct": -7.1,
+   "px": 84.86,
+   "ma200": 81.2,
+   "dist_pct": 4.5,
+   "off_60d_high_pct": -6.4,
    "spread": {
     "label": "Mar 27/May 27",
-    "now": -1.56,
-    "pct_1y": 66.0,
-    "chg_5d": -0.22
+    "now": -1.53,
+    "pct_1y": 70.0,
+    "chg_5d": -0.15
    },
    "confirm_kind": "spread",
    "state": "fired",
@@ -102,7 +102,7 @@
     "side": "Long",
     "instrument": "Mar 27 (CTH2027)",
     "entry": 79.51,
-    "now": 84.24,
+    "now": 84.86,
     "stop": 78.37,
     "target": 87.97,
     "horizon": "4 weeks",
@@ -114,36 +114,36 @@
       81.0,
       75.0
      ],
-     "credit": 1.565,
-     "max_loss": 4.435,
-     "usd_credit_per_lot": 783,
-     "why": "implied vol 23.6% is at or above 20-day realized 19.6%, so selling the downside under support collects the premium",
-     "vol_date": "2026-11-24",
-     "dte": 73
+     "credit": 1.374,
+     "max_loss": 4.626,
+     "usd_credit_per_lot": 687,
+     "why": "implied vol 23.9% is at or above 20-day realized 19.7%, so selling the downside under support collects the premium",
+     "vol_date": "2026-11-27",
+     "dte": 70
     }
    },
    "evidence": "Setup with a confirming filter that has tested better than plain 200-day tests on this desk's history (small sample). Size small; the stop is the 200-day average failing.",
    "why": [
     "Fired 19 Nov: Mar 27 closed 79.51, -1.6% from its 200-day average 80.80, spread -1.34 (84th pct of the year)",
-    "200-day average 81.13 (+3.8% from price)",
-    "Mar 27/May 27 spread -1.56 (66th percentile of the past year, -0.22 over 5 sessions)"
+    "200-day average 81.20 (+4.5% from price)",
+    "Mar 27/May 27 spread -1.53 (70th percentile of the past year, -0.15 over 5 sessions)"
    ]
   },
   "KC": {
    "name": "Coffee C",
    "unit": "¢/lb",
-   "asof": "2026-11-27",
+   "asof": "2026-11-30",
    "contract": "Mar 27",
    "ticker": "KCH2027",
-   "px": 275.55,
-   "ma200": 276.45,
-   "dist_pct": -0.3,
-   "off_60d_high_pct": -8.8,
+   "px": 267.8,
+   "ma200": 276.37,
+   "dist_pct": -3.1,
+   "off_60d_high_pct": -11.4,
    "spread": {
     "label": "Mar 27/May 27",
-    "now": 6.7,
-    "pct_1y": 24.0,
-    "chg_5d": -1.1
+    "now": 5.8,
+    "pct_1y": 21.0,
+    "chg_5d": -0.6
    },
    "confirm_kind": null,
    "state": "stopped",
@@ -159,49 +159,49 @@
     "side": "Long",
     "instrument": "Mar 27 (KCH2027)",
     "entry": 274.55,
-    "now": 275.55,
+    "now": 267.8,
     "stop": 268.7,
     "target": 301.93,
     "horizon": "4 weeks",
     "rr": 4.7,
     "options": {
-     "structure": "Sell the Mar 27 260/230 put spread",
+     "structure": "Sell the Mar 27 255/227.5 put spread",
      "option_month": "Mar 27",
      "strikes": [
-      260.0,
-      230.0
+      255.0,
+      227.5
      ],
-     "credit": 8.221,
-     "max_loss": 21.779,
-     "usd_credit_per_lot": 3083,
-     "why": "implied vol 36.4% is at or above 20-day realized 29.9%, so selling the downside under support collects the premium",
-     "vol_date": "2026-11-24",
-     "dte": 78
+     "credit": 7.716,
+     "max_loss": 19.784,
+     "usd_credit_per_lot": 2893,
+     "why": "implied vol 36.3% is at or above 20-day realized 29.2%, so selling the downside under support collects the premium",
+     "vol_date": "2026-11-27",
+     "dte": 75
     }
    },
    "evidence": "Watch only: no confirming input has separated good and bad 200-day tests in this market, so this is not a tested trade.",
    "why": [
     "Fired 12 Nov: Mar 27 closed 274.55, -0.9% from its 200-day average 277.01, spread +4.40 (6th pct of the year)",
-    "Mar 27 is 9% off its 60-day high",
-    "200-day average 276.45 (-0.3% from price)",
-    "Mar 27/May 27 spread +6.70 (24th percentile of the past year, -1.10 over 5 sessions)"
+    "Mar 27 is 11% off its 60-day high",
+    "200-day average 276.37 (-3.1% from price)",
+    "Mar 27/May 27 spread +5.80 (21st percentile of the past year, -0.60 over 5 sessions)"
    ]
   },
   "CC": {
    "name": "Cocoa",
    "unit": "$/t",
-   "asof": "2026-11-27",
+   "asof": "2026-11-30",
    "contract": "Mar 27",
    "ticker": "CCH2027",
-   "px": 5499.0,
-   "ma200": 4882.0,
-   "dist_pct": 12.6,
-   "off_60d_high_pct": -12.9,
+   "px": 5172.0,
+   "ma200": 4888.0,
+   "dist_pct": 5.8,
+   "off_60d_high_pct": -18.0,
    "spread": {
     "label": "Mar 27/May 27",
-    "now": -63.0,
-    "pct_1y": 80.0,
-    "chg_5d": -4.0
+    "now": -52.0,
+    "pct_1y": 86.0,
+    "chg_5d": 13.0
    },
    "confirm_kind": null,
    "state": "watch",
@@ -217,32 +217,32 @@
     "side": "Long",
     "instrument": "Mar 27 (CCH2027)",
     "entry": 4871.0,
-    "now": 5499.0,
+    "now": 5172.0,
     "stop": 4685.0,
     "target": 5867.0,
     "horizon": "4 weeks",
     "rr": 5.3,
     "options": {
-     "structure": "Buy the Mar 27 5500/6500 call spread",
+     "structure": "Buy the Mar 27 5150/6100 call spread",
      "option_month": "Mar 27",
      "strikes": [
-      5500,
-      6500
+      5150,
+      6100
      ],
-     "debit": 260.1,
-     "max_gain": 739.9,
-     "usd_debit_per_lot": 2601,
-     "why": "implied vol 42.7% is below 20-day realized 45.2%, so buying options is the cheaper side",
-     "vol_date": "2026-11-24",
-     "dte": 80
+     "debit": 252.2,
+     "max_gain": 697.8,
+     "usd_debit_per_lot": 2522,
+     "why": "implied vol 42.0% is below 20-day realized 44.5%, so buying options is the cheaper side",
+     "vol_date": "2026-11-27",
+     "dte": 77
     }
    },
    "evidence": "Watch only: no confirming input has separated good and bad 200-day tests in this market, so this is not a tested trade.",
    "why": [
     "Fired 10 Nov: Mar 27 closed 4,871, +0.9% from its 200-day average 4,830, spread -46 (84th pct of the year)",
-    "Mar 27 is 13% off its 60-day high",
-    "200-day average 4,882 (+12.6% from price)",
-    "Mar 27/May 27 spread -63 (80th percentile of the past year, -4 over 5 sessions)"
+    "Mar 27 is 18% off its 60-day high",
+    "200-day average 4,888 (+5.8% from price)",
+    "Mar 27/May 27 spread -52 (86th percentile of the past year, +13 over 5 sessions)"
    ]
   }
  }
