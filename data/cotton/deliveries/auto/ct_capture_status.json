@@ -9,27 +9,10 @@
   "https://blog.pricegroup.com/2026/11/25/softs-report-11-25-2026/",
   "https://blog.pricegroup.com/2026/11/30/softs-report-11-30-2026/"
  ],
- "found": [
-  {
-   "url": "https://blog.pricegroup.com/2026/11/30/softs-report-11-30-2026/",
-   "figs": [
-    [
-     "daily",
-     0.0,
-     null
-    ],
-    [
-     "running",
-     263.0,
-     null
-    ]
-   ],
-   "firms": []
-  }
- ],
+ "found": [],
  "errors": [
   "https://www.fibre2fashion.com/news/cotton-news/: HTTP Error 405: Not Allowed",
   "https://www.fibre2fashion.com/news/textile-news: HTTP Error 405: Not Allowed"
  ],
- "run_utc": "2026-12-01 04:51"
+ "run_utc": "2026-12-01 10:46"
 }
