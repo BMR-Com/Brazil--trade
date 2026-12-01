@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 13:44 UTC",
+ "updated": "2026-12-01 17:58 UTC",
  "by": "claude",
  "views": {
   "cotton": {
@@ -24,7 +24,9 @@
   }
  },
  "alerts": {
-  "cotton": [],
+  "cotton": [
+   "Broke above R1 86.64 (intraday)"
+  ],
   "sugar": [],
   "coffee": [],
   "cocoa": []
@@ -69,6 +71,7 @@
   "2026-11-27 Bradesco chairman Trabuco agrees to be Brazil finance minister: real +5.5% to ~5.50/USD, Bovespa +6%; sugar Mar ~18.82 (+2.6%) (Reuters)",
   "2026-11-30 Cocoa Mar ~5,306 (-3.5%) gives back Friday's 3-week high; coffee Mar ~271 (-1.5%) testing S1 270; cotton Mar ~83.4 on S1 83.40",
   "2026-11-30 Midday: cocoa Mar ~5,175 (-5.9%) below 5,236/5,226; coffee Mar ~267.8 (-2.8%) below 270/268.2; cotton Mar ~84.9 through R1 84.26",
-  "2026-11-30 Late: Ivory Coast rains lift 2027 mid-crop hopes (Reuters); cocoa Mar settles ~5,172 (-6%); coffee Mar ~267.8 closes below 268.2; cotton Mar ~84.9 holds above R1"
+  "2026-11-30 Late: Ivory Coast rains lift 2027 mid-crop hopes (Reuters); cocoa Mar settles ~5,172 (-6%); coffee Mar ~267.8 closes below 268.2; cotton Mar ~84.9 holds above R1",
+  "2026-12-01 Midday: cotton Mar ~88.1 (+3.8%) through R1 86.64 on crude surge; coffee Mar ~263.1 (-1.9%) tests S1 262.6; sugar Mar ~18.35 (-1.8%); cocoa Mar ~5,245 (+1%)"
  ]
 }

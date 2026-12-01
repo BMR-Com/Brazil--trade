@@ -5,51 +5,53 @@
   "cotton": {
    "date": "2026-12-01",
    "by": "claude",
-   "time": "07:44 CT",
+   "time": "11:55 CT",
    "claude_date": "2026-12-01",
-   "fundamental": "Nothing new on the crop side overnight: Mar is holding in the mid-80s after Monday's gains, helped by firmer crude and a softer dollar. With Dec gone, the read is about Mar/May/Jul; any build in high-grade certificated stocks would weigh on spreads and is not benign for longs.",
+   "fundamental": "Mar is up close to 4% at about 88.1, through the 86.64 resistance, with crude's $4 jump and a firmer outside tape doing most of the lifting; there is no new crop-side shock. US harvest is 88% done, a touch ahead of average, so the old-crop Mar/May/Jul read hinges on export pace and whether high-grade certificated stocks build, which would not be benign for longs.",
    "events": [
-    "Cotton closed Monday higher (Barchart)",
-    "Crude up ~2% early Tuesday on Iran tanker attacks, lifting outside markets (WSJ, OilPrice)",
-    "USDA set Harvest Fuel Relief per-acre rates for Title I crops incl. cotton (Agri-Pulse, Successful Farming)"
+    "Cotton rallies Tuesday, Mar through 86.64 resistance (Barchart, TradingView)",
+    "US cotton harvest 88% vs 86% average (USDA via Dow Jones)",
+    "Oil up over $4 on new Iranian ship attacks (OPIS/Dow Jones)"
    ]
   },
   "sugar": {
    "date": "2026-12-01",
    "by": "claude",
-   "time": "07:44 CT",
+   "time": "11:55 CT",
    "claude_date": "2026-12-01",
-   "fundamental": "Brazil remains the driver: trade talk of a stronger 2026/27 Centre-South crop is weighing, while firmer crude slightly improves ethanol parity and the real is steady near 5.56. The US court fight over the domestic sugar program does not move the world balance.",
+   "fundamental": "Mar is giving back about 1.8% to around 18.35 despite crude's surge, so the Brazil supply story is outweighing better ethanol parity. Trade talk of a bigger 2026/27 Centre-South cane crop remains the main weight; a firmer dollar after US data adds to it.",
    "events": [
-    "Expectations of bigger Brazil production weigh on sugar (Barchart)",
-    "Crude +2% on Mideast supply worries supports ethanol parity (WSJ)",
-    "US sugar-program legal fight spreads through courts (WSJ)"
+    "Sugar and coffee fall while cocoa edges higher (Reuters)",
+    "Bigger Brazil crop expectations weigh on sugar (Barchart)",
+    "Crude up over $4 on Iran ship attacks, supporting ethanol parity (OPIS/Dow Jones)"
    ],
-   "fund_score": -0.1,
-   "claude_fund_score": -0.1
+   "fund_score": -0.15,
+   "claude_fund_score": -0.15
   },
   "coffee": {
    "date": "2026-12-01",
    "by": "claude",
-   "time": "07:44 CT",
+   "time": "11:55 CT",
    "claude_date": "2026-12-01",
-   "fundamental": "The key fact is deliverable supply: ICE certified arabica stocks have climbed back to a July high, easing the squeeze that had kept Dec/Mar tight, and futures sold off sharply on it Monday. More Brazil coffee reaching graded stock is bearish for the nearby spreads until the build stops.",
+   "fundamental": "Arabica Mar is down about 2% near 263, testing the 262.6 support, as the rebuild in ICE certified stocks to a July high keeps eroding the nearby squeeze. As long as Brazil coffee keeps grading into Antwerp/US warehouses, deliverable supply is the bearish driver for Mar and the Dec/Mar spread.",
    "events": [
-    "ICE arabica certified stocks at a July high (ADMIS)",
-    "Arabica settled sharply lower Monday on higher ICE inventories (Barchart)"
+    "Arabica falls again Tuesday (Reuters)",
+    "ICE certified arabica stocks at a July high (ADMIS)",
+    "Technical analysts flag a retest of the Nov 25 low near 258.65 (Reuters)"
    ],
-   "fund_score": -0.35,
-   "claude_fund_score": -0.35
+   "fund_score": -0.4,
+   "claude_fund_score": -0.4
   },
   "cocoa": {
    "date": "2026-12-01",
    "by": "claude",
-   "time": "07:44 CT",
+   "time": "11:55 CT",
    "claude_date": "2026-12-01",
-   "fundamental": "Supply looks ample: prices eased Monday on a stronger dollar and comfortable availability, and there is no fresh sign of a slowdown in Ivory Coast port arrivals. Ghana's weaker 2026/27 outlook (weather, disease) is a medium-term offset, not a near-term one.",
+   "fundamental": "Mar is bouncing about 1% to around 5,245 after Monday's 6% slide, a technical rebound rather than a change in supply. Ivory Coast rains have improved mid-crop prospects and arrivals show no slowdown, so availability still looks ample; Ghana's weaker outlook is the medium-term offset.",
    "events": [
-    "Cocoa retreats on dollar strength and ample supplies (Barchart)",
-    "Ghana 2026/27 output still seen lower on weather and disease (Zawya/Reuters)"
+    "Cocoa edges higher after Monday's sharp drop (Reuters)",
+    "Ivory Coast rains lift 2027 mid-crop hopes (Reuters)",
+    "Cocoa retreated Monday on ample supply and a firm dollar (Barchart)"
    ],
    "fund_score": -0.25,
    "claude_fund_score": -0.25
