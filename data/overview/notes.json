@@ -1,55 +1,58 @@
 {
-  "updated": "2026-11-30",
-  "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
-  "markets": {
-    "cotton": {
-      "date": "2026-11-30",
-      "by": "bot",
-      "time": "22:13 CT",
-      "claude_date": "2026-11-30",
-      "fundamental": "1 headline in the last 76 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 1 up, 0 down by keyword).",
-      "events": [
-        "Cotton Closes Monday with Gains (Barchart.com, 2026-11-30)"
-      ]
-    },
-    "sugar": {
-      "date": "2026-11-30",
-      "by": "bot",
-      "time": "22:13 CT",
-      "claude_date": "2026-11-30",
-      "fundamental": "2 headlines in the last 76 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
-      "events": [
-        "The Great Sugar Debate Spreading Through America’s Courts (WSJ, 2026-12-01)",
-        "Expectations for Stronger Brazil Production Weigh on Sugar Prices (Barchart.com, 2026-11-30)"
-      ],
-      "claude_fund_score": 0.05,
-      "fund_score": 0.05
-    },
-    "coffee": {
-      "date": "2026-11-30",
-      "by": "bot",
-      "time": "22:13 CT",
-      "claude_date": "2026-11-30",
-      "fundamental": "2 headlines in the last 76 hours; the news flow leans bearish (bigger supplies or weaker demand outnumber supply risks), price reports mixed (0 supply-tight, 1 supply-loose, 1 up, 1 down by keyword).",
-      "events": [
-        "ICE Stocks Reach July High (ADMIS, 2026-11-30)",
-        "Arabica Coffee Settles Sharply Lower on Higher ICE Inventories (Barchart.com, 2026-11-30)"
-      ],
-      "claude_fund_score": -0.3,
-      "fund_score": -0.3
-    },
-    "cocoa": {
-      "date": "2026-11-30",
-      "by": "bot",
-      "time": "22:13 CT",
-      "claude_date": "2026-11-30",
-      "fundamental": "1 headline in the last 76 hours; the news flow leans bearish (bigger supplies or weaker demand outnumber supply risks), prices mostly reported lower (0 supply-tight, 1 supply-loose, 0 up, 1 down by keyword).",
-      "events": [
-        "Cocoa Prices Retreat on Dollar Strength and Ample Supplies (Barchart.com, 2026-11-30)"
-      ],
-      "claude_fund_score": -0.15,
-      "fund_score": -0.22
-    }
+ "updated": "2026-12-01",
+ "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
+ "markets": {
+  "cotton": {
+   "date": "2026-12-01",
+   "by": "claude",
+   "time": "07:44 CT",
+   "claude_date": "2026-12-01",
+   "fundamental": "Nothing new on the crop side overnight: Mar is holding in the mid-80s after Monday's gains, helped by firmer crude and a softer dollar. With Dec gone, the read is about Mar/May/Jul; any build in high-grade certificated stocks would weigh on spreads and is not benign for longs.",
+   "events": [
+    "Cotton closed Monday higher (Barchart)",
+    "Crude up ~2% early Tuesday on Iran tanker attacks, lifting outside markets (WSJ, OilPrice)",
+    "USDA set Harvest Fuel Relief per-acre rates for Title I crops incl. cotton (Agri-Pulse, Successful Farming)"
+   ]
   },
-  "bot_note": "Automatic backup read (GitHub Actions) at 2026-11-30 22:13 CT: Claude's desk read had not run for 5+ hours."
+  "sugar": {
+   "date": "2026-12-01",
+   "by": "claude",
+   "time": "07:44 CT",
+   "claude_date": "2026-12-01",
+   "fundamental": "Brazil remains the driver: trade talk of a stronger 2026/27 Centre-South crop is weighing, while firmer crude slightly improves ethanol parity and the real is steady near 5.56. The US court fight over the domestic sugar program does not move the world balance.",
+   "events": [
+    "Expectations of bigger Brazil production weigh on sugar (Barchart)",
+    "Crude +2% on Mideast supply worries supports ethanol parity (WSJ)",
+    "US sugar-program legal fight spreads through courts (WSJ)"
+   ],
+   "fund_score": -0.1,
+   "claude_fund_score": -0.1
+  },
+  "coffee": {
+   "date": "2026-12-01",
+   "by": "claude",
+   "time": "07:44 CT",
+   "claude_date": "2026-12-01",
+   "fundamental": "The key fact is deliverable supply: ICE certified arabica stocks have climbed back to a July high, easing the squeeze that had kept Dec/Mar tight, and futures sold off sharply on it Monday. More Brazil coffee reaching graded stock is bearish for the nearby spreads until the build stops.",
+   "events": [
+    "ICE arabica certified stocks at a July high (ADMIS)",
+    "Arabica settled sharply lower Monday on higher ICE inventories (Barchart)"
+   ],
+   "fund_score": -0.35,
+   "claude_fund_score": -0.35
+  },
+  "cocoa": {
+   "date": "2026-12-01",
+   "by": "claude",
+   "time": "07:44 CT",
+   "claude_date": "2026-12-01",
+   "fundamental": "Supply looks ample: prices eased Monday on a stronger dollar and comfortable availability, and there is no fresh sign of a slowdown in Ivory Coast port arrivals. Ghana's weaker 2026/27 outlook (weather, disease) is a medium-term offset, not a near-term one.",
+   "events": [
+    "Cocoa retreats on dollar strength and ample supplies (Barchart)",
+    "Ghana 2026/27 output still seen lower on weather and disease (Zawya/Reuters)"
+   ],
+   "fund_score": -0.25,
+   "claude_fund_score": -0.25
+  }
+ }
 }
