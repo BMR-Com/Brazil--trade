@@ -1,33 +1,6 @@
 {
-"generated": "2026-11-29 22:12 UTC",
+"generated": "2026-12-01 02:18 UTC",
 "events": [
-{
-"date": "2026-11-23",
-"time": "",
-"event": "Cotton Dec 26: first notice day",
-"cat": "ICE contract",
-"markets": [
-"CT"
-],
-"importance": 2,
-"link": null,
-"estimated": true
-},
-{
-"date": "2026-11-23",
-"time": "10:00 AM CT",
-"event": "USDA export inspections",
-"cat": "USDA",
-"markets": [
-"ZC",
-"ZS",
-"ZW",
-"KE"
-],
-"importance": 1,
-"link": null,
-"estimated": false
-},
 {
 "date": "2026-11-24",
 "time": "3:30 PM CT",
@@ -2318,6 +2291,21 @@
 "cat": "CFTC",
 "markets": [
 "ALL"
+],
+"importance": 1,
+"link": null,
+"estimated": false
+},
+{
+"date": "2027-03-01",
+"time": "10:00 AM CT",
+"event": "USDA export inspections",
+"cat": "USDA",
+"markets": [
+"ZC",
+"ZS",
+"ZW",
+"KE"
 ],
 "importance": 1,
 "link": null,
