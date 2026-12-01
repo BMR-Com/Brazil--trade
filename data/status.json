@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30 23:58 UTC",
+ "generated": "2026-12-01 00:19 UTC",
  "today": "2026-11-30",
  "sources": [
   {
@@ -665,9 +665,9 @@
   {
    "group": "Coffee",
    "source": "Cecaf\u00e9 daily registrations",
-   "latest": "2026-11-27",
+   "latest": "2026-11-30",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -677,7 +677,7 @@
   {
    "group": "Coffee",
    "source": "Brazil coffee weather (weighted)",
-   "latest": "2026-11-29",
+   "latest": "2026-12-01",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -1277,71 +1277,71 @@
  ],
  "late": 17,
  "inbox": {
-  "updated": "2026-11-30 23:57 UTC",
+  "updated": "2026-12-01 00:18 UTC",
   "last": [
    {
     "type": "CT_options",
-    "received": "2026-11-30 23:57 UTC",
-    "file": "CT_Options_2026-11-25.pdf",
+    "received": "2026-12-01 00:18 UTC",
+    "file": "CT_Options_2026-11-27.pdf",
     "label": "Cotton options settlement (ICE daily market report)",
-    "report_date": "2026-11-25",
-    "stored": "data/ice_staging/pdfs/CT_2026_11_25.pdf"
+    "report_date": "2026-11-27",
+    "stored": "data/ice_staging/pdfs/CT_2026_11_27.pdf"
    },
    {
     "type": "CT_futures",
-    "received": "2026-11-30 23:57 UTC",
-    "file": "CT_Futures_2026-11-25.pdf",
+    "received": "2026-12-01 00:18 UTC",
+    "file": "CT_Futures_2026-11-27.pdf",
     "label": "Cotton futures settlement (ICE daily market report)",
-    "report_date": "2026-11-25",
-    "stored": "data/ice_staging/pdfs/CT_2026_11_25-2.pdf"
+    "report_date": "2026-11-27",
+    "stored": "data/ice_staging/pdfs/CT_2026_11_27-2.pdf"
    },
    {
     "type": "KC_options",
-    "received": "2026-11-30 23:57 UTC",
-    "file": "KC_Options_2026-11-25.pdf",
+    "received": "2026-12-01 00:18 UTC",
+    "file": "KC_Options_2026-11-27.pdf",
     "label": "Coffee options settlement (ICE daily market report)",
-    "report_date": "2026-11-25",
-    "stored": "data/ice_staging/pdfs/KC_2026_11_25.pdf"
+    "report_date": "2026-11-27",
+    "stored": "data/ice_staging/pdfs/KC_2026_11_27.pdf"
    },
    {
     "type": "KC_futures",
-    "received": "2026-11-30 23:57 UTC",
-    "file": "KC_Futures_2026-11-25.pdf",
+    "received": "2026-12-01 00:18 UTC",
+    "file": "KC_Futures_2026-11-27.pdf",
     "label": "Coffee futures settlement (ICE daily market report)",
-    "report_date": "2026-11-25",
-    "stored": "data/ice_staging/pdfs/KC_2026_11_25-2.pdf"
+    "report_date": "2026-11-27",
+    "stored": "data/ice_staging/pdfs/KC_2026_11_27-2.pdf"
    },
    {
     "type": "SB_options",
-    "received": "2026-11-30 23:57 UTC",
-    "file": "SB_Options_2026-11-25.pdf",
+    "received": "2026-12-01 00:18 UTC",
+    "file": "SB_Options_2026-11-27.pdf",
     "label": "Sugar No 11 options settlement (ICE daily market report)",
-    "report_date": "2026-11-25",
-    "stored": "data/ice_staging/pdfs/SB_2026_11_25.pdf"
+    "report_date": "2026-11-27",
+    "stored": "data/ice_staging/pdfs/SB_2026_11_27.pdf"
    },
    {
     "type": "SB_futures",
-    "received": "2026-11-30 23:57 UTC",
-    "file": "SB_Futures_2026-11-25.pdf",
+    "received": "2026-12-01 00:18 UTC",
+    "file": "SB_Futures_2026-11-27.pdf",
     "label": "Sugar No 11 futures settlement (ICE daily market report)",
-    "report_date": "2026-11-25",
-    "stored": "data/ice_staging/pdfs/SB_2026_11_25-2.pdf"
+    "report_date": "2026-11-27",
+    "stored": "data/ice_staging/pdfs/SB_2026_11_27-2.pdf"
    },
    {
     "type": "CC_options",
-    "received": "2026-11-30 23:57 UTC",
-    "file": "CC_Options_2026-11-25.pdf",
+    "received": "2026-12-01 00:18 UTC",
+    "file": "CC_Options_2026-11-27.pdf",
     "label": "Cocoa options settlement (ICE daily market report)",
-    "report_date": "2026-11-25",
-    "stored": "data/ice_staging/pdfs/CC_2026_11_25.pdf"
+    "report_date": "2026-11-27",
+    "stored": "data/ice_staging/pdfs/CC_2026_11_27.pdf"
    },
    {
     "type": "CC_futures",
-    "received": "2026-11-30 23:57 UTC",
-    "file": "CC_Futures_2026-11-25.pdf",
+    "received": "2026-12-01 00:18 UTC",
+    "file": "CC_Futures_2026-11-27.pdf",
     "label": "Cocoa futures settlement (ICE daily market report)",
-    "report_date": "2026-11-25",
-    "stored": "data/ice_staging/pdfs/CC_2026_11_25-2.pdf"
+    "report_date": "2026-11-27",
+    "stored": "data/ice_staging/pdfs/CC_2026_11_27-2.pdf"
    },
    {
     "type": "ct_stock",
