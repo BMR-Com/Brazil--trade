@@ -31,3 +31,5 @@ data/cotton/deliveries/auto
 data/consumers/raw
 data/consumers/manual
 data/consumers/auto
+# Derived vol/skew percentile grids from the private vol history (written weekly by vol-lab derived_hist.py; read only by models/trade_idea_hist.py; added 2026-12-01)
+data/options/vol_hist_derived.json

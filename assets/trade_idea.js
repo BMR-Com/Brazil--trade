@@ -54,6 +54,11 @@ const TradeIdea = (() => {
   function pctOf(arr, v) { if (!arr || !arr.length || v == null) return null; let lo = 0, eq = 0; for (const x of arr) { if (x < v) lo++; else if (x === v) eq++; } return (lo + eq / 2) / arr.length * 100; }
   const quant = (arr, q) => { if (!arr || !arr.length) return null; const i = (arr.length - 1) * q, a = Math.floor(i), b = Math.ceil(i); return arr[a] + (arr[b] - arr[a]) * (i - a); };
   const MINN = 20;   // fewer readings than this: history too short to rank
+  const LS = k => { const L = M().long; return L && L.series && L.series[k] ? L.series[k] : null; };
+  function pctGrid(q, v) { if (!q || v == null) return null; if (v <= q[0]) return 0; if (v >= q[100]) return 100;
+    for (let i = 1; i <= 100; i++) if (v <= q[i]) return q[i] === q[i - 1] ? i - .5 : i - 1 + (v - q[i - 1]) / (q[i] - q[i - 1]); return 100; }
+  const win = G => `${G.from.slice(0, 4)}–${G.to.slice(0, 4)}, n=${G.n.toLocaleString('en-US')}`;
+  const TEN_CM = { '1m': '1-month', '2m': '2-month', '3m': '3-month', '6m': '6-month', '12m': '12-month' };
   // ---------- strategy ----------
   const PRE = {
     'Long call': (i, w) => [['C', 1, i]],
@@ -103,32 +108,39 @@ const TradeIdea = (() => {
     return { v, ...g };
   }
   // ---------- desk view defaults ----------
+  function techRange(Fp, pm) {
+    const mk = M(), dk = mk.desk || {}, fut = mk.futures || {}, L = dk.levels || {}, ref = dk.price_contract && fut[dk.price_contract] ? fut[dk.price_contract].last : Fp, sp = Fp - ref;
+    let lo = L.support && L.support.length ? Math.min(...L.support) : null, hi = L.resistance && L.resistance.length ? Math.max(...L.resistance) : null, nl = 'outer support', nh = 'outer resistance';
+    if (lo == null || lo >= ref) { lo = L.lo52 ?? ref * .9; nl = '52-week low (price is below the support levels)'; }
+    if (hi == null || hi <= ref) { hi = L.hi52 ?? ref * 1.1; nh = '52-week high (price is above the resistance levels)'; }
+    return { lo: lo + sp, hi: hi + sp, nl, nh, sp };
+  }
+  function modelOpts() { return [...(M().models || []).map(x => [x.id, x.label]), ['tech', 'Technical key levels (centre = current price)']]; }
   function deskDefaults() {
-    const mk = M(), pm = primary(), Fp = baseF(pm), dk = mk.desk || {}, fut = mk.futures || {};
-    const findFut = mon => { const k = Object.keys(fut).find(l => l.startsWith(mon) && fut[l].last != null); return k ? [k, fut[k].last] : null; };
-    if (dk.fair && dk.fair.value) {
-      const ref = findFut(dk.fair.month || '') || [pm.und, Fp], sp = Fp - ref[1];
-      return { c: dk.fair.value + sp, lo: (dk.fair.lo ?? dk.fair.value * .93) + sp, hi: (dk.fair.hi ?? dk.fair.value * 1.07) + sp,
-        src: `desk fair value for ${ref[0]}: ${px(dk.fair.value)} (range ${px(dk.fair.lo)}–${px(dk.fair.hi)}), moved to ${pm.und} futures by today's spread (${sgn(sp, dp())})` };
+    const mk = M(), pm = primary(), Fp = baseF(pm), fut = mk.futures || {}, ms = mk.models || [], mon = pm.und.slice(0, 3).toUpperCase();
+    const findFut = m3 => { const k = Object.keys(fut).find(l => l.startsWith(m3) && fut[l].last != null); return k ? [k, fut[k].last] : null; };
+    if (!S.model || !modelOpts().some(o => o[0] === S.model)) S.model = (ms.find(x => (x.for || []).includes(mon)) || ms[0] || { id: 'tech' }).id;
+    const T = techRange(Fp, pm), x = ms.find(z => z.id === S.model);
+    if (x) {
+      const ref = findFut(x.ref) || [pm.und, Fp], sp = Fp - ref[1], mv = Math.abs(sp) > 1e-9 ? `; moved to ${pm.und} by today's ${ref[0]} spread (${sgn(sp, dp())})` : '';
+      const c = x.c != null ? x.c + sp : Fp, lo = x.lo != null ? x.lo + sp : T.lo, hi = x.hi != null ? x.hi + sp : T.hi;
+      return { c, lo, hi, src: `${x.label} — ${x.src}${x.c == null ? '; centre = current futures' : ''}${x.hi == null ? `; high = technical ${T.nh}` : ''}${mv}` };
     }
-    const L = dk.levels || {}, ref = dk.price_contract && fut[dk.price_contract] ? fut[dk.price_contract].last : Fp, sp = Fp - ref;
-    let lo = L.support && L.support.length ? Math.min(...L.support) : null, hi = L.resistance && L.resistance.length ? Math.max(...L.resistance) : null;
-    let note = 'outer support and resistance';
-    if (lo == null || lo >= ref) { lo = L.lo52 ?? ref * .9; note = '52-week low (price is below the support levels) and outer resistance'; }
-    if (hi == null || hi <= ref) { hi = L.hi52 ?? ref * 1.1; note = lo === L.lo52 ? '52-week low and high' : 'outer support and 52-week high (price is above the resistance levels)'; }
-    return { c: Fp, lo: lo + sp, hi: hi + sp, src: `no desk fair value for ${NM[sym]}; centre = current ${pm.und} futures, range = desk technical key levels (${note})${Math.abs(sp) > 1e-9 ? `, moved to ${pm.und} by today's spread` : ''}. Key levels are a near-term band: widen them for a longer view` };
+    return { c: Fp, lo: T.lo, hi: T.hi, src: `Technical key levels — centre = current ${pm.und} futures, low = ${T.nl}, high = ${T.nh}${Math.abs(T.sp) > 1e-9 ? `, moved to ${pm.und} by today's spread` : ''}. ${ms.length ? '' : `No price model publishes a range for ${NM[sym]}. `}Key levels are a near-term band: widen them for a longer view` };
   }
   function volRange() {
-    const pm = primary(), atm = pm.now && pm.now.atm, k = tenorKey(pm.dte), pool = k ? M().pools[k] : null;
+    const pm = primary(), atm = pm.now && pm.now.atm, k = tenorKey(pm.dte), pool = k ? M().pools[k] : null, vm = M().vol_model, G = k ? LS(`atm_${k}`) : null;
     if (atm == null) return null;
+    if (vm && vm.lo != null) return { atm, lo: vm.lo, hi: vm.hi, src: `${vm.src}; applied to ${pm.label} at-the-money vol` };
+    if (G) return { atm, lo: G.q[25], hi: G.q[75], src: `25th–75th percentile of constant ${TEN_CM[k]} at-the-money vol, ${win(G)}` };
     if (pool && pool['50'].length >= MINN) return { atm, lo: quant(pool['50'], .25), hi: quant(pool['50'], .75), src: `25th–75th percentile of at-the-money implied vol for options ${TEN_LBL[k]} from expiry, ICE settlements ${nice(pool.from)}–${nice(pool.to)} (${pool['50'].length} readings)` };
-    return { atm, lo: atm * .85, hi: atm * 1.15, src: `ICE history too short to rank (${pool ? pool['50'].length : 0} readings), so ±15% of today's at-the-money vol` };
+    return { atm, lo: atm * .85, hi: atm * 1.15, src: `history too short to rank, so ±15% of today's at-the-money vol` };
   }
   // ---------- rendering ----------
   function newMarket(s) {
     sym = s; const ms = M().months;
     const def = ms.find(m => m.dte >= 30 && m.now && m.now.atm) || ms[0];
-    S = { month: def.code, strat: 'Call spread (buy lower, sell higher call)', w: sym === 'CT' ? 4 : 4, lots: 1, legs: [], days: 0, ivs: 0, sks: 0, P: null, desk: null, msg: '' };
+    S = { month: def.code, strat: 'Call spread (buy lower, sell higher call)', w: sym === 'CT' ? 4 : 4, lots: 1, legs: [], days: 0, ivs: 0, sks: 0, P: null, desk: null, msg: '', model: null };
     buildPreset(); resetView();
   }
   function resetView() { S.P = baseF(primary()); S.days = Math.min(S.days, horizon()); S.desk = deskDefaults(); }
@@ -162,19 +174,20 @@ const TradeIdea = (() => {
       <div id="tiRead"></div>
       <h3>Scenarios against the desk view</h3>
       <div class="op-in">
+        <label>Price range from<select id="tiMdl">${modelOpts().map(([v, l]) => `<option value="${v}" ${v === S.model ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
         <label>Desk low<input id="tiDlo" type="number" step="any" value="${+S.desk.lo.toFixed(dp())}"></label>
         <label>Desk centre (fair value)<input id="tiDc" type="number" step="any" value="${+S.desk.c.toFixed(dp())}"></label>
         <label>Desk high<input id="tiDhi" type="number" step="any" value="${+S.desk.hi.toFixed(dp())}"></label></div>
       <p class="note" id="tiDsrc"></p>
       <div id="tiScen"></div>
-      <p class="note">${esc(D.note)} History window for ${mk.name}: ${nice(mk.hist_from)} to ${nice(mk.asof)}, ${mk.hist_sessions} sessions with gaps where settlement files were not collected; percentiles are ranks within that window only, so read them as "high/low for this year so far", not long-run extremes. Marketing year ${mk.my_name}. Greeks and P&amp;L are per position (lots × contract size); commissions and the early-exercise value of American options are ignored. Research use only.</p>
+      <p class="note">${esc(D.note)} History for ${mk.name}: ${mk.long ? `long daily vol and skew history ${mk.long.start.slice(0, 4)}–${mk.long.end.slice(0, 4)} at constant maturities (at-the-money, 110%/90% skew, 1-month 25Δ), continued with ICE settlements after ${nice(mk.long.end)}; ` : ''}ICE settlements ${nice(mk.hist_from)}–${nice(mk.asof)} (${mk.hist_sessions} sessions) for deltas and maturities the long history does not cover. Only percentiles and highs/lows are published, not the history itself. Marketing year ${mk.my_name}. Greeks and P&amp;L are per position (lots × contract size); commissions and the early-exercise value of American options are ignored. Research use only.</p>
     </div>`;
     wire(); legsTable(); summary(); skew(); sliders(); draw(); scen();
   }
   function wire() {
     const q = s => node.querySelector(s);
     node.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => { newMarket(b.dataset.tm); render(); });
-    q('#tiMo').onchange = e => { S.month = e.target.value; buildPreset(); resetView(); render(); };
+    q('#tiMo').onchange = e => { S.month = e.target.value; S.model = null; buildPreset(); resetView(); render(); };
     q('#tiSt').onchange = e => { S.strat = e.target.value; buildPreset(); resetView(); render(); };
     q('#tiW').onchange = e => { S.w = Math.max(1, +e.target.value || 1); buildPreset(); resetView(); render(); };
     q('#tiL').onchange = e => { S.lots = Math.max(1, +e.target.value || 1); buildPreset(); resetView(); render(); };
@@ -183,6 +196,7 @@ const TradeIdea = (() => {
     q('#tiReset').onclick = () => { S.ivs = 0; S.sks = 0; S.days = 0; S.P = baseF(primary()); render(); };
     const dk = () => { const lo = +q('#tiDlo').value, c = +q('#tiDc').value, hi = +q('#tiDhi').value; if (lo > 0 && hi > lo && c > 0) { S.desk = { ...S.desk, lo, c, hi, edited: true }; draw(); scen(); } };
     ['#tiDlo', '#tiDc', '#tiDhi'].forEach(id => q(id).onchange = dk);
+    q('#tiMdl').onchange = e => { S.model = e.target.value; S.desk = deskDefaults(); render(); };
   }
   function legsTable() {
     const tb = node.querySelector('#tiLegs'), mk = M(), I = S.legs.map(legInfo);
@@ -193,8 +207,11 @@ const TradeIdea = (() => {
         let hist = '–';
         if (L.t !== 'F') {
           const tk = tenorKey(x.d), dl = [10, 25, 50, 75, 90].reduce((b, c) => Math.abs(c / 100 - x.dc) < Math.abs(b / 100 - x.dc) ? c : b), P = tk ? mk.pools[tk] : null, arr = P ? P[String(dl)] : null;
-          hist = x.d < D.min_iv_dte ? `<span class="note">under ${D.min_iv_dte} days: not ranked</span>` : !arr || arr.length < MINN ? `<span class="note">history too short (${arr ? arr.length : 0} readings)</span>`
-            : `<b>${ord(pctOf(arr, x.iv))}</b> percentile<div class="note">${TEN_LBL[tk]} to expiry, ${DEL_LBL[dl]} · n=${arr.length} · ${nice(P.from)}–${nice(P.to)}</div>`;
+          const lk = !tk ? null : dl === 50 ? `atm_${tk}` : tk === '1m' && dl === 25 ? 'c25_1m' : tk === '1m' && dl === 75 ? 'p25_1m' : null, G = lk ? LS(lk) : null;
+          hist = x.d < D.min_iv_dte ? `<span class="note">under ${D.min_iv_dte} days: not ranked</span>`
+            : G ? `<b>${ord(pctGrid(G.q, x.iv))}</b> percentile<div class="note">${TEN_LBL[tk]} to expiry, ${DEL_LBL[dl]} · ${win(G)} (constant ${TEN_CM[tk]})</div>`
+            : !arr || arr.length < MINN ? `<span class="note">history too short (${arr ? arr.length : 0} readings)</span>`
+            : `<b>${ord(pctOf(arr, x.iv))}</b> percentile<div class="note">${TEN_LBL[tk]} to expiry, ${DEL_LBL[dl]} · ICE settlements ${nice(P.from)}–${nice(P.to)}, n=${arr.length} (no long history for this delta and tenor)</div>`;
         }
         const sel = (k2, opts, v) => `<select data-k="${k2}" data-i="${k}">${opts.map(([val, lb]) => `<option value="${val}" ${String(val) === String(v) ? 'selected' : ''}>${lb}</option>`).join('')}</select>`;
         return `<tr><td class="l">${sel('m', mk.months.map(z => [z.code, z.label]), L.m)}</td><td class="l">${sel('side', [['b', 'Buy'], ['s', 'Sell']], buy ? 'b' : 's')}</td>
@@ -251,14 +268,25 @@ const TradeIdea = (() => {
     const el = node.querySelector('#tiSkew'), mk = M(), m = mo(S.month), now = m.now;
     if (!now) { el.innerHTML = '<p class="note">No settlement-implied smile for this month on the last session.</p>'; return; }
     const tk = tenorKey(m.dte), P = tk ? mk.pools[tk] : null;
-    const rows = [['atm', 'At-the-money implied vol', '50', '%'], ['rr25', '25Δ risk reversal (call vol − put vol)', 'rr25', 'pts'], ['c10w', '10Δ call wing (vs ATM)', 'c10w', 'pts'], ['p10w', '10Δ put wing (vs ATM)', 'p10w', 'pts']];
-    const pk = (o, k) => o ? `${k === 'atm' ? f(o.hi, 1) : sgn(o.hi)} <span class="note">${nice(o.hi_date)}</span>` : '–';
-    const pl = (o, k) => o ? `${k === 'atm' ? f(o.lo, 1) : sgn(o.lo)} <span class="note">${nice(o.lo_date)}</span>` : '–';
-    el.innerHTML = `<div class="tbl"><table><tr><th class="l">${esc(m.label)} (${m.dte} days at settlement)</th><th>Now</th><th class="l">vs history</th><th>Marketing-year high</th><th>Marketing-year low</th><th>${mk.cy_start.slice(0, 4)} high</th><th>${mk.cy_start.slice(0, 4)} low</th></tr>
-      ${rows.map(([k, lb, pkey]) => { const v = now[k], arr = P ? P[pkey] : null, p = arr && arr.length >= MINN ? pctOf(arr, v) : null, o = m.peaks[k] || {};
-        return `<tr><td class="l">${lb}</td><td><b>${k === 'atm' ? f(v, 1) : sgn(v)}</b></td><td class="l">${p == null ? `<span class="note">history too short (${arr ? arr.length : 0})</span>` : `<b>${ord(p)}</b> pct <span class="note">n=${arr.length}</span>`}</td>
-          <td>${pk(o.my, k)}</td><td>${pl(o.my, k)}</td><td>${pk(o.cy, k)}</td><td>${pl(o.cy, k)}</td></tr>`; }).join('')}</table></div>
-      <p class="note">Percentiles compare with every option month that was ${TEN_LBL[tk] || '–'} from expiry in the ICE history (${P ? nice(P.from) + '–' + nice(P.to) + ', ' + P.n_dates + ' sessions' : 'none'}). Highs and lows are this option month's own settlements since ${nice(mk.my_start)} (marketing year, ${mk.my_name}) and since 1 Jan ${mk.cy_start.slice(0, 4)}, starting from the first session collected${o1(m)}. Positive risk reversal = calls dearer than puts.</p>`;
+    const rows = [
+      { k: 'atm', lb: 'At-the-money implied vol', lng: tk && `atm_${tk}`, pool: '50' },
+      { k: 'sk', lb: 'Skew: 110% call vol − 90% put vol', lng: tk && `sk_${tk}`, pool: 'sk' },
+      { k: 'rr25', lb: '25Δ risk reversal (call vol − put vol)', lng: tk === '1m' ? 'rr25_1m' : null, pool: 'rr25' },
+      { k: 'c10w', lb: '10Δ call wing (vs ATM)', pool: 'c10w' }, { k: 'p10w', lb: '10Δ put wing (vs ATM)', pool: 'p10w' }];
+    const fv = (k, v) => k === 'atm' ? f(v, 1) : sgn(v);
+    const pk = (o, k, w) => o ? `${fv(k, o[w])} <span class="note">${nice(o[w + '_date'])}</span>` : '–';
+    const row = (lb, k, v, G, arr, peaks, basis) => {
+      const p = G ? pctGrid(G.q, v) : arr && arr.length >= MINN ? pctOf(arr, v) : null;
+      const h = p == null ? `<span class="note">history too short (${arr ? arr.length : 0})</span>` : `<b>${ord(p)}</b> pct <span class="note">${G ? win(G) : 'ICE ' + (P ? P.from.slice(0, 4) : '') + ', n=' + arr.length}</span>`;
+      return `<tr><td class="l">${lb}</td><td><b>${fv(k, v)}</b></td><td class="l">${h}</td><td>${pk(peaks.my, k, 'hi')}</td><td>${pk(peaks.my, k, 'lo')}</td><td>${pk(peaks.cy, k, 'hi')}</td><td>${pk(peaks.cy, k, 'lo')}</td><td class="l note">${basis}</td></tr>`;
+    };
+    let body = rows.map(R => { const G = R.lng ? LS(R.lng) : null;
+      return row(R.lb, R.k, now[R.k], G, P ? P[R.pool] : null, G ? { my: G.my, cy: G.cy } : (m.peaks[R.k] || {}), G ? `constant ${TEN_CM[tk]}, long history` : `${esc(m.label)} settlements (ICE)`); }).join('');
+    const R1 = LS('rr25_1m');
+    if (tk !== '1m' && R1 && R1.now != null) body += row(`1-month 25Δ risk reversal <span class="note">(${nice(R1.now_date)})</span>`, 'rr25', R1.now, R1, null, { my: R1.my, cy: R1.cy }, 'constant 1-month, long history');
+    const L = mk.long;
+    el.innerHTML = `<div class="tbl"><table><tr><th class="l">${esc(m.label)} (${m.dte} days at settlement)</th><th>Now</th><th class="l">vs history</th><th>Marketing-year high</th><th>Marketing-year low</th><th>${mk.cy_start.slice(0, 4)} high</th><th>${mk.cy_start.slice(0, 4)} low</th><th class="l">Highs / lows from</th></tr>${body}</table></div>
+      <p class="note">${L ? `Long history: daily implied vol and skew at constant maturities from ${L.start.slice(0, 4)} to ${nice(L.end)}, continued with ICE settlements to ${nice(mk.asof)}; percentiles rank today's ${esc(m.label)} reading against the maturity closest to its ${m.dte} days.` : ''} The 10Δ wings and longer-dated risk reversals have no long history, so they rank against ICE settlements only (${P ? nice(P.from) + '–' + nice(P.to) + ', ' + P.n_dates + ' sessions' : 'none'}). Marketing year ${mk.my_name}, from ${nice(mk.my_start)}. Positive risk reversal or skew = calls dearer than puts.</p>`;
   }
   const o1 = m => { const s = m.series; return s && s.length ? ` (${nice(s[0][0])})` : ''; };
   function sliders() {
