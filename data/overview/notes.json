@@ -1,57 +1,55 @@
 {
- "updated": "2026-11-30",
- "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
- "markets": {
-  "cotton": {
-   "date": "2026-11-30",
-   "by": "claude",
-   "time": "14:45 CT",
-   "claude_date": "2026-11-30",
-   "fundamental": "Old-crop Mar held its gains into the close at ~84.9 (+0.7%), above R1 84.26, with expiring Dec at ~82.5. Nothing new on supply since midday: harvest is late-stage and the strength is old-crop short covering around Dec delivery; high-grade certificates remain the main risk for nearby longs.",
-   "events": [
-    "Mar cotton ~84.9 (+0.7%), holds above R1 84.26 (TradingView)",
-    "Dec cotton ~82.5 (+1.8%) into delivery (TradingView)",
-    "US harvest 84% complete (PRICE Futures Group)"
-   ]
+  "updated": "2026-11-30",
+  "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
+  "markets": {
+    "cotton": {
+      "date": "2026-11-30",
+      "by": "bot",
+      "time": "22:13 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "1 headline in the last 76 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 1 up, 0 down by keyword).",
+      "events": [
+        "Cotton Closes Monday with Gains (Barchart.com, 2026-11-30)"
+      ]
+    },
+    "sugar": {
+      "date": "2026-11-30",
+      "by": "bot",
+      "time": "22:13 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "2 headlines in the last 76 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
+      "events": [
+        "The Great Sugar Debate Spreading Through America’s Courts (WSJ, 2026-12-01)",
+        "Expectations for Stronger Brazil Production Weigh on Sugar Prices (Barchart.com, 2026-11-30)"
+      ],
+      "claude_fund_score": 0.05,
+      "fund_score": 0.05
+    },
+    "coffee": {
+      "date": "2026-11-30",
+      "by": "bot",
+      "time": "22:13 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "2 headlines in the last 76 hours; the news flow leans bearish (bigger supplies or weaker demand outnumber supply risks), price reports mixed (0 supply-tight, 1 supply-loose, 1 up, 1 down by keyword).",
+      "events": [
+        "ICE Stocks Reach July High (ADMIS, 2026-11-30)",
+        "Arabica Coffee Settles Sharply Lower on Higher ICE Inventories (Barchart.com, 2026-11-30)"
+      ],
+      "claude_fund_score": -0.3,
+      "fund_score": -0.3
+    },
+    "cocoa": {
+      "date": "2026-11-30",
+      "by": "bot",
+      "time": "22:13 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "1 headline in the last 76 hours; the news flow leans bearish (bigger supplies or weaker demand outnumber supply risks), prices mostly reported lower (0 supply-tight, 1 supply-loose, 0 up, 1 down by keyword).",
+      "events": [
+        "Cocoa Prices Retreat on Dollar Strength and Ample Supplies (Barchart.com, 2026-11-30)"
+      ],
+      "claude_fund_score": -0.15,
+      "fund_score": -0.22
+    }
   },
-  "sugar": {
-   "date": "2026-11-30",
-   "by": "claude",
-   "time": "14:45 CT",
-   "claude_date": "2026-11-30",
-   "fundamental": "Brazil first: the real was little changed (~5.56/USD) and Mar settled ~18.66 (-0.6%), consolidating last week's real-driven jump rather than reversing it. Indian weather-damage talk keeps the export-competition picture mixed; slight bullish tilt holds while the real stays firm.",
-   "events": [
-    "Raw sugar consolidates last week's gains, Mar ~18.66 (Reuters, TradingView)",
-    "Real ~5.56/USD, little changed (TradingView)",
-    "Indian cane hit by hot, dry weather (PRICE Futures Group)"
-   ],
-   "fund_score": 0.05
-  },
-  "coffee": {
-   "date": "2026-11-30",
-   "by": "claude",
-   "time": "14:45 CT",
-   "claude_date": "2026-11-30",
-   "fundamental": "Mar arabica closed near the low at ~267.8 (-2.8%), below the 270/268.2 supports, with the Nov 11 low (~262) the next reference. No new fundamental twist: Brazilian coffee reaching ICE warehouses and rebuilding certified stocks keeps easing deliverable tightness, which matters more than the smaller Central American crop.",
-   "events": [
-    "Mar arabica ~267.8 (-2.8%), closes below 270/268.2 (TradingView)",
-    "ICE certified arabica rebuilding toward ~285k bags (ICE via desk data)",
-    "Robusta keeps lifting off 3-year lows (Reuters)"
-   ],
-   "fund_score": -0.3
-  },
-  "cocoa": {
-   "date": "2026-11-30",
-   "by": "claude",
-   "time": "14:45 CT",
-   "claude_date": "2026-11-30",
-   "fundamental": "New since midday: Ivorian farmers say recent rains have improved prospects for the 2027 mid-crop, which undercuts the main bullish argument (a sharply smaller mid-crop) and explains Mar's ~6% plunge to ~5,172. Arrivals are still well behind last year, but with rising ICE stocks the near-term balance now looks less tight.",
-   "events": [
-    "Ivory Coast rains lift 2027 mid-crop hopes, farmers say (Reuters)",
-    "Mar cocoa plunges ~6% to ~5,172, below 5,236/5,226 (Reuters, TradingView)",
-    "ICE cocoa stocks highest since July (ADMIS)"
-   ],
-   "fund_score": -0.15
-  }
- }
+  "bot_note": "Automatic backup read (GitHub Actions) at 2026-11-30 22:13 CT: Claude's desk read had not run for 5+ hours."
 }

@@ -1,39 +1,33 @@
 {
- "updated": "2026-11-30 20:50 UTC",
- "by": "claude",
+ "updated": "2026-12-01 04:13 UTC",
+ "by": "bot",
  "views": {
   "cotton": {
    "view": "strongly bullish",
    "shade": "bull3",
-   "score": 0.66
+   "score": 0.62
   },
   "sugar": {
-   "view": "neutral",
-   "shade": "neutral",
-   "score": 0.05
+   "view": "mildly bullish",
+   "shade": "bull1",
+   "score": 0.08
   },
   "coffee": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.29
+   "score": -0.34
   },
   "cocoa": {
-   "view": "neutral",
-   "shade": "neutral",
-   "score": 0.0
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.25
   }
  },
  "alerts": {
-  "cotton": [
-   "Mar broke above R1 84.26 (~84.9)"
-  ],
+  "cotton": [],
   "sugar": [],
-  "coffee": [
-   "Mar broke below S1 270 and S2 268.2 (~267.8)"
-  ],
-  "cocoa": [
-   "Mar broke below S1 5,236 and S2 5,226 (~5,172)"
-  ]
+  "coffee": [],
+  "cocoa": []
  },
  "news": [
   "2026-11-16 BRL -2.6% on Lula fiscal worries; sugar Mar 18.10 near 18.02 support",
