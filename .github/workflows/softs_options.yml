@@ -1,11 +1,11 @@
 name: softs-options
 # Softs option desk (cotton, sugar, coffee, cocoa) from the ICE settlement CSVs in BMR-Com/softs--options-:
-# vol desk plus open-interest positioning. Runs a few times a day so new uploads show up soon after they land.
+# vol desk plus open-interest positioning, and the Options pricer > Trade idea analysis inputs (models/trade_idea_hist.py). Runs a few times a day so new uploads show up soon after they land.
 on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ['models/softs_options.py', '.github/workflows/softs_options.yml']
+    paths: ['models/softs_options.py', 'models/trade_idea_hist.py', '.github/workflows/softs_options.yml']
   schedule:
     - cron: '17 13 * * 1-6'
     - cron: '17 17 * * 1-5'
@@ -22,6 +22,8 @@ jobs:
         with: {python-version: '3.11'}
       - run: pip install -q requests pandas numpy
       - run: python models/softs_options.py
+      - name: trade idea analysis inputs (IV history by tenor and delta, chains, desk view)
+        run: python models/trade_idea_hist.py
       - name: commit
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"

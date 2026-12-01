@@ -80,6 +80,7 @@ const Options = (() => {
     el.innerHTML = `<main>
       <div class="card"><div class="mk-bar">${groups.map(g => `<span class="note" style="margin-left:6px">${g}:</span>` + Object.entries(V.markets).filter(([, x]) => x.group === g).map(([k, x]) => `<button data-s="${k}" class="${k === sym ? 'on' : ''}">${x.name}</button>`).join('')).join(' ')}</div>
         <h2>${m.name} options <span class="note">${m.unit}; 1 contract = $${m.mult.toLocaleString()} per 1 ${m.unit.split('/')[0]}; options expire ${m.expiry_rule}</span></h2></div>
+      <div id="tiaSlot"></div>
       ${flowCard()}${deskCard()}
       <div class="grid g2" style="margin-top:12px">
         <div class="card"><h2>Realized volatility</h2>
@@ -125,6 +126,7 @@ const Options = (() => {
     el.querySelector('#opVs').oninput = e => { S.vshift = +e.target.value; el.querySelector('#opVsl').textContent = (S.vshift > 0 ? '+' : '') + S.vshift; drawPay(); };
     el.querySelector('#opG').onchange = () => drawPay();
     legs(); drawVol(); drawPay(); drawDesk(); drawFlow();
+    if (typeof TradeIdea !== 'undefined') TradeIdea.attach(document.getElementById('tiaSlot'), sym);
   }
   // softs: open-interest positioning from the ICE settlement files (softs--options-), one option month at a time
   let FX = null;   // chosen option month
