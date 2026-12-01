@@ -269,48 +269,48 @@ asof,sym,item,value,d1,d5,flag
 2026-11-27,CC,wx:ci_dl,dry,,,0
 2026-11-27,CC,wx:gh_ku,near normal,,,0
 2026-11-27,CC,cot_date,2026-11-17,,,0
-2026-11-30,CT,Flat price (Mar 27),84.24,1.27,4.73,1
-2026-11-30,CT,Front spread (Mar 27/May 27),-1.56,-0.04,-0.22,0
+2026-11-30,CT,Flat price (Mar 27),84.86,0.62,5.57,1
+2026-11-30,CT,Front spread (Mar 27/May 27),-1.53,0.03,-0.15,0
 2026-11-30,CT,ICE certificated cotton,84978.0,,0.0,0
 2026-11-30,CT,Spot basis (US average),-375.0,0.0,-61.0,1
 2026-11-30,CT,Managed money net,46803.0,,-2195.0,0
-2026-11-30,CT,Front implied vol (JAN27),24.6,,,0
+2026-11-30,CT,Front implied vol (JAN27),24.3,-1.1,3.8,0
 2026-11-30,CT,"On-call sales, old crop",63451.0,,-4789.0,1
 2026-11-30,CT,wx:us_tx,near normal,,,0
 2026-11-30,CT,wx:br_mt,near normal,,,0
 2026-11-30,CT,wx:br_ba,dry,,,0
 2026-11-30,CT,wx:in_gj,near normal,,,0
-2026-11-30,CT,wx:au_nsw,near normal,,,0
+2026-11-30,CT,wx:au_nsw,split,,,0
 2026-11-30,CT,cot_date,2026-11-24,,,0
-2026-11-30,SB,Flat price (Mar 27),18.77,0.43,1.61,1
-2026-11-30,SB,Front spread (Mar 27/May 27),0.57,-0.03,-0.04,0
+2026-11-30,SB,Flat price (Mar 27),18.66,-0.11,1.63,1
+2026-11-30,SB,Front spread (Mar 27/May 27),0.6,0.03,-0.06,0
 2026-11-30,SB,Certified stocks,,,,0
 2026-11-30,SB,Managed money net,148840.0,,-32623.0,0
-2026-11-30,SB,Front implied vol (JAN27),27.6,,,0
-2026-11-30,SB,wx:br_sp,near normal,,,0
+2026-11-30,SB,Front implied vol (JAN27),29.6,1.0,3.8,1
+2026-11-30,SB,wx:br_sp,wet,,,1
 2026-11-30,SB,wx:br_spw,near normal,,,0
 2026-11-30,SB,wx:br_gos,near normal,,,0
 2026-11-30,SB,wx:br_mgc,near normal,,,0
 2026-11-30,SB,wx:in_sl,dry,,,0
-2026-11-30,SB,wx:th_kk,wet,,,1
+2026-11-30,SB,wx:th_kk,wet,,,0
 2026-11-30,SB,cot_date,2026-11-24,,,0
-2026-11-30,KC,Flat price (Mar 27),275.55,5.55,-0.45,0
-2026-11-30,KC,Front spread (Mar 27/May 27),6.7,-0.2,-1.1,0
-2026-11-30,KC,ICE certified arabica,285269.0,2233.0,60050.0,1
+2026-11-30,KC,Flat price (Mar 27),267.8,-7.75,-0.7,0
+2026-11-30,KC,Front spread (Mar 27/May 27),5.8,-0.9,-0.6,0
+2026-11-30,KC,ICE certified arabica,293883.0,8614.0,25269.0,1
 2026-11-30,KC,Managed money net,3745.0,,-3022.0,0
-2026-11-30,KC,Front implied vol (MAR27),36.4,,,0
+2026-11-30,KC,Front implied vol (MAR27),36.3,0.1,-0.4,0
 2026-11-30,KC,wx:br_mg,wet,,,0
 2026-11-30,KC,wx:br_cer,near normal,,,0
 2026-11-30,KC,wx:br_zm,near normal,,,0
 2026-11-30,KC,wx:br_es,near normal,,,0
 2026-11-30,KC,wx:vn_dl,near normal,,,0
 2026-11-30,KC,cot_date,2026-11-24,,,0
-2026-11-30,CC,Flat price (Mar 27),5499.0,65.0,298.0,0
-2026-11-30,CC,Front spread (Mar 27/May 27),-63.0,-6.0,-4.0,0
+2026-11-30,CC,Flat price (Mar 27),5172.0,-327.0,-98.0,1
+2026-11-30,CC,Front spread (Mar 27/May 27),-52.0,11.0,13.0,1
 2026-11-30,CC,Certified stocks,,,,0
 2026-11-30,CC,Managed money net,-17411.0,,2857.0,0
-2026-11-30,CC,Front implied vol (JAN27),40.6,,,0
+2026-11-30,CC,Front implied vol (FEB27),40.6,,,0
 2026-11-30,CC,wx:ci_sb,near normal,,,0
 2026-11-30,CC,wx:ci_dl,dry,,,0
-2026-11-30,CC,wx:gh_ku,dry,,,1
+2026-11-30,CC,wx:gh_ku,dry,,,0
 2026-11-30,CC,cot_date,2026-11-24,,,0

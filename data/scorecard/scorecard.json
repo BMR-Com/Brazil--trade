@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30 22:53 UTC",
+ "generated": "2026-12-01 00:25 UTC",
  "asof": "2026-11-30",
  "min_n": 10,
  "open": [
@@ -100,6 +100,23 @@
    "entry": "267.8",
    "horizon": "2026-12-22",
    "text": "Overview bearish (2026-11-24); measured on Mar 27",
+   "status": "open",
+   "exit_date": "",
+   "exit": "",
+   "move": ""
+  },
+  {
+   "id": "2026-11-30-Overview-SB",
+   "logged": "2026-11-30",
+   "source": "Overview read",
+   "market": "SB",
+   "kind": "outright",
+   "leg1": "SBH2027",
+   "leg2": "",
+   "direction": "up",
+   "entry": "18.66",
+   "horizon": "2026-12-29",
+   "text": "Overview mildly bullish (2026-12-01); measured on Mar 27",
    "status": "open",
    "exit_date": "",
    "exit": "",
