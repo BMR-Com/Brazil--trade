@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01 10:13 UTC",
+ "generated": "2026-12-01 11:42 UTC",
  "today": "2026-12-01",
  "sources": [
   {
@@ -341,9 +341,9 @@
   {
    "group": "Cotton",
    "source": "China",
-   "latest": "2026-11-30",
+   "latest": "2026-12-01",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -365,9 +365,9 @@
   {
    "group": "Cotton",
    "source": "Australia (synced from US desk)",
-   "latest": "2026-11-30",
+   "latest": "2026-12-01",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -377,9 +377,9 @@
   {
    "group": "Coffee",
    "source": "Coffee desk (ICE certs, basis, origins)",
-   "latest": "2026-11-30",
+   "latest": "2026-12-01",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -521,9 +521,9 @@
   {
    "group": "Coffee",
    "source": "USD/BRL PTAX (Banco Central do Brasil)",
-   "latest": "2026-11-27",
+   "latest": "2026-11-30",
    "cadence": "daily",
-   "age": 2,
+   "age": 1,
    "age_unit": "business days",
    "limit": 3,
    "state": "ok",
@@ -689,9 +689,9 @@
   {
    "group": "Sugar",
    "source": "Sugar desk",
-   "latest": "2026-11-30",
+   "latest": "2026-12-01",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -713,7 +713,7 @@
   {
    "group": "Sugar",
    "source": "Cane-belt weather, stoppage days, season range (ERA5)",
-   "latest": "2026-11-28",
+   "latest": "2026-11-30",
    "cadence": "daily",
    "age": 1,
    "age_unit": "business days",
@@ -941,9 +941,9 @@
   {
    "group": "Coffee",
    "source": "Arabica \u2212 robusta spread, \u00a2/lb (KC minus RC, seasonality and percentiles)",
-   "latest": "2026-11-27",
+   "latest": "2026-11-30",
    "cadence": "daily",
-   "age": 2,
+   "age": 1,
    "age_unit": "business days",
    "limit": 3,
    "state": "ok",
