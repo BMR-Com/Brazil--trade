@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-01 19:14 UTC",
- "asof": "2026-11-30",
+ "generated": "2026-12-01 21:27 UTC",
+ "asof": "2026-12-01",
  "today": "2026-12-01",
  "active": [
   {
@@ -194,16 +194,6 @@
    "since": "2026-11-26"
   },
   {
-   "id": "data_Centre_South_crush__MAPA_fortnightly_",
-   "market": "Data",
-   "text": "Centre-South crush (MAPA fortnightly): late (latest 2026-10-31, limit 25 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-01",
-   "new": false,
-   "since": "2026-11-26"
-  },
-  {
    "id": "data_EC_balance_sheet_and_EU_price__manual_",
    "market": "Data",
    "text": "EC balance sheet and EU price (manual): late (latest 2026-08-27, limit 45 days)",
@@ -237,7 +227,7 @@
  "watch": [
   {
    "market": "Cotton",
-   "text": "Dec 26/Mar 27 80% of full carry at 4.45¢ Mar 27 over Dec 26 (now +2.36¢, 2026-11-30)"
+   "text": "Dec 26/Mar 27 80% of full carry at 4.53¢ Mar 27 over Dec 26 (now +1.42¢, 2026-12-01)"
   },
   {
    "market": "Cotton",
@@ -249,19 +239,19 @@
   },
   {
    "market": "Cotton",
-   "text": "Mar 27: 55-day high 87.12, 55-day low 78.88 ¢/lb (settle 84.88 on 2026-11-30)"
+   "text": "Mar 27: 55-day high 86.99, 55-day low 78.88 ¢/lb (settle 86.27 on 2026-12-01)"
   },
   {
    "market": "Sugar No. 11",
-   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 18.68 on 2026-11-30)"
+   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 18.54 on 2026-12-01)"
   },
   {
    "market": "Coffee C",
-   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 268.20 on 2026-11-30)"
+   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 268.60 on 2026-12-01)"
   },
   {
    "market": "Cocoa",
-   "text": "Mar 27: 55-day high 6,146, 55-day low 4,871 $/t (settle 5,193 on 2026-11-30)"
+   "text": "Mar 27: 55-day high 6,103, 55-day low 4,871 $/t (settle 5,207 on 2026-12-01)"
   },
   {
    "market": "Cotton",
@@ -285,7 +275,7 @@
   },
   {
    "market": "Sugar No. 11",
-   "text": "Ethanol parity 15.95¢/lb: No. 11 Mar 27 now 18.68¢ (2026-11-30)"
+   "text": "Ethanol parity 15.89¢/lb: No. 11 Mar 27 now 18.54¢ (2026-12-01)"
   }
  ],
  "rules_checked": 179,
@@ -434,16 +424,6 @@
    "id": "data_Brazil_FOB_differentials_by_quality__SAFRAS__about_monthly_",
    "market": "Data",
    "text": "Brazil FOB differentials by quality, SAFRAS (about monthly): late (latest 2026-04-24, limit 75 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-11-26",
-   "new": true,
-   "since": "2026-11-26"
-  },
-  {
-   "id": "data_Centre_South_crush__MAPA_fortnightly_",
-   "market": "Data",
-   "text": "Centre-South crush (MAPA fortnightly): late (latest 2026-10-31, limit 25 days)",
    "on": true,
    "level": null,
    "date": "2026-11-26",

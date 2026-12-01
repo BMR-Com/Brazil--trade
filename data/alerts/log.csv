@@ -108,3 +108,4 @@ date,id,market,event,text
 2026-11-30,data_Options_terminal__coffee__BMR_Com_softs__options__,Data,cleared,"Options terminal, coffee (BMR-Com/softs--options-): late (latest 2026-11-24, limit 3 business days)"
 2026-12-01,wx_br_spw_wet,Sugar No. 11,triggered,"Araçatuba, western São Paulo: next-15-day ensemble read wet (2026-12-01 to 2026-12-15; ECMWF ENS + AIFS)"
 2026-12-01,wx_br_es_dry,Coffee C,triggered,"Linhares, Espírito Santo: next-15-day ensemble read dry (2026-12-01 to 2026-12-15; ECMWF ENS + AIFS)"
+2026-12-01,data_Centre_South_crush__MAPA_fortnightly_,Data,cleared,"Centre-South crush (MAPA fortnightly): late (latest 2026-10-31, limit 25 days)"
