@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-30 12:20 UTC",
+ "checked": "2026-12-01 19:55 UTC",
  "repo": "BMR-Com/Brazil--trade",
  "mode": "wait+recheck",
  "late_or_failed_at_start": [
@@ -16,45 +16,6 @@
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
    "action": "rerun dispatched"
-  },
-  {
-   "id": "ice_options",
-   "report": "ICE daily market report PDFs (Ma uploads)",
-   "tab": "Options pricer, vol, trade ideas",
-   "latest": "2026-11-24",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-11-24 is older than the 2 business days limit",
-   "workflow": "BMR-Com/Brazil--trade/softs_options.yml",
-   "manual": true,
-   "owner": "Ma (upload / manual entry)"
-  },
-  {
-   "id": "options_terminal_ct",
-   "report": "ICE cotton options (from uploaded ICE reports)",
-   "tab": "Options terminal",
-   "latest": "2026-11-24",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-11-24 is older than the 3 business days limit",
-   "workflow": "BMR-Com/softs--options-/daily_options_archive.yml",
-   "manual": true,
-   "owner": "Ma (upload / manual entry)"
-  },
-  {
-   "id": "options_terminal_kc",
-   "report": "ICE coffee options (from uploaded ICE reports)",
-   "tab": "Options terminal",
-   "latest": "2026-11-24",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-11-24 is older than the 3 business days limit",
-   "workflow": "BMR-Com/softs--options-/daily_options_archive.yml",
-   "manual": true,
-   "owner": "Ma (upload / manual entry)"
   },
   {
    "id": "ct_ice_warehouse",
@@ -109,19 +70,6 @@
    "owner": "Ma (upload / manual entry)"
   },
   {
-   "id": "ct_ice_stock",
-   "report": "ICE certs: stock by delivery point",
-   "tab": "Cotton > Certs & quality premiums",
-   "latest": "2026-11-23",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-11-23 is older than the 2 business days limit",
-   "workflow": "BMR-Com/Brazil--trade/ice_inbox.yml",
-   "manual": true,
-   "owner": "Ma (upload / manual entry)"
-  },
-  {
    "id": "ct_ice_four_months",
    "report": "ICE certs: four months and older",
    "tab": "Cotton > Certs & quality premiums",
@@ -159,33 +107,6 @@
    "workflow": "BMR-Com/Brazil--trade/ice_inbox.yml",
    "manual": true,
    "owner": "Ma (upload / manual entry)"
-  },
-  {
-   "id": "kc_certs_detail",
-   "report": "ICE certs detail: pending, transition, passed/failed, rebagging",
-   "tab": "Coffee/Cocoa > Certs profile",
-   "latest": "2026-11-19",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-11-19 is older than the 2 business days limit",
-   "workflow": "BMR-Com/Brazil--trade/ice_inbox.yml",
-   "manual": true,
-   "owner": "Ma (upload / manual entry)"
-  },
-  {
-   "id": "coffee_certs_profile",
-   "report": "Certs profile and delivery economics (built from the ICE files)",
-   "tab": "Coffee > Certs profile",
-   "latest": "2026-11-19",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-11-19 is older than the 2 business days limit",
-   "workflow": "BMR-Com/Brazil--trade/coffee.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
   },
   {
    "id": "br_export_diffs",
@@ -273,41 +194,31 @@
    "workflow": "BMR-Com/Brazil--trade/cotton_loan.yml",
    "file": "cotton_loan.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-11-30T12:20+00:00",
+   "at": "2026-12-01T19:55+00:00",
    "ok": true,
    "for": "fsa_loan",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46417732490"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/coffee.yml",
-   "file": "coffee.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-11-30T12:20+00:00",
-   "ok": true,
-   "for": "coffee_certs_profile",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46417735900"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46731953117"
   },
   {
    "workflow": "BMR-Com/Brazil--trade/sugar.yml",
    "file": "sugar.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-11-30T12:20+00:00",
+   "at": "2026-12-01T19:55+00:00",
    "ok": true,
    "for": "mapa",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46417739776"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46731958688"
   },
   {
    "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
    "file": "coffee_diffs.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-11-30T12:20+00:00",
+   "at": "2026-12-01T19:55+00:00",
    "ok": true,
    "for": "safras_en",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46417743274"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46731964052"
   }
  ],
  "still_late": [
@@ -321,34 +232,6 @@
    "failed": false,
    "reason": "data 2026-11-09 is older than the 9 days limit",
    "workflow": "BMR-Com/Brazil--trade/cotton_loan.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
-  },
-  {
-   "id": "coffee_certs_profile",
-   "report": "Certs profile and delivery economics (built from the ICE files)",
-   "tab": "Coffee > Certs profile",
-   "latest": "2026-11-19",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-11-19 is older than the 2 business days limit",
-   "workflow": "BMR-Com/Brazil--trade/coffee.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
-  },
-  {
-   "id": "mapa",
-   "report": "MAPA/SAPCANA fortnightly crush",
-   "tab": "Sugar > Crush",
-   "latest": "2026-10-31",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-10-31 is older than the 25 days limit",
-   "workflow": "BMR-Com/Brazil--trade/sugar.yml",
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
    "action": "rerun dispatched"
@@ -370,48 +253,6 @@
  ],
  "last_run_failed": [],
  "needs_ma": [
-  {
-   "id": "ice_options",
-   "report": "ICE daily market report PDFs (Ma uploads)",
-   "tab": "Options pricer, vol, trade ideas",
-   "latest": "2026-11-24",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-11-24 is older than the 2 business days limit",
-   "workflow": "BMR-Com/Brazil--trade/softs_options.yml",
-   "manual": true,
-   "owner": "Ma (upload / manual entry)",
-   "action": null
-  },
-  {
-   "id": "options_terminal_ct",
-   "report": "ICE cotton options (from uploaded ICE reports)",
-   "tab": "Options terminal",
-   "latest": "2026-11-24",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-11-24 is older than the 3 business days limit",
-   "workflow": "BMR-Com/softs--options-/daily_options_archive.yml",
-   "manual": true,
-   "owner": "Ma (upload / manual entry)",
-   "action": null
-  },
-  {
-   "id": "options_terminal_kc",
-   "report": "ICE coffee options (from uploaded ICE reports)",
-   "tab": "Options terminal",
-   "latest": "2026-11-24",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-11-24 is older than the 3 business days limit",
-   "workflow": "BMR-Com/softs--options-/daily_options_archive.yml",
-   "manual": true,
-   "owner": "Ma (upload / manual entry)",
-   "action": null
-  },
   {
    "id": "ct_ice_warehouse",
    "report": "ICE certs: stock by warehouse",
@@ -469,20 +310,6 @@
    "action": null
   },
   {
-   "id": "ct_ice_stock",
-   "report": "ICE certs: stock by delivery point",
-   "tab": "Cotton > Certs & quality premiums",
-   "latest": "2026-11-23",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-11-23 is older than the 2 business days limit",
-   "workflow": "BMR-Com/Brazil--trade/ice_inbox.yml",
-   "manual": true,
-   "owner": "Ma (upload / manual entry)",
-   "action": null
-  },
-  {
    "id": "ct_ice_four_months",
    "report": "ICE certs: four months and older",
    "tab": "Cotton > Certs & quality premiums",
@@ -519,20 +346,6 @@
    "late": true,
    "failed": false,
    "reason": "data 2026-11-09 is older than the 9 days limit",
-   "workflow": "BMR-Com/Brazil--trade/ice_inbox.yml",
-   "manual": true,
-   "owner": "Ma (upload / manual entry)",
-   "action": null
-  },
-  {
-   "id": "kc_certs_detail",
-   "report": "ICE certs detail: pending, transition, passed/failed, rebagging",
-   "tab": "Coffee/Cocoa > Certs profile",
-   "latest": "2026-11-19",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-11-19 is older than the 2 business days limit",
    "workflow": "BMR-Com/Brazil--trade/ice_inbox.yml",
    "manual": true,
    "owner": "Ma (upload / manual entry)",
@@ -595,49 +408,12 @@
    "action": null
   }
  ],
- "off_season": [],
+ "off_season": [
+  "nass_crop_progress",
+  "crop_progress_dashboard"
+ ],
  "result": "red",
  "dispatch_log": [
-  {
-   "workflow": "BMR-Com/Brazil--trade/cotton_loan.yml",
-   "file": "cotton_loan.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-11-24T12:56+00:00",
-   "ok": true,
-   "for": "fsa_loan",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/45398468688"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/coffee.yml",
-   "file": "coffee.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-11-24T12:56+00:00",
-   "ok": true,
-   "for": "coffee_certs_profile",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/45398473239"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/softs_contracts.yml",
-   "file": "softs_contracts.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-11-24T12:56+00:00",
-   "ok": true,
-   "for": "cc_certs_profile",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/45398477497"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/desk_watch.yml",
-   "file": "desk_watch.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-11-24T12:56+00:00",
-   "ok": true,
-   "for": "what_changed",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/45398481433"
-  },
   {
    "workflow": "BMR-Com/Brazil--trade/cotton_loan.yml",
    "file": "cotton_loan.yml",
@@ -907,6 +683,36 @@
    "for": "safras_en",
    "result": "success",
    "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46417743274"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/cotton_loan.yml",
+   "file": "cotton_loan.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-01T19:55+00:00",
+   "ok": true,
+   "for": "fsa_loan",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46731953117"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/sugar.yml",
+   "file": "sugar.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-01T19:55+00:00",
+   "ok": true,
+   "for": "mapa",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46731958688"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
+   "file": "coffee_diffs.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-01T19:55+00:00",
+   "ok": true,
+   "for": "safras_en",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/46731964052"
   }
  ],
  "last_email": null

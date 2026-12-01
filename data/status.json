@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01 20:00 UTC",
+ "generated": "2026-12-01 20:01 UTC",
  "today": "2026-12-01",
  "sources": [
   {
@@ -701,12 +701,12 @@
   {
    "group": "Sugar",
    "source": "Centre-South crush (MAPA fortnightly)",
-   "latest": "2026-10-31",
+   "latest": "2026-11-15",
    "cadence": "fortnightly",
-   "age": 31,
+   "age": 16,
    "age_unit": "days",
    "limit": 25,
-   "state": "late",
+   "state": "ok",
    "manual": false,
    "used_in": "crush tab"
   },
@@ -1275,7 +1275,7 @@
    "used_in": "options terminal"
   }
  ],
- "late": 14,
+ "late": 13,
  "inbox": {
   "updated": "2026-12-01 04:12 UTC",
   "last": [
