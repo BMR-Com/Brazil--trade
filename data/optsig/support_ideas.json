@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30 20:44 UTC",
+ "generated": "2026-12-01 00:12 UTC",
  "note": "Support tests in tight markets: a selloff down to the active contract's own 200-day average while the market still looks tight. Research only, not investment advice; option prices are model values from settlement vols, check live prices.",
  "markets": {
   "SB": {
@@ -117,7 +117,7 @@
      "credit": 1.565,
      "max_loss": 4.435,
      "usd_credit_per_lot": 783,
-     "why": "implied vol 23.6% is at or above 20-day realized 19.8%, so selling the downside under support collects the premium",
+     "why": "implied vol 23.6% is at or above 20-day realized 19.6%, so selling the downside under support collects the premium",
      "vol_date": "2026-11-24",
      "dte": 73
     }
@@ -174,7 +174,7 @@
      "credit": 8.221,
      "max_loss": 21.779,
      "usd_credit_per_lot": 3083,
-     "why": "implied vol 36.4% is at or above 20-day realized 28.2%, so selling the downside under support collects the premium",
+     "why": "implied vol 36.4% is at or above 20-day realized 29.9%, so selling the downside under support collects the premium",
      "vol_date": "2026-11-24",
      "dte": 78
     }
@@ -223,16 +223,16 @@
     "horizon": "4 weeks",
     "rr": 5.3,
     "options": {
-     "structure": "Sell the Mar 27 4900/4250 put spread",
+     "structure": "Buy the Mar 27 5500/6500 call spread",
      "option_month": "Mar 27",
      "strikes": [
-      4900,
-      4250
+      5500,
+      6500
      ],
-     "credit": 130.8,
-     "max_loss": 519.2,
-     "usd_credit_per_lot": 1308,
-     "why": "implied vol 42.7% is at or above 20-day realized 39.7%, so selling the downside under support collects the premium",
+     "debit": 260.1,
+     "max_gain": 739.9,
+     "usd_debit_per_lot": 2601,
+     "why": "implied vol 42.7% is below 20-day realized 45.2%, so buying options is the cheaper side",
      "vol_date": "2026-11-24",
      "dte": 80
     }
