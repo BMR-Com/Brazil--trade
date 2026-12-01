@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-01 11:47 UTC",
+ "generated": "2026-12-01 12:14 UTC",
  "asof": "2026-11-30",
  "rule": "A move is flagged when it is larger than the 80th percentile of the same series' absolute changes over the past year (same horizon: one business day or one week).",
  "weather": {
   "generated": "2026-12-01 10:46 UTC",
-  "prev_generated": "2026-11-30 03:25 UTC"
+  "prev_generated": null
  },
  "markets": [
   {
@@ -129,7 +129,7 @@
      "region": "us_tx",
      "name": "Lubbock, West Texas",
      "read": "near normal",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 9.9,
@@ -141,7 +141,7 @@
      "region": "br_mt",
      "name": "Sorriso, Mato Grosso",
      "read": "near normal",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 94.9,
@@ -153,7 +153,7 @@
      "region": "br_ba",
      "name": "LEM, western Bahia",
      "read": "dry",
-     "prev": "dry",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 30.6,
@@ -165,7 +165,7 @@
      "region": "in_gj",
      "name": "Rajkot, Gujarat",
      "read": "near normal",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 0.0,
@@ -177,7 +177,7 @@
      "region": "au_nsw",
      "name": "Moree, New South Wales",
      "read": "split",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 29.0,
@@ -271,9 +271,7 @@
    ],
    "flags": [
     "Flat price (Mar 27) +1.65 ¢/lb on the week (normal within ±0.80)",
-    "Front implied vol (JAN27) +3.8 vol pts on the week (normal within ±2.9)",
-    "Weather Ribeirão Preto, São Paulo: next-15-day read turned wet (was near normal)",
-    "Weather Araçatuba, western São Paulo: next-15-day read turned wet (was near normal)"
+    "Front implied vol (JAN27) +3.8 vol pts on the week (normal within ±2.9)"
    ],
    "errors": [],
    "weather": [
@@ -281,8 +279,8 @@
      "region": "br_sp",
      "name": "Ribeirão Preto, São Paulo",
      "read": "wet",
-     "prev": "near normal",
-     "flip": true,
+     "prev": null,
+     "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 191.1,
      "rain_normal": 106.6,
@@ -293,8 +291,8 @@
      "region": "br_spw",
      "name": "Araçatuba, western São Paulo",
      "read": "wet",
-     "prev": "near normal",
-     "flip": true,
+     "prev": null,
+     "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 170.5,
      "rain_normal": 87.8,
@@ -305,7 +303,7 @@
      "region": "br_gos",
      "name": "Rio Verde, Goiás (cane)",
      "read": "near normal",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 113.7,
@@ -317,7 +315,7 @@
      "region": "br_mgc",
      "name": "Uberaba, Triângulo Mineiro",
      "read": "near normal",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 169.8,
@@ -329,7 +327,7 @@
      "region": "in_sl",
      "name": "Solapur, Maharashtra",
      "read": "near normal",
-     "prev": "dry",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 0.0,
@@ -341,7 +339,7 @@
      "region": "th_kk",
      "name": "Khon Kaen, upper Northeast Thailand",
      "read": "wet",
-     "prev": "wet",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 10.0,
@@ -350,7 +348,7 @@
      "window": "2026-12-01 to 2026-12-15"
     }
    ],
-   "summary": "Flat price (Mar 27) +1.65 ¢/lb on the week (normal within ±0.80); Front implied vol (JAN27) +3.8 vol pts on the week (normal within ±2.9); Weather Ribeirão Preto, São Paulo: next-15-day read turned wet (was near normal); Weather Araçatuba, western São Paulo: next-15-day read turned wet (was near normal)"
+   "summary": "Flat price (Mar 27) +1.65 ¢/lb on the week (normal within ±0.80); Front implied vol (JAN27) +3.8 vol pts on the week (normal within ±2.9)"
   },
   {
    "sym": "KC",
@@ -434,8 +432,7 @@
     }
    ],
    "flags": [
-    "ICE certified arabica +8,614 bags on the day (normal within ±8,513)",
-    "Weather Linhares, Espírito Santo: next-15-day read turned dry (was near normal)"
+    "ICE certified arabica +8,614 bags on the day (normal within ±8,513)"
    ],
    "errors": [],
    "weather": [
@@ -443,7 +440,7 @@
      "region": "br_mg",
      "name": "Varginha, Sul de Minas",
      "read": "wet",
-     "prev": "wet",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 187.8,
@@ -455,7 +452,7 @@
      "region": "br_cer",
      "name": "Patrocínio, Cerrado Mineiro",
      "read": "near normal",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 126.0,
@@ -467,7 +464,7 @@
      "region": "br_zm",
      "name": "Manhuaçu, Zona da Mata (MG)",
      "read": "near normal",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 105.3,
@@ -479,8 +476,8 @@
      "region": "br_es",
      "name": "Linhares, Espírito Santo",
      "read": "dry",
-     "prev": "near normal",
-     "flip": true,
+     "prev": null,
+     "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 40.4,
      "rain_normal": 96.0,
@@ -491,7 +488,7 @@
      "region": "vn_dl",
      "name": "Buon Ma Thuot, Dak Lak",
      "read": "near normal",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 20.4,
@@ -500,7 +497,7 @@
      "window": "2026-12-01 to 2026-12-15"
     }
    ],
-   "summary": "ICE certified arabica +8,614 bags on the day (normal within ±8,513); Weather Linhares, Espírito Santo: next-15-day read turned dry (was near normal)"
+   "summary": "ICE certified arabica +8,614 bags on the day (normal within ±8,513)"
   },
   {
    "sym": "CC",
@@ -592,7 +589,7 @@
      "region": "ci_sb",
      "name": "Soubré, Nawa (Côte d'Ivoire)",
      "read": "near normal",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 20.8,
@@ -604,7 +601,7 @@
      "region": "ci_dl",
      "name": "Daloa, Haut-Sassandra (Côte d'Ivoire)",
      "read": "dry",
-     "prev": "dry",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 3.2,
@@ -616,7 +613,7 @@
      "region": "gh_ku",
      "name": "Kumasi, Ashanti (Ghana)",
      "read": "dry",
-     "prev": "dry",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 3.6,
