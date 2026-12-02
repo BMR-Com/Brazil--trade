@@ -4,56 +4,50 @@
   "markets": {
     "cotton": {
       "date": "2026-12-02",
-      "by": "bot",
-      "time": "05:59 CT",
-      "claude_date": "2026-12-01",
-      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Nothing new on supply or demand since Tuesday's crude-led surge; the move is old-crop Mar driven by energy and fund buying rather than fresh crop news. Watch certificated (high-grade) stocks into Mar: a build would cap the rally for old-crop longs.",
       "events": [
-        "Cotton closes up ~4%, Mar ~88.2 after testing 88.6-88.9 (Barchart, TradingView)",
-        "US cotton harvest 88% vs 86% average (USDA)",
-        "WTI settles up ~4.6% on Iranian ship attacks (Dow Jones, TradingView)"
+        "Mar trades ~88.6 after a 87.9-89.8 range, testing R1 88.6 (ICE/TradingView)",
+        "Tuesday's ~4% gain came with WTI up on Gulf shipping attacks (Barchart, Reuters)",
+        "Final USDA crop progress of the year: harvest nearly wrapped (USDA, RFD-TV)"
       ]
     },
     "sugar": {
       "date": "2026-12-02",
-      "by": "bot",
-      "time": "05:59 CT",
-      "claude_date": "2026-12-01",
-      "fundamental": "3 headlines in the last 30 hours; the news flow leans bearish (bigger supplies or weaker demand outnumber supply risks), price reports mixed (0 supply-tight, 1 supply-loose, 1 up, 1 down by keyword).",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Supply news stays heavy from both main origins: a Brazilian consultancy sees cane output recovering strongly in 2027/28 and Indian early-season output is running well ahead of last year. A firmer real (~5.59/USD) limits Brazil's export push near-term, but Europe's slump is pushing a major trader to cut back.",
       "events": [
-        "Tereos Scales Back Sugar Trading Amid Slump in Europe (Bloomberg.com, 2026-12-02)",
-        "Datagro sees substantial recovery in Brazil sugar output in 2027/28 (Reuters, 2026-12-02)",
-        "Indian Sugar Production Jumps 41% (ADMIS, 2026-12-01)"
+        "Datagro sees a big Brazil sugar output recovery in 2027/28 (Reuters)",
+        "Indian sugar output up ~41% y/y early in the season (ADMIS)",
+        "Tereos scales back sugar trading as European prices slump (Bloomberg)"
       ],
-      "claude_fund_score": -0.2,
       "fund_score": -0.25
     },
     "coffee": {
       "date": "2026-12-02",
-      "by": "bot",
-      "time": "05:59 CT",
-      "claude_date": "2026-12-01",
-      "fundamental": "1 headline in the last 30 hours; the news flow leans bearish (bigger supplies or weaker demand outnumber supply risks), price reports mixed (0 supply-tight, 1 supply-loose, 0 up, 0 down by keyword).",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "The bearish case is still about deliverable supply: Brazilian arabica keeps moving toward ICE warehouses and certified stocks have climbed off their lows to the highest since July, easing the Dec/Mar squeeze. Today's small bounce has no fresh supply driver behind it.",
       "events": [
-        "Abundant Coffee Supplies Pressures Prices (Barchart.com, 2026-12-01)"
+        "ICE arabica certified stocks at a 4-month high as Brazil beans are graded in (ADMIS, Barchart)",
+        "Abundant supplies weigh on prices; Vietnam robusta harvest outlook heavy (Barchart, ADMIS)",
+        "Mar ~264.4 after failing at 266.1, just under 264.9 resistance (ICE/TradingView)"
       ],
-      "claude_fund_score": -0.45,
-      "fund_score": -0.38
+      "fund_score": -0.45
     },
     "cocoa": {
       "date": "2026-12-02",
-      "by": "bot",
-      "time": "05:59 CT",
-      "claude_date": "2026-12-01",
-      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Cocoa is rebounding sharply (Mar +4% to ~5,430) with no single new supply headline; it looks like short covering after Monday's 6% drop, helped by ongoing reports that Ivory Coast port arrivals are lagging. Better mid-crop rain and rising ICE stocks still argue for an ample 2026/27, so the fundamental read stays mildly bearish.",
       "events": [
-        "Cocoa firms after Monday's sharp drop (Reuters)",
-        "Ivory Coast rains lift 2027 mid-crop hopes (Reuters)",
-        "No new ICCO quarterly bulletin yet for 2025/26 (ICCO)"
+        "Mar +4% to ~5,431, high 5,511 just under R1 5,517 (ICE/TradingView)",
+        "Slow Ivorian port arrivals and delayed crop raise congestion risk ahead of EU rules (Reuters, Barchart)",
+        "Ivory Coast rains lift 2027 mid-crop hopes (Reuters)"
       ],
-      "claude_fund_score": -0.25,
-      "fund_score": -0.25
+      "fund_score": -0.2
     }
-  },
-  "bot_note": "Automatic backup read (GitHub Actions) at 2026-12-02 05:59 CT: Claude's desk read had not run for 5+ hours."
+  }
 }
