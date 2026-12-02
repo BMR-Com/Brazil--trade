@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02 13:45 UTC",
+ "generated": "2026-12-02 17:34 UTC",
  "note": "Support tests in tight markets: a selloff down to the active contract's own 200-day average while the market still looks tight. Research only, not investment advice; option prices are model values from settlement vols, check live prices.",
  "markets": {
   "SB": {
@@ -20,8 +20,8 @@
    },
    "confirm_kind": "parity",
    "brazil": {
-    "ethanol_parity": 16.55,
-    "cushion": 1.99,
+    "ethanol_parity": 16.64,
+    "cushion": 1.9,
     "sp_cristal_over_ny": 3.02,
     "sp_cristal_over_ny_pct_1y": 68.0,
     "santos_fob_over_ny": 3.95,
@@ -57,7 +57,7 @@
      "debit": 0.691,
      "max_gain": 1.809,
      "usd_debit_per_lot": 774,
-     "why": "implied vol 30.4% is below 20-day realized 34.8%, so buying options is the cheaper side",
+     "why": "implied vol 30.4% is below 20-day realized 31.9%, so buying options is the cheaper side",
      "vol_date": "2026-11-27",
      "dte": 81
     }
@@ -68,7 +68,7 @@
     "Mar 27 is 12% off its 60-day high",
     "200-day average 16.97 (+9.3% from price)",
     "Mar 27/May 27 spread +0.60 (91st percentile of the past year, -0.02 over 5 sessions)",
-    "No. 11 is 1.99 c/lb over Brazil hydrous-ethanol parity (16.55)",
+    "No. 11 is 1.90 c/lb over Brazil hydrous-ethanol parity (16.64)",
     "CEPEA São Paulo crystal sugar +3.02 c/lb over No. 11 (68th percentile of the year; rich, which has backed the better selloff buys); Santos FOB +3.95 (22nd pct)"
    ]
   },
@@ -108,16 +108,16 @@
     "horizon": "4 weeks",
     "rr": 7.5,
     "options": {
-     "structure": "Buy the Mar 27 86/95 call spread",
+     "structure": "Sell the Mar 27 81/75 put spread",
      "option_month": "Mar 27",
      "strikes": [
-      86.0,
-      95.0
+      81.0,
+      75.0
      ],
-     "debit": 2.536,
-     "max_gain": 6.464,
-     "usd_debit_per_lot": 1268,
-     "why": "implied vol 23.9% is below 20-day realized 24.0%, so buying options is the cheaper side",
+     "credit": 1.101,
+     "max_loss": 4.899,
+     "usd_credit_per_lot": 550,
+     "why": "implied vol 23.9% is at or above 20-day realized 23.9%, so selling the downside under support collects the premium",
      "vol_date": "2026-11-27",
      "dte": 70
     }
@@ -174,7 +174,7 @@
      "credit": 7.554,
      "max_loss": 19.946,
      "usd_credit_per_lot": 2833,
-     "why": "implied vol 36.3% is at or above 20-day realized 29.6%, so selling the downside under support collects the premium",
+     "why": "implied vol 36.3% is at or above 20-day realized 29.0%, so selling the downside under support collects the premium",
      "vol_date": "2026-11-27",
      "dte": 75
     }
@@ -232,7 +232,7 @@
      "debit": 252.7,
      "max_gain": 697.3,
      "usd_debit_per_lot": 2527,
-     "why": "implied vol 42.0% is below 20-day realized 44.7%, so buying options is the cheaper side",
+     "why": "implied vol 42.0% is below 20-day realized 47.5%, so buying options is the cheaper side",
      "vol_date": "2026-11-27",
      "dte": 77
     }
