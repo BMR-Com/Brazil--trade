@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-01 21:26 UTC",
+ "generated": "2026-12-02 16:38 UTC",
  "asof": "2026-12-01",
  "rule": "A move is flagged when it is larger than the 80th percentile of the same series' absolute changes over the past year (same horizon: one business day or one week).",
  "weather": {
-  "generated": "2026-12-01 10:46 UTC",
-  "prev_generated": null
+  "generated": "2026-12-02 07:31 UTC",
+  "prev_generated": "2026-12-01 10:46 UTC"
  },
  "markets": [
   {
@@ -62,12 +62,12 @@
      "dp": 0,
      "now": -375.0,
      "d1": 0.0,
-     "d5": -61.0,
+     "d5": -47.0,
      "norm1": 0.0,
      "norm5": 11.0,
      "flag1": false,
      "flag5": true,
-     "date": "2026-11-30",
+     "date": "2026-12-01",
      "note": "USDA spot 41-4-34 minus Mar-27 futures, points",
      "kind": "daily"
     },
@@ -121,7 +121,7 @@
    "flags": [
     "Flat price (Mar 27) +1.39 ¢/lb on the day (normal within ±1.18)",
     "Flat price (Mar 27) +4.91 ¢/lb on the week (normal within ±3.31)",
-    "Spot basis (US average) −61 pts on the week (normal within ±11)",
+    "Spot basis (US average) −47 pts on the week (normal within ±11)",
     "On-call sales, old crop −4,789 lots in the week to 2026-11-20 (normal within ±3,474)"
    ],
    "errors": [],
@@ -130,64 +130,64 @@
      "region": "us_tx",
      "name": "Lubbock, West Texas",
      "read": "near normal",
-     "prev": null,
+     "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 9.9,
+     "rain_p50": 12.6,
      "rain_normal": 10.5,
      "frost": 1.0,
-     "window": "2026-12-01 to 2026-12-15"
+     "window": "2026-12-02 to 2026-12-16"
     },
     {
      "region": "br_mt",
      "name": "Sorriso, Mato Grosso",
      "read": "near normal",
-     "prev": null,
+     "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 94.9,
-     "rain_normal": 96.9,
+     "rain_p50": 100.3,
+     "rain_normal": 98.6,
      "frost": 0.0,
-     "window": "2026-12-01 to 2026-12-15"
+     "window": "2026-12-02 to 2026-12-16"
     },
     {
      "region": "br_ba",
      "name": "LEM, western Bahia",
      "read": "dry",
-     "prev": null,
+     "prev": "dry",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 30.6,
-     "rain_normal": 79.8,
+     "rain_p50": 29.8,
+     "rain_normal": 80.1,
      "frost": 0.0,
-     "window": "2026-12-01 to 2026-12-15"
+     "window": "2026-12-02 to 2026-12-16"
     },
     {
      "region": "in_gj",
      "name": "Rajkot, Gujarat",
      "read": "near normal",
-     "prev": null,
+     "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 0.0,
      "rain_normal": 0.5,
      "frost": 0.0,
-     "window": "2026-12-01 to 2026-12-15"
+     "window": "2026-12-02 to 2026-12-16"
     },
     {
      "region": "au_nsw",
      "name": "Moree, New South Wales",
      "read": "split",
-     "prev": null,
+     "prev": "split",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 29.0,
-     "rain_normal": 21.7,
+     "rain_p50": 24.8,
+     "rain_normal": 21.8,
      "frost": 0.0,
-     "window": "2026-12-01 to 2026-12-15"
+     "window": "2026-12-02 to 2026-12-16"
     }
    ],
-   "summary": "Flat price (Mar 27) +1.39 ¢/lb on the day (normal within ±1.18); Flat price (Mar 27) +4.91 ¢/lb on the week (normal within ±3.31); Spot basis (US average) −61 pts on the week (normal within ±11); On-call sales, old crop −4,789 lots in the week to 2026-11-20 (normal within ±3,474)"
+   "summary": "Flat price (Mar 27) +1.39 ¢/lb on the day (normal within ±1.18); Flat price (Mar 27) +4.91 ¢/lb on the week (normal within ±3.31); Spot basis (US average) −47 pts on the week (normal within ±11); On-call sales, old crop −4,789 lots in the week to 2026-11-20 (normal within ±3,474)"
   },
   {
    "sym": "SB",
@@ -279,73 +279,73 @@
      "region": "br_sp",
      "name": "Ribeirão Preto, São Paulo",
      "read": "wet",
-     "prev": null,
+     "prev": "wet",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 191.1,
-     "rain_normal": 106.6,
+     "rain_p50": 171.5,
+     "rain_normal": 99.8,
      "frost": 0.0,
-     "window": "2026-12-01 to 2026-12-15"
+     "window": "2026-12-02 to 2026-12-16"
     },
     {
      "region": "br_spw",
      "name": "Araçatuba, western São Paulo",
-     "read": "wet",
-     "prev": null,
+     "read": "near normal",
+     "prev": "wet",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 170.5,
-     "rain_normal": 87.8,
+     "rain_p50": 169.3,
+     "rain_normal": 87.7,
      "frost": 0.0,
-     "window": "2026-12-01 to 2026-12-15"
+     "window": "2026-12-02 to 2026-12-16"
     },
     {
      "region": "br_gos",
      "name": "Rio Verde, Goiás (cane)",
      "read": "near normal",
-     "prev": null,
+     "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 113.7,
-     "rain_normal": 101.5,
+     "rain_p50": 125.0,
+     "rain_normal": 97.7,
      "frost": 0.0,
-     "window": "2026-12-01 to 2026-12-15"
+     "window": "2026-12-02 to 2026-12-16"
     },
     {
      "region": "br_mgc",
      "name": "Uberaba, Triângulo Mineiro",
      "read": "near normal",
-     "prev": null,
+     "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 169.8,
-     "rain_normal": 126.9,
+     "rain_p50": 176.4,
+     "rain_normal": 121.2,
      "frost": 0.0,
-     "window": "2026-12-01 to 2026-12-15"
+     "window": "2026-12-02 to 2026-12-16"
     },
     {
      "region": "in_sl",
      "name": "Solapur, Maharashtra",
      "read": "near normal",
-     "prev": null,
+     "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 0.0,
-     "rain_normal": 5.6,
+     "rain_normal": 4.4,
      "frost": 0.0,
-     "window": "2026-12-01 to 2026-12-15"
+     "window": "2026-12-02 to 2026-12-16"
     },
     {
      "region": "th_kk",
      "name": "Khon Kaen, upper Northeast Thailand",
-     "read": "wet",
-     "prev": null,
+     "read": "near normal",
+     "prev": "wet",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 10.0,
-     "rain_normal": 3.4,
+     "rain_p50": 7.8,
+     "rain_normal": 4.2,
      "frost": 0.0,
-     "window": "2026-12-01 to 2026-12-15"
+     "window": "2026-12-02 to 2026-12-16"
     }
    ],
    "summary": "Flat price (Mar 27) +0.93 ¢/lb on the week (normal within ±0.84)"
@@ -440,61 +440,61 @@
      "region": "br_mg",
      "name": "Varginha, Sul de Minas",
      "read": "wet",
-     "prev": null,
+     "prev": "wet",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 187.8,
-     "rain_normal": 106.4,
+     "rain_p50": 171.8,
+     "rain_normal": 102.0,
      "frost": 0.0,
-     "window": "2026-12-01 to 2026-12-15"
+     "window": "2026-12-02 to 2026-12-16"
     },
     {
      "region": "br_cer",
      "name": "Patrocínio, Cerrado Mineiro",
      "read": "near normal",
-     "prev": null,
+     "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 126.0,
-     "rain_normal": 125.2,
+     "rain_p50": 122.2,
+     "rain_normal": 121.9,
      "frost": 0.0,
-     "window": "2026-12-01 to 2026-12-15"
+     "window": "2026-12-02 to 2026-12-16"
     },
     {
      "region": "br_zm",
      "name": "Manhuaçu, Zona da Mata (MG)",
-     "read": "near normal",
-     "prev": null,
+     "read": "split",
+     "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 105.3,
-     "rain_normal": 115.2,
+     "rain_p50": 134.6,
+     "rain_normal": 112.5,
      "frost": 0.0,
-     "window": "2026-12-01 to 2026-12-15"
+     "window": "2026-12-02 to 2026-12-16"
     },
     {
      "region": "br_es",
      "name": "Linhares, Espírito Santo",
-     "read": "dry",
-     "prev": null,
+     "read": "near normal",
+     "prev": "dry",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 40.4,
-     "rain_normal": 96.0,
+     "rain_p50": 53.5,
+     "rain_normal": 93.2,
      "frost": 0.0,
-     "window": "2026-12-01 to 2026-12-15"
+     "window": "2026-12-02 to 2026-12-16"
     },
     {
      "region": "vn_dl",
      "name": "Buon Ma Thuot, Dak Lak",
      "read": "near normal",
-     "prev": null,
+     "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 20.4,
+     "rain_p50": 14.2,
      "rain_normal": 17.9,
      "frost": 0.0,
-     "window": "2026-12-01 to 2026-12-15"
+     "window": "2026-12-02 to 2026-12-16"
     }
    ],
    "summary": "ICE certified arabica +8,614 bags on the day (normal within ±8,513)"
@@ -587,37 +587,37 @@
      "region": "ci_sb",
      "name": "Soubré, Nawa (Côte d'Ivoire)",
      "read": "near normal",
-     "prev": null,
+     "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 20.8,
-     "rain_normal": 22.1,
+     "rain_p50": 20.7,
+     "rain_normal": 21.4,
      "frost": 0.0,
-     "window": "2026-12-01 to 2026-12-15"
+     "window": "2026-12-02 to 2026-12-16"
     },
     {
      "region": "ci_dl",
      "name": "Daloa, Haut-Sassandra (Côte d'Ivoire)",
      "read": "dry",
-     "prev": null,
+     "prev": "dry",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 3.2,
-     "rain_normal": 11.4,
+     "rain_p50": 1.6,
+     "rain_normal": 10.8,
      "frost": 0.0,
-     "window": "2026-12-01 to 2026-12-15"
+     "window": "2026-12-02 to 2026-12-16"
     },
     {
      "region": "gh_ku",
      "name": "Kumasi, Ashanti (Ghana)",
-     "read": "dry",
-     "prev": null,
+     "read": "near normal",
+     "prev": "dry",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 3.6,
-     "rain_normal": 18.2,
+     "rain_p50": 5.1,
+     "rain_normal": 19.6,
      "frost": 0.0,
-     "window": "2026-12-01 to 2026-12-15"
+     "window": "2026-12-02 to 2026-12-16"
     }
    ],
    "summary": "No notable change."
