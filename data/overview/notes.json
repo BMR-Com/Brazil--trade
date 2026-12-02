@@ -5,34 +5,34 @@
     "cotton": {
       "date": "2026-12-02",
       "by": "claude",
-      "time": "11:50 CT",
-      "fundamental": "No fresh supply or demand news midday; Mar is giving back part of the early push to 89.8 and sits just under R1 88.6, so the rally is still energy- and fund-led. For old-crop longs the watch item stays high-grade certificated stocks into Mar delivery.",
+      "time": "14:45 CT",
+      "fundamental": "No new supply or demand news into the close; Mar ended near 88.3, just under R1 88.6, after fading from the 89.8 high, so the rally is still running on energy and fund flows. Old-crop longs should keep watching high-grade certificated stocks into Mar delivery.",
       "events": [
-        "Mar ~88.5, gains narrowing after an 89.8 high (ICE/TradingView, Barchart)",
-        "Brent above $96 on more Gulf tanker mine strikes keeps the energy bid alive (OilPrice)",
-        "US harvest essentially complete per final crop progress (USDA)"
+        "Mar ~88.3, back under 88.6 resistance after an 89.8 high (ICE/TradingView, Barchart)",
+        "Crude holds near $87 WTI on Gulf tanker mine strikes (OilPrice)",
+        "US harvest essentially complete (USDA)"
       ]
     },
     "sugar": {
       "date": "2026-12-02",
       "by": "claude",
-      "time": "11:50 CT",
-      "fundamental": "The break above 18.35-18.38 did not hold: Mar is back near 18.22 with no new Brazil supply headline. Brazil's first GDP contraction since 2021 adds to pressure on the real over time, which would favour mill hedging and exports; the heavy Brazil 2027/28 and India supply picture is unchanged.",
+      "time": "14:45 CT",
+      "fundamental": "Mar slipped back to ~18.13 by the close, giving up the brief push above 18.35 with no new Brazil supply news; the morning break did not stick. Brazil's GDP contraction is a slow-burn risk for the real, and the industry estimates of a big Brazil 2027/28 recovery keep the supply side heavy.",
       "events": [
-        "Mar ~18.22 after briefly trading above 18.35/18.38 (ICE/TradingView)",
-        "Brazil's economy shrinks for the first time since 2021 as high rates bite (Reuters)",
-        "Datagro sees a strong Brazil sugar recovery in 2027/28 (Reuters)"
+        "Mar ~18.13, back below 18.17/18.35 after a failed upside break (ICE/TradingView)",
+        "Brazil economy contracts for the first time since 2021 (Reuters)",
+        "Tereos scales back sugar trading as European prices slump (Bloomberg)"
       ],
       "fund_score": -0.25
     },
     "coffee": {
       "date": "2026-12-02",
       "by": "claude",
-      "time": "11:50 CT",
-      "fundamental": "Nothing new on deliverable supply since the morning: certified stocks remain at a four-month high as Brazilian arabica is graded in, which keeps the Dec/Mar squeeze easing. Mar ~264 sits on 262-263 support.",
+      "time": "14:45 CT",
+      "fundamental": "No change in deliverable supply this afternoon: ICE certified stocks stay at a four-month high as Brazilian arabica keeps grading in, which keeps easing the nearby squeeze. Mar firmed to ~266, above 264.9 but under 268.6 resistance — a bounce, not a change in the stocks picture.",
       "events": [
-        "ICE arabica certified stocks at a 4-month high on Brazil gradings (ADMIS, Barchart)",
-        "Mar ~264.3, between 262.6 support and 264.9 resistance (ICE/TradingView)",
+        "ICE arabica certified stocks at a four-month high on Brazil gradings (ADMIS, Barchart)",
+        "Mar ~266.3, between 262.6 support and 268.6 resistance (ICE/TradingView)",
         "Brazil GDP contraction a background risk for the real (Reuters)"
       ],
       "fund_score": -0.45
@@ -40,12 +40,12 @@
     "cocoa": {
       "date": "2026-12-02",
       "by": "claude",
-      "time": "11:50 CT",
-      "fundamental": "Mar is holding Tuesday's short-covering bounce near 5,450, still just under R1 5,517; the only supply story in play is slow Ivory Coast port arrivals, not a crop downgrade. Mid-crop rain and rising ICE stocks still point to an ample 2026/27, so the read stays mildly bearish.",
+      "time": "14:45 CT",
+      "fundamental": "Mar closed near 5,464, still capped below R1 5,517; slow Ivory Coast port arrivals are a timing and logistics issue rather than a crop loss. Good mid-crop rain and rising ICE stocks still point to ample 2026/27 supply, so the read stays mildly bearish.",
       "events": [
-        "Mar ~5,447, below R1 5,517 after a 5,511 high (ICE/TradingView)",
-        "Ivorian port arrivals crawl, delayed crop raises congestion risk (Reuters, Maritime Professional)",
-        "Ivory Coast rains support 2027 mid-crop prospects (Reuters)"
+        "Mar ~5,464, below 5,517 resistance (ICE/TradingView)",
+        "Ivorian port arrivals slow; congestion risk ahead of EU rules (Reuters)",
+        "Ivory Coast rains support 2027 mid-crop (Reuters)"
       ],
       "fund_score": -0.2
     }
