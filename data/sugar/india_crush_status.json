@@ -1,15 +1,15 @@
 {
- "run": "2026-12-01 00:23 UTC",
- "last_run_date": "2026-12-01",
+ "run": "2026-12-02 09:17 UTC",
+ "last_run_date": "2026-12-02",
  "direct_sources": {
   "ISMA": 200,
   "Maharashtra Sugar Commissionerate": 200
  },
  "news_via": "wp-json",
  "news_posts_checked": 40,
- "rows_parsed": 0,
- "rows_added": 0,
- "rows_total": 4,
+ "rows_parsed": 4,
+ "rows_added": 4,
+ "rows_total": 8,
  "http": {
   "200": 4
  },
@@ -17,6 +17,7 @@
  "seen_urls": [
   "https://www.chinimandi.com/a-deficit-year-india-must-manage-the-shortage-without-losing-the-long-game/",
   "https://www.chinimandi.com/back-to-the-calendar-what-the-monthly-sugar-quota-tells-us-about-the-season/",
+  "https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-01-12-2026/",
   "https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-11-2026/",
   "https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-17-11-2026/",
   "https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-11-2026/",
@@ -38,6 +39,8 @@
   "https://www.chinimandi.com/india-needs-balanced-use-of-feedstock-for-ethanol-production-isma/",
   "https://www.chinimandi.com/indias-retail-sugar-prices-remain-elevated-despite-fourfold-jump-in-early-season-production/",
   "https://www.chinimandi.com/indias-sugar-demand-at-300-lakh-tonnes-output-estimated-at-265-lakh-tonnes-rahil-shaikh/",
+  "https://www.chinimandi.com/indias-sugar-production-reaches-57-06-lakh-tonnes-as-on-30th-november-2026-isma/",
+  "https://www.chinimandi.com/indias-sugar-production-reaches-58-45-lmt-till-november-30-nfcsf/",
   "https://www.chinimandi.com/indias-sugar-stocks-may-fall-below-two-months-of-consumption-in-sugar-year-2026-27-icra-estimates/",
   "https://www.chinimandi.com/isma-releases-preliminary-sugar-production-estimates-for-2026-27-sugar-season-production-expected-to-moderate/",
   "https://www.chinimandi.com/kharif-2026-27-sugarcane-production-pegged-at-4543-39-lakh-tonnes-in-first-advance-estimates/",
