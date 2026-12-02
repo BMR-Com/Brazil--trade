@@ -1121,3 +1121,37 @@ date,section,origin,growth_group,port,bags,lots
 2026-11-30,pending_grading,Venezuela,,,3068,18
 2026-11-30,warehouse_total,,,DR,3668714,
 2026-11-30,warehouse_total,,,NY,228137,
+2026-12-01,certified,Arriba (Ecuador),B,DR,726,5
+2026-12-01,certified,Colombia,B,DR,70711,474
+2026-12-01,certified,Colombia,B,NY,39105,267
+2026-12-01,certified,Ecuador,B,DR,639559,4352
+2026-12-01,certified,Ecuador,B,NY,28104,194
+2026-12-01,certified,Ivory Coast,A,DR,1232,8
+2026-12-01,certified,Mexico,B,NY,6306,41
+2026-12-01,certified,Nicaragua,B,DR,7328,50
+2026-12-01,certified,Nicaragua,B,NY,7817,53
+2026-12-01,certified,Nigeria,A,DR,22656,143
+2026-12-01,certified,Nigeria,B,DR,624,4
+2026-12-01,certified,Peru,B,DR,71429,457
+2026-12-01,certified,Sanchez,B,DR,31498,220
+2026-12-01,certified,Uganda,B,DR,795,5
+2026-12-01,certified,Venezuela,B,DR,69353,409
+2026-12-01,certified,Venezuela,B,NY,7210,43
+2026-12-01,passed_grading,Arriba (Ecuador),,,726,5
+2026-12-01,passed_grading,Colombia,,,57932,389
+2026-12-01,passed_grading,Ecuador,,,402647,2730
+2026-12-01,passed_grading,Ivory Coast,,,1232,8
+2026-12-01,passed_grading,Mexico,,,6306,41
+2026-12-01,passed_grading,Nicaragua,,,12682,87
+2026-12-01,passed_grading,Nigeria,,,19488,123
+2026-12-01,passed_grading,Peru,,,32317,208
+2026-12-01,passed_grading,Sanchez,,,9256,65
+2026-12-01,passed_grading,Uganda,,,795,5
+2026-12-01,passed_grading,Venezuela,,,54743,324
+2026-12-01,pending_grading,Colombia,,,4372,28
+2026-12-01,pending_grading,Ecuador,,,13349,92
+2026-12-01,pending_grading,Nigeria,,,2885,18
+2026-12-01,pending_grading,Peru,,,7492,48
+2026-12-01,pending_grading,Venezuela,,,2228,13
+2026-12-01,warehouse_total,,,DR,3686770,
+2026-12-01,warehouse_total,,,NY,228064,
