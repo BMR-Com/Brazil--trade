@@ -1,8 +1,18 @@
 {
- "generated": "2026-12-02 16:38 UTC",
+ "generated": "2026-12-02 18:22 UTC",
  "asof": "2026-12-01",
  "today": "2026-12-02",
  "active": [
+  {
+   "id": "CT_55hi",
+   "market": "Cotton",
+   "text": "Mar 27 settled 88.54 ¢/lb, a new 55-day high (above 87.12)",
+   "on": true,
+   "level": "87.12",
+   "date": "2026-12-01",
+   "new": true,
+   "since": "2026-12-02"
+  },
   {
    "id": "SB_mm_hi",
    "market": "Sugar No. 11",
@@ -60,7 +70,7 @@
    "on": true,
    "level": null,
    "date": "2026-12-02",
-   "new": true,
+   "new": false,
    "since": "2026-12-02"
   },
   {
@@ -110,7 +120,7 @@
    "on": true,
    "level": null,
    "date": "2026-12-02",
-   "new": true,
+   "new": false,
    "since": "2026-12-02"
   },
   {
@@ -210,7 +220,7 @@
    "on": true,
    "level": null,
    "date": "2026-12-02",
-   "new": true,
+   "new": false,
    "since": "2026-12-02"
   },
   {
@@ -220,7 +230,7 @@
    "on": true,
    "level": null,
    "date": "2026-12-02",
-   "new": true,
+   "new": false,
    "since": "2026-12-02"
   }
  ],
@@ -235,23 +245,23 @@
   },
   {
    "market": "Coffee C",
-   "text": "Certs weekly change beyond ±40,000 bags (latest +25,269, 2026-11-30)"
+   "text": "Certs weekly change beyond ±40,000 bags (latest +25,502, 2026-12-01)"
   },
   {
    "market": "Cotton",
-   "text": "Mar 27: 55-day high 86.99, 55-day low 78.88 ¢/lb (settle 86.27 on 2026-12-01)"
+   "text": "Mar 27: 55-day high 88.54, 55-day low 78.88 ¢/lb (settle 88.54 on 2026-12-01)"
   },
   {
    "market": "Sugar No. 11",
-   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 18.54 on 2026-12-01)"
+   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 18.30 on 2026-12-01)"
   },
   {
    "market": "Coffee C",
-   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 268.60 on 2026-12-01)"
+   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 263.45 on 2026-12-01)"
   },
   {
    "market": "Cocoa",
-   "text": "Mar 27: 55-day high 6,103, 55-day low 4,871 $/t (settle 5,207 on 2026-12-01)"
+   "text": "Mar 27: 55-day high 6,103, 55-day low 4,871 $/t (settle 5,216 on 2026-12-01)"
   },
   {
    "market": "Cotton",
@@ -275,7 +285,7 @@
   },
   {
    "market": "Sugar No. 11",
-   "text": "Ethanol parity 15.89¢/lb: No. 11 Mar 27 now 18.54¢ (2026-12-01)"
+   "text": "Ethanol parity 15.88¢/lb: No. 11 Mar 27 now 18.30¢ (2026-12-01)"
   }
  ],
  "rules_checked": 179,
@@ -497,6 +507,16 @@
    "on": true,
    "level": null,
    "date": "2026-12-02",
+   "new": true,
+   "since": "2026-12-02"
+  },
+  {
+   "id": "CT_55hi",
+   "market": "Cotton",
+   "text": "Mar 27 settled 88.54 ¢/lb, a new 55-day high (above 87.12)",
+   "on": true,
+   "level": "87.12",
+   "date": "2026-12-01",
    "new": true,
    "since": "2026-12-02"
   }

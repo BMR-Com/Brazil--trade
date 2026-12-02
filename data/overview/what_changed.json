@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-02 16:38 UTC",
+ "generated": "2026-12-02 18:21 UTC",
  "asof": "2026-12-01",
  "rule": "A move is flagged when it is larger than the 80th percentile of the same series' absolute changes over the past year (same horizon: one business day or one week).",
  "weather": {
-  "generated": "2026-12-02 07:31 UTC",
+  "generated": "2026-12-02 17:34 UTC",
   "prev_generated": "2026-12-01 10:46 UTC"
  },
  "markets": [
@@ -15,9 +15,9 @@
      "item": "Flat price (Mar 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 86.27,
-     "d1": 1.39,
-     "d5": 4.91,
+     "now": 88.54,
+     "d1": 3.66,
+     "d5": 7.18,
      "norm1": 1.18,
      "norm5": 3.31,
      "flag1": true,
@@ -30,12 +30,12 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": -1.5,
-     "d1": 0.04,
-     "d5": -0.13,
+     "now": -1.35,
+     "d1": 0.19,
+     "d5": 0.02,
      "norm1": 0.16,
      "norm5": 0.34,
-     "flag1": false,
+     "flag1": true,
      "flag5": false,
      "date": "2026-12-01",
      "note": "Mar 27 minus May 27; negative = carry",
@@ -119,8 +119,9 @@
     }
    ],
    "flags": [
-    "Flat price (Mar 27) +1.39 ¢/lb on the day (normal within ±1.18)",
-    "Flat price (Mar 27) +4.91 ¢/lb on the week (normal within ±3.31)",
+    "Flat price (Mar 27) +3.66 ¢/lb on the day (normal within ±1.18)",
+    "Flat price (Mar 27) +7.18 ¢/lb on the week (normal within ±3.31)",
+    "Front spread (Mar 27/May 27) +0.19 ¢/lb on the day (normal within ±0.16)",
     "Spot basis (US average) −47 pts on the week (normal within ±11)",
     "On-call sales, old crop −4,789 lots in the week to 2026-11-20 (normal within ±3,474)"
    ],
@@ -133,7 +134,7 @@
      "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 12.6,
+     "rain_p50": 12.4,
      "rain_normal": 10.5,
      "frost": 1.0,
      "window": "2026-12-02 to 2026-12-16"
@@ -145,7 +146,7 @@
      "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 100.3,
+     "rain_p50": 114.4,
      "rain_normal": 98.6,
      "frost": 0.0,
      "window": "2026-12-02 to 2026-12-16"
@@ -157,7 +158,7 @@
      "prev": "dry",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 29.8,
+     "rain_p50": 37.6,
      "rain_normal": 80.1,
      "frost": 0.0,
      "window": "2026-12-02 to 2026-12-16"
@@ -177,17 +178,17 @@
     {
      "region": "au_nsw",
      "name": "Moree, New South Wales",
-     "read": "split",
+     "read": "near normal",
      "prev": "split",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 24.8,
-     "rain_normal": 21.8,
+     "rain_p50": 32.5,
+     "rain_normal": 20.6,
      "frost": 0.0,
-     "window": "2026-12-02 to 2026-12-16"
+     "window": "2026-12-03 to 2026-12-16"
     }
    ],
-   "summary": "Flat price (Mar 27) +1.39 ¢/lb on the day (normal within ±1.18); Flat price (Mar 27) +4.91 ¢/lb on the week (normal within ±3.31); Spot basis (US average) −47 pts on the week (normal within ±11); On-call sales, old crop −4,789 lots in the week to 2026-11-20 (normal within ±3,474)"
+   "summary": "Flat price (Mar 27) +3.66 ¢/lb on the day (normal within ±1.18); Flat price (Mar 27) +7.18 ¢/lb on the week (normal within ±3.31); Front spread (Mar 27/May 27) +0.19 ¢/lb on the day (normal within ±0.16); Spot basis (US average) −47 pts on the week (normal within ±11); On-call sales, old crop −4,789 lots in the week to 2026-11-20 (normal within ±3,474)"
   },
   {
    "sym": "SB",
@@ -197,13 +198,13 @@
      "item": "Flat price (Mar 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 18.54,
-     "d1": -0.14,
-     "d5": 0.93,
+     "now": 18.3,
+     "d1": -0.38,
+     "d5": 0.69,
      "norm1": 0.34,
-     "norm5": 0.84,
-     "flag1": false,
-     "flag5": true,
+     "norm5": 0.8,
+     "flag1": true,
+     "flag5": false,
      "date": "2026-12-01",
      "note": "",
      "kind": "daily"
@@ -271,7 +272,7 @@
     }
    ],
    "flags": [
-    "Flat price (Mar 27) +0.93 ¢/lb on the week (normal within ±0.84)"
+    "Flat price (Mar 27) −0.38 ¢/lb on the day (normal within ±0.34)"
    ],
    "errors": [],
    "weather": [
@@ -282,7 +283,7 @@
      "prev": "wet",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 171.5,
+     "rain_p50": 215.9,
      "rain_normal": 99.8,
      "frost": 0.0,
      "window": "2026-12-02 to 2026-12-16"
@@ -294,7 +295,7 @@
      "prev": "wet",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 169.3,
+     "rain_p50": 196.4,
      "rain_normal": 87.7,
      "frost": 0.0,
      "window": "2026-12-02 to 2026-12-16"
@@ -306,7 +307,7 @@
      "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 125.0,
+     "rain_p50": 140.8,
      "rain_normal": 97.7,
      "frost": 0.0,
      "window": "2026-12-02 to 2026-12-16"
@@ -318,7 +319,7 @@
      "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 176.4,
+     "rain_p50": 182.0,
      "rain_normal": 121.2,
      "frost": 0.0,
      "window": "2026-12-02 to 2026-12-16"
@@ -338,17 +339,17 @@
     {
      "region": "th_kk",
      "name": "Khon Kaen, upper Northeast Thailand",
-     "read": "near normal",
+     "read": "wet",
      "prev": "wet",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 7.8,
-     "rain_normal": 4.2,
+     "rain_p50": 5.7,
+     "rain_normal": 4.0,
      "frost": 0.0,
-     "window": "2026-12-02 to 2026-12-16"
+     "window": "2026-12-03 to 2026-12-16"
     }
    ],
-   "summary": "Flat price (Mar 27) +0.93 ¢/lb on the week (normal within ±0.84)"
+   "summary": "Flat price (Mar 27) −0.38 ¢/lb on the day (normal within ±0.34)"
   },
   {
    "sym": "KC",
@@ -358,9 +359,9 @@
      "item": "Flat price (Mar 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 268.6,
-     "d1": 0.4,
-     "d5": 0.85,
+     "now": 263.45,
+     "d1": -4.75,
+     "d5": -4.3,
      "norm1": 8.2,
      "norm5": 18.6,
      "flag1": false,
@@ -373,9 +374,9 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 6.0,
-     "d1": 0.3,
-     "d5": -0.6,
+     "now": 5.55,
+     "d1": -0.15,
+     "d5": -1.05,
      "norm1": 1.45,
      "norm5": 3.7,
      "flag1": false,
@@ -388,14 +389,14 @@
      "item": "ICE certified arabica",
      "unit": "bags",
      "dp": 0,
-     "now": 293883.0,
-     "d1": 8614.0,
-     "d5": 25269.0,
-     "norm1": 8513.0,
-     "norm5": 51376.0,
-     "flag1": true,
+     "now": 298370.0,
+     "d1": 4487.0,
+     "d5": 25502.0,
+     "norm1": 8412.0,
+     "norm5": 50172.0,
+     "flag1": false,
      "flag5": false,
-     "date": "2026-11-30",
+     "date": "2026-12-01",
      "note": "ICE daily certified-stock report",
      "kind": "daily"
     },
@@ -431,9 +432,7 @@
      "kind": "daily"
     }
    ],
-   "flags": [
-    "ICE certified arabica +8,614 bags on the day (normal within ±8,513)"
-   ],
+   "flags": [],
    "errors": [],
    "weather": [
     {
@@ -443,7 +442,7 @@
      "prev": "wet",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 171.8,
+     "rain_p50": 210.4,
      "rain_normal": 102.0,
      "frost": 0.0,
      "window": "2026-12-02 to 2026-12-16"
@@ -451,11 +450,11 @@
     {
      "region": "br_cer",
      "name": "Patrocínio, Cerrado Mineiro",
-     "read": "near normal",
+     "read": "split",
      "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 122.2,
+     "rain_p50": 136.5,
      "rain_normal": 121.9,
      "frost": 0.0,
      "window": "2026-12-02 to 2026-12-16"
@@ -467,7 +466,7 @@
      "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 134.6,
+     "rain_p50": 136.0,
      "rain_normal": 112.5,
      "frost": 0.0,
      "window": "2026-12-02 to 2026-12-16"
@@ -479,7 +478,7 @@
      "prev": "dry",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 53.5,
+     "rain_p50": 67.6,
      "rain_normal": 93.2,
      "frost": 0.0,
      "window": "2026-12-02 to 2026-12-16"
@@ -491,13 +490,13 @@
      "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 14.2,
-     "rain_normal": 17.9,
+     "rain_p50": 17.3,
+     "rain_normal": 16.0,
      "frost": 0.0,
-     "window": "2026-12-02 to 2026-12-16"
+     "window": "2026-12-03 to 2026-12-16"
     }
    ],
-   "summary": "ICE certified arabica +8,614 bags on the day (normal within ±8,513)"
+   "summary": "No notable change."
   },
   {
    "sym": "CC",
@@ -507,9 +506,9 @@
      "item": "Flat price (Mar 27)",
      "unit": "$/t",
      "dp": 0,
-     "now": 5207.0,
-     "d1": 14.0,
-     "d5": -92.0,
+     "now": 5216.0,
+     "d1": 23.0,
+     "d5": -83.0,
      "norm1": 204.0,
      "norm5": 549.0,
      "flag1": false,
@@ -522,9 +521,9 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "$/t",
      "dp": 0,
-     "now": -52.0,
-     "d1": 5.0,
-     "d5": 13.0,
+     "now": -56.0,
+     "d1": 1.0,
+     "d5": 9.0,
      "norm1": 8.0,
      "norm5": 18.0,
      "flag1": false,
@@ -590,7 +589,7 @@
      "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 20.7,
+     "rain_p50": 19.5,
      "rain_normal": 21.4,
      "frost": 0.0,
      "window": "2026-12-02 to 2026-12-16"
@@ -602,7 +601,7 @@
      "prev": "dry",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 1.6,
+     "rain_p50": 1.4,
      "rain_normal": 10.8,
      "frost": 0.0,
      "window": "2026-12-02 to 2026-12-16"
@@ -614,7 +613,7 @@
      "prev": "dry",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 5.1,
+     "rain_p50": 3.8,
      "rain_normal": 19.6,
      "frost": 0.0,
      "window": "2026-12-02 to 2026-12-16"
