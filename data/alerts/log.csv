@@ -119,3 +119,6 @@ date,id,market,event,text
 2026-12-02,wx_gh_ku_dry,Cocoa,cleared,"Kumasi, Ashanti (Ghana): next-15-day ensemble read dry (2026-12-01 to 2026-12-15; ECMWF ENS + AIFS)"
 2026-12-02,CT_55hi,Cotton,triggered,"Mar 27 settled 88.54 ¢/lb, a new 55-day high (above 87.12)"
 2026-12-02,CT_55hi,Cotton,cleared,"Mar 27 settled 88.54 ¢/lb, a new 55-day high (above 87.12)"
+2026-12-02,data_Cotton_loan__FSA_,Data,cleared,"Cotton loan (FSA): late (latest 2026-11-09, limit 9 days)"
+2026-12-02,data_Markets_snapshot,Data,cleared,"Markets snapshot: late (latest 2026-11-28, limit 1 business days)"
+2026-12-02,data_US_economic_data__BLS__BEA__Fed_,Data,cleared,"US economic data (BLS, BEA, Fed): late (latest 2026-11-27, limit 2 business days)"

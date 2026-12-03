@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03 00:26 UTC",
+ "generated": "2026-12-03 02:35 UTC",
  "asof": "2026-12-02",
  "today": "2026-12-02",
  "active": [
@@ -144,16 +144,6 @@
    "since": "2026-11-24"
   },
   {
-   "id": "data_Cotton_loan__FSA_",
-   "market": "Data",
-   "text": "Cotton loan (FSA): late (latest 2026-11-09, limit 9 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-02",
-   "new": false,
-   "since": "2026-11-24"
-  },
-  {
    "id": "data_Brazil_export_differentials__public_quotes__manual__data_cof",
    "market": "Data",
    "text": "Brazil export differentials, public quotes (manual: data/coffee/manual/brazil_export_diffs.csv): late (latest 2026-04-07, limit 120 days)",
@@ -202,26 +192,6 @@
    "date": "2026-12-02",
    "new": false,
    "since": "2026-11-27"
-  },
-  {
-   "id": "data_Markets_snapshot",
-   "market": "Data",
-   "text": "Markets snapshot: late (latest 2026-11-28, limit 1 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-02",
-   "new": false,
-   "since": "2026-12-02"
-  },
-  {
-   "id": "data_US_economic_data__BLS__BEA__Fed_",
-   "market": "Data",
-   "text": "US economic data (BLS, BEA, Fed): late (latest 2026-11-27, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-02",
-   "new": false,
-   "since": "2026-12-02"
   }
  ],
  "watch": [
@@ -361,16 +331,6 @@
    "since": "2026-11-24"
   },
   {
-   "id": "data_Cotton_loan__FSA_",
-   "market": "Data",
-   "text": "Cotton loan (FSA): late (latest 2026-11-09, limit 9 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-11-24",
-   "new": true,
-   "since": "2026-11-24"
-  },
-  {
    "id": "wx_br_ba_dry",
    "market": "Cotton",
    "text": "LEM, western Bahia: next-15-day ensemble read dry (2026-11-26 to 2026-12-10; ECMWF ENS only)",
@@ -474,26 +434,6 @@
    "id": "data_ICE_certs__stock_by_delivery_point__upload_",
    "market": "Data",
    "text": "ICE certs: stock by delivery point (upload): late (latest 2026-11-27, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-02",
-   "new": true,
-   "since": "2026-12-02"
-  },
-  {
-   "id": "data_Markets_snapshot",
-   "market": "Data",
-   "text": "Markets snapshot: late (latest 2026-11-28, limit 1 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-02",
-   "new": true,
-   "since": "2026-12-02"
-  },
-  {
-   "id": "data_US_economic_data__BLS__BEA__Fed_",
-   "market": "Data",
-   "text": "US economic data (BLS, BEA, Fed): late (latest 2026-11-27, limit 2 business days)",
    "on": true,
    "level": null,
    "date": "2026-12-02",
