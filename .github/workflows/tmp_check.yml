@@ -6,8 +6,8 @@ on:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - run: |
-          for u in "Historical%20Weekly%20Reports/" "Historical%20Weekly%20Reports/MY%202016-2017/" "Historical%20Weekly%20Reports/MY%202017-2018/" "Historical%20Weekly%20Reports/MY%202018-2019/" ""; do
-            echo "== $u"; curl -s -m 60 "https://apps.ams.usda.gov/Cotton/$u" | grep -o 'HREF="[^"]*"' | sed 's/HREF=//' | head -60; done
+          for u in "www.ams.usda.gov/mnreports/mp_cn001.txt" "www.ams.usda.gov/mnreports/cnwwcmr.pdf" "www.ams.usda.gov/mnreports/mp_cn812.txt" "www.ams.usda.gov/mnreports/cnddsq.pdf" "www.ams.usda.gov/mnreports/mp_cn800.txt"; do
+            echo "== $u"; curl -s -m 120 "https://web.archive.org/cdx/search/cdx?url=$u&from=2016&to=2018&fl=timestamp,statuscode,digest&collapse=digest" | awk '{print $1, $2}' | awk '{split($1,a,""); m=substr($1,1,6); c[m]++} END{for(k in c) printf "%s:%d ", k, c[k]; print ""}'; done
