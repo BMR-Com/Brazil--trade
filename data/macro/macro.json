@@ -1,50 +1,81 @@
 {
- "generated": "2026-11-28 02:39 UTC",
+ "generated": "2026-12-03 01:07 UTC",
  "view": "headwind",
- "score": -7,
+ "score": -6,
  "components": {
   "rates": 0,
   "dollar": -1,
   "brl": -1,
   "mxn": -1,
-  "risk": -1,
+  "risk": 0,
   "energy": -1,
   "china": -1,
   "breadth": -1
  },
- "summary": "Macro backdrop for ags: headwind (score -7 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar \u2212; brl \u2212; mxn \u2212; risk \u2212; energy \u2212; china \u2212; breadth \u2212. Strongest ag/soft over the month: Cotton +8.4%; weakest: Orange juice -14.5%. ",
+ "summary": "Macro backdrop for ags: headwind (score -6 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar \u2212; brl \u2212; mxn \u2212; risk 0; energy \u2212; china \u2212; breadth \u2212. Strongest ag/soft over the month: Cotton +13.7%; weakest: Lean hogs -9.5%. Key releases ahead: US Average Hourly Earnings m/m (12-04 8:30 AM ET); US Non-Farm Employment Change (12-04 8:30 AM ET); US Unemployment Rate (12-04 8:30 AM ET).",
  "sections": [
   {
    "title": "Rates",
    "score": 0,
-   "text": "US 10-year 4.94% (-11 bp in a month), 2-year 4.69% (+2 bp); 2s10s curve +25 bp (-13 bp in a month). Yields are little changed on the month. T-bill yield 4.15% sets the cost of carrying inventory."
+   "text": "US 10-year n/a% (n/a bp in a month), 2-year n/a% (n/a bp); 2s10s curve n/a bp (n/a bp in a month). Yields are little changed on the month. T-bill yield 4.21% sets the cost of carrying inventory."
   },
   {
    "title": "Dollar & farm currencies",
    "score": -2,
-   "text": "Dollar index 104.01 (+1.8% in a month, +5.8% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.558 (+3.9% in a month): a weaker real encourages Brazilian farmer selling of soybeans, corn, sugar, coffee and cotton, pressuring world prices. USD/CNY 6.645 (-0.3%); USD/MXN 19.63 (+5.0%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four)."
+   "text": "Dollar index 104.88 (+3.0% in a month, +6.7% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.590 (+2.8% in a month): a weaker real encourages Brazilian farmer selling of soybeans, corn, sugar, coffee and cotton, pressuring world prices. USD/CNY 6.660 (+0.2%); USD/MXN 19.56 (+5.3%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four)."
   },
   {
    "title": "Risk appetite",
-   "score": -1,
-   "text": "S&P 500 -5.8% in a month (+6.6% YTD); VIX 23.8. Risk-off: funds tend to cut commodity length along with equities. "
+   "score": 0,
+   "text": "S&P 500 -1.9% in a month (+8.1% YTD); VIX 18.4. Neutral risk backdrop. "
   },
   {
    "title": "Energy",
    "score": -1,
-   "text": "WTI 83.08 $/bbl (-17.7% in a month), Brent 90.84, ULSD 3.675 $/gal (-19.6%), natural gas 3.49 (+0.6%). Lower crude weighs on soybean oil and corn through biofuel margins and on cotton via cheaper polyester. "
+   "text": "WTI 87.21 $/bbl (-8.0% in a month), Brent 92.83, ULSD 3.744 $/gal (-15.5%), natural gas 3.53 (+4.0%). Lower crude weighs on soybean oil and corn through biofuel margins and on cotton via cheaper polyester. "
   },
   {
    "title": "China & industrial demand",
    "score": -1,
-   "text": "Copper -17.4% in a month, Shanghai Composite -2.0%, Hang Seng -1.7%, yuan +0.3% vs USD. Soft China/industrial signals point to weaker import demand. "
+   "text": "Copper -13.3% in a month, Shanghai Composite +0.8%, Hang Seng -3.1%, yuan -0.2% vs USD. Soft China/industrial signals point to weaker import demand. "
   },
   {
    "title": "Commodity breadth",
    "score": -1,
-   "text": "11 of 33 commodities trade above their 50-day average (33%); S&P GSCI -13.1% in a month; gold -10.2%. "
+   "text": "8 of 33 commodities trade above their 50-day average (24%); S&P GSCI -6.8% in a month; gold -7.7%. "
   }
  ],
  "caveat": "Directional channels from macro to ag prices are standard relationships, not signals tested on this desk; use as context.",
- "events_ahead": []
+ "events_ahead": [
+  {
+   "date": "2026-12-04",
+   "time": "8:30 AM ET",
+   "country": "US",
+   "title": "Average Hourly Earnings m/m",
+   "impact": "High",
+   "forecast": "0.3%",
+   "previous": "0.4%",
+   "why": "Labor market sets the Fed path, dollar and demand"
+  },
+  {
+   "date": "2026-12-04",
+   "time": "8:30 AM ET",
+   "country": "US",
+   "title": "Non-Farm Employment Change",
+   "impact": "High",
+   "forecast": "92K",
+   "previous": "165K",
+   "why": "Labor market sets the Fed path, dollar and demand"
+  },
+  {
+   "date": "2026-12-04",
+   "time": "8:30 AM ET",
+   "country": "US",
+   "title": "Unemployment Rate",
+   "impact": "High",
+   "forecast": "4.1%",
+   "previous": "4.1%",
+   "why": "Labor market sets the Fed path, dollar and demand"
+  }
+ ]
 }
