@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03 16:06 UTC",
+ "generated": "2026-12-03 16:36 UTC",
  "today": "2026-12-03",
  "sources": [
   {
@@ -581,9 +581,9 @@
   {
    "group": "Coffee",
    "source": "Colombia internal reference price, FNC (daily)",
-   "latest": "2026-12-01",
+   "latest": "2026-12-02",
    "cadence": "daily",
-   "age": 2,
+   "age": 1,
    "age_unit": "business days",
    "limit": 3,
    "state": "ok",
