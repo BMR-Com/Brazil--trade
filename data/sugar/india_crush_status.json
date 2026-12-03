@@ -1,14 +1,14 @@
 {
- "run": "2026-12-02 09:17 UTC",
- "last_run_date": "2026-12-02",
+ "run": "2026-12-03 13:45 UTC",
+ "last_run_date": "2026-12-03",
  "direct_sources": {
   "ISMA": 200,
   "Maharashtra Sugar Commissionerate": 200
  },
  "news_via": "wp-json",
  "news_posts_checked": 40,
- "rows_parsed": 4,
- "rows_added": 4,
+ "rows_parsed": 0,
+ "rows_added": 0,
  "rows_total": 8,
  "http": {
   "200": 4
@@ -50,8 +50,11 @@
   "https://www.chinimandi.com/maharashtra-sugarcane-planting-falls-sharply-raising-concerns-over-cane-shortage-in-2027-28/",
   "https://www.chinimandi.com/no-sugar-diversion-for-ethanol-in-2026-27-against-32-42-lakh-tonnes-last-season-isma/",
   "https://www.chinimandi.com/odisha-amit-shah-assures-steps-to-revive-defunct-baragada-cooperative-sugar-mill-in-odisha/",
+  "https://www.chinimandi.com/olam-agri-enters-biofuel-production-with-new-ethanol-distillery-in-india/",
   "https://www.chinimandi.com/pralhad-joshi-urges-karnataka-to-announce-additional-support-for-sugarcane-farmers/",
   "https://www.chinimandi.com/sugar-first-fuel-next-getting-the-2026-27-balance-right/",
+  "https://www.chinimandi.com/sugar-prices-may-remain-high-as-india-faces-production-shortfall-says-shree-renuka-chief/",
+  "https://www.chinimandi.com/sugar-production-outlook-2026-27-how-will-weather-risks-affect-indias-supply-position/",
   "https://www.chinimandi.com/sugar-production-reaches-23-59-lakh-tonnes-as-on-15th-november-2026-313-mills-commence-operations-across-india/",
   "https://www.chinimandi.com/sugar-stocks-rally-nearly-15-as-decade-low-output-forecast-raises-hopes-of-sustained-high-prices-for-the-sweetener/",
   "https://www.chinimandi.com/the-comfort-of-thirty-why-india-must-plan-for-a-thinner-sugar-season/",
