@@ -9,9 +9,5 @@ jobs:
     timeout-minutes: 8
     steps:
       - run: |
-          curl -s -m 60 -o p.html -w "esmis %{http_code} %{size_download} %{time_total}\n" "https://esmis.nal.usda.gov/publication/daily-spot-quotations-excerpts?page=100" || true
-          grep -o 'release-files/[^"]*' p.html | head -3; grep -o 'daily-spot-quotations-excerpts/[0-9-]*' p.html | sort -u | head -12
-          curl -s -m 60 -o l.html -w "cmrdir %{http_code} %{size_download} %{time_total}\n" "https://apps.ams.usda.gov/Cotton/Historical%20Weekly%20Reports/MY%202015-2016/mp_cn812%20Weekly%20Cot%20Mkt%20Rev/" || true
-          head -c 1500 l.html; echo
-          curl -s -m 60 -o /dev/null -w "cmrpdf %{http_code} %{size_download} %{time_total}\n" "https://apps.ams.usda.gov/Cotton/Historical%20Weekly%20Reports/MY%202015-2016/mp_cn812%20Weekly%20Cot%20Mkt%20Rev/CN20151016WCMR.pdf" || true
-          curl -s -m 60 -o h.html -w "cmrroot %{http_code} %{size_download}\n" "https://apps.ams.usda.gov/Cotton/Historical%20Weekly%20Reports/" || true; head -c 3000 h.html
+          for u in "Historical%20Weekly%20Reports/" "Historical%20Weekly%20Reports/MY%202016-2017/" "Historical%20Weekly%20Reports/MY%202017-2018/" "Historical%20Weekly%20Reports/MY%202018-2019/" ""; do
+            echo "== $u"; curl -s -m 60 "https://apps.ams.usda.gov/Cotton/$u" | grep -o 'HREF="[^"]*"' | sed 's/HREF=//' | head -60; done
