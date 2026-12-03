@@ -6,9 +6,9 @@ on:
     branches: [main]
     paths: ['.github/workflows/tmp_cotton_spot_hist.yml']
 permissions: {contents: write}
-concurrency: {group: tmp-cotton-spot-hist, cancel-in-progress: false}
 jobs:
   esmis:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -32,7 +32,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: pip install -q requests pdfplumber
-      - run: timeout 6600 python -u pipelines/cotton_spot_hist.py cmr 2008 2020 || true
+      - run: timeout 6000 python -u pipelines/cotton_spot_hist.py cmr 2008 2015 || true
+      - run: timeout 600 python -u pipelines/cotton_spot_hist.py acps 2008 2019 || true
       - name: commit
         if: always()
         run: |
