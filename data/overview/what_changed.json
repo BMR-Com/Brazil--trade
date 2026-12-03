@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-03 21:14 UTC",
+ "generated": "2026-12-03 22:08 UTC",
  "asof": "2026-12-03",
  "rule": "A move is flagged when it is larger than the 80th percentile of the same series' absolute changes over the past year (same horizon: one business day or one week).",
  "weather": {
-  "generated": "2026-12-03 12:19 UTC",
+  "generated": "2026-12-03 21:33 UTC",
   "prev_generated": "2026-12-02 17:34 UTC"
  },
  "markets": [
@@ -15,14 +15,14 @@
      "item": "Flat price (Mar 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 88.39,
-     "d1": -0.15,
-     "d5": 6.34,
+     "now": 88.82,
+     "d1": 0.32,
+     "d5": 5.85,
      "norm1": 1.18,
-     "norm5": 3.34,
+     "norm5": 3.35,
      "flag1": false,
      "flag5": true,
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "note": "",
      "kind": "daily"
     },
@@ -30,14 +30,14 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": -1.34,
-     "d1": 0.01,
-     "d5": 0.15,
+     "now": -1.33,
+     "d1": -0.02,
+     "d5": 0.19,
      "norm1": 0.16,
      "norm5": 0.34,
      "flag1": false,
      "flag5": false,
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "note": "Mar 27 minus May 27; negative = carry",
      "kind": "daily"
     },
@@ -119,7 +119,7 @@
     }
    ],
    "flags": [
-    "Flat price (Mar 27) +6.34 ¢/lb on the week (normal within ±3.34)",
+    "Flat price (Mar 27) +5.85 ¢/lb on the week (normal within ±3.35)",
     "Spot basis (US average) −32 pts on the week (normal within ±11)",
     "On-call sales, old crop −4,789 lots in the week to 2026-11-20 (normal within ±3,474)",
     "Weather Lubbock, West Texas: next-15-day read turned wet (was near normal)"
@@ -133,7 +133,7 @@
      "prev": "near normal",
      "flip": true,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 17.8,
+     "rain_p50": 15.1,
      "rain_normal": 10.1,
      "frost": 1.0,
      "window": "2026-12-03 to 2026-12-17"
@@ -145,7 +145,7 @@
      "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 116.0,
+     "rain_p50": 114.1,
      "rain_normal": 100.2,
      "frost": 0.0,
      "window": "2026-12-03 to 2026-12-17"
@@ -157,7 +157,7 @@
      "prev": "dry",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 30.5,
+     "rain_p50": 30.1,
      "rain_normal": 80.5,
      "frost": 0.0,
      "window": "2026-12-03 to 2026-12-17"
@@ -170,9 +170,9 @@
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 0.0,
-     "rain_normal": 0.5,
+     "rain_normal": 0.4,
      "frost": 0.0,
-     "window": "2026-12-03 to 2026-12-17"
+     "window": "2026-12-04 to 2026-12-17"
     },
     {
      "region": "au_nsw",
@@ -181,13 +181,13 @@
      "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 41.0,
-     "rain_normal": 22.1,
+     "rain_p50": 37.5,
+     "rain_normal": 21.2,
      "frost": 0.0,
-     "window": "2026-12-03 to 2026-12-17"
+     "window": "2026-12-04 to 2026-12-17"
     }
    ],
-   "summary": "Flat price (Mar 27) +6.34 ¢/lb on the week (normal within ±3.34); Spot basis (US average) −32 pts on the week (normal within ±11); On-call sales, old crop −4,789 lots in the week to 2026-11-20 (normal within ±3,474); Weather Lubbock, West Texas: next-15-day read turned wet (was near normal)"
+   "summary": "Flat price (Mar 27) +5.85 ¢/lb on the week (normal within ±3.35); Spot basis (US average) −32 pts on the week (normal within ±11); On-call sales, old crop −4,789 lots in the week to 2026-11-20 (normal within ±3,474); Weather Lubbock, West Texas: next-15-day read turned wet (was near normal)"
   },
   {
    "sym": "SB",
@@ -197,14 +197,14 @@
      "item": "Flat price (Mar 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 18.13,
-     "d1": -0.17,
-     "d5": 0.47,
+     "now": 18.15,
+     "d1": 0.03,
+     "d5": -0.19,
      "norm1": 0.34,
-     "norm5": 0.81,
+     "norm5": 0.8,
      "flag1": false,
      "flag5": false,
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "note": "",
      "kind": "daily"
     },
@@ -212,14 +212,14 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 0.59,
-     "d1": -0.01,
-     "d5": 0.01,
+     "now": 0.56,
+     "d1": -0.04,
+     "d5": -0.04,
      "norm1": 0.05,
      "norm5": 0.09,
      "flag1": false,
      "flag5": false,
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "note": "Mar 27 minus May 27; negative = carry",
      "kind": "daily"
     },
@@ -282,7 +282,7 @@
      "prev": "wet",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 209.5,
+     "rain_p50": 202.5,
      "rain_normal": 97.9,
      "frost": 0.0,
      "window": "2026-12-03 to 2026-12-17"
@@ -294,7 +294,7 @@
      "prev": "near normal",
      "flip": true,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 181.6,
+     "rain_p50": 182.1,
      "rain_normal": 87.7,
      "frost": 0.0,
      "window": "2026-12-03 to 2026-12-17"
@@ -306,7 +306,7 @@
      "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 128.4,
+     "rain_p50": 130.8,
      "rain_normal": 88.4,
      "frost": 0.0,
      "window": "2026-12-03 to 2026-12-17"
@@ -318,7 +318,7 @@
      "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 195.5,
+     "rain_p50": 184.9,
      "rain_normal": 116.6,
      "frost": 0.0,
      "window": "2026-12-03 to 2026-12-17"
@@ -331,9 +331,9 @@
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 0.0,
-     "rain_normal": 3.6,
+     "rain_normal": 3.1,
      "frost": 0.0,
-     "window": "2026-12-03 to 2026-12-17"
+     "window": "2026-12-04 to 2026-12-17"
     },
     {
      "region": "th_kk",
@@ -342,10 +342,10 @@
      "prev": "wet",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 5.3,
+     "rain_p50": 5.5,
      "rain_normal": 4.1,
      "frost": 0.0,
-     "window": "2026-12-03 to 2026-12-17"
+     "window": "2026-12-04 to 2026-12-17"
     }
    ],
    "summary": "Weather Araçatuba, western São Paulo: next-15-day read turned wet (was near normal)"
@@ -358,14 +358,14 @@
      "item": "Flat price (Mar 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 266.0,
-     "d1": 2.55,
-     "d5": 3.4,
-     "norm1": 8.24,
-     "norm5": 18.61,
+     "now": 270.6,
+     "d1": 4.0,
+     "d5": 0.6,
+     "norm1": 8.2,
+     "norm5": 18.6,
      "flag1": false,
      "flag5": false,
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "note": "",
      "kind": "daily"
     },
@@ -373,14 +373,14 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 5.5,
-     "d1": -0.05,
-     "d5": 0.3,
+     "now": 6.1,
+     "d1": 0.5,
+     "d5": -0.8,
      "norm1": 1.45,
-     "norm5": 3.73,
+     "norm5": 3.7,
      "flag1": false,
      "flag5": false,
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "note": "Mar 27 minus May 27; negative = carry",
      "kind": "daily"
     },
@@ -388,14 +388,14 @@
      "item": "ICE certified arabica",
      "unit": "bags",
      "dp": 0,
-     "now": 298370.0,
-     "d1": 4487.0,
-     "d5": 25502.0,
-     "norm1": 8412.0,
-     "norm5": 50172.0,
-     "flag1": false,
+     "now": 327085.0,
+     "d1": 17512.0,
+     "d5": 44049.0,
+     "norm1": 8888.0,
+     "norm5": 48543.0,
+     "flag1": true,
      "flag5": false,
-     "date": "2026-12-01",
+     "date": "2026-12-03",
      "note": "ICE daily certified-stock report",
      "kind": "daily"
     },
@@ -431,7 +431,9 @@
      "kind": "daily"
     }
    ],
-   "flags": [],
+   "flags": [
+    "ICE certified arabica +17,512 bags on the day (normal within ±8,888)"
+   ],
    "errors": [],
    "weather": [
     {
@@ -441,7 +443,7 @@
      "prev": "wet",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 209.8,
+     "rain_p50": 206.9,
      "rain_normal": 99.6,
      "frost": 0.0,
      "window": "2026-12-03 to 2026-12-17"
@@ -449,11 +451,11 @@
     {
      "region": "br_cer",
      "name": "Patrocínio, Cerrado Mineiro",
-     "read": "split",
+     "read": "near normal",
      "prev": "split",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 134.7,
+     "rain_p50": 129.2,
      "rain_normal": 118.8,
      "frost": 0.0,
      "window": "2026-12-03 to 2026-12-17"
@@ -465,7 +467,7 @@
      "prev": "split",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 108.1,
+     "rain_p50": 103.7,
      "rain_normal": 110.8,
      "frost": 0.0,
      "window": "2026-12-03 to 2026-12-17"
@@ -477,7 +479,7 @@
      "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 65.9,
+     "rain_p50": 63.0,
      "rain_normal": 87.7,
      "frost": 0.0,
      "window": "2026-12-03 to 2026-12-17"
@@ -489,13 +491,13 @@
      "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 17.7,
-     "rain_normal": 16.2,
+     "rain_p50": 14.3,
+     "rain_normal": 14.5,
      "frost": 0.0,
-     "window": "2026-12-03 to 2026-12-17"
+     "window": "2026-12-04 to 2026-12-17"
     }
    ],
-   "summary": "No notable change."
+   "summary": "ICE certified arabica +17,512 bags on the day (normal within ±8,888)"
   },
   {
    "sym": "CC",
@@ -505,14 +507,14 @@
      "item": "Flat price (Mar 27)",
      "unit": "$/t",
      "dp": 0,
-     "now": 5458.0,
-     "d1": 242.0,
-     "d5": 45.0,
+     "now": 5349.0,
+     "d1": -94.0,
+     "d5": -85.0,
      "norm1": 206.0,
-     "norm5": 550.0,
-     "flag1": true,
+     "norm5": 549.0,
+     "flag1": false,
      "flag5": false,
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "note": "",
      "kind": "daily"
     },
@@ -520,14 +522,14 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "$/t",
      "dp": 0,
-     "now": -48.0,
-     "d1": 8.0,
-     "d5": 16.0,
+     "now": -52.0,
+     "d1": 0.0,
+     "d5": 5.0,
      "norm1": 8.0,
      "norm5": 18.0,
      "flag1": false,
      "flag5": false,
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "note": "Mar 27 minus May 27; negative = carry",
      "kind": "daily"
     },
@@ -578,9 +580,7 @@
      "kind": "daily"
     }
    ],
-   "flags": [
-    "Flat price (Mar 27) +242 $/t on the day (normal within ±206)"
-   ],
+   "flags": [],
    "errors": [],
    "weather": [
     {
@@ -590,7 +590,7 @@
      "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 20.5,
+     "rain_p50": 22.4,
      "rain_normal": 21.0,
      "frost": 0.0,
      "window": "2026-12-03 to 2026-12-17"
@@ -602,7 +602,7 @@
      "prev": "dry",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 2.8,
+     "rain_p50": 3.6,
      "rain_normal": 10.0,
      "frost": 0.0,
      "window": "2026-12-03 to 2026-12-17"
@@ -614,13 +614,13 @@
      "prev": "near normal",
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 6.7,
+     "rain_p50": 5.4,
      "rain_normal": 18.0,
      "frost": 0.0,
      "window": "2026-12-03 to 2026-12-17"
     }
    ],
-   "summary": "Flat price (Mar 27) +242 $/t on the day (normal within ±206)"
+   "summary": "No notable change."
   }
  ]
 }

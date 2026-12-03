@@ -1,8 +1,28 @@
 {
- "generated": "2026-12-03 21:15 UTC",
+ "generated": "2026-12-03 22:09 UTC",
  "asof": "2026-12-03",
  "today": "2026-12-03",
  "active": [
+  {
+   "id": "KC_certs_week",
+   "market": "Coffee C",
+   "text": "ICE certified arabica +44,049 bags in a week to 2026-12-03 (threshold ±40,000 bags)",
+   "on": true,
+   "level": "±40,000 bags",
+   "date": "2026-12-03",
+   "new": true,
+   "since": "2026-12-03"
+  },
+  {
+   "id": "CT_55hi",
+   "market": "Cotton",
+   "text": "Mar 27 settled 88.82 ¢/lb, a new 55-day high (above 88.54)",
+   "on": true,
+   "level": "88.54",
+   "date": "2026-12-03",
+   "new": true,
+   "since": "2026-12-03"
+  },
   {
    "id": "SB_mm_hi",
    "market": "Sugar No. 11",
@@ -275,23 +295,23 @@
   },
   {
    "market": "Coffee C",
-   "text": "Certs weekly change beyond ±40,000 bags (latest +25,502, 2026-12-01)"
+   "text": "Certs weekly change beyond ±40,000 bags (latest +44,049, 2026-12-03)"
   },
   {
    "market": "Cotton",
-   "text": "Mar 27: 55-day high 88.54, 55-day low 78.88 ¢/lb (settle 88.39 on 2026-12-02)"
+   "text": "Mar 27: 55-day high 88.82, 55-day low 78.88 ¢/lb (settle 88.82 on 2026-12-03)"
   },
   {
    "market": "Sugar No. 11",
-   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 18.13 on 2026-12-02)"
+   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 18.15 on 2026-12-03)"
   },
   {
    "market": "Coffee C",
-   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 266.00 on 2026-12-02)"
+   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 270.60 on 2026-12-03)"
   },
   {
    "market": "Cocoa",
-   "text": "Mar 27: 55-day high 6,103, 55-day low 4,871 $/t (settle 5,458 on 2026-12-02)"
+   "text": "Mar 27: 55-day high 5,989, 55-day low 4,871 $/t (settle 5,349 on 2026-12-03)"
   },
   {
    "market": "Cotton",
@@ -315,7 +335,7 @@
   },
   {
    "market": "Sugar No. 11",
-   "text": "Ethanol parity 15.88¢/lb: No. 11 Mar 27 now 18.13¢ (2026-12-02)"
+   "text": "Ethanol parity 15.68¢/lb: No. 11 Mar 27 now 18.15¢ (2026-12-03)"
   }
  ],
  "rules_checked": 179,
@@ -576,6 +596,26 @@
    "text": "Options terminal, coffee (BMR-Com/softs--options-): late (latest 2026-11-27, limit 3 business days)",
    "on": true,
    "level": null,
+   "date": "2026-12-03",
+   "new": true,
+   "since": "2026-12-03"
+  },
+  {
+   "id": "KC_certs_week",
+   "market": "Coffee C",
+   "text": "ICE certified arabica +44,049 bags in a week to 2026-12-03 (threshold ±40,000 bags)",
+   "on": true,
+   "level": "±40,000 bags",
+   "date": "2026-12-03",
+   "new": true,
+   "since": "2026-12-03"
+  },
+  {
+   "id": "CT_55hi",
+   "market": "Cotton",
+   "text": "Mar 27 settled 88.82 ¢/lb, a new 55-day high (above 88.54)",
+   "on": true,
+   "level": "88.54",
    "date": "2026-12-03",
    "new": true,
    "since": "2026-12-03"

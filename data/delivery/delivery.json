@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03 21:14 UTC",
+ "generated": "2026-12-03 22:08 UTC",
  "asof": "2026-12-03",
  "markets": [
   {
@@ -38,11 +38,11 @@
    },
    "spread": {
     "pair": "Dec 26/Mar 27",
-    "now": -2.17,
-    "date": "2026-12-02",
-    "chg_1w": 0.76,
-    "front": 86.22,
-    "next": 88.39,
+    "now": -1.84,
+    "date": "2026-12-03",
+    "chg_1w": 1.48,
+    "front": 86.98,
+    "next": 88.82,
     "unit": "¢/lb",
     "sign": "front minus next; negative = carry",
     "carry": {
@@ -200,21 +200,21 @@
    },
    "spread": {
     "pair": "Dec 26/Mar 27",
-    "now": 3.95,
-    "date": "2026-12-02",
-    "chg_1w": -2.0,
-    "front": 269.95,
-    "next": 266.0,
+    "now": 4.4,
+    "date": "2026-12-03",
+    "chg_1w": -1.25,
+    "front": 275.0,
+    "next": 270.6,
     "unit": "¢/lb",
     "sign": "front minus next; negative = carry"
    },
    "oi": null,
    "certs": {
-    "now": 298370,
-    "date": "2026-12-01",
+    "now": 327085,
+    "date": "2026-12-03",
     "unit": "bags",
-    "chg_1w": 25502,
-    "pending": 269059,
+    "chg_1w": 44049,
+    "pending": 244994,
     "src": "ICE daily certified arabica report"
    },
    "oncall": null,
@@ -299,7 +299,7 @@
    "index_roll_past": true,
    "read": [
     "Dec 26 is in its delivery period (first notice was 2026-11-19); last trading day 2026-12-18 (11 business days).",
-    "Dec 26/Mar 27 +3.95¢ (inverted) on 2026-12-02; certified stock 298,370 bags on 2026-12-01, +25,502 on the week.",
+    "Dec 26/Mar 27 +4.40¢ (inverted) on 2026-12-03; certified stock 327,085 bags on 2026-12-03, +44,049 on the week.",
     "Read: front premium with certs not falling: the inversion depends on who holds the certs, not on stock size alone."
    ]
   },
@@ -339,11 +339,11 @@
    },
    "spread": {
     "pair": "Mar 27/May 27",
-    "now": -48.0,
-    "date": "2026-12-02",
-    "chg_1w": 16.0,
-    "front": 5458.0,
-    "next": 5506.0,
+    "now": -52.0,
+    "date": "2026-12-03",
+    "chg_1w": 5.0,
+    "front": 5349.0,
+    "next": 5401.0,
     "unit": "$/t",
     "sign": "front minus next; negative = carry"
    },
@@ -430,7 +430,7 @@
    },
    "index_roll_past": false,
    "read": [
-    "Mar 27/May 27 -48 $/t on 2026-12-02 (carry). Certified stocks are not on the desk, so delivery economics cannot be read here."
+    "Mar 27/May 27 -52 $/t on 2026-12-03 (carry). Certified stocks are not on the desk, so delivery economics cannot be read here."
    ]
   },
   {
@@ -459,11 +459,11 @@
    },
    "spread": {
     "pair": "Mar 27/May 27",
-    "now": 0.59,
-    "date": "2026-12-02",
-    "chg_1w": 0.01,
-    "front": 18.13,
-    "next": 17.54,
+    "now": 0.56,
+    "date": "2026-12-03",
+    "chg_1w": -0.04,
+    "front": 18.15,
+    "next": 17.59,
     "unit": "¢/lb",
     "sign": "front minus next; negative = carry"
    },
@@ -550,7 +550,7 @@
    },
    "index_roll_past": false,
    "read": [
-    "Mar 27 expires 2027-02-26 (57 business days); No. 11 has no notice period and delivers FOB origin. Mar 27/May 27 +0.59¢ on 2026-12-02 (front premium). Index roll out of Mar 27: GSCI 2027-02-05 to 2027-02-11."
+    "Mar 27 expires 2027-02-26 (57 business days); No. 11 has no notice period and delivers FOB origin. Mar 27/May 27 +0.56¢ on 2026-12-03 (front premium). Index roll out of Mar 27: GSCI 2027-02-05 to 2027-02-11."
    ]
   }
  ]

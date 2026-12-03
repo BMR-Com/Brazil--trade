@@ -129,3 +129,5 @@ date,id,market,event,text
 2026-12-03,data_Ethanol_price_used_for_parity__CEPEA__else_B3_futures_,Data,triggered,"Ethanol price used for parity (CEPEA, else B3 futures): late (latest 2026-11-27, limit 3 business days)"
 2026-12-03,data_Options_terminal__cotton__BMR_Com_softs__options__,Data,triggered,"Options terminal, cotton (BMR-Com/softs--options-): late (latest 2026-11-27, limit 3 business days)"
 2026-12-03,data_Options_terminal__coffee__BMR_Com_softs__options__,Data,triggered,"Options terminal, coffee (BMR-Com/softs--options-): late (latest 2026-11-27, limit 3 business days)"
+2026-12-03,KC_certs_week,Coffee C,triggered,"ICE certified arabica +44,049 bags in a week to 2026-12-03 (threshold ±40,000 bags)"
+2026-12-03,CT_55hi,Cotton,triggered,"Mar 27 settled 88.82 ¢/lb, a new 55-day high (above 88.54)"
