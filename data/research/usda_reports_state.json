@@ -12072,6 +12072,187 @@
    "text": true,
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Semi-annual_New%20Delhi_India_IN2026-0062.pdf"
   },
+  "IN2026-0068": {
+   "country": "India",
+   "date": "2026-12-03",
+   "file": "Cotton and Products Update_New Delhi_India_IN2026-0068",
+   "highlights": "FAS Mumbai forecasts MY 2026/27 Indian cotton production at 24.1 million 480-lb. bales, with harvested area at 11.3 million hectares, down two percent. Despite improved yields of 464 kg per hectare, erratic monsoon rainfall and prolonged dry spells are expected to constrain output. Consumption is forecast at 26.5 million bales, supported by strong textile demand and improved cotton competitiveness following a nearly 10 percent rise in polyester and viscose prices. Post raised its import forecast by 10 percent to 3.3 million bales, as the 11 percent import duty exemption extension through December 31, 2026, is expected to sustain overseas sourcing. September 2026 textile exports rose 21 percent year-on-year by value, while readymade garment exports grew 14 percent. Extension of the export incentive scheme through December 31, 2026, will continue to support the sector.",
+   "key": "IN2026-0068",
+   "markets": [
+    "cotton"
+   ],
+   "name": "Cotton and Products Update",
+   "post": "New Delhi",
+   "tables": [
+    {
+     "country": "India",
+     "rows": {
+      "Area Harvested (1000 HA)": [
+       [
+        11484.0,
+        11484.0
+       ],
+       [
+        11525.0,
+        11525.0
+       ],
+       [
+        11500.0,
+        11300.0
+       ]
+      ],
+      "Beginning Stocks 1000 480 lb. Bales": [
+       [
+        9299.0,
+        9299.0
+       ],
+       [
+        9515.0,
+        9515.0
+       ],
+       [
+        11132.0,
+        11382.0
+       ]
+      ],
+      "Domestic Use 1000 480 lb. Bales": [
+       [
+        25500.0,
+        25500.0
+       ],
+       [
+        26250.0,
+        26000.0
+       ],
+       [
+        26500.0,
+        26500.0
+       ]
+      ],
+      "Ending Stocks 1000 480 lb. Bales": [
+       [
+        9515.0,
+        9515.0
+       ],
+       [
+        11132.0,
+        11382.0
+       ],
+       [
+        9932.0,
+        11082.0
+       ]
+      ],
+      "Exports 1000 480 lb. Bales": [
+       [
+        1325.0,
+        1325.0
+       ],
+       [
+        1104.0,
+        1104.0
+       ],
+       [
+        1500.0,
+        1200.0
+       ]
+      ],
+      "Imports 1000 480 lb. Bales": [
+       [
+        3041.0,
+        3041.0
+       ],
+       [
+        5171.0,
+        5171.0
+       ],
+       [
+        3300.0,
+        3300.0
+       ]
+      ],
+      "Loss 1000 480 lb. Bales": [
+       [
+        null,
+        null
+       ],
+       [
+        null,
+        null
+       ],
+       [
+        null,
+        null
+       ]
+      ],
+      "Production 1000 480 lb. Bales": [
+       [
+        24000.0,
+        24000.0
+       ],
+       [
+        23800.0,
+        23800.0
+       ],
+       [
+        23500.0,
+        24100.0
+       ]
+      ],
+      "Stock to Use % (PERCENT)": [
+       [
+        35.0,
+        35.0
+       ],
+       [
+        41.0,
+        42.0
+       ],
+       [
+        35.0,
+        40.0
+       ]
+      ],
+      "Total Distribution 1000 480 lb. Bales": [
+       [
+        36340.0,
+        36340.0
+       ],
+       [
+        38486.0,
+        38486.0
+       ],
+       [
+        37932.0,
+        38782.0
+       ]
+      ],
+      "Yield (KG/HA)": [
+       [
+        455.0,
+        455.0
+       ],
+       [
+        450.0,
+        450.0
+       ],
+       [
+        445.0,
+        464.0
+       ]
+      ]
+     },
+     "title": " India Cotton - Production, Supply and Distribution Cotton Aug 2024 Aug 2025 Aug 2026",
+     "years": [
+      "2024/25",
+      "2025/26",
+      "2026/27"
+     ]
+    }
+   ],
+   "text": true,
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_New%20Delhi_India_IN2026-0068.pdf"
+  },
   "IV2026-0005": {
    "country": "Cote d'Ivoire",
    "date": "2026-04-02",
@@ -14116,6 +14297,201 @@
    ],
    "text": true,
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Sugar%20Semi-annual_Mexico%20City_Mexico_MX2026-0049.pdf"
+  },
+  "MX2026-0057": {
+   "country": "Mexico",
+   "date": "2026-12-03",
+   "file": "Cotton and Products Update_Mexico City_Mexico_MX2026-0057",
+   "highlights": "Post forecasts marketing year (MY) 2026/27 cotton production at 0.88 million 480-lb bales, a 35 percent increase. While production remains at historic lows, planted area is forecasted to increase 35 percent due to producers in Chihuahua returning to cotton from other crops as a result of favorable prices. Domestic consumption is forecasted to remain stagnant, constrained by weakened demand and persistent competition from synthetic fibers and yarn imports from Asia. Imports are forecasted to remain around the same level as previous MY, while exports are expected to increase 29 percent due to increased production.",
+   "key": "MX2026-0057",
+   "markets": [
+    "cotton"
+   ],
+   "name": "Cotton and Products Update",
+   "post": "Mexico City",
+   "tables": [
+    {
+     "country": "Mexico",
+     "rows": {
+      "Area Harvested (1000 HA)": [
+       [
+        126.0,
+        126.0
+       ],
+       [
+        70.0,
+        70.0
+       ],
+       [
+        85.0,
+        95.0
+       ]
+      ],
+      "Beginning Stocks 1000 480 lb. Bales": [
+       [
+        242.0,
+        211.0
+       ],
+       [
+        312.0,
+        288.0
+       ],
+       [
+        182.0,
+        120.0
+       ]
+      ],
+      "Domestic Use 1000 480 lb. Bales": [
+       [
+        1350.0,
+        1400.0
+       ],
+       [
+        1200.0,
+        1300.0
+       ],
+       [
+        1200.0,
+        1300.0
+       ]
+      ],
+      "Domestic Use and Loss 1000 480 lb. Bales": [
+       [
+        1350.0,
+        1425.0
+       ],
+       [
+        1220.0,
+        1335.0
+       ],
+       [
+        1200.0,
+        1315.0
+       ]
+      ],
+      "Ending Stocks 1000 480 lb. Bales": [
+       [
+        312.0,
+        288.0
+       ],
+       [
+        182.0,
+        120.0
+       ],
+       [
+        247.0,
+        147.0
+       ]
+      ],
+      "Exports 1000 480 lb. Bales": [
+       [
+        175.0,
+        166.0
+       ],
+       [
+        100.0,
+        117.0
+       ],
+       [
+        100.0,
+        150.0
+       ]
+      ],
+      "Imports 1000 480 lb. Bales": [
+       [
+        600.0,
+        600.0
+       ],
+       [
+        620.0,
+        627.0
+       ],
+       [
+        700.0,
+        610.0
+       ]
+      ],
+      "Loss 1000 480 lb. Bales": [
+       [
+        0.0,
+        25.0
+       ],
+       [
+        20.0,
+        35.0
+       ],
+       [
+        0.0,
+        15.0
+       ]
+      ],
+      "Production 1000 480 lb. Bales": [
+       [
+        995.0,
+        1068.0
+       ],
+       [
+        570.0,
+        656.0
+       ],
+       [
+        665.0,
+        883.0
+       ]
+      ],
+      "Total Distribution 1000 480 lb. Bales": [
+       [
+        1837.0,
+        1879.0
+       ],
+       [
+        1502.0,
+        1571.0
+       ],
+       [
+        1547.0,
+        1612.0
+       ]
+      ],
+      "Total Supply 1000 480 lb. Bales": [
+       [
+        1837.0,
+        1879.0
+       ],
+       [
+        1502.0,
+        1571.0
+       ],
+       [
+        1547.0,
+        1612.0
+       ]
+      ],
+      "Yield (KG/HA)": [
+       [
+        1719.0,
+        1845.0
+       ],
+       [
+        1773.0,
+        2040.0
+       ],
+       [
+        1703.0,
+        2023.0
+       ]
+      ]
+     },
+     "title": " Table 1: Cotton Production, Supply and Distribution Cotton Aug 2024 Aug 2025 Aug 2026",
+     "years": [
+      "2024/25",
+      "2025/26",
+      "2026/27"
+     ]
+    }
+   ],
+   "text": true,
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Mexico%20City_Mexico_MX2026-0057.pdf"
   },
   "NU2026-0003": {
    "country": "Nicaragua",
@@ -16356,6 +16732,394 @@
    "text": true,
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Sugar%20Semi-annual_Islamabad_Pakistan_PK2026-0013.pdf"
   },
+  "PK2026-0019": {
+   "country": "Pakistan",
+   "date": "2026-12-03",
+   "file": "Cotton and Products Update_Islamabad_Pakistan_PK2026-0019",
+   "highlights": "This report contains updates to FAS Islamabad’s cotton forecast since the last Cotton and Products Update released on September 2, 2026. Pakistan's 2026/27 cotton crop forecast is revised upward to 5.0 million (480 lb.) bales due to improved yield, particularly in Sindh, but overall production is still expected to decline from 2025/2026. The harvested area forecast is unchanged from the previous FAS Islamabad forecast at 1.85 million hectares. With rising domestic cotton consumption (unchanged from the last forecast), Pakistan is expected to import approximately 5.3 million bales in 2026/27 to meet the domestic shortfall.",
+   "key": "PK2026-0019",
+   "markets": [
+    "cotton"
+   ],
+   "name": "Cotton and Products Update",
+   "post": "Islamabad",
+   "tables": [
+    {
+     "country": "Pakistan",
+     "rows": {
+      "Area Harvested (1000 HA)": [
+       [
+        2000.0,
+        2000.0
+       ],
+       [
+        2000.0,
+        2000.0
+       ],
+       [
+        1900.0,
+        1850.0
+       ]
+      ],
+      "Beginning Stocks 1000 480 lb. Bales": [
+       [
+        1850.0,
+        1850.0
+       ],
+       [
+        2300.0,
+        2300.0
+       ],
+       [
+        2050.0,
+        1950.0
+       ]
+      ],
+      "Domestic Use 1000 480 lb. Bales": [
+       [
+        10600.0,
+        10600.0
+       ],
+       [
+        9900.0,
+        10000.0
+       ],
+       [
+        10200.0,
+        10200.0
+       ]
+      ],
+      "Domestic Use and Loss 1000 480 lb.": [
+       [
+        10600.0,
+        10600.0
+       ],
+       [
+        9900.0,
+        10000.0
+       ],
+       [
+        10200.0,
+        10200.0
+       ]
+      ],
+      "Ending Stocks 1000 480 lb. Bales": [
+       [
+        2300.0,
+        2300.0
+       ],
+       [
+        2050.0,
+        1950.0
+       ],
+       [
+        1900.0,
+        2000.0
+       ]
+      ],
+      "Exports 1000 480 lb. Bales": [
+       [
+        50.0,
+        50.0
+       ],
+       [
+        50.0,
+        50.0
+       ],
+       [
+        50.0,
+        50.0
+       ]
+      ],
+      "Imports 1000 480 lb. Bales": [
+       [
+        6100.0,
+        6100.0
+       ],
+       [
+        4400.0,
+        4400.0
+       ],
+       [
+        5100.0,
+        5300.0
+       ]
+      ],
+      "Loss 1000 480 lb. Bales": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "Production 1000 480 lb. Bales": [
+       [
+        5000.0,
+        5000.0
+       ],
+       [
+        5300.0,
+        5300.0
+       ],
+       [
+        5000.0,
+        5000.0
+       ]
+      ],
+      "Stock to Use % (PERCENT)": [
+       [
+        21.6,
+        21.6
+       ],
+       [
+        20.6,
+        19.4
+       ],
+       [
+        18.54,
+        19.51
+       ]
+      ],
+      "Total Distribution 1000 480 lb. Bales": [
+       [
+        12950.0,
+        12950.0
+       ],
+       [
+        12000.0,
+        12000.0
+       ],
+       [
+        12150.0,
+        12250.0
+       ]
+      ],
+      "Total Supply 1000 480 lb. Bales": [
+       [
+        12950.0,
+        12950.0
+       ],
+       [
+        12000.0,
+        12000.0
+       ],
+       [
+        12150.0,
+        12250.0
+       ]
+      ],
+      "Yield (KG/HA)": [
+       [
+        544.0,
+        544.0
+       ],
+       [
+        577.0,
+        577.0
+       ],
+       [
+        573.0,
+        588.0
+       ]
+      ]
+     },
+     "title": " Table 1: Production, Supply, and Distribution (1,000 480 lb. Bales) (1,000 HA) Cotton Aug 2024 Aug 2025 Aug 2026",
+     "years": [
+      "2024/25",
+      "2025/26",
+      "2026/27"
+     ]
+    },
+    {
+     "country": "Pakistan",
+     "rows": {
+      "Area Harvested": [
+       [
+        2000.0,
+        2000.0
+       ],
+       [
+        2000.0,
+        2000.0
+       ],
+       [
+        1900.0,
+        1850.0
+       ]
+      ],
+      "Beginning Stocks": [
+       [
+        403.0,
+        403.0
+       ],
+       [
+        501.0,
+        502.0
+       ],
+       [
+        446.0,
+        425.0
+       ]
+      ],
+      "Domestic Use": [
+       [
+        2308.0,
+        2308.0
+       ],
+       [
+        2155.0,
+        2182.0
+       ],
+       [
+        2221.0,
+        2221.0
+       ]
+      ],
+      "Domestic Use and Loss": [
+       [
+        2308.0,
+        2308.0
+       ],
+       [
+        2155.0,
+        2182.0
+       ],
+       [
+        2221.0,
+        2221.0
+       ]
+      ],
+      "Ending Stocks": [
+       [
+        501.0,
+        501.0
+       ],
+       [
+        446.0,
+        425.0
+       ],
+       [
+        414.0,
+        449.0
+       ]
+      ],
+      "Exports": [
+       [
+        11.0,
+        11.0
+       ],
+       [
+        11.0,
+        11.0
+       ],
+       [
+        11.0,
+        11.0
+       ]
+      ],
+      "Imports": [
+       [
+        1328.0,
+        1328.0
+       ],
+       [
+        958.0,
+        960.0
+       ],
+       [
+        1110.0,
+        1156.0
+       ]
+      ],
+      "Loss": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "Production": [
+       [
+        1089.0,
+        1089.0
+       ],
+       [
+        1154.0,
+        1156.0
+       ],
+       [
+        1089.0,
+        1089.0
+       ]
+      ],
+      "Total Distribution": [
+       [
+        2820.0,
+        2820.0
+       ],
+       [
+        2613.0,
+        2618.0
+       ],
+       [
+        2645.0,
+        2670.0
+       ]
+      ],
+      "Total Supply": [
+       [
+        2820.0,
+        2820.0
+       ],
+       [
+        2613.0,
+        2618.0
+       ],
+       [
+        2645.0,
+        2670.0
+       ]
+      ],
+      "Yield": [
+       [
+        544.0,
+        544.0
+       ],
+       [
+        577.0,
+        577.0
+       ],
+       [
+        573.0,
+        588.0
+       ]
+      ]
+     },
+     "title": "Table 2: Production, Supply, and Distribution (1,000 MT) (1,000 HA) Cotton Aug 2024 Aug 2025 Aug 2026",
+     "years": [
+      "2024/25",
+      "2025/26",
+      "2026/27"
+     ]
+    }
+   ],
+   "text": true,
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Islamabad_Pakistan_PK2026-0019.pdf"
+  },
   "RP2026-0013": {
    "country": "Philippines",
    "date": "2026-04-29",
@@ -18266,6 +19030,601 @@
    "text": true,
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Dakar_Senegal_SG2026-0004.pdf"
   },
+  "SG2026-0005": {
+   "country": "Senegal",
+   "date": "2026-12-03",
+   "file": "Cotton and Products Update_Dakar_Senegal_SG2026-0005",
+   "highlights": "Burkina Faso, Mali, and Senegal combined MY 2026/27 cotton area harvested is forecast at 871,000 HA, a 17 percent decline compared to the August 2026 report, mainly due to Mali’s drop in area of about 18 percent. The late start of the rainy season in all three countries and the lack of fertilizers in Mali have discouraged farmers from planting. MY 2026/27 cotton production is therefore estimated at 1.35 million bales, decreasing 25 percent from the previous report’s forecast (five percent from the previous marketing year). MY 2026/27 exports are estimated to decrease 18 percent to 1.3 million bales due to lower available supply. MY 2026/27 cotton consumption and stocks remain stable compared to the previous marketing year at 53,000 bales and 207,000 bales, respectively. The Government of Senegal is engaging with the cotton textile industry to increase the use of locally produced cotton fiber. Two recently signed agreements, one with the Turkish group AVCI, will inaugurate a new cotton processing factory, and",
+   "key": "SG2026-0005",
+   "markets": [
+    "cotton"
+   ],
+   "name": "Cotton and Products Update",
+   "post": "Dakar",
+   "tables": [
+    {
+     "country": "Mali",
+     "rows": {
+      "Area Harvested (1000 HA)": [
+       [
+        623.0,
+        623.0
+       ],
+       [
+        534.0,
+        534.0
+       ],
+       [
+        490.0,
+        400.0
+       ]
+      ],
+      "Beginning Stocks 1000 480 lb.": [
+       [
+        389.0,
+        389.0
+       ],
+       [
+        409.0,
+        409.0
+       ],
+       [
+        304.0,
+        179.0
+       ]
+      ],
+      "Domestic Use 1000 480 lb. Bales": [
+       [
+        25.0,
+        25.0
+       ],
+       [
+        25.0,
+        25.0
+       ],
+       [
+        25.0,
+        25.0
+       ]
+      ],
+      "Domestic Use and Loss 1000 480": [
+       [
+        25.0,
+        25.0
+       ],
+       [
+        25.0,
+        25.0
+       ],
+       [
+        25.0,
+        25.0
+       ]
+      ],
+      "Ending Stocks 1000 480 lb. Bales": [
+       [
+        409.0,
+        409.0
+       ],
+       [
+        304.0,
+        179.0
+       ],
+       [
+        229.0,
+        179.0
+       ]
+      ],
+      "Exports 1000 480 lb. Bales": [
+       [
+        1220.0,
+        1220.0
+       ],
+       [
+        900.0,
+        970.0
+       ],
+       [
+        900.0,
+        555.0
+       ]
+      ],
+      "Imports 1000 480 lb. Bales": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "Loss 1000 480 lb. Bales": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "Production 1000 480 lb. Bales": [
+       [
+        1265.0,
+        1265.0
+       ],
+       [
+        820.0,
+        765.0
+       ],
+       [
+        850.0,
+        580.0
+       ]
+      ],
+      "Stock to Use % (PERCENT)": [
+       [
+        32.85,
+        32.85
+       ],
+       [
+        32.86,
+        17.99
+       ],
+       [
+        24.76,
+        30.86
+       ]
+      ],
+      "Total Distribution 1000 480 lb.": [
+       [
+        1654.0,
+        1654.0
+       ],
+       [
+        1229.0,
+        1174.0
+       ],
+       [
+        1154.0,
+        759.0
+       ]
+      ],
+      "Total Supply 1000 480 lb. Bales": [
+       [
+        1654.0,
+        1654.0
+       ],
+       [
+        1229.0,
+        1174.0
+       ],
+       [
+        1154.0,
+        759.0
+       ]
+      ],
+      "Yield (KG/HA)": [
+       [
+        442.0,
+        442.0
+       ],
+       [
+        334.0,
+        312.0
+       ],
+       [
+        378.0,
+        316.0
+       ]
+      ]
+     },
+     "title": "(1,000 Hectares (HA), 1,000 bales, PERCENT, KG/HA) Cotton Aug 2024 Aug 2025 Aug 2026",
+     "years": [
+      "2024/25",
+      "2025/26",
+      "2026/27"
+     ]
+    },
+    {
+     "country": "Burkina",
+     "rows": {
+      "Area Harvested (1000 HA)": [
+       [
+        347.0,
+        347.0
+       ],
+       [
+        390.0,
+        390.0
+       ],
+       [
+        460.0,
+        443.0
+       ]
+      ],
+      "Beginning Stocks 1000 480 lb.": [
+       [
+        56.0,
+        56.0
+       ],
+       [
+        66.0,
+        24.0
+       ],
+       [
+        86.0,
+        26.0
+       ]
+      ],
+      "Domestic Use 1000 480 lb. Bales": [
+       [
+        15.0,
+        25.0
+       ],
+       [
+        15.0,
+        25.0
+       ],
+       [
+        15.0,
+        25.0
+       ]
+      ],
+      "Domestic Use and Loss 1000 480": [
+       [
+        15.0,
+        25.0
+       ],
+       [
+        15.0,
+        25.0
+       ],
+       [
+        15.0,
+        25.0
+       ]
+      ],
+      "Ending Stocks 1000 480 lb. Bales": [
+       [
+        66.0,
+        24.0
+       ],
+       [
+        86.0,
+        26.0
+       ],
+       [
+        81.0,
+        26.0
+       ]
+      ],
+      "Exports 1000 480 lb. Bales": [
+       [
+        525.0,
+        570.0
+       ],
+       [
+        600.0,
+        575.0
+       ],
+       [
+        690.0,
+        685.0
+       ]
+      ],
+      "Imports 1000 480 lb. Bales": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "Loss 1000 480 lb. Bales": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "Production 1000 480 lb. Bales": [
+       [
+        550.0,
+        563.0
+       ],
+       [
+        635.0,
+        602.0
+       ],
+       [
+        700.0,
+        710.0
+       ]
+      ],
+      "Stock to Use % (PERCENT)": [
+       [
+        12.22,
+        4.03
+       ],
+       [
+        13.98,
+        4.33
+       ],
+       [
+        11.49,
+        3.66
+       ]
+      ],
+      "Total Distribution 1000 480 lb.": [
+       [
+        606.0,
+        619.0
+       ],
+       [
+        701.0,
+        626.0
+       ],
+       [
+        786.0,
+        736.0
+       ]
+      ],
+      "Total Supply 1000 480 lb. Bales": [
+       [
+        606.0,
+        619.0
+       ],
+       [
+        701.0,
+        626.0
+       ],
+       [
+        786.0,
+        736.0
+       ]
+      ],
+      "Yield (KG/HA)": [
+       [
+        345.0,
+        353.0
+       ],
+       [
+        355.0,
+        336.0
+       ],
+       [
+        331.0,
+        349.0
+       ]
+      ]
+     },
+     "title": " Cotton Aug 2024 Aug 2025 Aug 2026",
+     "years": [
+      "2024/25",
+      "2025/26",
+      "2026/27"
+     ]
+    },
+    {
+     "country": "Senegal",
+     "rows": {
+      "Area Harvested (1000 HA)": [
+       [
+        12.0,
+        12.0
+       ],
+       [
+        20.0,
+        20.0
+       ],
+       [
+        30.0,
+        28.0
+       ]
+      ],
+      "Beginning Stocks 1000 480 lb. Bales": [
+       [
+        8.0,
+        8.0
+       ],
+       [
+        11.0,
+        2.0
+       ],
+       [
+        27.0,
+        2.0
+       ]
+      ],
+      "Domestic Use 1000 480 lb. Bales": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        2.0,
+        2.0
+       ],
+       [
+        2.0,
+        3.0
+       ]
+      ],
+      "Domestic Use and Loss 1000 480 lb.": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        2.0,
+        2.0
+       ],
+       [
+        2.0,
+        3.0
+       ]
+      ],
+      "Ending Stocks 1000 480 lb. Bales": [
+       [
+        11.0,
+        2.0
+       ],
+       [
+        27.0,
+        2.0
+       ],
+       [
+        25.0,
+        2.0
+       ]
+      ],
+      "Exports 1000 480 lb. Bales": [
+       [
+        26.0,
+        36.0
+       ],
+       [
+        31.0,
+        46.0
+       ],
+       [
+        60.0,
+        58.0
+       ]
+      ],
+      "Imports 1000 480 lb. Bales": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "Loss 1000 480 lb. Bales": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "Production 1000 480 lb. Bales": [
+       [
+        29.0,
+        30.0
+       ],
+       [
+        49.0,
+        48.0
+       ],
+       [
+        60.0,
+        61.0
+       ]
+      ],
+      "Stock to Use % (PERCENT)": [
+       [
+        42.31,
+        5.56
+       ],
+       [
+        81.82,
+        4.17
+       ],
+       [
+        40.32,
+        3.28
+       ]
+      ],
+      "Total Distribution 1000 480 lb. Bales": [
+       [
+        37.0,
+        38.0
+       ],
+       [
+        60.0,
+        50.0
+       ],
+       [
+        87.0,
+        63.0
+       ]
+      ],
+      "Total Supply 1000 480 lb. Bales": [
+       [
+        37.0,
+        38.0
+       ],
+       [
+        60.0,
+        50.0
+       ],
+       [
+        87.0,
+        63.0
+       ]
+      ],
+      "Yield (KG/HA)": [
+       [
+        526.0,
+        544.0
+       ],
+       [
+        533.0,
+        523.0
+       ],
+       [
+        435.0,
+        474.0
+       ]
+      ]
+     },
+     "title": " Cotton Aug 2024 Aug 2025 Aug 2026",
+     "years": [
+      "2024/25",
+      "2025/26",
+      "2026/27"
+     ]
+    }
+   ],
+   "text": true,
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Dakar_Senegal_SG2026-0005.pdf"
+  },
   "TH2026-0011": {
    "country": "Thailand",
    "date": "2026-04-20",
@@ -19388,6 +20747,408 @@
    "text": true,
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Ankara_Turkiye_TU2026-0021.pdf"
   },
+  "TU2026-0031": {
+   "country": "Turkey",
+   "date": "2026-12-03",
+   "file": "Cotton and Products Update_Ankara_Turkiye_TU2026-0031",
+   "highlights": "Post has cut its marketing year (MY) 2026/27 forecast for Turkiye's cotton production to 425,000 metric tons (MT), or 1.95 million bales, on 260,000 hectares. That is 70,000 MT below its earlier forecast this year and 36 percent below last year's crop. Heavy rain, floods and cooler temperatures in all cotton-growing regions from late August through November delayed or prevented harvests, lowered yields and are expected to reduce ginning rates and fiber quality. Post forecasts consumption at 1.5 million MT (6.89 million bales). Spinning mills are running at 40–60 percent capacity, and the textile and apparel sector has lost 350,000 jobs in three years. Lower domestic cotton production will push imports up to a forecast 1.15 million MT (5.28 million bales). However, the United States keeps losing ground to Brazil. Post forecasts exports at 250,000 MT, up 4 percent, partly because Turkiye exports higher-priced organic cotton and imports cheaper conventional cotton.",
+   "key": "TU2026-0031",
+   "markets": [
+    "cotton"
+   ],
+   "name": "Cotton and Products Update",
+   "post": "Ankara",
+   "tables": [
+    {
+     "country": "Turkey",
+     "rows": {
+      "Area Harvested": [
+       [
+        465.0,
+        465.0
+       ],
+       [
+        395.0,
+        395.0
+       ],
+       [
+        275.0,
+        260.0
+       ]
+      ],
+      "Beginning Stocks": [
+       [
+        1402.0,
+        2634.0
+       ],
+       [
+        1278.0,
+        2721.0
+       ],
+       [
+        1154.0,
+        2280.0
+       ]
+      ],
+      "Domestic Use": [
+       [
+        7100.0,
+        6889.0
+       ],
+       [
+        6800.0,
+        7119.0
+       ],
+       [
+        6800.0,
+        6889.0
+       ]
+      ],
+      "Domestic Use & Loss": [
+       [
+        7100.0,
+        6889.0
+       ],
+       [
+        6800.0,
+        7119.0
+       ],
+       [
+        6800.0,
+        6889.0
+       ]
+      ],
+      "Ending Stocks": [
+       [
+        1278.0,
+        2721.0
+       ],
+       [
+        1154.0,
+        2280.0
+       ],
+       [
+        1154.0,
+        1476.0
+       ]
+      ],
+      "Exports": [
+       [
+        1433.0,
+        1433.0
+       ],
+       [
+        1103.0,
+        1102.0
+       ],
+       [
+        600.0,
+        1148.0
+       ]
+      ],
+      "Imports": [
+       [
+        4459.0,
+        4460.0
+       ],
+       [
+        4725.0,
+        4726.0
+       ],
+       [
+        5000.0,
+        5282.0
+       ]
+      ],
+      "Loss": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "Production": [
+       [
+        3950.0,
+        3950.0
+       ],
+       [
+        3054.0,
+        3054.0
+       ],
+       [
+        2400.0,
+        1952.0
+       ]
+      ],
+      "Stock to use %": [
+       [
+        14.98,
+        32.69
+       ],
+       [
+        14.6,
+        27.73
+       ],
+       [
+        15.59,
+        18.37
+       ]
+      ],
+      "Total Distribution": [
+       [
+        9811.0,
+        11043.0
+       ],
+       [
+        9057.0,
+        10501.0
+       ],
+       [
+        8554.0,
+        9514.0
+       ]
+      ],
+      "Total Supply": [
+       [
+        9811.0,
+        11043.0
+       ],
+       [
+        9057.0,
+        10501.0
+       ],
+       [
+        8554.0,
+        9514.0
+       ]
+      ],
+      "Yield (kg/HA)": [
+       [
+        1849.0,
+        1849.0
+       ],
+       [
+        1683.0,
+        1684.0
+       ],
+       [
+        1900.0,
+        1635.0
+       ]
+      ]
+     },
+     "title": "Table 1: Production, Supply and Distribution, Bales (thousands of hectares, thousands of 480lb. bales) Cotton Market Begin Year August 2024 August 2025 August 2026",
+     "years": [
+      "2024/25",
+      "2025/26",
+      "2026/27"
+     ]
+    },
+    {
+     "country": "Turkey",
+     "rows": {
+      "Area Harvested": [
+       [
+        465.0,
+        465.0
+       ],
+       [
+        395.0,
+        395.0
+       ],
+       [
+        310.0,
+        260.0
+       ]
+      ],
+      "Beginning Stocks": [
+       [
+        305.0,
+        573.0
+       ],
+       [
+        278.0,
+        592.0
+       ],
+       [
+        251.0,
+        496.0
+       ]
+      ],
+      "Domestic Use": [
+       [
+        1546.0,
+        1500.0
+       ],
+       [
+        1481.0,
+        1550.0
+       ],
+       [
+        1481.0,
+        1500.0
+       ]
+      ],
+      "Domestic Use & Loss": [
+       [
+        1546.0,
+        1500.0
+       ],
+       [
+        1481.0,
+        1550.0
+       ],
+       [
+        1481.0,
+        1500.0
+       ]
+      ],
+      "Ending Stocks": [
+       [
+        278.0,
+        592.0
+       ],
+       [
+        251.0,
+        496.0
+       ],
+       [
+        251.0,
+        321.0
+       ]
+      ],
+      "Exports": [
+       [
+        312.0,
+        312.0
+       ],
+       [
+        240.0,
+        240.0
+       ],
+       [
+        131.0,
+        250.0
+       ]
+      ],
+      "Imports": [
+       [
+        971.0,
+        971.0
+       ],
+       [
+        1029.0,
+        1029.0
+       ],
+       [
+        1089.0,
+        1150.0
+       ]
+      ],
+      "Loss": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "Production": [
+       [
+        860.0,
+        860.0
+       ],
+       [
+        665.0,
+        665.0
+       ],
+       [
+        523.0,
+        425.0
+       ]
+      ],
+      "Stock to use %": [
+       [
+        14.98,
+        32.69
+       ],
+       [
+        14.6,
+        27.73
+       ],
+       [
+        15.59,
+        18.37
+       ]
+      ],
+      "Total Distribution": [
+       [
+        2136.0,
+        2404.0
+       ],
+       [
+        1972.0,
+        2286.0
+       ],
+       [
+        1862.0,
+        2071.0
+       ]
+      ],
+      "Total Supply": [
+       [
+        2136.0,
+        2404.0
+       ],
+       [
+        1972.0,
+        2286.0
+       ],
+       [
+        1862.0,
+        2071.0
+       ]
+      ],
+      "Yield (kg/HA)": [
+       [
+        1849.0,
+        1849.0
+       ],
+       [
+        1683.0,
+        1684.0
+       ],
+       [
+        1686.0,
+        1635.0
+       ]
+      ]
+     },
+     "title": "Table 2: Production, Supply and Distribution, Metric Tons (thousands of hectares, thousands of MT) Cotton Market Begin Year August 2024 August 2025 August 2026",
+     "years": [
+      "2024/25",
+      "2025/26",
+      "2026/27"
+     ]
+    }
+   ],
+   "text": true,
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Ankara_Turkiye_TU2026-0031.pdf"
+  },
   "UG2026-0001": {
    "country": "Uganda",
    "date": "2026-05-20",
@@ -19765,6 +21526,21 @@
    "tables": [],
    "text": true,
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Annual_Tashkent_Uzbekistan%20-%20Republic%20of_UZ2026-0002.pdf"
+  },
+  "UZ2026-0004": {
+   "country": "Uzbekistan",
+   "date": "2026-12-03",
+   "file": "Cotton and Products Update_Tashkent_Uzbekistan - Republic of_UZ2026-0004",
+   "highlights": "Post forecasts Uzbekistan’s MY 2026/27 cotton lint production at 830,000 metric tons, equivalent to approximately 2.5 million metric tons of seed cotton, up 11 percent from the previous year. Production growth is supported by wider adoption of foreign varieties and improved cultivation practices. Cotton consumption is forecast to increase by 17 percent to 880,000 MT, supported by renewed Chinese demand for cotton yarn. High financing costs and limited access to raw materials continue to constrain some textile enterprises, along with fears of government intervention in production and processing.",
+   "key": "UZ2026-0004",
+   "markets": [
+    "cotton"
+   ],
+   "name": "Cotton and Products Update",
+   "post": "Tashkent",
+   "tables": [],
+   "text": true,
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Tashkent_Uzbekistan%20-%20Republic%20of_UZ2026-0004.pdf"
   },
   "VM2026-0009": {
    "country": "Vietnam",
@@ -20295,10 +22071,303 @@
    ],
    "text": true,
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0016.pdf"
+  },
+  "VM2026-0050": {
+   "country": "Vietnam",
+   "date": "2026-12-03",
+   "file": "Coffee Semi-Annual_Ho Chi Minh City_Vietnam_VM2026-0050",
+   "highlights": "Vietnam’s coffee exports reached a record 30.1 million 60-kilogram bags of Green Beans Equivalent (GBE) in Marketing Year (MY) 2025/26, and Post forecasts another record of 30.5 million bags in MY 2026/27. Farmers continue to hold coffee as an asset and sell only when prices are favorable. However, falling prices, new European Union import requirements, and an expected El Niño weather pattern could weigh on the sector in the coming year.",
+   "key": "VM2026-0050",
+   "markets": [
+    "coffee"
+   ],
+   "name": "Coffee Semi-Annual",
+   "post": "Ho Chi Minh City",
+   "tables": [
+    {
+     "country": "Vietnam",
+     "rows": {
+      "Arabica Production (1000 60 KG BAGS)": [
+       [
+        1000.0,
+        1000.0
+       ],
+       [
+        1200.0,
+        1200.0
+       ],
+       [
+        1100.0,
+        1200.0
+       ]
+      ],
+      "Bean Exports (1000 60 KG BAGS)": [
+       [
+        22350.0,
+        22350.0
+       ],
+       [
+        25100.0,
+        26700.0
+       ],
+       [
+        25400.0,
+        26800.0
+       ]
+      ],
+      "Bean Imports (1000 60 KG BAGS)": [
+       [
+        800.0,
+        1800.0
+       ],
+       [
+        850.0,
+        1900.0
+       ],
+       [
+        800.0,
+        1800.0
+       ]
+      ],
+      "Beginning Stocks (1000 60 KG BAGS)": [
+       [
+        889.0,
+        889.0
+       ],
+       [
+        1089.0,
+        1889.0
+       ],
+       [
+        689.0,
+        839.0
+       ]
+      ],
+      "Domestic Consumption (1000 60 KG BAGS)": [
+       [
+        4800.0,
+        4800.0
+       ],
+       [
+        4900.0,
+        4900.0
+       ],
+       [
+        5000.0,
+        5000.0
+       ]
+      ],
+      "Ending Stocks (1000 60 KG BAGS)": [
+       [
+        1089.0,
+        1889.0
+       ],
+       [
+        689.0,
+        839.0
+       ],
+       [
+        489.0,
+        689.0
+       ]
+      ],
+      "Other Production (1000 60 KG BAGS)": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "Roast & Ground Imports (1000 60 KG BAGS)": [
+       [
+        200.0,
+        100.0
+       ],
+       [
+        250.0,
+        150.0
+       ],
+       [
+        250.0,
+        150.0
+       ]
+      ],
+      "Robusta Production (1000 60 KG BAGS)": [
+       [
+        28000.0,
+        28000.0
+       ],
+       [
+        30500.0,
+        30500.0
+       ],
+       [
+        31400.0,
+        32000.0
+       ]
+      ],
+      "Rst,Ground Dom. Consum (1000 60 KG BAGS)": [
+       [
+        3350.0,
+        3350.0
+       ],
+       [
+        3400.0,
+        3400.0
+       ],
+       [
+        3450.0,
+        3450.0
+       ]
+      ],
+      "Rst-Grnd Exp. (1000 60 KG BAGS)": [
+       [
+        500.0,
+        500.0
+       ],
+       [
+        700.0,
+        700.0
+       ],
+       [
+        750.0,
+        800.0
+       ]
+      ],
+      "Soluble Dom. Cons. (1000 60 KG BAGS)": [
+       [
+        1450.0,
+        1450.0
+       ],
+       [
+        1500.0,
+        1500.0
+       ],
+       [
+        1550.0,
+        1550.0
+       ]
+      ],
+      "Soluble Exports (1000 60 KG BAGS)": [
+       [
+        2350.0,
+        2350.0
+       ],
+       [
+        2700.0,
+        2700.0
+       ],
+       [
+        2800.0,
+        2900.0
+       ]
+      ],
+      "Soluble Imports (1000 60 KG BAGS)": [
+       [
+        200.0,
+        100.0
+       ],
+       [
+        200.0,
+        200.0
+       ],
+       [
+        200.0,
+        200.0
+       ]
+      ],
+      "Total Distribution (1000 60 KG BAGS)": [
+       [
+        31089.0,
+        31889.0
+       ],
+       [
+        34089.0,
+        35839.0
+       ],
+       [
+        34439.0,
+        36189.0
+       ]
+      ],
+      "Total Exports (1000 60 KG BAGS)": [
+       [
+        25200.0,
+        25200.0
+       ],
+       [
+        28500.0,
+        30100.0
+       ],
+       [
+        28950.0,
+        30500.0
+       ]
+      ],
+      "Total Imports (1000 60 KG BAGS)": [
+       [
+        1200.0,
+        2000.0
+       ],
+       [
+        1300.0,
+        2250.0
+       ],
+       [
+        1250.0,
+        2150.0
+       ]
+      ],
+      "Total Production (1000 60 KG BAGS)": [
+       [
+        29000.0,
+        29000.0
+       ],
+       [
+        31700.0,
+        31700.0
+       ],
+       [
+        32500.0,
+        33200.0
+       ]
+      ],
+      "Total Supply (1000 60 KG BAGS)": [
+       [
+        31089.0,
+        31889.0
+       ],
+       [
+        34089.0,
+        35839.0
+       ],
+       [
+        34439.0,
+        36189.0
+       ]
+      ]
+     },
+     "title": "processors find it harder to source beans. Post expects strong global demand to keep ending stocks low. Coffee, Green Oct 2024 Oct 2025 Oct 2026",
+     "years": [
+      "2024/25",
+      "2025/26",
+      "2026/27"
+     ]
+    }
+   ],
+   "text": true,
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0050.pdf"
   }
  },
- "last_ok": "2026-12-02T18:21Z",
- "updated": "2026-12-02T18:21Z",
+ "last_ok": "2026-12-03T20:43Z",
+ "updated": "2026-12-03T20:43Z",
  "wmt": {
   "wmt-coffee-2026-07": {
    "first_seen": "2026-11-18",

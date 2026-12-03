@@ -7,6 +7,64 @@
  "note": "GAIN reports are written by USDA's overseas posts and are not official USDA estimates; the official number is the one in the report's own table (USDA Official). Following the desk's rule, the points show how far Post is from USDA and how Post changed its own numbers, not the levels alone.",
  "entries": [
   {
+   "date": "2026-12-03",
+   "title": "Vietnam: Coffee Semi-Annual",
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0050.pdf",
+   "kind": "gain",
+   "country": "Vietnam",
+   "tag": "FAS attaché",
+   "key_points": [
+    "MY 2026/27, Post vs USDA official: production 33.20m bags vs 32.50m bags (+700k bags); arabica 1.20m bags vs 1.10m bags (+100k bags); robusta 32.00m bags vs 31.40m bags (+600k bags); exports 30.50m bags vs 28.95m bags (+1.55m bags); ending stocks 689k bags vs 489k bags (+200k bags).",
+    "MY 2025/26, Post vs USDA: exports 30.10m bags vs 28.50m bags; ending stocks 839k bags vs 689k bags.",
+    "Post's own revision since its Coffee Annual (May 2026), MY 2026/27: production 33.20m bags from 32.50m bags (+2.2%); exports 30.50m bags from 28.95m bags (+5.4%); ending stocks 689k bags from 489k bags (+40.9%)."
+   ],
+   "auto": true,
+   "post_vs_usda": [
+    {
+     "my": "2026/27",
+     "rows": [
+      {
+       "line": "Production",
+       "usda": 32500.0,
+       "post": 33200.0,
+       "diff": 700.0
+      },
+      {
+       "line": "Arabica",
+       "usda": 1100.0,
+       "post": 1200.0,
+       "diff": 100.0
+      },
+      {
+       "line": "Robusta",
+       "usda": 31400.0,
+       "post": 32000.0,
+       "diff": 600.0
+      },
+      {
+       "line": "Exports",
+       "usda": 28950.0,
+       "post": 30500.0,
+       "diff": 1550.0
+      },
+      {
+       "line": "Consumption",
+       "usda": 5000.0,
+       "post": 5000.0,
+       "diff": 0.0
+      },
+      {
+       "line": "Ending stocks",
+       "usda": 489.0,
+       "post": 689.0,
+       "diff": 200.0
+      }
+     ],
+     "country": "Vietnam"
+    }
+   ]
+  },
+  {
    "date": "2026-11-18",
    "title": "Colombia: Coffee Semi-annual",
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Semi-annual_Bogota_Colombia_CO2026-0036.pdf",
@@ -1158,6 +1216,51 @@
   "unit": "thousand 60-kg bags",
   "rows": [
    {
+    "country": "Vietnam",
+    "date": "2026-12-03",
+    "report": "Coffee Semi-Annual",
+    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0050.pdf",
+    "my": "2026/27",
+    "rows": [
+     {
+      "line": "Production",
+      "usda": 32500.0,
+      "post": 33200.0,
+      "diff": 700.0
+     },
+     {
+      "line": "Arabica",
+      "usda": 1100.0,
+      "post": 1200.0,
+      "diff": 100.0
+     },
+     {
+      "line": "Robusta",
+      "usda": 31400.0,
+      "post": 32000.0,
+      "diff": 600.0
+     },
+     {
+      "line": "Exports",
+      "usda": 28950.0,
+      "post": 30500.0,
+      "diff": 1550.0
+     },
+     {
+      "line": "Consumption",
+      "usda": 5000.0,
+      "post": 5000.0,
+      "diff": 0.0
+     },
+     {
+      "line": "Ending stocks",
+      "usda": 489.0,
+      "post": 689.0,
+      "diff": 200.0
+     }
+    ]
+   },
+   {
     "country": "Colombia",
     "date": "2026-11-18",
     "report": "Coffee Semi-annual",
@@ -1563,51 +1666,6 @@
     ]
    },
    {
-    "country": "Vietnam",
-    "date": "2026-05-20",
-    "report": "Coffee Annual",
-    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0016.pdf",
-    "my": "2026/27",
-    "rows": [
-     {
-      "line": "Production",
-      "usda": 0,
-      "post": 32500.0,
-      "diff": 32500.0
-     },
-     {
-      "line": "Arabica",
-      "usda": 0,
-      "post": 1100.0,
-      "diff": 1100.0
-     },
-     {
-      "line": "Robusta",
-      "usda": 0,
-      "post": 31400.0,
-      "diff": 31400.0
-     },
-     {
-      "line": "Exports",
-      "usda": 0,
-      "post": 28950.0,
-      "diff": 28950.0
-     },
-     {
-      "line": "Consumption",
-      "usda": 0,
-      "post": 5000.0,
-      "diff": 5000.0
-     },
-     {
-      "line": "Ending stocks",
-      "usda": 0,
-      "post": 489.0,
-      "diff": 489.0
-     }
-    ]
-   },
-   {
     "country": "Kenya",
     "date": "2026-05-18",
     "report": "Coffee Annual",
@@ -1834,5 +1892,5 @@
    }
   ]
  },
- "built": "2026-12-02 18:21 UTC"
+ "built": "2026-12-03 20:43 UTC"
 }
