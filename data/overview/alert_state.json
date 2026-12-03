@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02 20:50 UTC",
+  "updated": "2026-12-03 13:50 UTC",
   "by": "claude",
   "views": {
     "cotton": {
@@ -26,11 +26,11 @@
   "alerts": {
     "cotton": [],
     "sugar": [
-      "Broke above R1 18.17",
-      "Broke above R2 18.35",
-      "Broke above the fund buy trigger (100-day average) 18.34"
+      "Broke above R1 18.17"
     ],
-    "coffee": [],
+    "coffee": [
+      "Broke above R1 268.6"
+    ],
     "cocoa": []
   },
   "news": [
@@ -77,6 +77,7 @@
     "2026-12-01 Midday: cotton Mar ~88.1 (+3.8%) through R1 86.64 on crude surge; coffee Mar ~263.1 (-1.9%) tests S1 262.6; sugar Mar ~18.35 (-1.8%); cocoa Mar ~5,245 (+1%)",
     "2026-12-01 Close: sugar Mar ~18.27 (-2.2%) at session low, view to neutral; coffee Mar ~263.8 (-1.6%) holds S1 262.6, view to strongly bearish; cotton Mar ~88.2 (+3.9%) just under R1 88.6; cocoa Mar ~5,242 (+0.9%) above 5,236. (Sugar 'breaks' above 18.35/18.38 in the build come from a stale Nov 27 live quote, not today's trade.)",
     "2026-12-02 07:45 CT: cocoa Mar +4.1% to ~5,431 (high 5,511, just under R1 5,517) in a rebound after Monday's drop; cotton Mar ~88.6 through R1 88.6 (high 89.8); coffee Mar ~264.4 failed at 266.1, back under 264.9; sugar Mar ~18.28 (high 18.64) back below 18.35/18.38; real ~5.59. No view changes.",
-    "2026-12-02 Cocoa view to mildly bearish (Mar ~5,447); sugar Mar back to ~18.22 below R1"
+    "2026-12-02 Cocoa view to mildly bearish (Mar ~5,447); sugar Mar back to ~18.22 below R1",
+    "2026-12-03 07:50 CT: coffee Mar ~269.8 (+1.2%) through R1 268.6 with no new stocks news; cocoa Mar ~5,316 (-2.3%) rejected at ~5,497; sugar Mar ~18.15 back below 18.17; cotton Mar ~88.3 under 88.6; real ~5.62. No view changes."
   ]
 }
