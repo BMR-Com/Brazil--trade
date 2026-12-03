@@ -18,6 +18,23 @@ def note(k, v):
 
 
 what = sys.argv[1]
+if what == "mars2":
+    for u, q in [("reports/3804", None), ("reports/3024", None), ("reports/3804", "report_begin_date=10/02/2023:10/03/2023"), ("reports/3024", "report_begin_date=10/01/2022:10/14/2022"), ("reports/3024", "report_begin_date=10/01/2016:10/14/2016")]:
+        try:
+            r = requests.get("https://marsapi.ams.usda.gov/services/v1.2/" + u, params=({"q": q, "allSections": "true"} if q else {"allSections": "true"}), auth=(KEY, ""), timeout=(20, 200))
+            j = r.json()
+            if isinstance(j, list):
+                v = [{"section": s.get("reportSection"), "n": len(s.get("results", [])), "sample": s.get("results", [])[:2]} for s in j]
+            else:
+                v = {"keys": list(j)[:10], "n": len(j.get("results", [])), "sample": j.get("results", [])[:3]}
+            note(f"{u}|{q}", v)
+        except Exception as e:
+            note(f"{u}|{q}", repr(e)[:200])
+    try:
+        r = requests.get("https://marsapi.ams.usda.gov/services/v1.2/reports", auth=(KEY, ""), timeout=(20, 280))
+        note("list", [x for x in r.json() if "otton" in json.dumps(x)])
+    except Exception as e:
+        note("list", repr(e)[:200])
 if what == "mars":
     for a, b in [("10/01/2020", "10/05/2020"), ("08/03/2020", "08/07/2020"), ("10/01/2019", "10/05/2019"), ("10/03/2016", "10/05/2016"), ("10/03/2011", "10/05/2011"), ("10/02/2023", "10/04/2023")]:
         try:
@@ -32,7 +49,7 @@ if what == "repo":
     for pg in [int(x) for x in sys.argv[3].split(",")]:
         t0 = time.time()
         try:
-            h = requests.get(f"https://mymarketnews.ams.usda.gov/filerepo/reports?field_slug_id_value={slug}&page={pg}", headers=H, timeout=(20, 90)).text
+            h = requests.get(f"https://mymarketnews.ams.usda.gov/filerepo/reports?field_slug_id_value={slug}&page={pg}", headers=H, timeout=(20, 300)).text
             links = re.findall(r'href="([^"]+\.(?:pdf|txt))"', h)
             note(f"repo{slug}|p{pg}", {"secs": round(time.time() - t0), "n": len(links), "first": links[:2], "last": links[-2:]})
             if pg == 0:
