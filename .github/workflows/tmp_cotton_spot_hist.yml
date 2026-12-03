@@ -1,0 +1,42 @@
+name: tmp-cotton-spot-hist
+# Temporary: fetch historical AMS spot cotton quotations (ESMIS MP_CN001, AMS weekly market review archive). Remove after use.
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tmp_cotton_spot_hist.yml']
+permissions: {contents: write}
+concurrency: {group: tmp-cotton-spot-hist, cancel-in-progress: false}
+jobs:
+  esmis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q requests pdfplumber
+      - run: timeout 6600 python -u pipelines/cotton_spot_hist.py esmis 0 200 || true
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/cotton/spot_hist_raw; git diff --cached --quiet && exit 0
+          git commit -q -m "tmp: spot cotton history raw (esmis)"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase --autostash -X theirs origin main && git push -q && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done
+  cmr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q requests pdfplumber
+      - run: timeout 6600 python -u pipelines/cotton_spot_hist.py cmr 2008 2020 || true
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/cotton/spot_hist_raw; git diff --cached --quiet && exit 0
+          git commit -q -m "tmp: spot cotton history raw (cmr)"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase --autostash -X theirs origin main && git push -q && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done
