@@ -1,5 +1,5 @@
 """Temporary probe: what history exists for AMS daily spot cotton quotations (MARS 3804, file repository)."""
-import io, json, os, re, time
+import io, json, os, re, sys, time
 from pathlib import Path
 import requests
 
@@ -8,56 +8,51 @@ OUT = ROOT / "data" / "cotton" / "tmp_spot_probe"
 OUT.mkdir(parents=True, exist_ok=True)
 KEY = (os.getenv("AMS_API_KEY") or "").strip()
 H = {"User-Agent": "Mozilla/5.0 (research)"}
-log = {}
-try:
-    r = requests.get("https://marsapi.ams.usda.gov/services/v1.2/reports", auth=(KEY, ""), timeout=120)
-    j = r.json()
-    log["cotton_reports"] = [x for x in j if "otton" in json.dumps(x)][:60]
-except Exception as e:
-    log["list_err"] = repr(e)
-for s in ["Basis and Bales", ""]:
-    for a, b in [("08/01/2010", "08/10/2010"), ("08/01/2015", "08/10/2015"), ("08/01/2019", "08/10/2019"), ("08/01/2020", "08/10/2020"), ("10/01/2020", "10/05/2020"), ("10/01/2022", "10/05/2022")]:
+LOG = OUT / "probe.jsonl"
+
+
+def note(k, v):
+    with open(LOG, "a") as f:
+        f.write(json.dumps({"k": k, "v": v}, default=str)[:20000] + "\n")
+    print(k, str(v)[:400], flush=True)
+
+
+what = sys.argv[1]
+if what == "mars":
+    for a, b in [("10/01/2020", "10/05/2020"), ("08/03/2020", "08/07/2020"), ("10/01/2019", "10/05/2019"), ("10/03/2016", "10/05/2016"), ("10/03/2011", "10/05/2011"), ("10/02/2023", "10/04/2023")]:
         try:
-            r = requests.get("https://marsapi.ams.usda.gov/services/v1.2/reports/3804" + (f"/{s}" if s else ""), params={"q": f"report_begin_date={a}:{b}"}, auth=(KEY, ""), timeout=200)
+            r = requests.get("https://marsapi.ams.usda.gov/services/v1.2/reports/3804/Basis and Bales", params={"q": f"report_begin_date={a}:{b}"}, auth=(KEY, ""), timeout=(20, 120))
             j = r.json(); res = j.get("results", j) if isinstance(j, dict) else j
-            log[f"3804|{s}|{a}"] = {"n": len(res) if isinstance(res, list) else None, "sample": res[:3] if isinstance(res, list) else str(j)[:500]}
+            note(f"mars3804|{a}", {"status": r.status_code, "n": len(res) if isinstance(res, list) else None, "sample": res[:2] if isinstance(res, list) else str(j)[:300]})
         except Exception as e:
-            log[f"3804|{s}|{a}"] = repr(e)[:200]
-        time.sleep(1)
-for slug in (3804, 3024):
+            note(f"mars3804|{a}", repr(e)[:200])
+if what == "repo":
+    slug = sys.argv[2]
     pages = {}
-    for pg in (0, 1, 5, 10, 20, 40, 60, 80, 120):
+    for pg in [int(x) for x in sys.argv[3].split(",")]:
+        t0 = time.time()
         try:
-            h = requests.get(f"https://mymarketnews.ams.usda.gov/filerepo/reports?field_slug_id_value={slug}&page={pg}", headers=H, timeout=(30, 200)).text
+            h = requests.get(f"https://mymarketnews.ams.usda.gov/filerepo/reports?field_slug_id_value={slug}&page={pg}", headers=H, timeout=(20, 90)).text
             links = re.findall(r'href="([^"]+\.(?:pdf|txt))"', h)
-            pages[pg] = links[:2] + links[-2:]
+            note(f"repo{slug}|p{pg}", {"secs": round(time.time() - t0), "n": len(links), "first": links[:2], "last": links[-2:]})
             if pg == 0:
-                (OUT / f"page_{slug}.html").write_text(h[:200000])
+                (OUT / f"page_{slug}.html").write_text(h[:150000])
             if not links:
                 break
+            pages[pg] = links
         except Exception as e:
-            pages[pg] = repr(e)[:100]
-        time.sleep(2)
-    log[f"filerepo_{slug}"] = pages
-(OUT / "probe.json").write_text(json.dumps(log, indent=1, default=str))
-# sample PDFs text
-import pdfplumber
-for slug, pgs in ((3804, log.get("filerepo_3804", {})), (3024, log.get("filerepo_3024", {}))):
-    got = 0
-    for pg, links in list(pgs.items())[::-1]:
-        if not isinstance(links, list) or not links or got >= 3:
-            continue
-        for link in links[:1]:
-            try:
-                raw = requests.get("https://mymarketnews.ams.usda.gov/" + link.lstrip("/"), headers=H, timeout=(30, 180)).content
-                name = re.sub(r"[^\w.-]", "_", link)[-80:]
-                if link.endswith(".pdf"):
-                    pdf = pdfplumber.open(io.BytesIO(raw))
-                    t = "\n\n=====PAGE=====\n".join((p.extract_text() or "") for p in pdf.pages[:3])
-                else:
-                    t = raw.decode("latin-1")
-                (OUT / f"sample_{slug}_{pg}_{name}.txt").write_text(t[:30000]); got += 1
-            except Exception as e:
-                print("sample err", link, e)
-            time.sleep(2)
-print(json.dumps(log, default=str)[:3000])
+            note(f"repo{slug}|p{pg}", repr(e)[:150])
+    import pdfplumber
+    for pg in list(pages)[-3:]:
+        link = pages[pg][-1]
+        try:
+            raw = requests.get("https://mymarketnews.ams.usda.gov/" + link.lstrip("/"), headers=H, timeout=(20, 90)).content
+            name = re.sub(r"[^\w.-]", "_", link)[-70:]
+            if raw[:4] == b"%PDF":
+                pdf = pdfplumber.open(io.BytesIO(raw))
+                t = "\n=====PAGE=====\n".join((p.extract_text() or "") for p in pdf.pages[:3])
+            else:
+                t = raw.decode("latin-1")
+            (OUT / f"sample_{slug}_p{pg}_{name}.txt").write_text(t[:30000]); note("sample", name)
+        except Exception as e:
+            note("sample_err", f"{link} {e!r}"[:200])
