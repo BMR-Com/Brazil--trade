@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03 22:22 UTC",
+ "generated": "2026-12-03 22:23 UTC",
  "today": "2026-12-03",
  "sources": [
   {
@@ -653,9 +653,9 @@
   {
    "group": "Coffee",
    "source": "Vietnam coffee exports, NSO monthly report",
-   "latest": "2026-10-28",
+   "latest": "2026-11-28",
    "cadence": "monthly",
-   "age": 36,
+   "age": 5,
    "age_unit": "days",
    "limit": 45,
    "state": "ok",
