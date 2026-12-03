@@ -5,47 +5,47 @@
     "cotton": {
       "date": "2026-12-03",
       "by": "claude",
-      "time": "07:50 CT",
-      "fundamental": "No fresh cotton supply or demand news overnight; Mar is holding around 88.3, just below the 88.6 resistance it has failed at twice, and slipping crude takes away some of the energy tailwind. Old-crop longs still need to watch high-grade certificated stocks ahead of Mar delivery.",
+      "time": "11:50 CT",
+      "fundamental": "Mar poked above the 88.6 resistance to 89.5 this morning but could not hold it and is back flat around 88.6; no new US export-sales or certificate news for cotton today, and lower crude and diesel take away some outside support. Old-crop longs still need to watch high-grade certificated stocks into Mar delivery.",
       "events": [
-        "Mar ~88.3, again capped near 88.6 resistance (ICE/TradingView)",
-        "WTI drops ~2.5% to ~$85 as US crude stocks keep building (WSJ, OilPrice)",
-        "Nothing new on US export sales or certs overnight (Barchart)"
+        "Mar ~88.6, intraday high 89.5 above 88.6 resistance, then faded (ICE/TradingView)",
+        "Cotton eased back Wednesday after Tuesday's rally (Barchart)",
+        "Diesel -4% and WTI -2% weigh on the energy complex (NYMEX/TradingView, WSJ)"
       ]
     },
     "sugar": {
       "date": "2026-12-03",
       "by": "claude",
-      "time": "07:50 CT",
-      "fundamental": "Still no new Brazil supply data: Mar is flat around 18.15 after trading both sides of 18.00-18.35, and a slightly weaker real (~5.62/USD) and softer crude give mills a mild nudge toward hedging and sugar. Industry estimates of a sharp Brazil 2027/28 recovery and India's fast crush start keep the balance heavy.",
+      "time": "11:50 CT",
+      "fundamental": "Still no fresh Brazil cane or mix data; Mar is flat around 18.15 inside the 17.94-18.37 range. A weaker real (~5.66/USD, -1.1%) and lower crude both tilt Brazilian mills toward hedging sugar, a mild negative, while industry estimates of a large 2027/28 Brazil crop keep the balance heavy.",
       "events": [
         "Mar ~18.15, range 17.94-18.37 (ICE/TradingView)",
-        "Real eases to ~5.62/USD; crude down ~2.5% (TradingView, WSJ)",
-        "Industry estimate sees big Brazil 2027/28 cane recovery (Reuters/Datagro)"
+        "Real weakens ~1.1% to ~5.66/USD (TradingView)",
+        "WTI -2% after a fourth US crude build (WSJ)"
       ],
       "fund_score": -0.25
     },
     "coffee": {
       "date": "2026-12-03",
       "by": "claude",
-      "time": "07:50 CT",
-      "fundamental": "Mar is up about 1% to ~270, through the 268.6 resistance, but this is a price bounce without new supply news: ICE certified stocks remain at a four-month high as Brazilian arabica keeps grading in, so nearby deliverability is easing. The view on stocks is unchanged.",
+      "time": "11:50 CT",
+      "fundamental": "Mar extended its bounce to ~271.7 (+1.9%), briefly above the 272.65 resistance, on talk that nearby supply is still tight. But ICE certified stocks keep rising as Brazilian arabica grades in, so deliverability is improving and the stocks-led view does not change; a weaker real also encourages Brazilian selling.",
       "events": [
-        "Mar ~269.8 (+1.2%), above 268.6 resistance (ICE/TradingView)",
-        "ICE certified arabica stocks still at a four-month high (Barchart, ADMIS)",
-        "Real slightly weaker at ~5.62/USD (TradingView)"
+        "Mar ~271.7 (+1.9%), high 274.75 above 272.65 resistance (ICE/TradingView)",
+        "Tight nearby supply meets rising ICE certified stocks (ADMIS)",
+        "Real weakens to ~5.66/USD (TradingView)"
       ],
       "fund_score": -0.45
     },
     "cocoa": {
       "date": "2026-12-03",
       "by": "claude",
-      "time": "07:50 CT",
-      "fundamental": "Mar fell about 2.3% to ~5,316 after failing again just under 5,500, giving back most of Wednesday's rebound. No new Ivory Coast arrivals or Ghana COCOBOD figures overnight; slow port arrivals still look like crop timing rather than lost supply, and mid-crop rains keep the outlook ample.",
+      "time": "11:50 CT",
+      "fundamental": "Mar is down about 1.5% to ~5,360 after another failure just under 5,500, giving back part of Wednesday's jump on Ivory Coast crop and shipment worries. There is no new port-arrivals or Ghana COCOBOD figure today; slower Ivorian arrivals still read as delayed timing, not lost supply.",
       "events": [
-        "Mar ~5,316 (-2.3%), rejected at ~5,497 below 5,517 resistance (ICE/TradingView)",
-        "Delayed Ivorian crop raises port-congestion risk before EU deforestation rules (Reuters)",
-        "Industry speakers see supply recovering while demand stays weak (Confectionery News)"
+        "Mar ~5,361 (-1.5%), rejected again at ~5,497 (ICE/TradingView)",
+        "Wednesday rally on Ivory Coast crop and reduced shipments (Barchart)",
+        "London cocoa at a one-month high Wednesday (Reuters)"
       ],
       "fund_score": -0.2
     }
