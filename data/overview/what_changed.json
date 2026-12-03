@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-02 18:37 UTC",
- "asof": "2026-12-01",
+ "generated": "2026-12-03 00:25 UTC",
+ "asof": "2026-12-02",
  "rule": "A move is flagged when it is larger than the 80th percentile of the same series' absolute changes over the past year (same horizon: one business day or one week).",
  "weather": {
   "generated": "2026-12-02 17:34 UTC",
@@ -15,14 +15,14 @@
      "item": "Flat price (Mar 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 88.54,
-     "d1": 3.66,
-     "d5": 7.18,
+     "now": 88.39,
+     "d1": -0.15,
+     "d5": 6.34,
      "norm1": 1.18,
-     "norm5": 3.31,
-     "flag1": true,
+     "norm5": 3.34,
+     "flag1": false,
      "flag5": true,
-     "date": "2026-12-01",
+     "date": "2026-12-02",
      "note": "",
      "kind": "daily"
     },
@@ -30,14 +30,14 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": -1.35,
-     "d1": 0.19,
-     "d5": 0.02,
+     "now": -1.34,
+     "d1": 0.01,
+     "d5": 0.15,
      "norm1": 0.16,
      "norm5": 0.34,
-     "flag1": true,
+     "flag1": false,
      "flag5": false,
-     "date": "2026-12-01",
+     "date": "2026-12-02",
      "note": "Mar 27 minus May 27; negative = carry",
      "kind": "daily"
     },
@@ -79,7 +79,7 @@
      "d1": null,
      "d5": -2195.0,
      "norm1": null,
-     "norm5": 10723.0,
+     "norm5": 10756.0,
      "flag1": false,
      "flag5": false,
      "date": "2026-11-24",
@@ -99,7 +99,7 @@
      "flag1": false,
      "flag5": false,
      "date": "2026-11-27",
-     "note": "ATM vol of the first option series with at least 15 days to expiry (JAN27); ICE settlement files to 2026-11-27; normal range from 68 sessions only; option data 2 business days old",
+     "note": "ATM vol of the first option series with at least 15 days to expiry (JAN27); ICE settlement files to 2026-11-27; normal range from 68 sessions only; option data 3 business days old",
      "kind": "daily"
     },
     {
@@ -119,9 +119,7 @@
     }
    ],
    "flags": [
-    "Flat price (Mar 27) +3.66 ¢/lb on the day (normal within ±1.18)",
-    "Flat price (Mar 27) +7.18 ¢/lb on the week (normal within ±3.31)",
-    "Front spread (Mar 27/May 27) +0.19 ¢/lb on the day (normal within ±0.16)",
+    "Flat price (Mar 27) +6.34 ¢/lb on the week (normal within ±3.34)",
     "Spot basis (US average) −47 pts on the week (normal within ±11)",
     "On-call sales, old crop −4,789 lots in the week to 2026-11-20 (normal within ±3,474)"
    ],
@@ -188,7 +186,7 @@
      "window": "2026-12-03 to 2026-12-16"
     }
    ],
-   "summary": "Flat price (Mar 27) +3.66 ¢/lb on the day (normal within ±1.18); Flat price (Mar 27) +7.18 ¢/lb on the week (normal within ±3.31); Front spread (Mar 27/May 27) +0.19 ¢/lb on the day (normal within ±0.16); Spot basis (US average) −47 pts on the week (normal within ±11); On-call sales, old crop −4,789 lots in the week to 2026-11-20 (normal within ±3,474)"
+   "summary": "Flat price (Mar 27) +6.34 ¢/lb on the week (normal within ±3.34); Spot basis (US average) −47 pts on the week (normal within ±11); On-call sales, old crop −4,789 lots in the week to 2026-11-20 (normal within ±3,474)"
   },
   {
    "sym": "SB",
@@ -198,14 +196,14 @@
      "item": "Flat price (Mar 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 18.3,
-     "d1": -0.38,
-     "d5": 0.69,
+     "now": 18.13,
+     "d1": -0.17,
+     "d5": 0.47,
      "norm1": 0.34,
      "norm5": 0.8,
-     "flag1": true,
+     "flag1": false,
      "flag5": false,
-     "date": "2026-12-01",
+     "date": "2026-12-02",
      "note": "",
      "kind": "daily"
     },
@@ -213,14 +211,14 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 0.6,
-     "d1": 0.02,
-     "d5": -0.02,
+     "now": 0.59,
+     "d1": -0.01,
+     "d5": 0.01,
      "norm1": 0.05,
      "norm5": 0.09,
      "flag1": false,
      "flag5": false,
-     "date": "2026-12-01",
+     "date": "2026-12-02",
      "note": "Mar 27 minus May 27; negative = carry",
      "kind": "daily"
     },
@@ -247,7 +245,7 @@
      "d1": null,
      "d5": -32623.0,
      "norm1": null,
-     "norm5": 36090.0,
+     "norm5": 36385.0,
      "flag1": false,
      "flag5": false,
      "date": "2026-11-24",
@@ -267,13 +265,11 @@
      "flag1": false,
      "flag5": false,
      "date": "2026-11-27",
-     "note": "ATM vol of the first option series with at least 15 days to expiry (JAN27); ICE settlement files to 2026-11-27; normal range from 68 sessions only; option data 2 business days old",
+     "note": "ATM vol of the first option series with at least 15 days to expiry (JAN27); ICE settlement files to 2026-11-27; normal range from 68 sessions only; option data 3 business days old",
      "kind": "daily"
     }
    ],
-   "flags": [
-    "Flat price (Mar 27) −0.38 ¢/lb on the day (normal within ±0.34)"
-   ],
+   "flags": [],
    "errors": [],
    "weather": [
     {
@@ -349,7 +345,7 @@
      "window": "2026-12-03 to 2026-12-16"
     }
    ],
-   "summary": "Flat price (Mar 27) −0.38 ¢/lb on the day (normal within ±0.34)"
+   "summary": "No notable change."
   },
   {
    "sym": "KC",
@@ -359,14 +355,14 @@
      "item": "Flat price (Mar 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 263.45,
-     "d1": -4.75,
-     "d5": -4.3,
+     "now": 266.0,
+     "d1": 2.55,
+     "d5": 3.4,
      "norm1": 8.2,
      "norm5": 18.6,
      "flag1": false,
      "flag5": false,
-     "date": "2026-12-01",
+     "date": "2026-12-02",
      "note": "",
      "kind": "daily"
     },
@@ -374,14 +370,14 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 5.55,
-     "d1": -0.15,
-     "d5": -1.05,
+     "now": 5.5,
+     "d1": -0.05,
+     "d5": 0.3,
      "norm1": 1.45,
      "norm5": 3.7,
      "flag1": false,
      "flag5": false,
-     "date": "2026-12-01",
+     "date": "2026-12-02",
      "note": "Mar 27 minus May 27; negative = carry",
      "kind": "daily"
     },
@@ -408,7 +404,7 @@
      "d1": null,
      "d5": -3022.0,
      "norm1": null,
-     "norm5": 5320.0,
+     "norm5": 5340.0,
      "flag1": false,
      "flag5": false,
      "date": "2026-11-24",
@@ -428,7 +424,7 @@
      "flag1": false,
      "flag5": false,
      "date": "2026-11-27",
-     "note": "ATM vol of the first option series with at least 15 days to expiry (MAR27); ICE settlement files to 2026-11-27; normal range from 68 sessions only; option data 2 business days old",
+     "note": "ATM vol of the first option series with at least 15 days to expiry (MAR27); ICE settlement files to 2026-11-27; normal range from 68 sessions only; option data 3 business days old",
      "kind": "daily"
     }
    ],
@@ -506,14 +502,14 @@
      "item": "Flat price (Mar 27)",
      "unit": "$/t",
      "dp": 0,
-     "now": 5216.0,
-     "d1": 23.0,
-     "d5": -83.0,
-     "norm1": 204.0,
+     "now": 5458.0,
+     "d1": 242.0,
+     "d5": 45.0,
+     "norm1": 206.0,
      "norm5": 549.0,
-     "flag1": false,
+     "flag1": true,
      "flag5": false,
-     "date": "2026-12-01",
+     "date": "2026-12-02",
      "note": "",
      "kind": "daily"
     },
@@ -521,14 +517,14 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "$/t",
      "dp": 0,
-     "now": -56.0,
-     "d1": 1.0,
-     "d5": 9.0,
+     "now": -48.0,
+     "d1": 8.0,
+     "d5": 16.0,
      "norm1": 8.0,
      "norm5": 18.0,
      "flag1": false,
      "flag5": false,
-     "date": "2026-12-01",
+     "date": "2026-12-02",
      "note": "Mar 27 minus May 27; negative = carry",
      "kind": "daily"
     },
@@ -555,7 +551,7 @@
      "d1": null,
      "d5": 2857.0,
      "norm1": null,
-     "norm5": 3965.0,
+     "norm5": 3999.0,
      "flag1": false,
      "flag5": false,
      "date": "2026-11-24",
@@ -575,11 +571,13 @@
      "flag1": false,
      "flag5": false,
      "date": "2026-11-27",
-     "note": "ATM vol of the first option series with at least 15 days to expiry (FEB27); ICE settlement files to 2026-11-27; normal range from 17 sessions only; option data 2 business days old",
+     "note": "ATM vol of the first option series with at least 15 days to expiry (FEB27); ICE settlement files to 2026-11-27; normal range from 17 sessions only; option data 3 business days old",
      "kind": "daily"
     }
    ],
-   "flags": [],
+   "flags": [
+    "Flat price (Mar 27) +242 $/t on the day (normal within ±206)"
+   ],
    "errors": [],
    "weather": [
     {
@@ -619,7 +617,7 @@
      "window": "2026-12-02 to 2026-12-16"
     }
    ],
-   "summary": "No notable change."
+   "summary": "Flat price (Mar 27) +242 $/t on the day (normal within ±206)"
   }
  ]
 }
