@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03 22:08 UTC",
+ "generated": "2026-12-03 22:21 UTC",
  "asof": "2026-12-03",
  "rule": "A move is flagged when it is larger than the 80th percentile of the same series' absolute changes over the past year (same horizon: one business day or one week).",
  "weather": {
@@ -106,22 +106,22 @@
      "item": "On-call sales, old crop",
      "unit": "lots",
      "dp": 0,
-     "now": 63451.0,
+     "now": 67132.0,
      "d1": null,
-     "d5": -4789.0,
+     "d5": 3681.0,
      "norm1": null,
-     "norm5": 3474.0,
+     "norm5": 3520.0,
      "flag1": false,
      "flag5": true,
-     "date": "2026-11-20",
-     "note": "CFTC unfixed call sales, Dec/Mar/May/Jul old crop (October ignored); purchases 20,527 lots (-6,543)",
+     "date": "2026-11-27",
+     "note": "CFTC unfixed call sales, Dec/Mar/May/Jul old crop (October ignored); purchases 21,072 lots (+545)",
      "kind": "weekly"
     }
    ],
    "flags": [
     "Flat price (Mar 27) +5.85 ¢/lb on the week (normal within ±3.35)",
     "Spot basis (US average) −32 pts on the week (normal within ±11)",
-    "On-call sales, old crop −4,789 lots in the week to 2026-11-20 (normal within ±3,474)",
+    "On-call sales, old crop +3,681 lots in the week to 2026-11-27 (normal within ±3,520)",
     "Weather Lubbock, West Texas: next-15-day read turned wet (was near normal)"
    ],
    "errors": [],
@@ -187,7 +187,7 @@
      "window": "2026-12-04 to 2026-12-17"
     }
    ],
-   "summary": "Flat price (Mar 27) +5.85 ¢/lb on the week (normal within ±3.35); Spot basis (US average) −32 pts on the week (normal within ±11); On-call sales, old crop −4,789 lots in the week to 2026-11-20 (normal within ±3,474); Weather Lubbock, West Texas: next-15-day read turned wet (was near normal)"
+   "summary": "Flat price (Mar 27) +5.85 ¢/lb on the week (normal within ±3.35); Spot basis (US average) −32 pts on the week (normal within ±11); On-call sales, old crop +3,681 lots in the week to 2026-11-27 (normal within ±3,520); Weather Lubbock, West Texas: next-15-day read turned wet (was near normal)"
   },
   {
    "sym": "SB",
