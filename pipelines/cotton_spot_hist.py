@@ -2,13 +2,18 @@
 Dec 2024; pipelines/cotton_diffs.py keeps it current). Two free public archives:
   esmis : ESMIS (esmis.nal.usda.gov) "Daily Spot Quotations Excerpts" MP_CN001.TXT, Nov 2018 - Jul 2025, daily base
           prices 41-4-34 and 31-3-35 by market plus ICE settlements of the same day.
-  cmr   : AMS historical Weekly Cotton Market Review PDFs (apps.ams.usda.gov, MY 2008/09 onward), daily base prices by
-          market for each day of the week plus ICE settlements.
+  cmr   : AMS historical Weekly Cotton Market Review PDFs (apps.ams.usda.gov, MY 2008/09 - 2015/16; the archive stops
+          there), daily base prices by market for each day of the week plus ICE settlements.
+  acps  : Annual Cotton Price Statistics (monthly averages by market; raw text only, not merged).
 Raw text is saved under data/cotton/spot_hist_raw/<source>/ (one file per report) and `parse` merges it into
 data/cotton/spot_basis.csv (same columns as the MARS rows). Basis for these rows is computed as base price minus the
 settlement of the futures month AMS quotes against (the month switches about two weeks before the delivery month, as in
-the MARS rows); which rows are computed is recorded in data/cotton/spot_basis_sources.csv.
-Usage: python pipelines/cotton_spot_hist.py esmis [first_page last_page] | cmr [first_my last_my] | parse
+the MARS rows; if no October contract was listed, December). These rows are listed in data/cotton/spot_basis_sources.csv;
+dates not listed there are MARS rows with basis as published. Historical rows carry no 31-3-36 quote (the archives give
+31-3-35) and the weekly-review rows carry no bales. MARS rows are never overwritten.
+Gaps: 2016/17, 2017/18 and Aug-Oct 2018 (no public daily archive found); some weekly issues whose quotation table
+did not extract (2008/09, Sep 2013, early Aug 2014, Jan-Feb 2016); Oct 1-16 2013 (government shutdown).
+Usage: python pipelines/cotton_spot_hist.py esmis [first_page last_page] | cmr [first_my last_my] | acps [y0 y1] | parse
 """
 import io, re, sys, time
 from datetime import date, datetime, timedelta
@@ -47,8 +52,6 @@ def esmis(p0=0, p1=200):
             print("page fail", pg, flush=True); continue
         h = r.text
         links = re.findall(r'href="([^"]*release-files/[^"]+MP_CN001\.TXT)"', h, re.I)
-        if pg == p0:
-            (RAW / "esmis_page_sample.html").write_text(h[:60000])
         if not links:
             print("no links on page", pg, flush=True)
             if pg > p0 + 2:
@@ -139,18 +142,6 @@ def acps(y0=2008, y1=2019):
         t = "\n=====PAGE=====\n".join((p.extract_text() or "") for p in pdf.pages[:12])
         (out / f"{y}.txt").write_text(t); print("acps", y, flush=True)
         time.sleep(1)
-
-
-if __name__ == "__main__":
-    a = sys.argv[1:]
-    if a and a[0] == "esmis":
-        esmis(*(int(x) for x in a[1:3]))
-    elif a and a[0] == "cmr":
-        cmr(*(int(x) for x in a[1:3]))
-    elif a and a[0] == "acps":
-        acps(*(int(x) for x in a[1:3]))
-    elif a and a[0] == "parse":
-        parse_main()
 
 
 # ---------------------------------------------------------------- parse
@@ -247,13 +238,46 @@ def parse_mpcn001(t):
     return d, rows, {"fut": fut, "g36": g36}
 
 
+CMR_MKT = ["Southeast", "North Delta", "South Delta", "East Texas - South Texas", "West Texas - Kansas - Oklahoma", "Desert Southwest", "San Joaquin Valley", "US Average"]
+
+
 def parse_cmr(t):
-    """Weekly Cotton Market Review: daily 41-4-34 (and 31-3-3x) prices by market and the ICE settlements table."""
+    """Weekly Cotton Market Review: daily base prices by market (tables headed 'Color 41, Leaf 4, Staple 34' and
+    'Color 31, Leaf 3, Staple 3x') and the ICE settlement table. Returns report date, {(date, grade): [8 prices]},
+    {date: {(year, month): settle}}."""
     src = t.splitlines()[0].replace("SOURCE ", "")
     fn = re.search(r"CN(\d{4})(\d{2})(\d{2})", src)
     rep = date(int(fn.group(1)), int(fn.group(2)), int(fn.group(3)))
-    out = []
-    return rep, out
+
+    def day(mon, d):
+        m = MON[mon]
+        y = rep.year - 1 if m > rep.month + 1 else rep.year
+        return date(y, m, int(d))
+    spot, fut = {}, {}
+    grade, mode, months = None, None, []
+    for line in t.splitlines():
+        g = re.search(r"Color (\d\d), Leaf (\d), Staple (\d\d)\s*$", line.strip())
+        if g:
+            grade, mode = "-".join(g.groups()), None
+            continue
+        if re.search(r"Futures Settlement|Settlement", line) and "Date" in line:
+            mode = "fut"; continue
+        if "Southeast" in line and "Delta" in line:
+            mode = "spot"; continue
+        ms = re.findall(r"\b([A-Z][a-z]{2})-(\d{2})\b", line)
+        if mode == "fut" and len(ms) >= 4 and not re.match(r"\s*[A-Z][a-z]{2} \d", line):
+            months = [(2000 + int(y), MCODE.get(m)) for m, y in ms]
+            continue
+        r = re.match(r"\s*([A-Z][a-z]{2})\.? (\d{1,2})\s+((?:-?\d+\.\d+\s*)+)$", line)
+        if not r or r.group(1) not in MON:
+            continue
+        v = [float(x) for x in r.group(3).split()]
+        dd = day(r.group(1), r.group(2))
+        if mode == "spot" and len(v) == 8 and grade:
+            spot[(dd, grade)] = v
+        elif mode == "fut" and months and len(v) >= len(months):
+            fut[dd] = {k: x for k, x in zip(months, v[:len(months)]) if k[1]}
+    return rep, spot, fut
 
 
 def build_rows():
@@ -264,6 +288,8 @@ def build_rows():
             print("skip", p.name); continue
         fut = x["fut"]; y, m = ams_month(d)
         f = fut.get((y, m))
+        if f is None and m == 10:
+            m = 12; f = fut.get((y, m))
         for r in rr:
             rows.append({"date": d.isoformat(), "market": r["market"], "basis_month": lab(y, m),
                          "basis_41_4_34": round((r["p41"] - f) * 100) if f else None, "base_41_4_34": r["p41"],
@@ -271,20 +297,57 @@ def build_rows():
                          "base_31_3_36": r["p31"] if x["g36"] else None, "bales": r["bales"]})
         src.append({"date": d.isoformat(), "source": "ESMIS MP_CN001 (Daily Spot Quotations Excerpts)", "basis": "computed: base price minus same-day settlement of basis_month in the report",
                     "grade_31": "31-3-36" if x["g36"] else "31-3-35 (not stored)"})
+    ice = pd.read_csv(ROOT / "data" / "cotton" / "ice_daily_contracts.csv", usecols=["date", "contract", "close"]).dropna()
+    ice = {(d, int(c)): x for d, c, x in ice.itertuples(index=False)}
+    seen = {r["date"] for r in rows}
     for p in sorted((RAW / "cmr").glob("*.txt")):
-        rep, rr = parse_cmr(p.read_text())
-        rows += rr
+        rep, spot, fut = parse_cmr(p.read_text())
+        for (d, grade), v in sorted(spot.items()):
+            if grade != "41-4-34" or d.isoformat() in seen:
+                continue
+            y, m = ams_month(d)
+            f = (fut.get(d) or {}).get((y, m)) or ice.get((d.isoformat(), y * 100 + m))
+            if f is None and m == 10:   # no October contract listed that year: AMS quotes against December
+                m = 12
+                f = (fut.get(d) or {}).get((y, m)) or ice.get((d.isoformat(), y * 100 + m))
+            for mk, px in zip(CMR_MKT, v):
+                rows.append({"date": d.isoformat(), "market": mk, "basis_month": lab(y, m), "basis_41_4_34": round((px - f) * 100) if f else None,
+                             "base_41_4_34": px, "basis_31_3_36": None, "base_31_3_36": None, "bales": None})
+            seen.add(d.isoformat())
+            src.append({"date": d.isoformat(), "source": f"AMS Weekly Cotton Market Review {rep.isoformat()} (apps.ams.usda.gov historical archive)",
+                        "basis": "computed: base price minus same-day ICE settlement of basis_month", "grade_31": "not stored"})
     return pd.DataFrame(rows), pd.DataFrame(src)
 
 
 def parse_main():
     new, src = build_rows()
-    old = pd.read_csv(BASIS, dtype=str)
-    mars_dates = set(old.date)
-    new = new[~new.date.isin(mars_dates)].astype(object).where(new.notna(), None)
-    allr = pd.concat([old, new.astype(str).replace({"None": "", "nan": ""})]).drop_duplicates(["date", "market"], keep="first").sort_values(["date", "market"])
+    old = pd.read_csv(BASIS, dtype=str, keep_default_na=False)
+    prev = set(pd.read_csv(SOURCES, dtype=str).date) if SOURCES.exists() else set()
+    mars_dates = set(old.date) - prev
+    new = new[~new.date.isin(mars_dates)].copy()
+
+    def fmt(v, nd):
+        if v is None or (isinstance(v, float) and v != v):
+            return ""
+        return str(int(round(v))) if nd == 0 else f"{float(v):g}"
+    for c, nd in (("basis_41_4_34", 0), ("basis_31_3_36", 0), ("bales", 0), ("base_41_4_34", 2), ("base_31_3_36", 2)):
+        new[c] = [fmt(v, nd) for v in new[c]]
+    allr = pd.concat([old[old.date.isin(mars_dates)], new[old.columns]]).drop_duplicates(["date", "market"], keep="first").sort_values(["date", "market"])
     allr.to_csv(BASIS, index=False)
-    s = src[~src.date.isin(mars_dates)]
-    s = pd.concat([s, pd.DataFrame([{"date": d, "source": "USDA AMS MARS report 3804 (Basis and Bales)", "basis": "as published", "grade_31": "31-3-36"} for d in sorted(mars_dates)])])
-    s.sort_values("date").to_csv(SOURCES, index=False)
+    # only the historical rows are listed; any date not in this file comes from MARS report 3804 (basis as published)
+    src[~src.date.isin(mars_dates)].drop_duplicates("date").sort_values("date").to_csv(SOURCES, index=False)
     print("spot_basis rows", len(allr), "added", len(new))
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a and a[0] == "esmis":
+        esmis(*(int(x) for x in a[1:3]))
+    elif a and a[0] == "cmr":
+        cmr(*(int(x) for x in a[1:3]))
+    elif a and a[0] == "acps":
+        acps(*(int(x) for x in a[1:3]))
+    elif a and a[0] == "parse":
+        parse_main()
+
+
