@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-04 22:04 UTC",
+ "generated": "2026-12-04 22:08 UTC",
  "asof": "2026-12-04",
  "today": "2026-12-04",
  "active": [
   {
    "id": "KC_certs_week",
    "market": "Coffee C",
-   "text": "ICE certified arabica +44,049 bags in a week to 2026-12-03 (threshold ±40,000 bags)",
+   "text": "ICE certified arabica +50,443 bags in a week to 2026-12-04 (threshold ±40,000 bags)",
    "on": true,
    "level": "±40,000 bags",
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "new": false,
    "since": "2026-12-03"
   },
@@ -244,6 +244,16 @@
    "since": "2026-11-27"
   },
   {
+   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
+   "market": "Data",
+   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
+   "on": true,
+   "level": null,
+   "date": "2026-12-04",
+   "new": true,
+   "since": "2026-12-04"
+  },
+  {
    "id": "data_Options_terminal__cotton__BMR_Com_softs__options__",
    "market": "Data",
    "text": "Options terminal, cotton (BMR-Com/softs--options-): late (latest 2026-11-27, limit 3 business days)",
@@ -275,7 +285,7 @@
   },
   {
    "market": "Coffee C",
-   "text": "Certs weekly change beyond ±40,000 bags (latest +44,049, 2026-12-03)"
+   "text": "Certs weekly change beyond ±40,000 bags (latest +50,443, 2026-12-04)"
   },
   {
    "market": "Cotton",
@@ -311,7 +321,7 @@
   },
   {
    "market": "Coffee C",
-   "text": "Brazil naturals vs KC −5.0¢/lb (latest -2.8¢, 2026-10)"
+   "text": "Brazil naturals vs KC −5.0¢/lb (latest +4.1¢, 2026-11)"
   },
   {
    "market": "Sugar No. 11",
@@ -576,6 +586,16 @@
    "text": "Mar 27 settled 89.44 ¢/lb, a new 55-day high (above 88.68)",
    "on": true,
    "level": "88.68",
+   "date": "2026-12-04",
+   "new": true,
+   "since": "2026-12-04"
+  },
+  {
+   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
+   "market": "Data",
+   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
+   "on": true,
+   "level": null,
    "date": "2026-12-04",
    "new": true,
    "since": "2026-12-04"
