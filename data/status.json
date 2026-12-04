@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04 12:24 UTC",
+ "generated": "2026-12-04 20:44 UTC",
  "today": "2026-12-04",
  "sources": [
   {
@@ -281,9 +281,9 @@
   {
    "group": "Cotton",
    "source": "WASDE brief, latest-data section",
-   "latest": "2026-12-03",
+   "latest": "2026-12-04",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -353,9 +353,9 @@
   {
    "group": "Cotton",
    "source": "India",
-   "latest": "2026-12-02",
+   "latest": "2026-12-04",
    "cadence": "daily",
-   "age": 2,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -809,9 +809,9 @@
   {
    "group": "Sugar",
    "source": "India ex-mill prices (ChiniMandi daily update)",
-   "latest": "2026-12-03",
+   "latest": "2026-12-04",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 4,
    "state": "ok",
@@ -1181,9 +1181,9 @@
   {
    "group": "Embedded dashboards",
    "source": "COT positioning dashboard (BMR-Com/cftc-cot-full), positions date",
-   "latest": "2026-11-24",
+   "latest": "2026-12-01",
    "cadence": "weekly (Tue, out Fri)",
-   "age": 10,
+   "age": 3,
    "age_unit": "days",
    "limit": 10,
    "state": "ok",
