@@ -35,3 +35,4 @@ data/consumers/auto
 data/options/vol_hist_derived.json
 # AMS spot cotton history raw text (repo only; parsed into data/cotton/spot_basis.csv; added 2026-12-03)
 data/cotton/spot_hist_raw
+vendor/

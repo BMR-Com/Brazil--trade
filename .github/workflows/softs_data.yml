@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: pip install -q requests pandas numpy scipy git+https://github.com/rongardF/tvdatafeed.git
+      - run: pip install -q requests pandas numpy scipy ./vendor/tvdatafeed websocket-client
       - name: CFTC COT (cotton, sugar, coffee)
         id: step1
         continue-on-error: true
