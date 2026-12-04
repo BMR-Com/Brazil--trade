@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-04 12:25 UTC",
- "asof": "2026-12-03",
+ "generated": "2026-12-04 21:53 UTC",
+ "asof": "2026-12-04",
  "today": "2026-12-04",
  "active": [
   {
@@ -9,16 +9,6 @@
    "text": "ICE certified arabica +44,049 bags in a week to 2026-12-03 (threshold ±40,000 bags)",
    "on": true,
    "level": "±40,000 bags",
-   "date": "2026-12-03",
-   "new": false,
-   "since": "2026-12-03"
-  },
-  {
-   "id": "CT_55hi",
-   "market": "Cotton",
-   "text": "Mar 27 settled 88.68 ¢/lb, a new 55-day high (above 88.54)",
-   "on": true,
-   "level": "88.54",
    "date": "2026-12-03",
    "new": false,
    "since": "2026-12-03"
@@ -277,7 +267,7 @@
  "watch": [
   {
    "market": "Cotton",
-   "text": "Dec 26/Mar 27 80% of full carry at 4.53¢ Mar 27 over Dec 26 (now +1.84¢, 2026-12-03)"
+   "text": "Dec 26/Mar 27 80% of full carry at 4.52¢ Mar 27 over Dec 26 (now +1.92¢, 2026-12-04)"
   },
   {
    "market": "Cotton",
@@ -289,19 +279,19 @@
   },
   {
    "market": "Cotton",
-   "text": "Mar 27: 55-day high 88.68, 55-day low 78.88 ¢/lb (settle 88.68 on 2026-12-03)"
+   "text": "Mar 27: 55-day high 88.68, 55-day low 78.88 ¢/lb (settle 88.45 on 2026-12-04)"
   },
   {
    "market": "Sugar No. 11",
-   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 18.15 on 2026-12-03)"
+   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 17.88 on 2026-12-04)"
   },
   {
    "market": "Coffee C",
-   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 271.80 on 2026-12-03)"
+   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 268.55 on 2026-12-04)"
   },
   {
    "market": "Cocoa",
-   "text": "Mar 27: 55-day high 5,989, 55-day low 4,871 $/t (settle 5,365 on 2026-12-03)"
+   "text": "Mar 27: 55-day high 5,989, 55-day low 4,871 $/t (settle 5,402 on 2026-12-04)"
   },
   {
    "market": "Cotton",
@@ -325,7 +315,7 @@
   },
   {
    "market": "Sugar No. 11",
-   "text": "Ethanol parity 15.68¢/lb: No. 11 Mar 27 now 18.15¢ (2026-12-03)"
+   "text": "Ethanol parity 15.66¢/lb: No. 11 Mar 27 now 17.88¢ (2026-12-04)"
   }
  ],
  "rules_checked": 179,
@@ -576,16 +566,6 @@
    "text": "ICE certified arabica +44,049 bags in a week to 2026-12-03 (threshold ±40,000 bags)",
    "on": true,
    "level": "±40,000 bags",
-   "date": "2026-12-03",
-   "new": true,
-   "since": "2026-12-03"
-  },
-  {
-   "id": "CT_55hi",
-   "market": "Cotton",
-   "text": "Mar 27 settled 88.82 ¢/lb, a new 55-day high (above 88.54)",
-   "on": true,
-   "level": "88.54",
    "date": "2026-12-03",
    "new": true,
    "since": "2026-12-03"
