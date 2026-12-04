@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03 22:23 UTC",
+ "generated": "2026-12-04 03:40 UTC",
  "today": "2026-12-03",
  "sources": [
   {
@@ -281,9 +281,9 @@
   {
    "group": "Cotton",
    "source": "WASDE brief, latest-data section",
-   "latest": "2026-12-02",
+   "latest": "2026-12-03",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1193,9 +1193,9 @@
   {
    "group": "Embedded dashboards",
    "source": "Export sales dashboard (BMR-Com/usd-export-sales-email), week ending",
-   "latest": "2026-11-19",
+   "latest": "2026-11-26",
    "cadence": "weekly (Thu)",
-   "age": 14,
+   "age": 7,
    "age_unit": "days",
    "limit": 15,
    "state": "ok",
