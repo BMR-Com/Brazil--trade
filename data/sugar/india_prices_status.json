@@ -1,22 +1,22 @@
 {
- "run": "2026-12-04 11:15 UTC",
+ "run": "2026-12-04 19:52 UTC",
  "from": "2026-12-04",
  "tried": 1,
- "pages_with_prices": 0,
+ "pages_with_prices": 1,
  "http": {
-  "404": 6,
-  "200": 57
+  "200": 1,
+  "error": 1
  },
- "latest": "2026-12-03",
+ "latest": "2026-12-04",
  "earliest": "2023-08-19",
- "rows": 10776,
+ "rows": 10788,
  "robots_txt": "read",
  "disallowed": 0,
  "backfill": {
   "cursor": "2023-08-18",
   "miss_run": 0,
   "done": false,
-  "tried_this_run": 62,
-  "pages_this_run": 57
+  "tried_this_run": 1,
+  "pages_this_run": 0
  }
 }
