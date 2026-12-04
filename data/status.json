@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04 10:00 UTC",
+ "generated": "2026-12-04 11:30 UTC",
  "today": "2026-12-04",
  "sources": [
   {
@@ -341,9 +341,9 @@
   {
    "group": "Cotton",
    "source": "China",
-   "latest": "2026-12-03",
+   "latest": "2026-12-04",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -365,9 +365,9 @@
   {
    "group": "Cotton",
    "source": "Australia (synced from US desk)",
-   "latest": "2026-12-03",
+   "latest": "2026-12-04",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -377,9 +377,9 @@
   {
    "group": "Coffee",
    "source": "Coffee desk (ICE certs, basis, origins)",
-   "latest": "2026-12-03",
+   "latest": "2026-12-04",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -689,9 +689,9 @@
   {
    "group": "Sugar",
    "source": "Sugar desk",
-   "latest": "2026-12-03",
+   "latest": "2026-12-04",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -725,9 +725,9 @@
   {
    "group": "Sugar",
    "source": "Cane-belt ensemble forecast (ECMWF ENS, GEFS)",
-   "latest": "2026-12-03",
+   "latest": "2026-12-04",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -833,9 +833,9 @@
   {
    "group": "Sugar",
    "source": "Weekly report input pack",
-   "latest": "2026-12-03",
+   "latest": "2026-12-04",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 3,
    "state": "ok",
