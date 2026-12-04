@@ -328,7 +328,8 @@ X["lb"] = X.lots * P["lot_lb"]
 wavg = lambda d, col: float((d[col] * d.lb).sum() / d.lb.sum())
 
 # physical differentials (ICO group prices by market, vs ICO New York = 2nd/3rd position average), restated vs the delivery contract
-gm = icog.month.max()
+# latest month present in BOTH ICO tables (the group table can update a day before the composite table)
+gm = max(set(icog.month) & set(icop.price_month))
 ico_row = icog[icog.month == gm].iloc[0]
 ny = float(icop[icop.price_month == gm].new_york_ice.iloc[0])
 mstart, mend = pd.Timestamp(gm + "-01"), pd.Timestamp(gm + "-01") + pd.offsets.MonthEnd(0)
