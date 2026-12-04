@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04 21:58 UTC",
+ "generated": "2026-12-04 21:59 UTC",
  "asof": "2026-12-04",
  "rule": "A move is flagged when it is larger than the 80th percentile of the same series' absolute changes over the past year (same horizon: one business day or one week).",
  "weather": {
@@ -75,17 +75,17 @@
      "item": "Managed money net",
      "unit": "lots",
      "dp": 0,
-     "now": 46803.0,
+     "now": 57831.0,
      "d1": null,
-     "d5": -2195.0,
+     "d5": 11028.0,
      "norm1": null,
-     "norm5": 10756.0,
+     "norm5": 10974.0,
      "flag1": false,
-     "flag5": false,
-     "date": "2026-11-24",
-     "note": "no new report since the last run; CFTC futures and options, positions as of 2026-11-24",
+     "flag5": true,
+     "date": "2026-12-01",
+     "note": "new report; CFTC futures and options, positions as of 2026-12-01",
      "kind": "weekly",
-     "new": false
+     "new": true
     },
     {
      "item": "Front implied vol (JAN27)",
@@ -121,6 +121,7 @@
    "flags": [
     "Flat price (Mar 27) +5.20 ¢/lb on the week (normal within ±3.44)",
     "Spot basis (US average) −32 pts on the week (normal within ±11)",
+    "Managed money net +11,028 lots in the week to 2026-12-01 (normal within ±10,974)",
     "On-call sales, old crop +3,681 lots in the week to 2026-11-27 (normal within ±3,520)"
    ],
    "errors": [],
@@ -186,7 +187,7 @@
      "window": "2026-12-05 to 2026-12-18"
     }
    ],
-   "summary": "Flat price (Mar 27) +5.20 ¢/lb on the week (normal within ±3.44); Spot basis (US average) −32 pts on the week (normal within ±11); On-call sales, old crop +3,681 lots in the week to 2026-11-27 (normal within ±3,520)"
+   "summary": "Flat price (Mar 27) +5.20 ¢/lb on the week (normal within ±3.44); Spot basis (US average) −32 pts on the week (normal within ±11); Managed money net +11,028 lots in the week to 2026-12-01 (normal within ±10,974); On-call sales, old crop +3,681 lots in the week to 2026-11-27 (normal within ±3,520)"
   },
   {
    "sym": "SB",
@@ -241,17 +242,17 @@
      "item": "Managed money net",
      "unit": "lots",
      "dp": 0,
-     "now": 148840.0,
+     "now": 157366.0,
      "d1": null,
-     "d5": -32623.0,
+     "d5": 8526.0,
      "norm1": null,
-     "norm5": 36385.0,
+     "norm5": 36090.0,
      "flag1": false,
      "flag5": false,
-     "date": "2026-11-24",
-     "note": "no new report since the last run; CFTC futures and options, positions as of 2026-11-24",
+     "date": "2026-12-01",
+     "note": "new report; CFTC futures and options, positions as of 2026-12-01",
      "kind": "weekly",
-     "new": false
+     "new": true
     },
     {
      "item": "Front implied vol (JAN27)",
@@ -400,17 +401,17 @@
      "item": "Managed money net",
      "unit": "lots",
      "dp": 0,
-     "now": 3745.0,
+     "now": 2660.0,
      "d1": null,
-     "d5": -3022.0,
+     "d5": -1085.0,
      "norm1": null,
-     "norm5": 5340.0,
+     "norm5": 5320.0,
      "flag1": false,
      "flag5": false,
-     "date": "2026-11-24",
-     "note": "no new report since the last run; CFTC futures and options, positions as of 2026-11-24",
+     "date": "2026-12-01",
+     "note": "new report; CFTC futures and options, positions as of 2026-12-01",
      "kind": "weekly",
-     "new": false
+     "new": true
     },
     {
      "item": "Front implied vol (MAR27)",
@@ -549,17 +550,17 @@
      "item": "Managed money net",
      "unit": "lots",
      "dp": 0,
-     "now": -17411.0,
+     "now": -17641.0,
      "d1": null,
-     "d5": 2857.0,
+     "d5": -230.0,
      "norm1": null,
-     "norm5": 3999.0,
+     "norm5": 3965.0,
      "flag1": false,
      "flag5": false,
-     "date": "2026-11-24",
-     "note": "no new report since the last run; CFTC futures and options, positions as of 2026-11-24",
+     "date": "2026-12-01",
+     "note": "new report; CFTC futures and options, positions as of 2026-12-01",
      "kind": "weekly",
-     "new": false
+     "new": true
     },
     {
      "item": "Front implied vol (FEB27)",

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04 21:58 UTC",
+ "generated": "2026-12-04 22:00 UTC",
  "asof": "2026-12-04",
  "markets": [
   {
@@ -47,16 +47,16 @@
     "sign": "front minus next; negative = carry",
     "carry": {
      "date": "2026-12-04",
-     "next_over_front": 1.92,
-     "full_carry": 5.65,
-     "pct_of_full_carry": 34.0,
+     "next_over_front": 2.52,
+     "full_carry": 5.67,
+     "pct_of_full_carry": 44.5,
      "pct_1w_ago": 57.3,
      "storage": 3.01,
      "financing": 1.15,
      "penalties": 1.49,
      "cert_premium_pts": 547.0,
      "basis": "certs on board",
-     "shortfall": 3.73,
+     "shortfall": 3.15,
      "src": "data/cotton/carry_history.csv (certs tab)"
     }
    },
@@ -80,14 +80,14 @@
     "src": "CFTC cotton on-call (weekly, as of Friday)"
    },
    "mm": {
-    "date": "2026-11-24",
-    "long": 56755,
-    "short": 13412,
-    "net": 43343,
-    "spreading": 42931,
-    "spreading_chg": -1310,
-    "spreading_pct3y": 85.0,
-    "spreading_share_oi": 13.8,
+    "date": "2026-12-01",
+    "long": 69298,
+    "short": 11984,
+    "net": 57314,
+    "spreading": 48446,
+    "spreading_chg": 5515,
+    "spreading_pct3y": 94.0,
+    "spreading_share_oi": 14.4,
     "src": "CFTC disaggregated, futures only"
    },
    "options": {
@@ -160,7 +160,7 @@
    "index_roll_past": true,
    "read": [
     "Dec 26 is in its delivery period (first notice was 2026-11-23); last trading day 2026-12-08 (2 business days).",
-    "Dec 26/Mar 27 pays +1.92¢, 34.0% of full carry (5.65¢) on 2026-12-04, down from 57.3% a week earlier. Taking certs and redelivering does not cover storage, financing and penalties (3.73¢ short), and the certs on board carry an average ICE premium of +547 pts that a taker pays.",
+    "Dec 26/Mar 27 pays +2.52¢, 44.5% of full carry (5.67¢) on 2026-12-04, down from 57.3% a week earlier. Taking certs and redelivering does not cover storage, financing and penalties (3.15¢ short), and the certs on board carry an average ICE premium of +547 pts that a taker pays.",
     "On-call against December 2026 (2026-11-27): 17 lots unfixed sales (mills still to buy futures to fix) and 88 lots unfixed purchases (sellers still to fix by selling); net -71 lots."
    ]
   },
@@ -219,14 +219,14 @@
    },
    "oncall": null,
    "mm": {
-    "date": "2026-11-24",
-    "long": 28915,
-    "short": 23225,
-    "net": 5690,
-    "spreading": 17472,
-    "spreading_chg": -983,
-    "spreading_pct3y": 7.0,
-    "spreading_share_oi": 12.5,
+    "date": "2026-12-01",
+    "long": 27344,
+    "short": 22986,
+    "net": 4358,
+    "spreading": 19159,
+    "spreading_chg": 1687,
+    "spreading_pct3y": 18.0,
+    "spreading_share_oi": 13.7,
     "src": "CFTC disaggregated, futures only"
    },
    "options": {
@@ -351,14 +351,14 @@
    "certs": null,
    "oncall": null,
    "mm": {
-    "date": "2026-11-24",
-    "long": 17139,
-    "short": 33113,
-    "net": -15974,
-    "spreading": 22211,
-    "spreading_chg": -3494,
-    "spreading_pct3y": 51.0,
-    "spreading_share_oi": 13.8,
+    "date": "2026-12-01",
+    "long": 16750,
+    "short": 33181,
+    "net": -16431,
+    "spreading": 22445,
+    "spreading_chg": 234,
+    "spreading_pct3y": 53.0,
+    "spreading_share_oi": 13.9,
     "src": "CFTC disaggregated, futures only"
    },
    "options": {
@@ -472,14 +472,14 @@
    "certs": null,
    "oncall": null,
    "mm": {
-    "date": "2026-11-24",
-    "long": 247456,
-    "short": 92856,
-    "net": 154600,
-    "spreading": 144730,
-    "spreading_chg": 8325,
-    "spreading_pct3y": 92.0,
-    "spreading_share_oi": 12.9,
+    "date": "2026-12-01",
+    "long": 247772,
+    "short": 85721,
+    "net": 162051,
+    "spreading": 153234,
+    "spreading_chg": 8504,
+    "spreading_pct3y": 96.0,
+    "spreading_share_oi": 13.6,
     "src": "CFTC disaggregated, futures only"
    },
    "options": {

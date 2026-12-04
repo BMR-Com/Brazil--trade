@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04 21:59 UTC",
+ "generated": "2026-12-04 22:00 UTC",
  "asof": "2026-12-04",
  "today": "2026-12-04",
  "active": [
@@ -26,30 +26,30 @@
   {
    "id": "SB_mm_hi",
    "market": "Sugar No. 11",
-   "text": "Managed money net +148,840 lots (2026-11-24) above its 3-year 90th percentile (+143,546)",
+   "text": "Managed money net +157,366 lots (2026-12-01) above its 3-year 90th percentile (+143,546)",
    "on": true,
    "level": "+143,546",
-   "date": "2026-11-24",
+   "date": "2026-12-01",
    "new": false,
    "since": "2026-11-17"
   },
   {
    "id": "KC_mm_lo",
    "market": "Coffee C",
-   "text": "Managed money net +3,745 lots (2026-11-24) below its 3-year 10th percentile (+14,784)",
+   "text": "Managed money net +2,660 lots (2026-12-01) below its 3-year 10th percentile (+14,705)",
    "on": true,
-   "level": "+14,784",
-   "date": "2026-11-24",
+   "level": "+14,705",
+   "date": "2026-12-01",
    "new": false,
    "since": "2026-11-17"
   },
   {
    "id": "CC_mm_lo",
    "market": "Cocoa",
-   "text": "Managed money net -17,411 lots (2026-11-24) below its 3-year 10th percentile (-16,247)",
+   "text": "Managed money net -17,641 lots (2026-12-01) below its 3-year 10th percentile (-16,375)",
    "on": true,
-   "level": "-16,247",
-   "date": "2026-11-24",
+   "level": "-16,375",
+   "date": "2026-12-01",
    "new": false,
    "since": "2026-11-17"
   },
@@ -244,16 +244,6 @@
    "since": "2026-11-27"
   },
   {
-   "id": "data_Ethanol_price_used_for_parity__CEPEA__else_B3_futures_",
-   "market": "Data",
-   "text": "Ethanol price used for parity (CEPEA, else B3 futures): late (latest 2026-11-27, limit 3 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-04",
-   "new": false,
-   "since": "2026-12-03"
-  },
-  {
    "id": "data_Options_terminal__cotton__BMR_Com_softs__options__",
    "market": "Data",
    "text": "Options terminal, cotton (BMR-Com/softs--options-): late (latest 2026-11-27, limit 3 business days)",
@@ -277,7 +267,7 @@
  "watch": [
   {
    "market": "Cotton",
-   "text": "Dec 26/Mar 27 80% of full carry at 4.52¢ Mar 27 over Dec 26 (now +1.92¢, 2026-12-04)"
+   "text": "Dec 26/Mar 27 80% of full carry at 4.54¢ Mar 27 over Dec 26 (now +2.52¢, 2026-12-04)"
   },
   {
    "market": "Cotton",
@@ -305,19 +295,19 @@
   },
   {
    "market": "Cotton",
-   "text": "Managed money net +46,803 lots (2026-11-24); 3-year band -66,475 to +68,503"
+   "text": "Managed money net +57,831 lots (2026-12-01); 3-year band -66,475 to +68,503"
   },
   {
    "market": "Sugar No. 11",
-   "text": "Managed money net +148,840 lots (2026-11-24); 3-year band -172,123 to +143,546"
+   "text": "Managed money net +157,366 lots (2026-12-01); 3-year band -172,123 to +143,546"
   },
   {
    "market": "Coffee C",
-   "text": "Managed money net +3,745 lots (2026-11-24); 3-year band +14,784 to +60,564"
+   "text": "Managed money net +2,660 lots (2026-12-01); 3-year band +14,705 to +60,564"
   },
   {
    "market": "Cocoa",
-   "text": "Managed money net -17,411 lots (2026-11-24); 3-year band -16,247 to +38,582"
+   "text": "Managed money net -17,641 lots (2026-12-01); 3-year band -16,375 to +38,035"
   },
   {
    "market": "Coffee C",
@@ -534,16 +524,6 @@
    "id": "data_Certs_profile_and_delivery_economics__built_from_the_ICE_fil",
    "market": "Data",
    "text": "Certs profile and delivery economics (built from the ICE files): late (latest 2026-11-30, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-03",
-   "new": true,
-   "since": "2026-12-03"
-  },
-  {
-   "id": "data_Ethanol_price_used_for_parity__CEPEA__else_B3_futures_",
-   "market": "Data",
-   "text": "Ethanol price used for parity (CEPEA, else B3 futures): late (latest 2026-11-27, limit 3 business days)",
    "on": true,
    "level": null,
    "date": "2026-12-03",

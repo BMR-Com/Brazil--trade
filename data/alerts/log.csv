@@ -136,3 +136,4 @@ date,id,market,event,text
 2026-12-04,wx_br_ba_dry,Cotton,cleared,"LEM, western Bahia: next-15-day ensemble read dry (2026-12-03 to 2026-12-17; ECMWF ENS + AIFS)"
 2026-12-04,CT_55hi,Cotton,cleared,"Mar 27 settled 88.68 ¢/lb, a new 55-day high (above 88.54)"
 2026-12-04,CT_55hi,Cotton,triggered,"Mar 27 settled 89.44 ¢/lb, a new 55-day high (above 88.68)"
+2026-12-04,data_Ethanol_price_used_for_parity__CEPEA__else_B3_futures_,Data,cleared,"Ethanol price used for parity (CEPEA, else B3 futures): late (latest 2026-11-27, limit 3 business days)"
