@@ -1,5 +1,5 @@
 {
- "built": "2026-12-03 22:16 UTC",
+ "built": "2026-12-04 11:48 UTC",
  "region": "Brazil Centre-South",
  "unica_last_position": "2026-09-01",
  "current_season": {
@@ -19,7 +19,7 @@
    "sugar_mt": 40.31
   },
   "sepoct_crush_lost_to_rain_mt": 18.7,
-  "sugar_premium_30d_c_lb": 1.99,
+  "sugar_premium_30d_c_lb": 1.94,
   "fortnights": [
    {
     "start": "2026-11-16",
@@ -154,7 +154,7 @@
  "next_season_signals": {
   "oni_latest": 2.73,
   "el_nino_analogs": 5,
-  "cs_rain_since_1_oct_pct_normal": 111.0
+  "cs_rain_since_1_oct_pct_normal": 109.0
  },
  "variables_used": [
   "MAPA fortnightly cane, sugar and ethanol by state",
