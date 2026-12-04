@@ -70,35 +70,36 @@ def build(df):
     cur = tot[(tot.report == asof)]
     cm = cur.month.max()
     now = cur[(cur.month == cm) & (cur.col == "mtd")].iloc[0]
-    prev_full = cur[(cur.month == cm) & (cur.col == "prev")].iloc[0]
+    # Cecafe's 'prev' column is "same period of the previous month": in the current month's table it is last month to the
+    # same day; in a completed month's table it is the whole previous month. (Fixed 5 Dec 2026: it was read as last
+    # month's full total, which gave a false November final of 734k bags.)
+    same_row = cur[(cur.month == cm) & (cur.col == "prev")].iloc[0]
     # month-to-date path for each month we have seen (one point per report date)
     path = {}
     for mo, g in tot[tot.col == "mtd"].groupby("month"):
         g = g.drop_duplicates("report", keep="last").sort_values("report")
         path[mo] = {"asof": g.report.tolist(), "day": [int(d[8:]) if d[:7] == mo else None for d in g.report], **{t: g[t].tolist() for t in TYPES}}
-    # final month totals: the 'prev' column of the following month (or the last mtd seen)
+    # final month totals: the month's own mtd on the last report dated after the month ended; else, from a completed
+    # month's table, its 'prev' column (= the whole month before it)
     finals = {}
-    for _, r in tot[tot.col == "prev"].iterrows():
+    for mo, g in tot[(tot.col == "mtd") & (tot.report.str[:7] > tot.month)].groupby("month"):
+        r = g.sort_values("report").iloc[-1]
+        finals[mo] = {t: r[t] for t in TYPES}
+    for _, r in tot[(tot.col == "prev") & (tot.report.str[:7] > tot.month)].iterrows():
         y, m = map(int, r.month.split("-"))
-        pm = f"{y - (m == 1)}-{(m - 2) % 12 + 1:02d}"
-        finals[pm] = {t: r[t] for t in TYPES}
-    # same point last month: last month's mtd at the same calendar day, when history allows
-    same = None
+        pmo = f"{y - (m == 1)}-{(m - 2) % 12 + 1:02d}"
+        finals.setdefault(pmo, {t: r[t] for t in TYPES})
     py, pmn = map(int, cm.split("-"))
     pm = f"{py - (pmn == 1)}-{(pmn - 2) % 12 + 1:02d}"
-    if pm in path:
-        dnow = int(asof[8:]) if asof[:7] == cm else 31
-        P = path[pm]
-        idx = [i for i, d in enumerate(P["day"]) if d is not None and d <= dnow]
-        if idx:
-            i = idx[-1]
-            same = {"asof": P["asof"][i], **{t: P[t][i] for t in TYPES}}
+    prev_full = finals.get(pm)
+    same = {"asof": f"{pm}-{asof[8:]}" if asof[:7] == cm else None, "basis": "Cecafe same period of previous month",
+            **{t: same_row[t] for t in TYPES}}
     ports = cur[(cur.month == cm) & (cur.col == "mtd") & (cur.table == "embarque") & ~cur.unit.str.upper().str.startswith("TOTA")]
     ports = [{"unit": r.unit, **{t: r[t] for t in TYPES}} for _, r in ports.sort_values("total", ascending=False).iterrows()]
     day = cur[(cur.month == cm) & (cur.col == "day")].iloc[0]
     return {"generated": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "asof": asof, "month": cm, "source": URL,
             "measure": "certificates of origin issued (export registrations), 60-kg bags",
-            "mtd": {t: now[t] for t in TYPES}, "day": {t: day[t] for t in TYPES}, "prev_month": pm, "prev_month_total": {t: prev_full[t] for t in TYPES},
+            "mtd": {t: now[t] for t in TYPES}, "day": {t: day[t] for t in TYPES}, "prev_month": pm, "prev_month_total": ({t: prev_full[t] for t in TYPES} if prev_full else None),
             "same_point_prev_month": same, "finals": dict(sorted(finals.items())), "path": path, "ports_mtd": ports,
             "history_from": tot.report.min()}
 
