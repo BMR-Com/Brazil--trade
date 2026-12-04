@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04 22:08 UTC",
+ "generated": "2026-12-04 23:53 UTC",
  "asof": "2026-12-04",
  "today": "2026-12-04",
  "active": [
@@ -242,16 +242,6 @@
    "date": "2026-12-04",
    "new": false,
    "since": "2026-11-27"
-  },
-  {
-   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
-   "market": "Data",
-   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-04",
-   "new": true,
-   "since": "2026-12-04"
   },
   {
    "id": "data_Options_terminal__cotton__BMR_Com_softs__options__",
@@ -586,16 +576,6 @@
    "text": "Mar 27 settled 89.44 ¢/lb, a new 55-day high (above 88.68)",
    "on": true,
    "level": "88.68",
-   "date": "2026-12-04",
-   "new": true,
-   "since": "2026-12-04"
-  },
-  {
-   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
-   "market": "Data",
-   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
-   "on": true,
-   "level": null,
    "date": "2026-12-04",
    "new": true,
    "since": "2026-12-04"
