@@ -131,3 +131,6 @@ date,id,market,event,text
 2026-12-03,data_Options_terminal__coffee__BMR_Com_softs__options__,Data,triggered,"Options terminal, coffee (BMR-Com/softs--options-): late (latest 2026-11-27, limit 3 business days)"
 2026-12-03,KC_certs_week,Coffee C,triggered,"ICE certified arabica +44,049 bags in a week to 2026-12-03 (threshold ±40,000 bags)"
 2026-12-03,CT_55hi,Cotton,triggered,"Mar 27 settled 88.82 ¢/lb, a new 55-day high (above 88.54)"
+2026-12-04,wx_gh_ku_dry,Cocoa,triggered,"Kumasi, Ashanti (Ghana): next-15-day ensemble read dry (2026-12-04 to 2026-12-18; ECMWF ENS + AIFS)"
+2026-12-04,wx_us_tx_wet,Cotton,cleared,"Lubbock, West Texas: next-15-day ensemble read wet (2026-12-03 to 2026-12-17; ECMWF ENS + AIFS)"
+2026-12-04,wx_br_ba_dry,Cotton,cleared,"LEM, western Bahia: next-15-day ensemble read dry (2026-12-03 to 2026-12-17; ECMWF ENS + AIFS)"

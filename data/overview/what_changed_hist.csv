@@ -411,9 +411,9 @@ asof,sym,item,value,d1,d5,flag
 2026-12-03,CT,Managed money net,46803.0,,-2195.0,0
 2026-12-03,CT,Front implied vol (JAN27),24.3,,,0
 2026-12-03,CT,"On-call sales, old crop",67132.0,,3681.0,1
-2026-12-03,CT,wx:us_tx,wet,,,1
+2026-12-03,CT,wx:us_tx,near normal,,,0
 2026-12-03,CT,wx:br_mt,near normal,,,0
-2026-12-03,CT,wx:br_ba,dry,,,0
+2026-12-03,CT,wx:br_ba,near normal,,,0
 2026-12-03,CT,wx:in_gj,near normal,,,0
 2026-12-03,CT,wx:au_nsw,near normal,,,0
 2026-12-03,CT,cot_date,2026-11-24,,,0
@@ -423,7 +423,7 @@ asof,sym,item,value,d1,d5,flag
 2026-12-03,SB,Managed money net,148840.0,,-32623.0,0
 2026-12-03,SB,Front implied vol (JAN27),29.6,,,0
 2026-12-03,SB,wx:br_sp,wet,,,0
-2026-12-03,SB,wx:br_spw,wet,,,1
+2026-12-03,SB,wx:br_spw,wet,,,0
 2026-12-03,SB,wx:br_gos,near normal,,,0
 2026-12-03,SB,wx:br_mgc,near normal,,,0
 2026-12-03,SB,wx:in_sl,near normal,,,0
@@ -435,7 +435,7 @@ asof,sym,item,value,d1,d5,flag
 2026-12-03,KC,Managed money net,3745.0,,-3022.0,0
 2026-12-03,KC,Front implied vol (MAR27),36.3,,,0
 2026-12-03,KC,wx:br_mg,wet,,,0
-2026-12-03,KC,wx:br_cer,near normal,,,0
+2026-12-03,KC,wx:br_cer,split,,,0
 2026-12-03,KC,wx:br_zm,near normal,,,0
 2026-12-03,KC,wx:br_es,near normal,,,0
 2026-12-03,KC,wx:vn_dl,near normal,,,0
@@ -447,5 +447,5 @@ asof,sym,item,value,d1,d5,flag
 2026-12-03,CC,Front implied vol (FEB27),40.6,,,0
 2026-12-03,CC,wx:ci_sb,near normal,,,0
 2026-12-03,CC,wx:ci_dl,dry,,,0
-2026-12-03,CC,wx:gh_ku,near normal,,,0
+2026-12-03,CC,wx:gh_ku,dry,,,1
 2026-12-03,CC,cot_date,2026-11-24,,,0
