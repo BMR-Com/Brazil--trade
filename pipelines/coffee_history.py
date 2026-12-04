@@ -27,6 +27,8 @@ for p in pages:
     links = set(re.findall(r'href="([^"]+)"', html))
     for l in links:
         if not l.startswith("http"): l = "https://www.gov.br" + l
+        if l.endswith("/view"): l = l[:-5]
+        if "facebook" in l or "/reg/" in l: continue
         low = l.lower()
         if ("caf" in low and ("serie" in low or "hist" in low)) or (low.endswith((".xls", ".xlsx", ".ods")) and "caf" in low and "hist" in low):
             print("link", l)
