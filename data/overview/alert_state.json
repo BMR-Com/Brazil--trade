@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04 09:00 UTC",
- "by": "bot",
+ "updated": "2026-12-04 13:45 UTC",
+ "by": "claude",
  "views": {
   "cotton": {
    "view": "strongly bullish",
@@ -8,24 +8,26 @@
    "score": 0.64
   },
   "sugar": {
-   "view": "neutral",
-   "shade": "neutral",
-   "score": 0.05
+   "view": "mildly bullish",
+   "shade": "bull1",
+   "score": 0.09
   },
   "coffee": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.33
+   "score": -0.36
   },
   "cocoa": {
-   "view": "mildly bearish",
-   "shade": "bear1",
-   "score": -0.19
+   "view": "neutral",
+   "shade": "neutral",
+   "score": -0.04
   }
  },
  "alerts": {
   "cotton": [],
-  "sugar": [],
+  "sugar": [
+   "Broke above R1 18.11"
+  ],
   "coffee": [],
   "cocoa": []
  },
@@ -76,6 +78,7 @@
   "2026-12-02 Cocoa view to mildly bearish (Mar ~5,447); sugar Mar back to ~18.22 below R1",
   "2026-12-03 07:50 CT: coffee Mar ~269.8 (+1.2%) through R1 268.6 with no new stocks news; cocoa Mar ~5,316 (-2.3%) rejected at ~5,497; sugar Mar ~18.15 back below 18.17; cotton Mar ~88.3 under 88.6; real ~5.62. No view changes.",
   "2026-12-03 Cocoa Mar -1.5% to ~5,361 after another rejection near 5,497; coffee Mar +1.9% ~271.7; BRL -1.1% to 5.66",
-  "2026-12-03 14:45 CT: cocoa Mar ~5,349 (-1.7%) after third rejection under 5,500; coffee Mar ~270.6 (+1.5%); sugar ~18.15; cotton ~88.8; BRL 5.66. No view changes."
+  "2026-12-03 14:45 CT: cocoa Mar ~5,349 (-1.7%) after third rejection under 5,500; coffee Mar ~270.6 (+1.5%); sugar ~18.15; cotton ~88.8; BRL 5.66. No view changes.",
+  "2026-12-04 08:00 CT: views sugar to mildly bullish (score 0.09; Mar trades ~17.91, back under 17.92 support as BRL -1.9% to 5.70), cocoa to neutral (Dec ~5,191 after -2.5%); India extends 1 mt duty-free raw sugar imports to Mar 2027 (Bloomberg)"
  ]
 }

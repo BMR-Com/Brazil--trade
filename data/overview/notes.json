@@ -3,58 +3,51 @@
   "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
   "markets": {
     "cotton": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:00 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "fundamental": "Nothing new on the supply side overnight; old-crop Mar is pressing the 88.6 area just under the 89.80 breakout that would flip trend funds to buyers. The firmer tape is coming despite weaker crude and the real, so the bid looks like old-crop tightness rather than macro; watch certificated stock grades into Mar, since a build in high-grade certs would hand shorts deliverable cotton.",
       "events": [
-        "Mar ~88.8 (+0.4%), high 89.5, settling around 88.6 resistance (ICE/TradingView)",
-        "WTI -3% and diesel -4.7% drag on the outside markets (NYMEX/TradingView)",
-        "No new US export-sales or certificate surprise for cotton (USDA, ICE)"
-      ]
+        "Mar ~88.5, testing 88.6 resistance below the 89.80 55-day high (ICE/Yahoo)",
+        "USDA extends ARC/PLC enrollment window, no market impact (Cotton Grower)",
+        "WTI -2.4% and the real -1.9% weigh on the wider complex (NYMEX, Yahoo)"
+      ],
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "sugar": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:00 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "fundamental": "India has stretched its duty-free window for 1 mt of raws to end-March 2027 as dry weather trims its cane, which keeps India a marginal importer rather than an exporter and is mildly supportive. Brazil still sets the tone, though: the real's ~2% slide to 5.70 makes dollar sugar more attractive for Centre-South hedgers, and Mar has slipped back under 17.92 support toward ethanol parity, where the floor gets tested.",
       "events": [
-        "Mar ~18.15, range 17.94-18.37 (ICE/TradingView)",
-        "Real -1.3% to ~5.66/USD (TradingView)",
-        "WTI -3% on US stock builds (NYMEX/TradingView, WSJ)"
+        "India extends duty-free raw-sugar import quota of 1 mt to March 2027 on dry-weather crop losses (Bloomberg, UkrAgroConsult, Nasdaq)",
+        "Real -1.9% to ~5.70/USD, encouraging Brazilian forward selling (Yahoo)",
+        "Mar ~17.91, through the 18.02/17.92 supports (ICE/Yahoo)"
       ],
-      "claude_fund_score": -0.25,
-      "fund_score": -0.25
+      "fund_score": -0.15,
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "coffee": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:00 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "2 headlines in the last 30 hours; the news flow is mixed on supply and demand, price reports mixed (1 supply-tight, 1 supply-loose, 0 up, 0 down by keyword).",
+      "fundamental": "ICE certified arabica keeps climbing as Brazilian coffee is graded into US warehouses, so the deliverability squeeze that held up the front is easing; that remains the dominant bearish driver. Arabica is sitting near 5-month lows, and patchy Brazil rains add only a modest weather premium so far.",
       "events": [
-        "Tight Supplies Meet Rising Stocks (ADMIS, 2026-12-03)",
-        "Reborn Coffee announces receipt of Notice from Nasdaq regarding late filing of Quarterly Report on Form 10-Q (Comunicaffe International, 2026-12-03)"
+        "Arabica hovers near 5-month lows; Dec ~274.9 (Trading Economics, ICE/Yahoo)",
+        "ICE certified arabica ~327k bags, up ~48% in a month as Brazil coffee is graded (ICE, Finimize)",
+        "Brazil December export registrations 0.60m bags to Dec 3 (Cecafé)"
       ],
-      "claude_fund_score": -0.45,
-      "fund_score": -0.23
+      "fund_score": -0.45,
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "cocoa": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:00 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "fundamental": "Ivory Coast port arrivals are still running behind last season, which drove the mid-week bounce, but prices gave it back Thursday as rising ICE stocks and soft grind demand dominate. The late Ivorian crop plus EUDR paperwork raises the risk of port bottlenecks that could firm European premiums without changing the global surplus picture.",
       "events": [
-        "Mar ~5,349 (-1.7%), high 5,497, low 5,294 (ICE/TradingView)",
-        "Wednesday rally on reduced Ivory Coast shipments (Barchart)",
-        "London cocoa hit a one-month high Wednesday (Reuters)"
+        "Ivory Coast arrivals continue to lag last season (Finimize, Barchart)",
+        "Late Ivorian crop could congest ports ahead of EUDR rules (Reuters)",
+        "Dec cocoa -2.5% to ~5,191 Thursday after a one-month London high (ICE/Yahoo, Reuters)"
       ],
-      "claude_fund_score": -0.2,
-      "fund_score": -0.2
+      "fund_score": -0.15,
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     }
-  },
-  "bot_note": "Automatic backup read (GitHub Actions) at 2026-12-04 03:00 CT: Claude's desk read had not run for 5+ hours."
+  }
 }
