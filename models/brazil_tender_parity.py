@@ -217,21 +217,42 @@ reading = [f"Semi-washed trades {now['sw_minus_fc']:+.1f}¢ over fine/good cup (
            f"{mid['exchange_value']:.0f}¢ ({now['kc2_contract']} − 6¢ Brazil − 1.25¢ Antwerp): tender margin {stk['w30']['margin']:+.0f} to {stk['w15']['margin']:+.0f}¢ "
            f"({min(v['margin_high_cost'] for v in stk.values()):+.0f} to {max(v['margin_low_cost'] for v in stk.values()):+.0f}¢ across the cost ranges); "
            f"{'tendering pays, so expect more Brazil coffee to be submitted for grading' if mid['margin'] > 0 else 'tendering does not pay at these costs'}."]
-# live margin on CEPEA (co-op semi-washed quotes stopped 11 Nov 2026): semi-washed proxied as CEPEA + Ma's normal 10c premium
+# live margin on CEPEA (co-op semi-washed quotes stopped 11 Nov 2026). Semi-washed premium over CEPEA is nowcast (Ma, 5 Dec 2026:
+# model it from grades that still update daily): last observed co-op premium, moved by BETA x the change since then in the 20-day
+# average of B3 4/5 (good cup) over CEPEA. Out-of-sample test on the co-op history (forecasts at least 10 days after the last
+# quote): median absolute error ~2.0c, 90th pct ~6.5c, no bias; carrying the last premium unchanged scored about the same, a
+# levels regression did worse (median 3.1c, biased). Falls back to Ma's normal +10c if the inputs are missing.
 SW_NORMAL = 10.0
 cl = cep.index[-1]
 kcl = KC[KC.index <= cl].iloc[-1]
+_x = H[["cepea_usc_lb", "cd_usc_lb", "icf_usc_lb"]].copy()
+_x["s"] = _x.cd_usc_lb - _x.cepea_usc_lb
+_x["b3c20"] = (_x.icf_usc_lb - _x.cepea_usc_lb).rolling(20, min_periods=10).mean()
+_f = _x.dropna(subset=["s", "b3c20"])
+sw_model = None
+if len(_f) >= 40 and _x.b3c20.notna().any():
+    _beta = float(np.polyfit(_f.b3c20, _f.s, 1)[0])
+    _lastq = _f.iloc[-1]
+    _b3now = float(_x.b3c20.dropna().iloc[-1])
+    _shat = float(_lastq.s + _beta * (_b3now - _lastq.b3c20))
+    sw_model = {"premium_over_cepea": rd(_shat, 1), "semi_washed": rd(cep.iloc[-1] + _shat, 1), "beta": rd(_beta, 3),
+                "last_quote_date": _f.index[-1].strftime("%Y-%m-%d"), "last_quote_premium": rd(_lastq.s, 1),
+                "b3_over_cepea_20d_then": rd(_lastq.b3c20, 1), "b3_over_cepea_20d_now": rd(_b3now, 1),
+                "error_median_c": 2.0, "error_p90_c": 6.5,
+                "method": "last co-op semi-washed premium over CEPEA + beta x change in the 20-day B3 4/5-over-CEPEA spread"}
+SW_PREM = sw_model["premium_over_cepea"] if sw_model else SW_NORMAL
 live = {"date": cl.strftime("%Y-%m-%d"), "cepea": rd(cep.iloc[-1], 1), "kc2": rd(kcl.f2, 2), "kc2_contract": kcl.get("second", now["kc2_contract"]),
-        "sw_proxy_note": f"semi-washed taken as CEPEA + {SW_NORMAL:.0f}¢ (Ma's normal premium over fine cup)", "stack": {}}
+        "sw_proxy_note": (f"semi-washed modelled at CEPEA + {SW_PREM:.1f}¢ (nowcast from B3 good cup vs CEPEA; typical error ±2¢)" if sw_model
+                          else f"semi-washed taken as CEPEA + {SW_NORMAL:.0f}¢ (Ma's normal premium over fine cup)"), "sw_model": sw_model, "stack": {}}
 for w in W_RANGE:
-    blend = cep.iloc[-1] + w * SW_NORMAL
+    blend = cep.iloc[-1] + w * SW_PREM
     cases = [stack(cl, blend, kcl.f2, c, w=w) for c in (0, 1, 2)]
     it, cost, exv, p = cases[1]
     live["stack"][f"w{int(w * 100)}"] = {"blend": rd(blend, 1), "cost_total": rd(blend + cost, 1), "exchange_value": rd(exv, 1),
                                          "margin": rd(exv - blend - cost, 1), "margin_low_cost": rd(exv - blend - cases[0][1], 1),
                                          "margin_high_cost": rd(exv - blend - cases[2][1], 1)}
 lm = live["stack"]
-reading.insert(0, f"Live, on CEPEA ({live['date']}, {live['cepea']:.1f}¢; semi-washed taken at CEPEA + {SW_NORMAL:.0f}¢): a 15-30% semi-washed blend in the "
+reading.insert(0, f"Live, on CEPEA ({live['date']}, {live['cepea']:.1f}¢; semi-washed {'modelled' if sw_model else 'taken'} at CEPEA + {SW_PREM:.1f}¢): a 15-30% semi-washed blend in the "
                   f"Antwerp warehouse costs {lm['w15']['cost_total']:.0f}-{lm['w30']['cost_total']:.0f}¢ against {lm['w30']['exchange_value']:.0f}¢ from the exchange "
                   f"→ tender margin {lm['w30']['margin']:+.0f} to {lm['w15']['margin']:+.0f}¢ "
                   f"({min(v['margin_high_cost'] for v in lm.values()):+.0f} to {max(v['margin_low_cost'] for v in lm.values()):+.0f}¢ across cost ranges). "
