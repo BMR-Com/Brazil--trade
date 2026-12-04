@@ -1,4 +1,669 @@
 date,state,grade,lo,hi,url
+2023-08-19,Gujarat,M/30,3661,3681,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-08-2023/
+2023-08-19,Gujarat,S/30,3581,3601,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-08-2023/
+2023-08-19,Madhya Pradesh,M/30,3805,3820,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-08-2023/
+2023-08-19,Madhya Pradesh,S/30,3735,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-08-2023/
+2023-08-19,Maharashtra,M/30,3650,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-08-2023/
+2023-08-19,Maharashtra,S/30,3550,3600,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-08-2023/
+2023-08-19,Punjab,M/30,3750,3830,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-08-2023/
+2023-08-19,Tamil Nadu,M/30,3775,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-08-2023/
+2023-08-19,Tamil Nadu,S/30,3660,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-08-2023/
+2023-08-19,Uttar Pradesh,M/30,3700,3760,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-08-2023/
+2023-08-21,Gujarat,M/30,3661,3681,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-08-2023/
+2023-08-21,Gujarat,S/30,3581,3601,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-08-2023/
+2023-08-21,Karnataka,S/30,3610,3650,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-08-2023/
+2023-08-21,Madhya Pradesh,M/30,3815,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-08-2023/
+2023-08-21,Madhya Pradesh,S/30,3745,3755,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-08-2023/
+2023-08-21,Maharashtra,M/30,3670,3720,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-08-2023/
+2023-08-21,Maharashtra,S/30,3570,3620,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-08-2023/
+2023-08-21,Punjab,M/30,3710,3931,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-08-2023/
+2023-08-21,Tamil Nadu,M/30,3775,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-08-2023/
+2023-08-21,Tamil Nadu,S/30,3650,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-08-2023/
+2023-08-21,Uttar Pradesh,M/30,3710,3770,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-08-2023/
+2023-08-22,Gujarat,M/30,3661,3681,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-22-08-2023/
+2023-08-22,Gujarat,S/30,3581,3601,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-22-08-2023/
+2023-08-22,Karnataka,M/30,3640,3640,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-22-08-2023/
+2023-08-22,Karnataka,S/30,3610,3650,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-22-08-2023/
+2023-08-22,Madhya Pradesh,M/30,3810,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-22-08-2023/
+2023-08-22,Madhya Pradesh,S/30,3740,3755,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-22-08-2023/
+2023-08-22,Maharashtra,M/30,3670,3720,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-22-08-2023/
+2023-08-22,Maharashtra,S/30,3570,3620,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-22-08-2023/
+2023-08-22,Punjab,M/30,3710,3931,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-22-08-2023/
+2023-08-22,Tamil Nadu,M/30,3775,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-22-08-2023/
+2023-08-22,Tamil Nadu,S/30,3650,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-22-08-2023/
+2023-08-22,Uttar Pradesh,M/30,3710,3780,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-22-08-2023/
+2023-08-23,Gujarat,M/30,3661,3681,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-08-2023/
+2023-08-23,Gujarat,S/30,3581,3601,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-08-2023/
+2023-08-23,Karnataka,S/30,3610,3650,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-08-2023/
+2023-08-23,Madhya Pradesh,M/30,3810,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-08-2023/
+2023-08-23,Madhya Pradesh,S/30,3740,3755,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-08-2023/
+2023-08-23,Maharashtra,M/30,3650,3720,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-08-2023/
+2023-08-23,Maharashtra,S/30,3550,3620,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-08-2023/
+2023-08-23,Punjab,M/30,3800,3941,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-08-2023/
+2023-08-23,Tamil Nadu,M/30,3760,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-08-2023/
+2023-08-23,Tamil Nadu,S/30,3650,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-08-2023/
+2023-08-23,Uttar Pradesh,M/30,3720,3790,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-08-2023/
+2023-08-24,Gujarat,M/30,3661,3681,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-24-08-2023/
+2023-08-24,Gujarat,S/30,3581,3601,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-24-08-2023/
+2023-08-24,Karnataka,M/30,3645,3645,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-24-08-2023/
+2023-08-24,Karnataka,S/30,3610,3650,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-24-08-2023/
+2023-08-24,Madhya Pradesh,M/30,3750,3830,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-24-08-2023/
+2023-08-24,Madhya Pradesh,S/30,3730,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-24-08-2023/
+2023-08-24,Maharashtra,M/30,3645,3715,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-24-08-2023/
+2023-08-24,Maharashtra,S/30,3545,3615,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-24-08-2023/
+2023-08-24,Punjab,M/30,3800,3941,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-24-08-2023/
+2023-08-24,Tamil Nadu,M/30,3760,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-24-08-2023/
+2023-08-24,Tamil Nadu,S/30,3650,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-24-08-2023/
+2023-08-24,Uttar Pradesh,M/30,3720,3790,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-24-08-2023/
+2023-08-25,Gujarat,M/30,3661,3681,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-08-2023/
+2023-08-25,Gujarat,S/30,3581,3601,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-08-2023/
+2023-08-25,Karnataka,M/30,3645,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-08-2023/
+2023-08-25,Karnataka,S/30,3590,3650,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-08-2023/
+2023-08-25,Madhya Pradesh,M/30,3800,3815,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-08-2023/
+2023-08-25,Madhya Pradesh,S/30,3730,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-08-2023/
+2023-08-25,Maharashtra,M/30,3645,3715,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-08-2023/
+2023-08-25,Maharashtra,S/30,3545,3615,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-08-2023/
+2023-08-25,Punjab,M/30,3800,3941,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-08-2023/
+2023-08-25,Tamil Nadu,M/30,3760,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-08-2023/
+2023-08-25,Tamil Nadu,S/30,3650,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-08-2023/
+2023-08-25,Uttar Pradesh,M/30,3720,3790,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-08-2023/
+2023-08-26,Gujarat,M/30,3641,3671,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-08-2023/
+2023-08-26,Gujarat,S/30,3565,3581,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-08-2023/
+2023-08-26,Karnataka,M/30,3690,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-08-2023/
+2023-08-26,Karnataka,S/30,3590,3650,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-08-2023/
+2023-08-26,Madhya Pradesh,M/30,3800,3810,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-08-2023/
+2023-08-26,Madhya Pradesh,S/30,3730,3740,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-08-2023/
+2023-08-26,Maharashtra,M/30,3640,3710,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-08-2023/
+2023-08-26,Maharashtra,S/30,3540,3610,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-08-2023/
+2023-08-26,Punjab,M/30,3800,3941,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-08-2023/
+2023-08-26,Tamil Nadu,M/30,3760,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-08-2023/
+2023-08-26,Tamil Nadu,S/30,3650,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-08-2023/
+2023-08-26,Uttar Pradesh,M/30,3720,3790,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-08-2023/
+2023-08-28,Gujarat,M/30,3641,3671,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-08-2023/
+2023-08-28,Gujarat,S/30,3565,3581,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-08-2023/
+2023-08-28,Karnataka,M/30,3640,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-08-2023/
+2023-08-28,Karnataka,S/30,3610,3650,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-08-2023/
+2023-08-28,Madhya Pradesh,M/30,3790,3795,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-08-2023/
+2023-08-28,Madhya Pradesh,S/30,3720,3725,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-08-2023/
+2023-08-28,Maharashtra,M/30,3650,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-08-2023/
+2023-08-28,Maharashtra,S/30,3550,3600,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-08-2023/
+2023-08-28,Punjab,M/30,3800,3931,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-08-2023/
+2023-08-28,Tamil Nadu,M/30,3760,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-08-2023/
+2023-08-28,Tamil Nadu,S/30,3650,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-08-2023/
+2023-08-28,Uttar Pradesh,M/30,3710,3790,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-08-2023/
+2023-08-29,Gujarat,M/30,3661,3691,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-08-2023/
+2023-08-29,Gujarat,S/30,3585,3601,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-08-2023/
+2023-08-29,Karnataka,M/30,3640,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-08-2023/
+2023-08-29,Karnataka,S/30,3610,3650,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-08-2023/
+2023-08-29,Madhya Pradesh,M/30,3790,3795,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-08-2023/
+2023-08-29,Madhya Pradesh,S/30,3720,3725,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-08-2023/
+2023-08-29,Maharashtra,M/30,3650,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-08-2023/
+2023-08-29,Maharashtra,S/30,3550,3600,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-08-2023/
+2023-08-29,Punjab,M/30,3800,3921,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-08-2023/
+2023-08-29,Tamil Nadu,M/30,3760,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-08-2023/
+2023-08-29,Tamil Nadu,S/30,3650,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-08-2023/
+2023-08-29,Uttar Pradesh,M/30,3710,3790,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-08-2023/
+2023-08-30,Karnataka,M/30,3640,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-08-2023/
+2023-08-30,Karnataka,S/30,3610,3650,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-08-2023/
+2023-08-30,Madhya Pradesh,M/30,3800,3805,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-08-2023/
+2023-08-30,Madhya Pradesh,S/30,3730,3735,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-08-2023/
+2023-08-30,Maharashtra,M/30,3660,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-08-2023/
+2023-08-30,Maharashtra,S/30,3560,3600,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-08-2023/
+2023-08-30,Punjab,M/30,3800,3921,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-08-2023/
+2023-08-30,Tamil Nadu,M/30,3760,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-08-2023/
+2023-08-30,Tamil Nadu,S/30,3650,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-08-2023/
+2023-08-30,Uttar Pradesh,M/30,3710,3790,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-08-2023/
+2023-08-31,Gujarat,M/30,3681,3711,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-31-08-2023/
+2023-08-31,Gujarat,S/30,3605,3621,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-31-08-2023/
+2023-08-31,Karnataka,M/30,3700,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-31-08-2023/
+2023-08-31,Karnataka,S/30,3610,3650,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-31-08-2023/
+2023-08-31,Madhya Pradesh,M/30,3800,3810,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-31-08-2023/
+2023-08-31,Madhya Pradesh,S/30,3730,3740,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-31-08-2023/
+2023-08-31,Maharashtra,M/30,3660,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-31-08-2023/
+2023-08-31,Maharashtra,S/30,3560,3600,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-31-08-2023/
+2023-08-31,Punjab,M/30,3800,3921,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-31-08-2023/
+2023-08-31,Tamil Nadu,M/30,3760,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-31-08-2023/
+2023-08-31,Tamil Nadu,S/30,3650,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-31-08-2023/
+2023-08-31,Uttar Pradesh,M/30,3710,3790,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-31-08-2023/
+2023-09-01,Gujarat,M/30,3681,3701,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-01-09-2023/
+2023-09-01,Gujarat,S/30,3581,3611,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-01-09-2023/
+2023-09-01,Karnataka,M/30,3640,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-01-09-2023/
+2023-09-01,Karnataka,S/30,3610,3650,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-01-09-2023/
+2023-09-01,Madhya Pradesh,M/30,3800,3810,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-01-09-2023/
+2023-09-01,Madhya Pradesh,S/30,3730,3740,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-01-09-2023/
+2023-09-01,Maharashtra,M/30,3680,3720,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-01-09-2023/
+2023-09-01,Maharashtra,S/30,3580,3620,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-01-09-2023/
+2023-09-01,Punjab,M/30,3800,3921,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-01-09-2023/
+2023-09-01,Tamil Nadu,M/30,3775,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-01-09-2023/
+2023-09-01,Tamil Nadu,S/30,3650,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-01-09-2023/
+2023-09-01,Uttar Pradesh,M/30,3710,3790,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-01-09-2023/
+2023-09-02,Gujarat,M/30,3691,3721,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-02-09-2023/
+2023-09-02,Gujarat,S/30,3591,3631,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-02-09-2023/
+2023-09-02,Karnataka,M/30,3640,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-02-09-2023/
+2023-09-02,Karnataka,S/30,3625,3650,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-02-09-2023/
+2023-09-02,Madhya Pradesh,M/30,3830,3840,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-02-09-2023/
+2023-09-02,Madhya Pradesh,S/30,3760,3770,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-02-09-2023/
+2023-09-02,Maharashtra,M/30,3680,3710,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-02-09-2023/
+2023-09-02,Maharashtra,S/30,3580,3610,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-02-09-2023/
+2023-09-02,Punjab,M/30,3800,3921,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-02-09-2023/
+2023-09-02,Tamil Nadu,M/30,3775,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-02-09-2023/
+2023-09-02,Tamil Nadu,S/30,3650,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-02-09-2023/
+2023-09-02,Uttar Pradesh,M/30,3710,3810,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-02-09-2023/
+2023-09-04,Gujarat,M/30,3701,3741,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-09-2023/
+2023-09-04,Gujarat,S/30,3601,3651,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-09-2023/
+2023-09-04,Karnataka,M/30,3750,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-09-2023/
+2023-09-04,Karnataka,S/30,3670,3720,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-09-2023/
+2023-09-04,Madhya Pradesh,M/30,3835,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-09-2023/
+2023-09-04,Madhya Pradesh,S/30,3765,3775,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-09-2023/
+2023-09-04,Maharashtra,M/30,3720,3770,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-09-2023/
+2023-09-04,Maharashtra,S/30,3620,3670,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-09-2023/
+2023-09-04,Punjab,M/30,3850,3980,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-09-2023/
+2023-09-04,Tamil Nadu,M/30,3790,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-09-2023/
+2023-09-04,Tamil Nadu,S/30,3680,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-09-2023/
+2023-09-04,Uttar Pradesh,M/30,3750,3830,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-09-2023/
+2023-09-05,Gujarat,M/30,3711,3751,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-09-2023/
+2023-09-05,Gujarat,S/30,3611,3661,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-09-2023/
+2023-09-05,Karnataka,M/30,3775,3775,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-09-2023/
+2023-09-05,Karnataka,S/30,3710,3740,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-09-2023/
+2023-09-05,Madhya Pradesh,M/30,3840,3860,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-09-2023/
+2023-09-05,Madhya Pradesh,S/30,3770,3780,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-09-2023/
+2023-09-05,Maharashtra,M/30,3750,3760,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-09-2023/
+2023-09-05,Maharashtra,S/30,3650,3660,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-09-2023/
+2023-09-05,Punjab,M/30,3850,3980,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-09-2023/
+2023-09-05,Tamil Nadu,M/30,3825,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-09-2023/
+2023-09-05,Tamil Nadu,S/30,3720,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-09-2023/
+2023-09-05,Uttar Pradesh,M/30,3750,3830,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-09-2023/
+2023-09-06,Gujarat,M/30,3711,3751,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-09-2023/
+2023-09-06,Gujarat,S/30,3611,3661,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-09-2023/
+2023-09-06,Karnataka,M/30,3775,3775,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-09-2023/
+2023-09-06,Karnataka,S/30,3710,3740,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-09-2023/
+2023-09-06,Madhya Pradesh,M/30,3840,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-09-2023/
+2023-09-06,Madhya Pradesh,S/30,3770,3780,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-09-2023/
+2023-09-06,Maharashtra,M/30,3745,3755,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-09-2023/
+2023-09-06,Maharashtra,S/30,3645,3655,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-09-2023/
+2023-09-06,Punjab,M/30,3870,3971,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-09-2023/
+2023-09-06,Tamil Nadu,M/30,3825,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-09-2023/
+2023-09-06,Tamil Nadu,S/30,3720,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-09-2023/
+2023-09-06,Uttar Pradesh,M/30,3750,3830,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-09-2023/
+2023-09-07,Gujarat,M/30,3711,3751,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-09-2023/
+2023-09-07,Gujarat,S/30,3611,3661,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-09-2023/
+2023-09-07,Karnataka,M/30,3750,3775,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-09-2023/
+2023-09-07,Karnataka,S/30,3690,3725,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-09-2023/
+2023-09-07,Madhya Pradesh,M/30,3830,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-09-2023/
+2023-09-07,Madhya Pradesh,S/30,3760,3780,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-09-2023/
+2023-09-07,Maharashtra,M/30,3740,3770,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-09-2023/
+2023-09-07,Maharashtra,S/30,3640,3670,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-09-2023/
+2023-09-07,Punjab,M/30,3870,3971,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-09-2023/
+2023-09-07,Tamil Nadu,M/30,3825,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-09-2023/
+2023-09-07,Tamil Nadu,S/30,3720,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-09-2023/
+2023-09-07,Uttar Pradesh,M/30,3750,3830,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-09-2023/
+2023-09-08,Gujarat,M/30,3711,3751,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-08-09-2023/
+2023-09-08,Gujarat,S/30,3611,3661,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-08-09-2023/
+2023-09-08,Karnataka,M/30,3775,3775,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-08-09-2023/
+2023-09-08,Karnataka,S/30,3675,3740,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-08-09-2023/
+2023-09-08,Madhya Pradesh,M/30,3825,3845,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-08-09-2023/
+2023-09-08,Madhya Pradesh,S/30,3755,3775,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-08-09-2023/
+2023-09-08,Maharashtra,M/30,3740,3770,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-08-09-2023/
+2023-09-08,Maharashtra,S/30,3640,3670,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-08-09-2023/
+2023-09-08,Punjab,M/30,3870,3971,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-08-09-2023/
+2023-09-08,Tamil Nadu,M/30,3825,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-08-09-2023/
+2023-09-08,Tamil Nadu,S/30,3720,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-08-09-2023/
+2023-09-08,Uttar Pradesh,M/30,3750,3830,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-08-09-2023/
+2023-09-09,Gujarat,M/30,3701,3741,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-09-2023/
+2023-09-09,Gujarat,S/30,3601,3651,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-09-2023/
+2023-09-09,Karnataka,M/30,3775,3775,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-09-2023/
+2023-09-09,Karnataka,S/30,3700,3740,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-09-2023/
+2023-09-09,Madhya Pradesh,M/30,3815,3835,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-09-2023/
+2023-09-09,Madhya Pradesh,S/30,3745,3765,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-09-2023/
+2023-09-09,Maharashtra,M/30,3740,3770,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-09-2023/
+2023-09-09,Maharashtra,S/30,3640,3670,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-09-2023/
+2023-09-09,Punjab,M/30,3870,3971,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-09-2023/
+2023-09-09,Tamil Nadu,M/30,3825,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-09-2023/
+2023-09-09,Tamil Nadu,S/30,3725,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-09-2023/
+2023-09-09,Uttar Pradesh,M/30,3750,3830,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-09-2023/
+2023-09-11,Gujarat,M/30,3701,3741,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-09-2023/
+2023-09-11,Gujarat,S/30,3601,3651,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-09-2023/
+2023-09-11,Karnataka,M/30,3715,3775,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-09-2023/
+2023-09-11,Karnataka,S/30,3670,3725,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-09-2023/
+2023-09-11,Madhya Pradesh,M/30,3815,3835,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-09-2023/
+2023-09-11,Madhya Pradesh,S/30,3745,3765,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-09-2023/
+2023-09-11,Maharashtra,M/30,3730,3760,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-09-2023/
+2023-09-11,Maharashtra,S/30,3630,3660,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-09-2023/
+2023-09-11,Punjab,M/30,3870,4001,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-09-2023/
+2023-09-11,Tamil Nadu,M/30,3825,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-09-2023/
+2023-09-11,Tamil Nadu,S/30,3720,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-09-2023/
+2023-09-11,Uttar Pradesh,M/30,3740,3830,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-09-2023/
+2023-09-12,Gujarat,M/30,3701,3741,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-09-2023/
+2023-09-12,Gujarat,S/30,3601,3651,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-09-2023/
+2023-09-12,Karnataka,M/30,3700,3775,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-09-2023/
+2023-09-12,Karnataka,S/30,3670,3725,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-09-2023/
+2023-09-12,Madhya Pradesh,M/30,3810,3830,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-09-2023/
+2023-09-12,Madhya Pradesh,S/30,3740,3760,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-09-2023/
+2023-09-12,Maharashtra,M/30,3730,3760,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-09-2023/
+2023-09-12,Maharashtra,S/30,3630,3660,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-09-2023/
+2023-09-12,Punjab,M/30,3870,4001,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-09-2023/
+2023-09-12,Tamil Nadu,M/30,3825,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-09-2023/
+2023-09-12,Tamil Nadu,S/30,3720,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-09-2023/
+2023-09-12,Uttar Pradesh,M/30,3750,3830,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-09-2023/
+2023-09-13,Gujarat,M/30,3701,3741,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-09-2023/
+2023-09-13,Gujarat,S/30,3601,3651,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-09-2023/
+2023-09-13,Karnataka,M/30,3690,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-09-2023/
+2023-09-13,Karnataka,S/30,3625,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-09-2023/
+2023-09-13,Madhya Pradesh,M/30,3660,3840,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-09-2023/
+2023-09-13,Madhya Pradesh,S/30,3610,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-09-2023/
+2023-09-13,Maharashtra,M/30,3720,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-09-2023/
+2023-09-13,Maharashtra,S/30,3620,3650,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-09-2023/
+2023-09-13,Punjab,M/30,3870,4001,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-09-2023/
+2023-09-13,Tamil Nadu,M/30,3825,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-09-2023/
+2023-09-13,Tamil Nadu,S/30,3700,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-09-2023/
+2023-09-13,Uttar Pradesh,M/30,3750,3830,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-09-2023/
+2023-09-14,Gujarat,M/30,3701,3741,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-09-2023/
+2023-09-14,Gujarat,S/30,3601,3651,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-09-2023/
+2023-09-14,Karnataka,M/30,3690,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-09-2023/
+2023-09-14,Karnataka,S/30,3635,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-09-2023/
+2023-09-14,Madhya Pradesh,M/30,3805,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-09-2023/
+2023-09-14,Madhya Pradesh,S/30,3740,3755,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-09-2023/
+2023-09-14,Maharashtra,M/30,3720,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-09-2023/
+2023-09-14,Maharashtra,S/30,3620,3650,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-09-2023/
+2023-09-14,Punjab,M/30,3870,4001,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-09-2023/
+2023-09-14,Tamil Nadu,M/30,3825,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-09-2023/
+2023-09-14,Tamil Nadu,S/30,3700,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-09-2023/
+2023-09-14,Uttar Pradesh,M/30,3750,3830,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-09-2023/
+2023-09-15,Gujarat,M/30,3721,3761,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-15-09-2023/
+2023-09-15,Gujarat,S/30,3621,3671,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-15-09-2023/
+2023-09-15,Karnataka,S/30,3680,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-15-09-2023/
+2023-09-15,Madhya Pradesh,M/30,3830,3845,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-15-09-2023/
+2023-09-15,Madhya Pradesh,S/30,3760,3775,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-15-09-2023/
+2023-09-15,Maharashtra,M/30,3740,3770,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-15-09-2023/
+2023-09-15,Maharashtra,S/30,3640,3670,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-15-09-2023/
+2023-09-15,Punjab,M/30,3870,4001,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-15-09-2023/
+2023-09-15,Tamil Nadu,M/30,3825,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-15-09-2023/
+2023-09-15,Tamil Nadu,S/30,3720,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-15-09-2023/
+2023-09-15,Uttar Pradesh,M/30,3760,3860,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-15-09-2023/
+2023-09-16,Gujarat,M/30,3731,3771,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-09-2023/
+2023-09-16,Gujarat,S/30,3631,3681,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-09-2023/
+2023-09-16,Karnataka,S/30,3700,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-09-2023/
+2023-09-16,Madhya Pradesh,M/30,3825,3840,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-09-2023/
+2023-09-16,Madhya Pradesh,S/30,3755,3770,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-09-2023/
+2023-09-16,Maharashtra,M/30,3755,3780,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-09-2023/
+2023-09-16,Maharashtra,S/30,3655,3680,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-09-2023/
+2023-09-16,Punjab,M/30,3870,4001,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-09-2023/
+2023-09-16,Tamil Nadu,M/30,3825,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-09-2023/
+2023-09-16,Tamil Nadu,S/30,3720,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-09-2023/
+2023-09-16,Uttar Pradesh,M/30,3760,3860,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-09-2023/
+2023-09-18,Gujarat,M/30,3751,3791,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-09-2023/
+2023-09-18,Gujarat,S/30,3651,3701,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-09-2023/
+2023-09-18,Madhya Pradesh,M/30,3830,3860,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-09-2023/
+2023-09-18,Madhya Pradesh,S/30,3780,3790,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-09-2023/
+2023-09-18,Maharashtra,M/30,3755,3780,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-09-2023/
+2023-09-18,Maharashtra,S/30,3655,3680,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-09-2023/
+2023-09-18,Punjab,M/30,3960,4071,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-09-2023/
+2023-09-18,Uttar Pradesh,M/30,3770,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-09-2023/
+2023-09-20,Gujarat,M/30,3751,3791,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-09-2023/
+2023-09-20,Gujarat,S/30,3651,3701,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-09-2023/
+2023-09-20,Karnataka,S/30,3680,3725,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-09-2023/
+2023-09-20,Madhya Pradesh,M/30,3850,3865,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-09-2023/
+2023-09-20,Madhya Pradesh,S/30,3780,3795,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-09-2023/
+2023-09-20,Maharashtra,M/30,3755,3780,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-09-2023/
+2023-09-20,Maharashtra,S/30,3655,3680,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-09-2023/
+2023-09-20,Punjab,M/30,3960,4071,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-09-2023/
+2023-09-20,Tamil Nadu,M/30,3825,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-09-2023/
+2023-09-20,Tamil Nadu,S/30,3725,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-09-2023/
+2023-09-20,Uttar Pradesh,M/30,3800,3910,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-09-2023/
+2023-09-21,Gujarat,M/30,3751,3791,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-09-2023/
+2023-09-21,Gujarat,S/30,3651,3701,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-09-2023/
+2023-09-21,Karnataka,S/30,3680,3725,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-09-2023/
+2023-09-21,Madhya Pradesh,M/30,3840,3860,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-09-2023/
+2023-09-21,Madhya Pradesh,S/30,3770,3770,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-09-2023/
+2023-09-21,Maharashtra,M/30,3755,3780,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-09-2023/
+2023-09-21,Maharashtra,S/30,3655,3680,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-09-2023/
+2023-09-21,Punjab,M/30,3950,4071,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-09-2023/
+2023-09-21,Tamil Nadu,M/30,3825,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-09-2023/
+2023-09-21,Tamil Nadu,S/30,3740,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-09-2023/
+2023-09-21,Uttar Pradesh,M/30,3815,3920,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-09-2023/
+2023-09-23,Gujarat,M/30,3751,3791,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-09-2023/
+2023-09-23,Gujarat,S/30,3651,3701,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-09-2023/
+2023-09-23,Karnataka,S/30,3725,3725,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-09-2023/
+2023-09-23,Madhya Pradesh,M/30,3860,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-09-2023/
+2023-09-23,Madhya Pradesh,S/30,3790,3805,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-09-2023/
+2023-09-23,Maharashtra,M/30,3755,3780,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-09-2023/
+2023-09-23,Maharashtra,S/30,3655,3680,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-09-2023/
+2023-09-23,Punjab,M/30,3950,4071,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-09-2023/
+2023-09-23,Tamil Nadu,M/30,3825,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-09-2023/
+2023-09-23,Tamil Nadu,S/30,3750,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-09-2023/
+2023-09-23,Uttar Pradesh,M/30,3815,3920,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-09-2023/
+2023-09-25,Gujarat,M/30,3731,3771,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-09-2023/
+2023-09-25,Gujarat,S/30,3631,3681,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-09-2023/
+2023-09-25,Karnataka,M/30,3750,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-09-2023/
+2023-09-25,Karnataka,S/30,3670,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-09-2023/
+2023-09-25,Madhya Pradesh,M/30,3855,3870,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-09-2023/
+2023-09-25,Madhya Pradesh,S/30,3785,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-09-2023/
+2023-09-25,Maharashtra,M/30,3740,3780,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-09-2023/
+2023-09-25,Maharashtra,S/30,3640,3680,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-09-2023/
+2023-09-25,Punjab,M/30,3940,4051,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-09-2023/
+2023-09-25,Tamil Nadu,M/30,3800,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-09-2023/
+2023-09-25,Tamil Nadu,S/30,3700,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-09-2023/
+2023-09-25,Uttar Pradesh,M/30,3815,3920,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-09-2023/
+2023-09-26,Gujarat,M/30,3731,3771,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-09-2023/
+2023-09-26,Gujarat,S/30,3631,3681,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-09-2023/
+2023-09-26,Karnataka,M/30,3750,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-09-2023/
+2023-09-26,Karnataka,S/30,3640,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-09-2023/
+2023-09-26,Madhya Pradesh,M/30,3830,3865,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-09-2023/
+2023-09-26,Madhya Pradesh,S/30,3770,3795,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-09-2023/
+2023-09-26,Maharashtra,M/30,3720,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-09-2023/
+2023-09-26,Maharashtra,S/30,3620,3650,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-09-2023/
+2023-09-26,Punjab,M/30,3925,4050,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-09-2023/
+2023-09-26,Tamil Nadu,M/30,3800,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-09-2023/
+2023-09-26,Tamil Nadu,S/30,3700,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-09-2023/
+2023-09-26,Uttar Pradesh,M/30,3815,3920,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-09-2023/
+2023-09-27,Gujarat,M/30,3731,3771,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-09-2023/
+2023-09-27,Gujarat,S/30,3631,3681,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-09-2023/
+2023-09-27,Karnataka,M/30,3750,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-09-2023/
+2023-09-27,Karnataka,S/30,3640,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-09-2023/
+2023-09-27,Madhya Pradesh,M/30,3850,3865,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-09-2023/
+2023-09-27,Madhya Pradesh,S/30,3780,3795,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-09-2023/
+2023-09-27,Maharashtra,M/30,3715,3745,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-09-2023/
+2023-09-27,Maharashtra,S/30,3615,3645,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-09-2023/
+2023-09-27,Punjab,M/30,3925,4050,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-09-2023/
+2023-09-27,Tamil Nadu,M/30,3800,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-09-2023/
+2023-09-27,Tamil Nadu,S/30,3700,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-09-2023/
+2023-09-27,Uttar Pradesh,M/30,3815,3920,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-09-2023/
+2023-09-29,Gujarat,M/30,3701,3761,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-09-2023/
+2023-09-29,Gujarat,S/30,3641,3641,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-09-2023/
+2023-09-29,Karnataka,M/30,3750,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-09-2023/
+2023-09-29,Karnataka,S/30,3640,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-09-2023/
+2023-09-29,Madhya Pradesh,M/30,3845,3860,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-09-2023/
+2023-09-29,Madhya Pradesh,S/30,3775,3790,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-09-2023/
+2023-09-29,Maharashtra,M/30,3710,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-09-2023/
+2023-09-29,Maharashtra,S/30,3610,3650,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-09-2023/
+2023-09-29,Punjab,M/30,3915,4041,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-09-2023/
+2023-09-29,Tamil Nadu,M/30,3800,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-09-2023/
+2023-09-29,Tamil Nadu,S/30,3690,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-09-2023/
+2023-09-29,Uttar Pradesh,M/30,3815,3920,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-29-09-2023/
+2023-09-30,Gujarat,M/30,3701,3761,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-09-2023/
+2023-09-30,Gujarat,S/30,3641,3641,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-09-2023/
+2023-09-30,Karnataka,M/30,3750,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-09-2023/
+2023-09-30,Karnataka,S/30,3650,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-09-2023/
+2023-09-30,Madhya Pradesh,M/30,3845,3860,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-09-2023/
+2023-09-30,Madhya Pradesh,S/30,3775,3790,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-09-2023/
+2023-09-30,Maharashtra,M/30,3690,3730,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-09-2023/
+2023-09-30,Maharashtra,S/30,3590,3630,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-09-2023/
+2023-09-30,Punjab,M/30,3915,4041,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-09-2023/
+2023-09-30,Tamil Nadu,M/30,3800,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-09-2023/
+2023-09-30,Tamil Nadu,S/30,3690,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-09-2023/
+2023-09-30,Uttar Pradesh,M/30,3815,3920,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-09-2023/
+2023-10-03,Gujarat,M/30,3701,3761,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-03-10-2023/
+2023-10-03,Gujarat,S/30,3641,3641,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-03-10-2023/
+2023-10-03,Karnataka,M/30,3720,3725,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-03-10-2023/
+2023-10-03,Karnataka,S/30,3630,3675,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-03-10-2023/
+2023-10-03,Madhya Pradesh,M/30,3860,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-03-10-2023/
+2023-10-03,Madhya Pradesh,S/30,3790,3805,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-03-10-2023/
+2023-10-03,Maharashtra,M/30,3700,3730,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-03-10-2023/
+2023-10-03,Maharashtra,S/30,3600,3630,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-03-10-2023/
+2023-10-03,Punjab,M/30,3915,4041,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-03-10-2023/
+2023-10-03,Tamil Nadu,M/30,3775,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-03-10-2023/
+2023-10-03,Tamil Nadu,S/30,3675,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-03-10-2023/
+2023-10-03,Uttar Pradesh,M/30,3815,3920,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-03-10-2023/
+2023-10-04,Gujarat,M/30,3701,3761,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-10-2023/
+2023-10-04,Gujarat,S/30,3641,3641,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-10-2023/
+2023-10-04,Karnataka,M/30,3725,3725,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-10-2023/
+2023-10-04,Karnataka,S/30,3630,3675,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-10-2023/
+2023-10-04,Madhya Pradesh,M/30,3860,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-10-2023/
+2023-10-04,Madhya Pradesh,S/30,3790,3805,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-10-2023/
+2023-10-04,Maharashtra,M/30,3700,3730,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-10-2023/
+2023-10-04,Maharashtra,S/30,3600,3630,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-10-2023/
+2023-10-04,Punjab,M/30,3900,4031,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-10-2023/
+2023-10-04,Tamil Nadu,M/30,3775,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-10-2023/
+2023-10-04,Tamil Nadu,S/30,3675,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-10-2023/
+2023-10-04,Uttar Pradesh,M/30,3795,3890,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-04-10-2023/
+2023-10-05,Gujarat,M/30,3701,3761,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-10-2023/
+2023-10-05,Gujarat,S/30,3641,3641,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-10-2023/
+2023-10-05,Karnataka,M/30,3725,3725,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-10-2023/
+2023-10-05,Karnataka,S/30,3620,3675,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-10-2023/
+2023-10-05,Madhya Pradesh,M/30,3850,3865,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-10-2023/
+2023-10-05,Madhya Pradesh,S/30,3780,3795,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-10-2023/
+2023-10-05,Maharashtra,M/30,3700,3730,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-10-2023/
+2023-10-05,Maharashtra,S/30,3600,3630,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-10-2023/
+2023-10-05,Punjab,M/30,3900,4031,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-10-2023/
+2023-10-05,Tamil Nadu,M/30,3775,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-10-2023/
+2023-10-05,Tamil Nadu,S/30,3675,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-10-2023/
+2023-10-05,Uttar Pradesh,M/30,3795,3890,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-05-10-2023/
+2023-10-06,Gujarat,M/30,3701,3761,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-10-2023/
+2023-10-06,Gujarat,S/30,3641,3641,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-10-2023/
+2023-10-06,Karnataka,M/30,3725,3725,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-10-2023/
+2023-10-06,Karnataka,S/30,3640,3675,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-10-2023/
+2023-10-06,Madhya Pradesh,M/30,3830,3865,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-10-2023/
+2023-10-06,Madhya Pradesh,S/30,3760,3795,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-10-2023/
+2023-10-06,Maharashtra,M/30,3700,3730,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-10-2023/
+2023-10-06,Maharashtra,S/30,3600,3630,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-10-2023/
+2023-10-06,Punjab,M/30,3900,4031,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-10-2023/
+2023-10-06,Tamil Nadu,M/30,3775,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-10-2023/
+2023-10-06,Tamil Nadu,S/30,3675,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-10-2023/
+2023-10-06,Uttar Pradesh,M/30,3775,3880,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-06-10-2023/
+2023-10-07,Gujarat,M/30,3701,3761,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-10-2023/
+2023-10-07,Gujarat,S/30,3641,3641,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-10-2023/
+2023-10-07,Karnataka,M/30,3725,3725,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-10-2023/
+2023-10-07,Karnataka,S/30,3640,3675,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-10-2023/
+2023-10-07,Madhya Pradesh,M/30,3850,3865,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-10-2023/
+2023-10-07,Madhya Pradesh,S/30,3780,3795,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-10-2023/
+2023-10-07,Maharashtra,M/30,3700,3730,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-10-2023/
+2023-10-07,Maharashtra,S/30,3600,3630,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-10-2023/
+2023-10-07,Punjab,M/30,3900,4031,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-10-2023/
+2023-10-07,Tamil Nadu,M/30,3775,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-10-2023/
+2023-10-07,Tamil Nadu,S/30,3675,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-10-2023/
+2023-10-07,Uttar Pradesh,M/30,3775,3880,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-07-10-2023/
+2023-10-09,Gujarat,M/30,3701,3761,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-10-2023/
+2023-10-09,Gujarat,S/30,3641,3641,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-10-2023/
+2023-10-09,Karnataka,M/30,3725,3725,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-10-2023/
+2023-10-09,Karnataka,S/30,3625,3675,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-10-2023/
+2023-10-09,Madhya Pradesh,M/30,3850,3865,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-10-2023/
+2023-10-09,Madhya Pradesh,S/30,3780,3795,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-10-2023/
+2023-10-09,Maharashtra,M/30,3700,3730,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-10-2023/
+2023-10-09,Maharashtra,S/30,3600,3630,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-10-2023/
+2023-10-09,Punjab,M/30,3860,4011,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-10-2023/
+2023-10-09,Tamil Nadu,M/30,3775,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-10-2023/
+2023-10-09,Tamil Nadu,S/30,3675,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-10-2023/
+2023-10-09,Uttar Pradesh,M/30,3775,3880,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-10-2023/
+2023-10-10,Gujarat,M/30,3725,3760,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-10-10-2023/
+2023-10-10,Gujarat,S/30,3641,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-10-10-2023/
+2023-10-10,Karnataka,M/30,3725,3725,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-10-10-2023/
+2023-10-10,Karnataka,S/30,3630,3675,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-10-10-2023/
+2023-10-10,Madhya Pradesh,M/30,3840,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-10-10-2023/
+2023-10-10,Madhya Pradesh,S/30,3770,3780,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-10-10-2023/
+2023-10-10,Maharashtra,M/30,3710,3740,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-10-10-2023/
+2023-10-10,Maharashtra,S/30,3610,3640,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-10-10-2023/
+2023-10-10,Punjab,M/30,3870,4040,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-10-10-2023/
+2023-10-10,Tamil Nadu,M/30,3775,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-10-10-2023/
+2023-10-10,Tamil Nadu,S/30,3675,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-10-10-2023/
+2023-10-10,Uttar Pradesh,M/30,3775,3880,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-10-10-2023/
+2023-10-11,Gujarat,M/30,3735,3770,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-10-2023/
+2023-10-11,Gujarat,S/30,3651,3710,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-10-2023/
+2023-10-11,Karnataka,M/30,3720,3725,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-10-2023/
+2023-10-11,Karnataka,S/30,3650,3675,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-10-2023/
+2023-10-11,Madhya Pradesh,M/30,3870,3885,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-10-2023/
+2023-10-11,Madhya Pradesh,S/30,3800,3815,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-10-2023/
+2023-10-11,Maharashtra,M/30,3750,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-10-2023/
+2023-10-11,Maharashtra,S/30,3650,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-10-2023/
+2023-10-11,Punjab,M/30,3870,4100,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-10-2023/
+2023-10-11,Tamil Nadu,M/30,3775,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-10-2023/
+2023-10-11,Tamil Nadu,S/30,3665,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-10-2023/
+2023-10-11,Uttar Pradesh,M/30,3790,3900,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-11-10-2023/
+2023-10-12,Gujarat,M/30,3775,3820,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-10-2023/
+2023-10-12,Gujarat,S/30,3691,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-10-2023/
+2023-10-12,Karnataka,M/30,3725,3735,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-10-2023/
+2023-10-12,Karnataka,S/30,3660,3675,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-10-2023/
+2023-10-12,Madhya Pradesh,M/30,3890,3925,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-10-2023/
+2023-10-12,Madhya Pradesh,S/30,3800,3865,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-10-2023/
+2023-10-12,Maharashtra,M/30,3750,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-10-2023/
+2023-10-12,Maharashtra,S/30,3650,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-10-2023/
+2023-10-12,Punjab,M/30,3930,4150,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-10-2023/
+2023-10-12,Tamil Nadu,M/30,3775,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-10-2023/
+2023-10-12,Tamil Nadu,S/30,3690,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-10-2023/
+2023-10-12,Uttar Pradesh,M/30,3800,3930,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-12-10-2023/
+2023-10-13,Gujarat,M/30,3805,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-10-2023/
+2023-10-13,Gujarat,S/30,3721,3780,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-10-2023/
+2023-10-13,Karnataka,M/30,3750,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-10-2023/
+2023-10-13,Karnataka,S/30,3680,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-10-2023/
+2023-10-13,Madhya Pradesh,M/30,3925,3935,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-10-2023/
+2023-10-13,Madhya Pradesh,S/30,3855,3865,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-10-2023/
+2023-10-13,Maharashtra,M/30,3760,3810,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-10-2023/
+2023-10-13,Maharashtra,S/30,3660,3710,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-10-2023/
+2023-10-13,Punjab,M/30,3930,4150,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-10-2023/
+2023-10-13,Tamil Nadu,M/30,3800,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-10-2023/
+2023-10-13,Tamil Nadu,S/30,3700,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-10-2023/
+2023-10-13,Uttar Pradesh,M/30,3800,3930,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-13-10-2023/
+2023-10-14,Gujarat,M/30,3805,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-10-2023/
+2023-10-14,Gujarat,S/30,3721,3780,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-10-2023/
+2023-10-14,Karnataka,M/30,3750,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-10-2023/
+2023-10-14,Karnataka,S/30,3700,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-10-2023/
+2023-10-14,Madhya Pradesh,M/30,3920,3930,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-10-2023/
+2023-10-14,Madhya Pradesh,S/30,3850,3860,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-10-2023/
+2023-10-14,Maharashtra,M/30,3760,3810,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-10-2023/
+2023-10-14,Maharashtra,S/30,3660,3710,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-10-2023/
+2023-10-14,Punjab,M/30,3950,4150,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-10-2023/
+2023-10-14,Tamil Nadu,M/30,3800,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-10-2023/
+2023-10-14,Tamil Nadu,S/30,3700,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-10-2023/
+2023-10-14,Uttar Pradesh,M/30,3800,3930,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-14-10-2023/
+2023-10-16,Gujarat,M/30,3805,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-10-2023/
+2023-10-16,Gujarat,S/30,3721,3780,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-10-2023/
+2023-10-16,Karnataka,M/30,3660,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-10-2023/
+2023-10-16,Karnataka,S/30,3735,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-10-2023/
+2023-10-16,Madhya Pradesh,M/30,3915,3925,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-10-2023/
+2023-10-16,Madhya Pradesh,S/30,3845,3855,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-10-2023/
+2023-10-16,Maharashtra,M/30,3760,3810,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-10-2023/
+2023-10-16,Maharashtra,S/30,3660,3710,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-10-2023/
+2023-10-16,Punjab,M/30,3950,4150,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-10-2023/
+2023-10-16,Tamil Nadu,M/30,3800,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-10-2023/
+2023-10-16,Tamil Nadu,S/30,3700,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-10-2023/
+2023-10-16,Uttar Pradesh,M/30,3860,3955,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-16-10-2023/
+2023-10-17,Gujarat,M/30,3780,3811,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-17-10-2023/
+2023-10-17,Gujarat,S/30,3700,3771,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-17-10-2023/
+2023-10-17,Karnataka,M/30,3660,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-17-10-2023/
+2023-10-17,Karnataka,S/30,3735,3750,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-17-10-2023/
+2023-10-17,Madhya Pradesh,M/30,3890,3925,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-17-10-2023/
+2023-10-17,Madhya Pradesh,S/30,3800,3860,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-17-10-2023/
+2023-10-17,Maharashtra,M/30,3750,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-17-10-2023/
+2023-10-17,Maharashtra,S/30,3650,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-17-10-2023/
+2023-10-17,Punjab,M/30,4000,4200,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-17-10-2023/
+2023-10-17,Tamil Nadu,M/30,3810,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-17-10-2023/
+2023-10-17,Tamil Nadu,S/30,3700,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-17-10-2023/
+2023-10-17,Uttar Pradesh,M/30,3860,3955,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-17-10-2023/
+2023-10-18,Gujarat,M/30,3780,3811,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-10-2023/
+2023-10-18,Gujarat,S/30,3700,3771,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-10-2023/
+2023-10-18,Karnataka,M/30,3725,3730,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-10-2023/
+2023-10-18,Karnataka,S/30,3650,3675,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-10-2023/
+2023-10-18,Madhya Pradesh,M/30,3905,3915,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-10-2023/
+2023-10-18,Madhya Pradesh,S/30,3835,3845,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-10-2023/
+2023-10-18,Maharashtra,M/30,3750,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-10-2023/
+2023-10-18,Maharashtra,S/30,3650,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-10-2023/
+2023-10-18,Punjab,M/30,4000,4200,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-10-2023/
+2023-10-18,Tamil Nadu,M/30,3800,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-10-2023/
+2023-10-18,Tamil Nadu,S/30,3700,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-10-2023/
+2023-10-18,Uttar Pradesh,M/30,3860,3955,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-18-10-2023/
+2023-10-19,Gujarat,M/30,3780,3811,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-10-2023/
+2023-10-19,Gujarat,S/30,3700,3771,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-10-2023/
+2023-10-19,Karnataka,M/30,3725,3730,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-10-2023/
+2023-10-19,Karnataka,S/30,3650,3675,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-10-2023/
+2023-10-19,Madhya Pradesh,M/30,3905,3915,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-10-2023/
+2023-10-19,Madhya Pradesh,S/30,3835,3845,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-10-2023/
+2023-10-19,Maharashtra,M/30,3740,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-10-2023/
+2023-10-19,Maharashtra,S/30,3640,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-10-2023/
+2023-10-19,Punjab,M/30,3980,4200,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-10-2023/
+2023-10-19,Tamil Nadu,M/30,3875,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-10-2023/
+2023-10-19,Tamil Nadu,S/30,3700,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-10-2023/
+2023-10-19,Uttar Pradesh,M/30,3850,3945,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-19-10-2023/
+2023-10-20,Gujarat,M/30,3780,3811,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-10-2023/
+2023-10-20,Gujarat,S/30,3700,3771,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-10-2023/
+2023-10-20,Karnataka,M/30,3725,3730,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-10-2023/
+2023-10-20,Karnataka,S/30,3650,3675,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-10-2023/
+2023-10-20,Madhya Pradesh,M/30,3865,3915,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-10-2023/
+2023-10-20,Madhya Pradesh,S/30,3765,3845,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-10-2023/
+2023-10-20,Maharashtra,M/30,3720,3780,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-10-2023/
+2023-10-20,Maharashtra,S/30,3620,3680,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-10-2023/
+2023-10-20,Punjab,M/30,3980,4200,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-10-2023/
+2023-10-20,Tamil Nadu,M/30,3875,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-10-2023/
+2023-10-20,Tamil Nadu,S/30,3700,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-10-2023/
+2023-10-20,Uttar Pradesh,M/30,3850,3945,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-20-10-2023/
+2023-10-21,Gujarat,M/30,3770,3801,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-10-2023/
+2023-10-21,Gujarat,S/30,3690,3761,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-10-2023/
+2023-10-21,Karnataka,M/30,3725,3730,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-10-2023/
+2023-10-21,Karnataka,S/30,3650,3675,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-10-2023/
+2023-10-21,Madhya Pradesh,M/30,3905,3915,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-10-2023/
+2023-10-21,Madhya Pradesh,S/30,3835,3845,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-10-2023/
+2023-10-21,Maharashtra,M/30,3720,3780,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-10-2023/
+2023-10-21,Maharashtra,S/30,3620,3680,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-10-2023/
+2023-10-21,Punjab,M/30,3970,4180,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-10-2023/
+2023-10-21,Tamil Nadu,M/30,3875,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-10-2023/
+2023-10-21,Tamil Nadu,S/30,3700,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-10-2023/
+2023-10-21,Uttar Pradesh,M/30,3850,3945,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-21-10-2023/
+2023-10-23,Gujarat,M/30,3760,3791,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-10-2023/
+2023-10-23,Gujarat,S/30,3680,3751,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-10-2023/
+2023-10-23,Madhya Pradesh,M/30,3870,3925,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-10-2023/
+2023-10-23,Madhya Pradesh,S/30,3770,3855,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-10-2023/
+2023-10-23,Maharashtra,M/30,3720,3780,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-10-2023/
+2023-10-23,Maharashtra,S/30,3620,3680,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-10-2023/
+2023-10-23,Punjab,M/30,3970,4180,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-10-2023/
+2023-10-23,Uttar Pradesh,M/30,3850,3945,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-23-10-2023/
+2023-10-25,Gujarat,M/30,3760,3791,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-10-2023/
+2023-10-25,Gujarat,S/30,3680,3751,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-10-2023/
+2023-10-25,Karnataka,M/30,3725,3730,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-10-2023/
+2023-10-25,Karnataka,S/30,3645,3675,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-10-2023/
+2023-10-25,Madhya Pradesh,M/30,3940,3955,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-10-2023/
+2023-10-25,Madhya Pradesh,S/30,3870,3885,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-10-2023/
+2023-10-25,Maharashtra,M/30,3740,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-10-2023/
+2023-10-25,Maharashtra,S/30,3640,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-10-2023/
+2023-10-25,Punjab,M/30,3970,4180,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-10-2023/
+2023-10-25,Tamil Nadu,M/30,3785,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-10-2023/
+2023-10-25,Tamil Nadu,S/30,3700,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-10-2023/
+2023-10-25,Uttar Pradesh,M/30,3885,3970,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-25-10-2023/
+2023-10-26,Gujarat,M/30,3780,3811,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-10-2023/
+2023-10-26,Gujarat,S/30,3700,3771,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-10-2023/
+2023-10-26,Karnataka,M/30,3725,3730,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-10-2023/
+2023-10-26,Karnataka,S/30,3645,3675,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-10-2023/
+2023-10-26,Madhya Pradesh,M/30,3960,3975,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-10-2023/
+2023-10-26,Madhya Pradesh,S/30,3890,3905,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-10-2023/
+2023-10-26,Maharashtra,M/30,3745,3805,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-10-2023/
+2023-10-26,Maharashtra,S/30,3645,3705,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-10-2023/
+2023-10-26,Punjab,M/30,4040,4250,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-10-2023/
+2023-10-26,Tamil Nadu,M/30,3810,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-10-2023/
+2023-10-26,Tamil Nadu,S/30,3725,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-10-2023/
+2023-10-26,Uttar Pradesh,M/30,3910,3995,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-26-10-2023/
+2023-10-27,Gujarat,M/30,3780,3811,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-10-2023/
+2023-10-27,Gujarat,S/30,3700,3771,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-10-2023/
+2023-10-27,Karnataka,M/30,3760,3760,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-10-2023/
+2023-10-27,Karnataka,S/30,3670,3710,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-10-2023/
+2023-10-27,Madhya Pradesh,M/30,3960,3975,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-10-2023/
+2023-10-27,Madhya Pradesh,S/30,3890,3905,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-10-2023/
+2023-10-27,Maharashtra,M/30,3750,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-10-2023/
+2023-10-27,Maharashtra,S/30,3650,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-10-2023/
+2023-10-27,Punjab,M/30,4040,4250,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-10-2023/
+2023-10-27,Tamil Nadu,M/30,3830,3875,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-10-2023/
+2023-10-27,Tamil Nadu,S/30,3720,3825,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-10-2023/
+2023-10-27,Uttar Pradesh,M/30,3950,4020,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-27-10-2023/
+2023-10-28,Gujarat,M/30,3770,3801,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-10-2023/
+2023-10-28,Gujarat,S/30,3690,3761,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-10-2023/
+2023-10-28,Karnataka,M/30,3760,3760,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-10-2023/
+2023-10-28,Karnataka,S/30,3670,3710,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-10-2023/
+2023-10-28,Madhya Pradesh,M/30,3960,3975,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-10-2023/
+2023-10-28,Madhya Pradesh,S/30,3890,3905,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-10-2023/
+2023-10-28,Maharashtra,M/30,3750,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-10-2023/
+2023-10-28,Maharashtra,S/30,3650,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-10-2023/
+2023-10-28,Punjab,M/30,4040,4251,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-10-2023/
+2023-10-28,Tamil Nadu,M/30,3830,3900,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-10-2023/
+2023-10-28,Tamil Nadu,S/30,3770,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-10-2023/
+2023-10-28,Uttar Pradesh,M/30,3975,4035,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-28-10-2023/
+2023-10-30,Gujarat,M/30,3771,3801,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-10-2023/
+2023-10-30,Gujarat,S/30,3691,3721,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-10-2023/
+2023-10-30,Karnataka,M/30,3760,3760,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-10-2023/
+2023-10-30,Karnataka,S/30,3650,3710,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-10-2023/
+2023-10-30,Madhya Pradesh,M/30,3950,3965,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-10-2023/
+2023-10-30,Madhya Pradesh,S/30,3880,3895,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-10-2023/
+2023-10-30,Maharashtra,M/30,3750,3800,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-10-2023/
+2023-10-30,Maharashtra,S/30,3650,3700,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-10-2023/
+2023-10-30,Punjab,M/30,4040,4251,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-10-2023/
+2023-10-30,Tamil Nadu,M/30,3815,3900,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-10-2023/
+2023-10-30,Tamil Nadu,S/30,3755,3850,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-10-2023/
+2023-10-30,Uttar Pradesh,M/30,3975,4035,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-30-10-2023/
 2023-10-31,Gujarat,M/30,3771,3801,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-31-10-2023/
 2023-10-31,Gujarat,S/30,3691,3721,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-31-10-2023/
 2023-10-31,Karnataka,M/30,3760,3760,https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-31-10-2023/
