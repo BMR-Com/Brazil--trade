@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04 22:07 UTC",
+ "built": "2026-12-04 23:52 UTC",
  "asof": "2026-12-04",
  "coffee": [
   {
@@ -31,8 +31,8 @@
     "RCF2027"
    ],
    "unit": "$/t",
-   "value": 2889.0,
-   "chg": -31.0,
+   "value": 2903.0,
+   "chg": -17.0,
    "date": "2026-12-04"
   },
   {
@@ -42,8 +42,8 @@
     "RCH2027"
    ],
    "unit": "$/t",
-   "value": 2859.0,
-   "chg": -39.0,
+   "value": 2872.0,
+   "chg": -26.0,
    "date": "2026-12-04"
   },
   {
@@ -130,10 +130,10 @@
    ],
    "position": "1/2",
    "unit": "$/t",
-   "value": 30.0,
-   "pct_of_deferred": 1.05,
-   "chg": 8.0,
-   "pctile_1y": 35.0,
+   "value": 31.0,
+   "pct_of_deferred": 1.08,
+   "chg": 9.0,
+   "pctile_1y": 36.0,
    "date": "2026-12-04"
   },
   {
@@ -145,10 +145,10 @@
    ],
    "position": "2/3",
    "unit": "$/t",
-   "value": 24.0,
-   "pct_of_deferred": 0.85,
-   "chg": 1.0,
-   "pctile_1y": 28.0,
+   "value": 27.0,
+   "pct_of_deferred": 0.95,
+   "chg": 4.0,
+   "pctile_1y": 32.0,
    "date": "2026-12-04"
   },
   {
@@ -160,10 +160,10 @@
    ],
    "position": "3/4",
    "unit": "$/t",
-   "value": 11.0,
-   "pct_of_deferred": 0.39,
-   "chg": -1.0,
-   "pctile_1y": 10.0,
+   "value": 15.0,
+   "pct_of_deferred": 0.53,
+   "chg": 3.0,
+   "pctile_1y": 22.0,
    "date": "2026-12-04"
   },
   {
@@ -175,10 +175,10 @@
    ],
    "position": "4/5",
    "unit": "$/t",
-   "value": 13.0,
-   "pct_of_deferred": 0.46,
-   "chg": -2.0,
-   "pctile_1y": 12.0,
+   "value": 14.0,
+   "pct_of_deferred": 0.5,
+   "chg": -1.0,
+   "pctile_1y": 15.0,
    "date": "2026-12-04"
   },
   {
@@ -189,12 +189,12 @@
     "RCH2027"
    ],
    "unit": "c/lb",
-   "value": 137.77,
-   "chg": -2.58,
-   "pctile_1y": 53.0,
+   "value": 137.18,
+   "chg": -3.17,
+   "pctile_1y": 52.0,
    "date": "2026-12-04",
-   "ratio": 2.062,
-   "ratio_pctile_1y": 94.0
+   "ratio": 2.053,
+   "ratio_pctile_1y": 93.0
   },
   {
    "group": "Arabica / robusta arb",
@@ -204,11 +204,11 @@
     "RCK2027"
    ],
    "unit": "c/lb",
-   "value": 133.11,
-   "chg": -2.34,
+   "value": 132.65,
+   "chg": -2.79,
    "pctile_1y": 59.0,
    "date": "2026-12-04",
-   "ratio": 2.035,
+   "ratio": 2.028,
    "ratio_pctile_1y": 98.0
   },
   {
@@ -219,10 +219,10 @@
     "KCH2027"
    ],
    "unit": "c/lb",
-   "value": -17.11,
-   "chg": -5.99,
-   "pctile_1y": 87.0,
-   "date": "2026-12-03",
+   "value": -15.48,
+   "chg": 4.69,
+   "pctile_1y": 89.0,
+   "date": "2026-12-04",
    "note": "B3 US$/bag converted at 132.277 lb/bag; B3 front month may differ from the KC month"
   }
  ],
