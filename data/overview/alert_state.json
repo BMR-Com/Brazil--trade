@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 13:45 UTC",
+ "updated": "2026-12-04 17:44 UTC",
  "by": "claude",
  "views": {
   "cotton": {
@@ -10,7 +10,7 @@
   "sugar": {
    "view": "mildly bullish",
    "shade": "bull1",
-   "score": 0.09
+   "score": 0.1
   },
   "coffee": {
    "view": "bearish",
@@ -20,7 +20,7 @@
   "cocoa": {
    "view": "neutral",
    "shade": "neutral",
-   "score": -0.04
+   "score": -0.03
   }
  },
  "alerts": {
