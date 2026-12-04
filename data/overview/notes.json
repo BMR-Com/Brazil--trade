@@ -1,12 +1,13 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
   "markets": {
     "cotton": {
-      "date": "2026-12-03",
-      "by": "claude",
-      "time": "14:45 CT",
-      "fundamental": "Mar is holding a small gain at ~88.8 (+0.4%) after failing again at 89.5 above the 88.6 resistance; there was no cotton-specific supply news this afternoon, and the slide in crude and diesel removes some outside support. For old-crop longs, high-grade certificated stocks into Mar delivery are still the risk to watch.",
+      "date": "2026-12-04",
+      "by": "bot",
+      "time": "03:00 CT",
+      "claude_date": "2026-12-03",
+      "fundamental": "No new headlines for this market in the last 30 hours.",
       "events": [
         "Mar ~88.8 (+0.4%), high 89.5, settling around 88.6 resistance (ICE/TradingView)",
         "WTI -3% and diesel -4.7% drag on the outside markets (NYMEX/TradingView)",
@@ -14,40 +15,46 @@
       ]
     },
     "sugar": {
-      "date": "2026-12-03",
-      "by": "claude",
-      "time": "14:45 CT",
-      "fundamental": "Mar ended the day little changed at ~18.15, back under the 18.17 level it briefly cleared, still inside 17.94-18.37. Brazil remains the driver: a real ~1.3% weaker at ~5.66 and crude down 3% both make sugar the more attractive hedge for Brazilian mills, while industry estimates of a large 2027/28 cane crop keep the balance heavy.",
+      "date": "2026-12-04",
+      "by": "bot",
+      "time": "03:00 CT",
+      "claude_date": "2026-12-03",
+      "fundamental": "No new headlines for this market in the last 30 hours.",
       "events": [
         "Mar ~18.15, range 17.94-18.37 (ICE/TradingView)",
         "Real -1.3% to ~5.66/USD (TradingView)",
         "WTI -3% on US stock builds (NYMEX/TradingView, WSJ)"
       ],
+      "claude_fund_score": -0.25,
       "fund_score": -0.25
     },
     "coffee": {
-      "date": "2026-12-03",
-      "by": "claude",
-      "time": "14:45 CT",
-      "fundamental": "Mar held most of its rebound at ~270.6 (+1.5%) after spiking to 274.75 above 272.65 resistance. The bounce rests on talk of tight nearby supply, but ICE certified stocks keep rising as Brazilian arabica is graded in, so deliverability is improving; with the real weaker, the stocks-led bearish read holds.",
+      "date": "2026-12-04",
+      "by": "bot",
+      "time": "03:00 CT",
+      "claude_date": "2026-12-03",
+      "fundamental": "2 headlines in the last 30 hours; the news flow is mixed on supply and demand, price reports mixed (1 supply-tight, 1 supply-loose, 0 up, 0 down by keyword).",
       "events": [
-        "Mar ~270.6 (+1.5%), high 274.75 (ICE/TradingView)",
-        "Tight nearby supply meets rising ICE certified stocks (ADMIS)",
-        "Real weakens to ~5.66/USD (TradingView)"
+        "Tight Supplies Meet Rising Stocks (ADMIS, 2026-12-03)",
+        "Reborn Coffee announces receipt of Notice from Nasdaq regarding late filing of Quarterly Report on Form 10-Q (Comunicaffe International, 2026-12-03)"
       ],
-      "fund_score": -0.45
+      "claude_fund_score": -0.45,
+      "fund_score": -0.23
     },
     "cocoa": {
-      "date": "2026-12-03",
-      "by": "claude",
-      "time": "14:45 CT",
-      "fundamental": "Mar closed weaker at ~5,349 (-1.7%) after a third failure just under 5,500, unwinding part of Wednesday's Ivory Coast-driven jump. No new port-arrivals or COCOBOD figure today; slower Ivorian arrivals still look like a timing delay rather than lost supply, with rains supporting the mid-crop.",
+      "date": "2026-12-04",
+      "by": "bot",
+      "time": "03:00 CT",
+      "claude_date": "2026-12-03",
+      "fundamental": "No new headlines for this market in the last 30 hours.",
       "events": [
         "Mar ~5,349 (-1.7%), high 5,497, low 5,294 (ICE/TradingView)",
         "Wednesday rally on reduced Ivory Coast shipments (Barchart)",
         "London cocoa hit a one-month high Wednesday (Reuters)"
       ],
+      "claude_fund_score": -0.2,
       "fund_score": -0.2
     }
-  }
+  },
+  "bot_note": "Automatic backup read (GitHub Actions) at 2026-12-04 03:00 CT: Claude's desk read had not run for 5+ hours."
 }
