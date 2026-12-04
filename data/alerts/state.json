@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04 11:32 UTC",
+ "generated": "2026-12-04 11:34 UTC",
  "asof": "2026-12-03",
  "today": "2026-12-04",
  "active": [
@@ -16,7 +16,7 @@
   {
    "id": "CT_55hi",
    "market": "Cotton",
-   "text": "Mar 27 settled 88.82 ¢/lb, a new 55-day high (above 88.54)",
+   "text": "Mar 27 settled 88.68 ¢/lb, a new 55-day high (above 88.54)",
    "on": true,
    "level": "88.54",
    "date": "2026-12-03",
@@ -80,7 +80,7 @@
    "on": true,
    "level": null,
    "date": "2026-12-04",
-   "new": true,
+   "new": false,
    "since": "2026-12-04"
   },
   {
@@ -289,7 +289,7 @@
   },
   {
    "market": "Cotton",
-   "text": "Mar 27: 55-day high 88.82, 55-day low 78.88 ¢/lb (settle 88.82 on 2026-12-03)"
+   "text": "Mar 27: 55-day high 88.68, 55-day low 78.88 ¢/lb (settle 88.68 on 2026-12-03)"
   },
   {
    "market": "Sugar No. 11",
@@ -297,11 +297,11 @@
   },
   {
    "market": "Coffee C",
-   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 270.60 on 2026-12-03)"
+   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 271.80 on 2026-12-03)"
   },
   {
    "market": "Cocoa",
-   "text": "Mar 27: 55-day high 5,989, 55-day low 4,871 $/t (settle 5,349 on 2026-12-03)"
+   "text": "Mar 27: 55-day high 5,989, 55-day low 4,871 $/t (settle 5,365 on 2026-12-03)"
   },
   {
    "market": "Cotton",
