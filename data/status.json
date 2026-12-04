@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04 23:23 UTC",
+ "generated": "2026-12-04 23:49 UTC",
  "today": "2026-12-04",
  "sources": [
   {
@@ -533,11 +533,11 @@
   {
    "group": "Coffee",
    "source": "Brazil tender parity (blend cost in Antwerp vs exchange value)",
-   "latest": "2026-11-11",
-   "cadence": "frozen at the last co-op quote (11 Nov 2026)",
-   "age": 23,
+   "latest": "2026-12-03",
+   "cadence": "daily (semi-washed modelled from CEPEA and B3 since the co-op quotes stopped on 11 Nov 2026)",
+   "age": 1,
    "age_unit": "days",
-   "limit": 9999,
+   "limit": 5,
    "state": "ok",
    "manual": false,
    "used_in": "Brazil tender parity card"
