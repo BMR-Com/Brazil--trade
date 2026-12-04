@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-04 03:41 UTC",
+ "generated": "2026-12-04 03:52 UTC",
  "today": "2026-12-03",
  "sources": [
   {
    "group": "Prices",
    "source": "Futures closes, all softs (Yahoo)",
-   "latest": "2026-12-03",
+   "latest": "2026-12-04",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -185,7 +185,7 @@
   {
    "group": "Cotton",
    "source": "Spread vs full carry history",
-   "latest": "2026-12-03",
+   "latest": "2026-12-04",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -845,7 +845,7 @@
   {
    "group": "Sugar",
    "source": "Brazil sugar export line-up (weekly)",
-   "latest": "2026-12-03",
+   "latest": "2026-12-04",
    "cadence": "weekly",
    "age": 0,
    "age_unit": "days",
@@ -1157,7 +1157,7 @@
   {
    "group": "Macro",
    "source": "Contract calendar (notice and roll dates)",
-   "latest": "2026-12-03",
+   "latest": "2026-12-04",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
