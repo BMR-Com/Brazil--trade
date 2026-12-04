@@ -7,7 +7,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ['inbox/**', '!inbox/unrecognised/**', '!inbox/README.md', 'pipelines/ice_inbox.py', 'pipelines/cocoa_certs_fetch.py', 'pipelines/ice_history.py', 'pipelines/ice_price_history.py', 'models/coffee_certs_profile.py', 'models/kc_spread_model.py', 'pipelines/brazil_physical.py', 'data/coffee/ref/kc_rule_params.json', 'data/coffee/ref/rule_changes.csv', 'models/cocoa_certs_profile.py', 'models/cert_economics.py', 'data/coffee/ref/grading_fees.csv', 'data/cocoa/ref/**', '.github/workflows/ice_inbox.yml']
+    paths: ['inbox/**', '!inbox/unrecognised/**', '!inbox/README.md', 'pipelines/ice_inbox.py', 'pipelines/ice_monthly_fetch.py', 'pipelines/cocoa_certs_fetch.py', 'pipelines/ice_history.py', 'pipelines/ice_price_history.py', 'models/coffee_certs_profile.py', 'models/kc_spread_model.py', 'pipelines/brazil_physical.py', 'data/coffee/ref/kc_rule_params.json', 'data/coffee/ref/rule_changes.csv', 'models/cocoa_certs_profile.py', 'models/cert_economics.py', 'data/coffee/ref/grading_fees.csv', 'data/cocoa/ref/**', '.github/workflows/ice_inbox.yml']
   schedule:
     - cron: '41 13,19,23 * * 1-5'      # backup, and daily clean-up of old staged PDFs
 permissions: {contents: write}
@@ -27,6 +27,9 @@ jobs:
       - name: fetch ICE cocoa certs (public daily file)
         continue-on-error: true
         run: python pipelines/cocoa_certs_fetch.py
+      - name: fetch monthly ICE coffee aging and grading files (public documents)
+        continue-on-error: true
+        run: python pipelines/ice_monthly_fetch.py
       - name: sort the inbox
         id: inbox
         run: |
