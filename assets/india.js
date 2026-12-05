@@ -81,6 +81,7 @@ const IndiaCotton = (() => {
       <p class="note">Each cell: imports, then closing stock and stocks/use. Use is the official 2025-26 level (${fmt(O.use0_lakh, 0)} lakh) changed by the % shown; opening stock ${fmt(O.opening_lakh, 0)} lakh (official closing corrected for customs trade); exports ${fmt(O.exports_lakh, 0)} lakh.
       ${O.out_of_range ? 'A crop this short is outside anything in the official record since 2010-11, so the import numbers stretch past the history they come from: read them as the size of the gap, not a forecast to the bale.' : ''}
       Variables used: ${O.variables.join('; ')}.</p>
+      ${O.us_exports ? usCard(O.us_exports) : ''}
       <div class="grid g2" style="margin-top:12px">
         <div><h3>Is the price saying "short crop"? Shankar-6 premium to ICE in early December, and what followed</h3><div class="tbl"><table><tr><th class="l">Season</th><th>Early Dec ₹/candy</th><th>Premium to ICE</th><th>Highest premium later</th><th>Highest ₹ later</th></tr>${dec}</table></div>
         <p class="note">Early in the season Indian lint is held down by carry-in stocks, duty-free imports bought ahead of the December 31 deadline and squeezed spinning margins. A short crop shows up later, when arrivals thin: in 2021-22 the premium went from +3¢ in December to +48¢ and Shankar-6 from ₹64,900 to ₹1,03,000.</p></div>
@@ -94,6 +95,18 @@ const IndiaCotton = (() => {
     const g = G[olDuty], heads = ['Use −3%', 'Use flat', 'Use +3%', 'Use +6%'];
     document.getElementById('olGrid').innerHTML = `<table><tr><th class="l">Crop</th>${heads.map(h => `<th>${h}</th>`).join('')}</tr>${g.rows.map(r => `<tr${r.crop_label === 'Official first estimate' ? ' style="font-weight:600"' : ''}><td class="l">${r.crop_label}<br><span class="note">${f(r.crop_lakh, 1)} lakh (${f(r.crop_m480)} m)</span></td>
       ${r.cases.map(c => `<td><b>${fmt(c.imports_lakh, 0)}</b> (${f(c.imports_m480, 1)} m)<br><span class="note">close ${fmt(c.closing_lakh, 0)} · ${f(c.stocks_use, 0)}%</span></td>`).join('')}</tr>`).join('')}</table>`;
+  }
+
+  function usCard(U) {
+    const keys = Object.keys(U.labels), c = U.commit || {}, L = U.last_share;
+    const head = keys.map(x => `<th>${U.labels[x]}</th>`).join('');
+    const body = U.rows.map(r => `<tr${r.crop_label === 'Official first estimate' ? ' style="font-weight:600"' : ''}><td class="l">${r.crop_label}<br><span class="note">${f(r.crop_lakh, 1)} lakh</span></td>${keys.map(x => { const v = r.cases[x];
+      return `<td><b>${f(v.us_m480)}</b> m${v.us_m480_at_last != null ? ` <span class="note">(${f(v.us_m480_at_last)} at ${fmt(L.share, 0)}%)</span>` : ''}<br><span class="note">India ${f(v.imports_m480, 1)} m · US share ${fmt(v.us_share, 0)}% · to sell ${f(v.to_sell)} · vs USDA-consistent ${v.vs_usda > 0 ? '+' : ''}${f(v.vs_usda)}</span></td>`; }).join('')}</tr>`).join('');
+    const hist = (U.history || []).map(h => `<tr><td class="l">${h.my}</td><td>${f(h.nov_commit_m)}</td><td>${h.final_exports_m == null ? '–' : f(h.final_exports_m)}</td></tr>`).join('');
+    return `<h3 style="margin-top:14px">What it means for US exports to India (m 480-lb bales, mill use +3%)</h3><div class="tbl"><table><tr><th class="l">India crop</th>${head}</tr>${body}</table></div>
+      <div class="grid g2" style="margin-top:8px"><div><div class="tbl"><table><tr><th class="l">US marketing year</th><th>Committed to India, late Nov</th><th>Exported to India, season</th></tr>${hist}</table></div></div>
+      <div><p class="note">US upland commitments to India: <b>${f(c.commit_m)} m</b> (week of ${c.week}), ${f(c.shipped_m)} m shipped. US share: India's mix by month and duty status, weighted by each origin's exportable supply; ${L ? `in ${L.my} the US actually supplied ${fmt(L.share, 0)}% of India's imports (${f(L.us_m)} of ${f(L.india_m)} m), shown in brackets as the low case.` : ''}
+      "To sell" = US exports to India in the case minus commitments so far. "Vs USDA-consistent" = the case against USDA's ${f(U.usda_india_imports, 1)} m India imports at the same US share: roughly the extra US exports USDA does not yet carry. India's season runs October–September; the US year August–July.</p></div></div>`;
   }
 
   function cciCard(c) {

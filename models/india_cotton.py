@@ -541,6 +541,27 @@ def import_model(page):
     return (lambda o, c, u, d: float(np.array(X(o, c, u, d)) @ b) * u), ev
 
 
+def us_india_history():
+    """US upland export commitments and exports to India by US marketing year: late-November commitments and final totals."""
+    import glob, pandas as pd
+    out = []
+    for f in sorted(glob.glob(str(ROOT / "data" / "grains" / "raw" / "export_sales" / "cotton_upland" / "MY*.csv")))[-9:]:
+        try:
+            e = pd.read_csv(f, usecols=["weekEndingDate", "countryCode", "currentMYTotalCommitment", "accumulatedExports"])
+        except Exception:
+            continue
+        e["weekEndingDate"] = pd.to_datetime(e.weekEndingDate); my = int(f[-8:-4])
+        tot = e.groupby("weekEndingDate").currentMYTotalCommitment.sum()
+        i = e[e.countryCode == 5330].groupby("weekEndingDate")[["currentMYTotalCommitment", "accumulatedExports"]].sum()
+        if not len(i):
+            continue
+        tgt = pd.Timestamp(my - 1, 11, 26); near = i.index[abs(i.index - tgt).argmin()]
+        out.append({"my": f"{my - 1}/{str(my)[2:]}", "nov_commit_m": round(float(i.loc[near, "currentMYTotalCommitment"]) / 1e6, 2),
+                    "final_exports_m": round(float(i.accumulatedExports.iloc[-1]) / 1e6, 2) if i.index.max() > pd.Timestamp(my, 7, 20) else None,
+                    "us_total_nov_m": round(float(tot.loc[near]) / 1e6, 2) if near in tot.index else None})
+    return out
+
+
 def outlook(page):
     import pandas as pd
     notes = page.get("notes") or {}; off = notes.get("official") or {}
@@ -590,10 +611,45 @@ def outlook(page):
             dec.append({"season": f"{yr}-{(yr + 1) % 100:02d}", "dec_rs": int(a.rs.iloc[-1]), "dec_prem": round(float(a.prem.iloc[-1]), 1),
                         "later_max_prem": round(float(nxt.prem.max()), 1) if len(nxt) else None,
                         "later_max_rs": int(nxt.rs.max()) if len(nxt) else None})
+    # US exports to India in each case: origin share from the duty-timing split (origins section), against US commitments
+    usx = None
+    S = O.get("split") or {}; uc = O.get("us_commit") or {}
+    def ushare(key):
+        v = S.get(key) or {}; tot = sum(v.values())
+        return v.get("USA", 0) / tot if tot else None
+    shares = {"dec": ushare("expected"), "all": ushare("all_year")}
+    if shares["dec"] and shares["all"]:
+        shares["mar"] = (shares["dec"] + shares["all"]) / 2
+        usda_imp = (base and (DB.get("cases") or {}).get("usda", {}).get("usda_imports")) or None
+        hist = us_india_history()
+        rows = []
+        for cl, c in crops:
+            r = {"crop_label": cl, "crop_lakh": round(c, 1), "cases": {}}
+            for key, lab, d in DUTY_CASES:
+                imp_m = f_imp(open_, c, use0 * 1.03, d) * k; us = imp_m * shares[key]
+                r["cases"][key] = {"imports_m480": round(imp_m, 2), "us_share": round(100 * shares[key], 0), "us_m480": round(us, 2),
+                                   "to_sell": round(us - (uc.get("commit_m") or 0), 2),
+                                   "vs_usda": round(us - (usda_imp or 0) * shares[key], 2) if usda_imp else None}
+            rows.append(r)
+        # last completed US marketing year: US exports to India as a share of India's customs imports (same Aug-Jul months)
+        last_share = None
+        try:
+            fin = [h for h in hist if h.get("final_exports_m")][-1]; y0 = int(fin["my"][:4])
+            TI = (page.get("trade") or {}).get("raw_import") or {}
+            ind = sum(v["t"] for kk, v in TI.items() if f"{y0}-08" <= kk <= f"{y0 + 1}-07" and v.get("t")) * 1000 / 217.72 / 1e6
+            if ind > 0.5:
+                last_share = {"my": fin["my"], "us_m": fin["final_exports_m"], "india_m": round(ind, 2), "share": round(100 * fin["final_exports_m"] / ind, 0)}
+                for r in rows:
+                    for v in r["cases"].values():
+                        v["us_m480_at_last"] = round(v["imports_m480"] * last_share["share"] / 100, 2)
+        except Exception as ex_:
+            print("us last share", repr(ex_)[:100])
+        usx = {"rows": rows, "last_share": last_share, "commit": uc, "usda_india_imports": usda_imp, "history": hist,
+               "labels": {k2: l for k2, l, _ in DUTY_CASES}, "use_case": "Use +3%"}
     return {"official": off, "record": {k2: v for k2, v in rec.items()}, "opening_lakh": open_, "use0_lakh": use0, "exports_lakh": exp_,
             "grid": grid, "central": {"imports_lakh": round(central), "imports_m480": round(central * k, 1), "usda_imports_m480": (base and (DB.get("cases") or {}).get("usda", {}).get("usda_imports"))},
             "out_of_range": (use0 * 1.03 - off["lakh"] - open_) / (use0 * 1.03) > ev["gap_range"][1],
-            "price_check": pc, "december_premium": dec, "demand": notes.get("demand") or [],
+            "price_check": pc, "december_premium": dec, "us_exports": usx, "demand": notes.get("demand") or [],
             "variables": ["Official crop (Agriculture Ministry first advance estimate) and its past first-vs-final record", "Opening stock: the official 2025-26 closing corrected for customs trade",
                           "Mill and other use: the official 2025-26 level, -3% to +6%", "Import duty by month", "Imports, crop, stocks and use in official sheets since 2010-11 (customs imports since 2019-20)",
                           "Shankar-6 (CAI) against landed cost from Brazil, the US and Africa"]}
