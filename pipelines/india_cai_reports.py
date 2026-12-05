@@ -26,10 +26,12 @@ def links():
 
 def parse(txt):
     t = re.sub(r"\s+", " ", txt)
-    sents = [s.strip() for s in re.split(r"(?<=\.)\s+(?=[A-Z])", t) if re.search(r"arriv", s, re.I)][:8]
+    sents = [s.strip() for s in re.split(r"(?<=\.)\s+(?=[A-Z])", t) if re.search(r"arriv|supply till|pressing|As on", s, re.I)][:14]
     arr, upto = None, None
     for s in sents:
-        m = re.search(r"arrivals? of ([\d.,]+)\s*lakh", s, re.I) or re.search(r"([\d.,]+)\s*lakh bales[^.]{0,60}arriv", s, re.I)
+        if not re.search(r"supply till|arrivals? of", s, re.I):
+            continue
+        m = re.search(r"(?:arrivals?|pressing) of ([\d.,]+)\s*lakh", s, re.I)
         if m:
             try:
                 arr = float(m.group(1).replace(",", ""))
@@ -52,7 +54,7 @@ def main():
     byname = {u.rsplit("/", 1)[1]: u for u in urls}
     print("listed pdfs", len(urls), "known files", len(files))
     for name, posted in sorted(files.items(), key=lambda x: x[1] or ""):
-        if name in d and (d[name].get("arrivals_lakh") is not None or d[name].get("sentences")):
+        if name in d and d[name].get("text"):
             continue
         from urllib.parse import quote
         cands = ([byname[name]] if name in byname else []) + [b + quote(name) for b in BASES]
@@ -76,7 +78,7 @@ def main():
             tf.write(got[1]); tf.flush()
             txt = subprocess.run(["pdftotext", "-layout", tf.name, "-"], capture_output=True, text=True).stdout
         sents, arr, upto = parse(txt)
-        d[name] = {"posted": posted, "url": got[0], "sentences": sents, "arrivals_lakh": arr, "upto": upto}
+        d[name] = {"posted": posted, "url": got[0], "sentences": sents, "arrivals_lakh": arr, "upto": upto, "text": re.sub(r"\s+", " ", txt)[:12000]}
         time.sleep(0.5)
     F.write_text(json.dumps(d, indent=1, ensure_ascii=False))
     ok = [k for k, v in d.items() if v.get("arrivals_lakh") is not None]
