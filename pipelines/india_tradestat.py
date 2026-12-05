@@ -58,12 +58,19 @@ def main():
     while date(y, m, 1) < date(today.year, today.month, 1):
         months.append((y, m)); y, m = (y + (m == 12), m % 12 + 1)
     recent = {f"{a}-{b:02d}" for a, b in months[-3:]}
-    todo = [(a, b) for a, b in months if f"{a}-{b:02d}" not in have or f"{a}-{b:02d}" in recent][::-1][:MAXM]
+    todo = [(a, b) for a, b in months if (f"{a}-{b:02d}" not in have or f"{a}-{b:02d}" in recent)][::-1]
+    # each query also returns the same month a year earlier: skip months whose next-year query will fill them
+    qs = set(); sel = []
+    for a, b in todo:
+        if (a + 1, b) in qs:
+            continue
+        sel.append((a, b)); qs.add((a, b))
+    todo = sel[:MAXM]
     debug = os.getenv("TS_DEBUG")
     for y, m in todo:
         key = f"{y}-{m:02d}"
         for flow in FLOWS:
-            got = {}
+            got, prev = {}, {}
             for val, name in ((2, "qty_t"), (1, "usd_m")):
                 try:
                     head, rows = query(s, flow, y, m, val)
@@ -74,22 +81,27 @@ def main():
                 if debug:
                     print(key, flow, name, head[:12], rows[:3]); 
                 ci = month_col(head, y, m)
+                pi = month_col(head, y - 1, m)
                 cc = next((i for i, h in enumerate(head) if "country" in h.lower()), 1)
                 if ci is None:
                     print(key, flow, name, "month column not found", head[:10]); continue
-                off = len(head) - len(rows[0]) if rows else 0
+                scale = 1e-3 if name == "qty_t" else 1.0   # TradeStat quantity is kg
                 for r in rows:
-                    if len(r) <= max(ci, cc) - off:
+                    if len(r) <= max(ci, cc):
                         continue
-                    c = r[cc - off] if cc - off >= 0 else r[0]
-                    v = num(r[ci - off])
-                    if not c or c.lower().startswith(("s.no", "total")) and False:
+                    c = r[cc].strip().upper()
+                    if not c or c.startswith("TOTAL"):
                         continue
-                    got.setdefault(c, {})[name] = v
+                    v = num(r[ci]); pv = num(r[pi]) if pi is not None else None
+                    got.setdefault(c, {})[name] = None if v is None else round(v * scale, 3)
+                    prev.setdefault(c, {})[name] = None if pv is None else round(pv * scale, 3)
                 time.sleep(1.0)
-            if got and any(v.get("qty_t") is not None for v in got.values()):
-                for c, v in got.items():
-                    old[(key, flow, c)] = {"month": key, "flow": flow, "country": c, "qty_t": v.get("qty_t"), "usd_m": v.get("usd_m")}
+            pkey = f"{y - 1}-{m:02d}"
+            for k_, g_ in ((key, got), (pkey, prev)):
+                if g_ and sum((v.get("qty_t") or 0) for v in g_.values()) > 0:   # all zeros = month not released yet
+                    for c, v in g_.items():
+                        if v.get("qty_t"):
+                            old[(k_, flow, c)] = {"month": k_, "flow": flow, "country": c, "qty_t": v.get("qty_t"), "usd_m": v.get("usd_m")}
         print(key, "done")
     buf = io.StringIO(); w = csv.DictWriter(buf, ["month", "flow", "country", "qty_t", "usd_m"]); w.writeheader()
     for k in sorted(old):
