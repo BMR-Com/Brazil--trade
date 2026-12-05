@@ -12825,6 +12825,21 @@
    "text": true,
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Annual_Nairobi_Kenya_KE2026-0011.pdf"
   },
+  "KE2026-0028": {
+   "country": "Kenya",
+   "date": "2026-12-04",
+   "file": "Kenya Crop Assessment -  Field Report _Nairobi_Kenya_KE2026-0028",
+   "highlights": "In November 2026, FAS Nairobi conducted a crop assessment across key agricultural counties in the Rift Valley, Central, and Mt. Kenya regions to evaluate corn, wheat, sugarcane, and coffee conditions following drought-related crop losses in the North Rift Valley. Favorable October–December short rains have supported crop recovery and strong vegetative growth in the Mt. Kenya highlands, while widespread unplanted corn fields and limited farmer financing continue to constrain production in the North Rift. Industry contacts reported rising corn prices amid tightening supplies. Coffee production prospects vary by region, with stronger cherry development in Kirinyaga and a potential early-crop recovery in the North Rift between April and June 2027.",
+   "key": "KE2026-0028",
+   "markets": [
+    "coffee"
+   ],
+   "name": "Kenya Crop Assessment -  Field Report",
+   "post": "Nairobi",
+   "tables": [],
+   "text": true,
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Kenya%20Crop%20Assessment%20-%20%20Field%20Report%20_Nairobi_Kenya_KE2026-0028.pdf"
+  },
   "MX2026-0023": {
    "country": "Mexico",
    "date": "2026-04-03",
@@ -22366,8 +22381,8 @@
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0050.pdf"
   }
  },
- "last_ok": "2026-12-04T11:36Z",
- "updated": "2026-12-04T11:36Z",
+ "last_ok": "2026-12-05T02:39Z",
+ "updated": "2026-12-05T02:39Z",
  "wmt": {
   "wmt-coffee-2026-07": {
    "first_seen": "2026-11-18",

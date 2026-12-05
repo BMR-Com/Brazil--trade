@@ -7,6 +7,16 @@
  "note": "GAIN reports are written by USDA's overseas posts and are not official USDA estimates; the official number is the one in the report's own table (USDA Official). Following the desk's rule, the points show how far Post is from USDA and how Post changed its own numbers, not the levels alone.",
  "entries": [
   {
+   "date": "2026-12-04",
+   "title": "Kenya: Kenya Crop Assessment -  Field Report",
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Kenya%20Crop%20Assessment%20-%20%20Field%20Report%20_Nairobi_Kenya_KE2026-0028.pdf",
+   "kind": "gain",
+   "country": "Kenya",
+   "tag": "FAS attaché",
+   "key_points": [],
+   "auto": true
+  },
+  {
    "date": "2026-12-03",
    "title": "Vietnam: Coffee Semi-Annual",
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0050.pdf",
@@ -1892,5 +1902,5 @@
    }
   ]
  },
- "built": "2026-12-04 11:36 UTC"
+ "built": "2026-12-05 02:39 UTC"
 }
