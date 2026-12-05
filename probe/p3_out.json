@@ -1,0 +1,90 @@
+{
+ "pdfs_listed": [
+  "uploads/cards/doc/277542.pdf",
+  "uploads/cards/doc/4th_December_2026_CAI_Upcountry_Spot_Rates.pdf",
+  "uploads/cards/doc/Basis_Comparison_of_ICS_105_with_Cotlook_A_Index__C_F_Ports-07_11_2026.pdf",
+  "uploads/cards/doc/Basis_Comparison_of_ICS_105_with_Cotlook_A_Index__C_F_Ports-16_11_2026.pdf",
+  "uploads/cards/doc/Basis_Comparison_of_ICS_105_with_Cotlook_A_Index__C_F_Ports-21_11_2026_(1).pdf",
+  "uploads/cards/doc/Basis_Comparison_of_ICS_105_with_Cotlook_A_Index__C_F_Ports-30_11_2026.pdf",
+  "uploads/cards/doc/Basis_Comparison_of_ICS_105_with_Cotlook_A_Index__C_F_Ports-31_10_2026.pdf",
+  "uploads/cards/doc/Basis_Comparison_of_ICS_105_with_ICE_Futures-07_11_2026.pdf",
+  "uploads/cards/doc/Basis_Comparison_of_ICS_105_with_ICE_Futures-16_11_2026.pdf",
+  "uploads/cards/doc/Basis_Comparison_of_ICS_105_with_ICE_Futures-21_11_2026_(1).pdf",
+  "uploads/cards/doc/Basis_Comparison_of_ICS_105_with_ICE_Futures-30_11_2026.pdf",
+  "uploads/cards/doc/Basis_Comparison_of_ICS_105_with_ICE_Futures-31_10_2026.pdf",
+  "uploads/cards/doc/CAI_FIRST_ESTIMATE_REPORT_2026-2027.pdf",
+  "uploads/cards/doc/CAI_Monthly_Report_Sep-2026.pdf",
+  "uploads/cards/doc/Cotton_Association_Hiring_Poster.pdf",
+  "uploads/cards/doc/PCCA_Cotton_Market_Weekly_-_02-Nov-2026.pdf",
+  "uploads/cards/doc/PCCA_Cotton_Market_Weekly_-_09-Nov-2026.pdf",
+  "uploads/cards/doc/PCCA_Cotton_Market_Weekly_-_16-Nov-2026.pdf",
+  "uploads/cards/doc/PCCA_Cotton_Market_Weekly_-_23-Nov-2026.pdf",
+  "uploads/cards/doc/PCCA_Cotton_Market_Weekly_-_30-Nov-2026.pdf",
+  "uploads/cards/doc/WASDE_10-Nov-2026.pdf",
+  "uploads/cards/doc/___cn_engish_30_0425-03_12_2026_-_Copy.pdf",
+  "uploads/cards/doc/cn_engish_16_11_2026.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-01_12_2026-_Copy.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-02_11_2026_-_Copy.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-02_12_2026_-_Copy.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-03_11_2026.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-04_11_2026_.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-04_12_2026_-_Copy.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-05_11_2026_-_Copy.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-06_11_2026_-_Copy.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-09_11_2026_-_Copy.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-12_11_2026_-_Copy.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-13_11_2026_.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-17_11_2026_-_Copy.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-18_11_2026_-_Copy.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-19_11_2026_-.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-20_11_2026_-_Copy.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-23_11_2026_-_Copy.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-24_11_2026_-_Copy.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-25_11_2026_-_Copy.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-26_11_2026_-_Copy.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-27_11_2026_(1)_-_Copy.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-29_10_2026.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-30_10_2026_-_Copy.pdf",
+  "uploads/cards/doc/cn_engish_30_0425-30_11_2026_-_Copy.pdf",
+  "uploads/members/MEMBERSHIP_APPLICATION_FORM.pdf"
+ ],
+ "daily_pdf_hits": [],
+ "known_pdf": 200,
+ "press_CAI_Monthly_Report_Dec-2025.pdf": 200,
+ "press_CAI_Monthly_Report_Dec-2022.pdf": 404,
+ "press_03-(CAI_Monthly_Report_Dec-2022).pdf": 400,
+ "press_CAI_Monthly_Report_Dec-2019.pdf": 404,
+ "press_CAI_Monthly_Report_Nov-2026.pdf": 404,
+ "dgi_9ef84268-d588-465a-a308-a864a43d0070": [
+  "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'api.data.gov.in\\', por",
+  null
+ ],
+ "dgi_35985678-0d79-46b4-9ed6-6f13308a1d24": [
+  "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'api.data.gov.in\\', por",
+  null
+ ],
+ "dgi_lists": [
+  "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'api.data.gov.in\\', por",
+  null
+ ],
+ "https://agmarknet.ceda.ashoka.edu.in/": [
+  502,
+  "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.24.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n"
+ ],
+ "https://tradestat.commerce.gov.in/eidb/default.asp": [
+  404,
+  "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Not Found</title>\n       <script type=\"text/javascript\">\n         function noBack() { window.history.forward() }\n         noBack();\n         window.onload"
+ ],
+ "https://tradestat.commerce.gov.in/meidb/commodity_wise_all_countries_import": [
+  200,
+  "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <meta charset=\"UTF-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n  <title>TRADESTAT</title>\r\n       <script type=\"text/javascript\">\r\n         function noBack() { window.history.forward() }\r\n         noBack();\r\n         w"
+ ],
+ "https://citiindia.org/statistics/production-of-major-textile-items/": [
+  403,
+  ""
+ ],
+ "https://agmarknet.gov.in/": [
+  403,
+  "<!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+ ]
+}
