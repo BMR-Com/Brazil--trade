@@ -508,6 +508,97 @@ def desk_balance(page):
     return out
 
 
+# ---------------------------------------------------------------- outlook: official crop, import scenarios, price check
+# Average import duty over each October-September season (%, 11% = full duty; waivers counted by month).
+DUTY_AVG = {"2019-20": 3.3, "2020-21": 9.0, "2021-22": 5.6, "2022-23": 10.1, "2023-24": 11.0, "2024-25": 9.6, "2025-26": 4.6}
+DUTY_CASES = [("dec", "Duty back on January 1", 8.25), ("mar", "Duty-free to March 31", 5.5), ("all", "Duty-free all season", 0.0)]
+USE_CASES = [(-0.03, "Use −3%"), (0.0, "Use flat"), (0.03, "Use +3%"), (0.06, "Use +6%")]
+
+
+def import_model(page):
+    """Imports as a share of use, from the supply gap before trade ((use - crop - opening) / use) and the season's average duty.
+    Fitted on the official COCPC sheets with customs imports where available; leave-one-season-out errors kept repo-only."""
+    B = page["balance"]["cocpc"]; imp_c = (page.get("desk_balance") or {}).get("imports_customs", {})
+    rows = []
+    for s, v in sorted(B.items()):
+        L = v["lakh"]
+        if not all(L.get(k) is not None for k in ("opening", "crop", "imports", "consumption")):
+            continue
+        imp = (imp_c.get(s) or {}).get("actual") if (imp_c.get(s) or {}).get("months") == 12 else None
+        rows.append((s, L["opening"], L["crop"], imp if imp is not None else L["imports"], L["consumption"], DUTY_AVG.get(s, 0.0)))
+    X = lambda o, c, u, d: [1.0, (u - c - o) / u, max((u - c - o) / u, -0.25), d / 11]
+    A = np.array([X(o, c, u, d) for _, o, c, _, u, d in rows]); y = np.array([i / u for _, _, _, i, u, _ in rows])
+    b = np.linalg.lstsq(A, y, rcond=None)[0]
+    loo = []
+    for k in range(len(rows)):
+        m = np.arange(len(rows)) != k; bk = np.linalg.lstsq(A[m], y[m], rcond=None)[0]
+        loo.append({"season": rows[k][0], "actual": rows[k][3], "model": round(float(A[k] @ bk * rows[k][4]), 1)})
+    e = np.array([r["model"] - r["actual"] for r in loo])
+    ev = {"coef": [round(float(v), 4) for v in b], "loo": loo, "median_abs_err_lakh": round(float(np.median(np.abs(e))), 1),
+          "err_range_lakh": [round(float(e.min()), 1), round(float(e.max()), 1)], "over": int((e > 0).sum()), "n": len(e),
+          "gap_range": [round(float(A[:, 1].min()), 3), round(float(A[:, 1].max()), 3)]}
+    (D / "import_model_eval.json").write_text(json.dumps(ev, indent=1))
+    return (lambda o, c, u, d: float(np.array(X(o, c, u, d)) @ b) * u), ev
+
+
+def outlook(page):
+    import pandas as pd
+    notes = page.get("notes") or {}; off = notes.get("official") or {}
+    if not off.get("lakh"):
+        return None
+    k = page["conv"]["lakh170_to_m480"]; DB = page.get("desk_balance") or {}
+    base = (DB.get("cases") or {}).get("cocpc") or {}
+    open_ = (base.get("lakh") or {}).get("opening"); use0 = (base.get("lakh") or {}).get("consumption")
+    exp_ = (base.get("lakh") or {}).get("exports") or 14.0
+    if not open_ or not use0:
+        return None
+    f_imp, ev = import_model(page)
+    rec = notes.get("first_estimate_record") or {}
+    lo, hi = rec.get("final_range_lakh", [None, None])
+    cai = page["balance"]["cai"].get(page["projection"]["season"], {}).get("lakh", {}).get("crop")
+    cai = cai or (notes.get("cai_first") or {}).get("lakh")
+    crops = [c for c in [("Official range, low", lo), ("Official first estimate", off["lakh"]), ("Official range, high", hi),
+                         ("Desk rain model", page["projection"]["lakh"]), ("CAI", cai)] if c[1]]
+    grid = {}
+    for key, lab, d in DUTY_CASES:
+        grid[key] = {"label": lab, "rows": []}
+        for cl, c in crops:
+            vals = []
+            for du, ul in USE_CASES:
+                u = use0 * (1 + du); i = f_imp(open_, c, u, d); cl_ = open_ + c + i - u - exp_
+                vals.append({"imports_lakh": round(i, 0), "imports_m480": round(i * k, 2), "closing_lakh": round(cl_, 0), "stocks_use": round(100 * cl_ / (u + exp_), 1)})
+            grid[key]["rows"].append({"crop_label": cl, "crop_lakh": round(c, 1), "crop_m480": round(c * k, 2), "cases": vals})
+    central = f_imp(open_, off["lakh"], use0 * 1.03, 8.25)
+    # price check: Shankar-6 against landed import cost
+    X = (page.get("prices") or {}).get("latest") or {}; O = page.get("origins") or {}; cost = O.get("cost") or {}
+    par = {o: {"free": c.get("free"), "duty": c.get("duty")} for o, c in cost.items() if o in ("Brazil", "USA", "Africa")}
+    pc = None
+    if X.get("clb") and par:
+        free = min(v["free"] for v in par.values() if v["free"]); duty = min(v["duty"] for v in par.values() if v["duty"])
+        rs = lambda c: round(X["rs_candy"] * c / X["clb"] / 100) * 100
+        pc = {"shankar_clb": X["clb"], "shankar_rs": X["rs_candy"], "date": X["date"], "cheapest_free": free, "cheapest_duty": duty,
+              "gap_free": round(free - X["clb"], 1), "gap_duty": round(duty - X["clb"], 1), "rs_at_free": rs(free), "rs_at_duty": rs(duty), "origins": par}
+    w = pd.DataFrame((page.get("prices") or {}).get("weekly") or {})
+    dec = []
+    if len(w):
+        w["date"] = pd.to_datetime(w["date"]); w["prem"] = w["clb"] - w["ice"]; w = w.dropna(subset=["prem"]).set_index("date")
+        for yr in sorted(set(w.index.year)):
+            a = w[(w.index >= f"{yr}-11-25") & (w.index <= f"{yr}-12-10")]
+            if not len(a):
+                continue
+            nxt = w[(w.index > f"{yr}-12-10") & (w.index <= f"{yr + 1}-09-30")]
+            dec.append({"season": f"{yr}-{(yr + 1) % 100:02d}", "dec_rs": int(a.rs.iloc[-1]), "dec_prem": round(float(a.prem.iloc[-1]), 1),
+                        "later_max_prem": round(float(nxt.prem.max()), 1) if len(nxt) else None,
+                        "later_max_rs": int(nxt.rs.max()) if len(nxt) else None})
+    return {"official": off, "record": {k2: v for k2, v in rec.items()}, "opening_lakh": open_, "use0_lakh": use0, "exports_lakh": exp_,
+            "grid": grid, "central": {"imports_lakh": round(central), "imports_m480": round(central * k, 1), "usda_imports_m480": (base and (DB.get("cases") or {}).get("usda", {}).get("usda_imports"))},
+            "out_of_range": (use0 * 1.03 - off["lakh"] - open_) / (use0 * 1.03) > ev["gap_range"][1],
+            "price_check": pc, "december_premium": dec, "demand": notes.get("demand") or [],
+            "variables": ["Official crop (Agriculture Ministry first advance estimate) and its past first-vs-final record", "Opening stock: the official 2025-26 closing corrected for customs trade",
+                          "Mill and other use: the official 2025-26 level, -3% to +6%", "Import duty by month", "Imports, crop, stocks and use in official sheets since 2010-11 (customs imports since 2019-20)",
+                          "Shankar-6 (CAI) against landed cost from Brazil, the US and Africa"]}
+
+
 def brief(page, F):
     P, R, X, B, T = page["projection"], page["rain"], page["prices"].get("latest", {}), page["balance"], page["trade"]
     regs = sorted(P["regions"], key=lambda r: r["prod_m480"] - r["last_prod_lakh"] * LAKH170_TO_M480)
@@ -636,6 +727,7 @@ def main():
     }
     page["desk_balance"] = desk_balance(page)
     page["origins"] = origin_section(page)
+    page["outlook"] = outlook(page)
     page["brief"] = brief(page, F)
     def _clean(o):
         if isinstance(o, float):

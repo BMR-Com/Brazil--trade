@@ -29,6 +29,7 @@ const IndiaCotton = (() => {
         ${kpi('Shankar-6', X.rs_candy ? `₹${fmt(X.rs_candy, 0)}` : '–', X.rs_candy ? `per candy · ${f(X.clb, 1)}¢/lb · ${X.premium_ice != null ? `${X.premium_ice > 0 ? '+' : ''}${f(X.premium_ice, 1)}¢ vs ICE` : ''} · ${pc(X.chg_1y_pct)} y/y · ${X.date}` : '')}
         ${kpi('Cotton area', `${f(P.area_lakh_ha, 1)} lakh ha`, `${P.area_change_pct > 0 ? '+' : ''}${f(P.area_change_pct, 1)}% vs last season, the Ministry's sowing change applied to the Cotton Advisory Board area · ${P.area_note || ''}`)}
       </div>
+      ${D.outlook ? outlookCard() : ''}
       <div class="grid g2" style="margin-top:12px">
         <div class="card"><h2>Desk crop projection by region (${P.season})</h2><div class="tbl" id="inProj"></div>
           <p class="note">Variables used: ${P.variables.join('; ')}. * North (Punjab, Haryana, Rajasthan) is mostly irrigated. Range: the model's typical miss in past seasons.</p></div>
@@ -59,7 +60,40 @@ const IndiaCotton = (() => {
         Variables used for the 2026/27 split: India's origin mix by calendar month and duty status since 2022, each origin's exportable supply (USDA; the US on the desk crop), and the import scenarios above. Landed cost = ICE nearby + basis (desk trade levels), before freight.</p></div>` : ''}
       <div class="card" style="margin-top:12px"><h2>Shankar-6 vs ICE (¢/lb, weekly)</h2><div class="chart"><canvas id="cInPx"></canvas></div><p class="note" id="inPxNote"></p></div>
       ${(D.notes?.policy || []).length ? `<div class="card" style="margin-top:12px"><h2>Policy</h2>${D.notes.policy.map(p => `<p>${md(p.t)}</p>`).join('')}</div>` : ''}`;
+    if (D.outlook) outlookGrid();
     proj(); prodChart(); rainTable(); idxChart(); rainSel(); balance(); deskNote(); impScen(); origins(); revChart(); tradeSel(); pxChart();
+  }
+
+  let olDuty = 'dec';
+  function outlookCard() {
+    const O = D.outlook, F = O.official, R = O.record || {}, C = O.central, P = O.price_check, k = D.conv.lakh170_to_m480;
+    const chg = (a, b) => b ? pc(100 * (a / b - 1)) : '–';
+    const dec = (O.december_premium || []).map(r => `<tr><td class="l">${r.season}</td><td>₹${fmt(r.dec_rs, 0)}</td><td>${r.dec_prem > 0 ? '+' : ''}${f(r.dec_prem, 1)}¢</td>
+      <td>${r.later_max_prem == null ? '–' : (r.later_max_prem > 0 ? '+' : '') + f(r.later_max_prem, 1) + '¢'}</td><td>${r.later_max_rs ? '₹' + fmt(r.later_max_rs, 0) : '–'}</td></tr>`).join('');
+    return `<div class="card" style="margin-top:12px"><h2>2026-27 outlook: official crop, import needs and prices</h2>
+      <div class="grid g4">
+        ${kpi('Official first estimate', `${f(F.lakh, 1)} lakh`, `${f(F.lakh * k)} m 480-lb bales · ${F.date} · ${chg(F.lakh, F.cocpc_prev_lakh)} vs COCPC 2025-26 (${f(F.cocpc_prev_lakh, 1)}), ${chg(F.lakh, F.prev_final_lakh)} vs the Ministry's 2025-26 final, ${chg(F.lakh, F.prev_first_lakh)} vs last year's first estimate · yield about ${F.yield_kg_ha} kg/ha`)}
+        ${kpi('Likely final crop', R.final_range_lakh ? `${fmt(R.final_range_lakh[0], 0)}–${fmt(R.final_range_lakh[1], 0)} lakh` : '–', `${R.final_range_lakh ? f(R.final_range_lakh[0] * k, 1) + '–' + f(R.final_range_lakh[1] * k, 1) + ' m bales · ' : ''}first estimate missed the final by a median ${f(R.median_abs_miss_pct, 1)}% over ${R.seasons} seasons; ${R.big_misses_high} of ${R.big_misses} misses above 5% were too high (${R.worst_high})`)}
+        ${kpi('Import need, central case', `${fmt(C.imports_lakh, 0)} lakh`, `${f(C.imports_m480, 1)} m 480-lb bales (official crop, use +3%, duty back January 1) · USDA ${f(C.usda_imports_m480, 1)} m · 2025-26 customs ${f(D.desk_balance.imports_customs[D.desk_balance.prev]?.actual, 0)} lakh`)}
+        ${P ? kpi('Shankar-6 vs import parity', `${P.gap_free > 0 ? '−' : '+'}${f(Math.abs(P.gap_free), 1)}¢`, `₹${fmt(P.shankar_rs, 0)} = ${f(P.shankar_clb, 1)}¢ (${P.date}) vs the cheapest landed duty-free ${f(P.cheapest_free, 1)}¢; parity ≈ ₹${fmt(P.rs_at_free, 0)} duty-free, ₹${fmt(P.rs_at_duty, 0)} once the duty returns`) : ''}
+      </div>
+      <h3 style="margin-top:12px">Imports needed by crop and mill use (lakh 170-kg bales; m 480-lb in brackets)</h3><div class="ctrls" id="olDutySel"></div><div class="tbl" id="olGrid"></div>
+      <p class="note">Each cell: imports, then closing stock and stocks/use. Use is the official 2025-26 level (${fmt(O.use0_lakh, 0)} lakh) changed by the % shown; opening stock ${fmt(O.opening_lakh, 0)} lakh (official closing corrected for customs trade); exports ${fmt(O.exports_lakh, 0)} lakh.
+      ${O.out_of_range ? 'A crop this short is outside anything in the official record since 2010-11, so the import numbers stretch past the history they come from: read them as the size of the gap, not a forecast to the bale.' : ''}
+      Variables used: ${O.variables.join('; ')}.</p>
+      <div class="grid g2" style="margin-top:12px">
+        <div><h3>Is the price saying "short crop"? Shankar-6 premium to ICE in early December, and what followed</h3><div class="tbl"><table><tr><th class="l">Season</th><th>Early Dec ₹/candy</th><th>Premium to ICE</th><th>Highest premium later</th><th>Highest ₹ later</th></tr>${dec}</table></div>
+        <p class="note">Peak arrivals (November–January), heavy carry-in stocks and CCI buying at the support price keep Indian prices flat early in the season. A short crop shows up later, when arrivals thin: in 2021-22 the premium went from +3¢ in December to +48¢ and Shankar-6 from ₹64,900 to ₹1,03,000.</p></div>
+        <div><h3>Demand: what moves Indian mill use this season</h3>${(O.demand || []).map(d => `<p><b>${d.h}.</b> ${md(d.t)}</p>`).join('') || '<p class="note">–</p>'}</div>
+      </div></div>`;
+  }
+  function outlookGrid() {
+    const G = D.outlook.grid, keys = Object.keys(G);
+    document.getElementById('olDutySel').innerHTML = keys.map(x => `<button class="btn ${x === olDuty ? 'on' : ''}" data-d="${x}">${G[x].label}</button>`).join('');
+    document.querySelectorAll('#olDutySel button').forEach(b => b.onclick = () => { olDuty = b.dataset.d; outlookGrid(); });
+    const g = G[olDuty], heads = ['Use −3%', 'Use flat', 'Use +3%', 'Use +6%'];
+    document.getElementById('olGrid').innerHTML = `<table><tr><th class="l">Crop</th>${heads.map(h => `<th>${h}</th>`).join('')}</tr>${g.rows.map(r => `<tr${r.crop_label === 'Official first estimate' ? ' style="font-weight:600"' : ''}><td class="l">${r.crop_label}<br><span class="note">${f(r.crop_lakh, 1)} lakh (${f(r.crop_m480)} m)</span></td>
+      ${r.cases.map(c => `<td><b>${fmt(c.imports_lakh, 0)}</b> (${f(c.imports_m480, 1)} m)<br><span class="note">close ${fmt(c.closing_lakh, 0)} · ${f(c.stocks_use, 0)}%</span></td>`).join('')}</tr>`).join('')}</table>`;
   }
 
   function cciCard(c) {

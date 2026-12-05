@@ -31,5 +31,41 @@
   ]
  },
  "duty_expected_until": "2026-12-31",
- "duty_status": "confirmed"
+ "duty_status": "confirmed",
+ "official": {
+  "source": "Ministry of Agriculture and Farmers Welfare, first advance estimates",
+  "date": "2026-11-26",
+  "season": "2026-27",
+  "lakh": 248.66,
+  "yield_kg_ha": 367,
+  "prev_final_lakh": 280.06,
+  "prev_first_lakh": 292.15,
+  "cocpc_prev_lakh": 290.24,
+  "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2342093"
+ },
+ "first_estimate_record": {
+  "seasons": 15,
+  "median_abs_miss_pct": 2.4,
+  "too_high": 8,
+  "too_low": 7,
+  "big_misses_high": 4,
+  "big_misses": 5,
+  "worst_high": "2021-22 +16.4%, 2018-19 +15.8%",
+  "worst_low": "2019-20 -10.5%",
+  "late_release_misses": "2023-24 -2.7%, 2024-25 +0.7%, 2025-26 +4.3%",
+  "final_range_lakh": [
+   238.4,
+   255.6
+  ],
+  "note": "First advance estimate vs the Ministry's final, 2010-11 to 2025-26 (2011-12 missing). COCPC's first number has matched the Ministry's since 2022."
+ },
+ "cai_first": {
+  "lakh": 280.0,
+  "date": "2026-11-14",
+  "opening": 72.88,
+  "imports": 65.0,
+  "consumption": 365.0,
+  "exports": 12.0,
+  "closing": 40.88
+ }
 }
