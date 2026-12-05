@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05 10:53 UTC",
+ "generated": "2026-12-05 12:10 UTC",
  "asof": "2026-12-04",
  "rule": "A move is flagged when it is larger than the 80th percentile of the same series' absolute changes over the past year (same horizon: one business day or one week).",
  "weather": {
