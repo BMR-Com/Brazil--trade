@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04 23:53 UTC",
+ "built": "2026-12-05 02:03 UTC",
  "now": {
   "date": "2026-11-11",
   "sw": 236.5,
@@ -874,44 +874,44 @@
   ]
  },
  "reading": [
-  "Live, on CEPEA (2026-12-03, 217.3¢; semi-washed modelled at CEPEA + 17.3¢): a 15-30% semi-washed blend in the Antwerp warehouse costs 241-242¢ against 259¢ from the exchange → tender margin +16 to +18¢ (-5 to +26¢ across cost ranges). The lines below use the last co-op semi-washed quote (2026-11-11).",
+  "Live, on CEPEA (2026-12-04, 214.2¢; semi-washed modelled at CEPEA + 17.2¢): a 15-30% semi-washed blend in the Antwerp warehouse costs 238-239¢ against 254¢ from the exchange → tender margin +15 to +17¢ (-6 to +25¢ across cost ranges). The lines below use the last co-op semi-washed quote (2026-11-11).",
   "Semi-washed trades +19.9¢ over fine/good cup (co-op cereja descascado vs CEPEA tipo 6, 2026-11-11), against a normal of about +10¢ (median since 2018 +11.0¢; 63th percentile of 5 years): wide, so blending a little semi-washed into fine cup and tendering is attractive.",
   "A 15-30% semi-washed blend costs 240-242¢ in the Antwerp warehouse against an exchange value of 257¢ (KCH2027 − 6¢ Brazil − 1.25¢ Antwerp): tender margin +15 to +17¢ (-6 to +25¢ across the cost ranges); tendering pays, so expect more Brazil coffee to be submitted for grading."
  ],
  "live_cepea": {
-  "date": "2026-12-03",
-  "cepea": 217.3,
-  "kc2": 265.85,
+  "date": "2026-12-04",
+  "cepea": 214.2,
+  "kc2": 261.7,
   "kc2_contract": "KCK2027",
-  "sw_proxy_note": "semi-washed modelled at CEPEA + 17.3¢ (nowcast from B3 good cup vs CEPEA; typical error ±2¢)",
+  "sw_proxy_note": "semi-washed modelled at CEPEA + 17.2¢ (nowcast from B3 good cup vs CEPEA; typical error ±2¢)",
   "sw_model": {
-   "premium_over_cepea": 17.3,
-   "semi_washed": 234.6,
+   "premium_over_cepea": 17.2,
+   "semi_washed": 231.4,
    "beta": 0.32,
    "last_quote_date": "2026-11-11",
    "last_quote_premium": 19.9,
    "b3_over_cepea_20d_then": 45.6,
-   "b3_over_cepea_20d_now": 37.4,
+   "b3_over_cepea_20d_now": 37.0,
    "error_median_c": 2.0,
    "error_p90_c": 6.5,
    "method": "last co-op semi-washed premium over CEPEA + beta x change in the 20-day B3 4/5-over-CEPEA spread"
   },
   "stack": {
    "w15": {
-    "blend": 219.9,
-    "cost_total": 240.6,
-    "exchange_value": 258.6,
-    "margin": 18.0,
-    "margin_low_cost": 25.7,
-    "margin_high_cost": -4.7
+    "blend": 216.8,
+    "cost_total": 237.5,
+    "exchange_value": 254.4,
+    "margin": 16.9,
+    "margin_low_cost": 24.7,
+    "margin_high_cost": -5.7
    },
    "w30": {
-    "blend": 222.5,
-    "cost_total": 242.5,
-    "exchange_value": 258.6,
-    "margin": 16.1,
-    "margin_low_cost": 23.1,
-    "margin_high_cost": -4.6
+    "blend": 219.4,
+    "cost_total": 239.4,
+    "exchange_value": 254.4,
+    "margin": 15.1,
+    "margin_low_cost": 22.1,
+    "margin_high_cost": -5.6
    }
   }
  },
