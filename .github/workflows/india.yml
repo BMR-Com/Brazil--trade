@@ -29,6 +29,10 @@ jobs:
         timeout-minutes: 30
         env: {ARR_START: '2016-10-01', ARR_MAX: '1500', ARR_SECS: '1500'}
         run: python pipelines/india_arrivals.py
+      - name: CAI monthly reports (arrivals to month-end)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: sudo apt-get -qq install -y poppler-utils >/dev/null && python pipelines/india_cai_reports.py
       - name: CAI news (arrivals text)
         continue-on-error: true
         timeout-minutes: 45
