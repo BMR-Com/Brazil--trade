@@ -562,6 +562,50 @@ def us_india_history():
     return out
 
 
+def arrivals_section(page):
+    """Season-to-date arrivals as a share of each season's final CAI crop, and what the current season's arrivals imply."""
+    import pandas as pd
+    notes = page.get("notes") or {}; fins = notes.get("arrivals_finals") or {}
+    f = D / "arrivals_daily.csv"
+    pts = []
+    if f.exists():
+        d = pd.read_csv(f, parse_dates=["date"]); t = d.groupby("date").cum_adj_bales.sum() / 1e5
+        for s, fin in fins.items():
+            y0 = int(s[:4]); g = t[(t.index >= f"{y0}-10-01") & (t.index <= f"{y0 + 1}-09-30")]
+            if not len(g):
+                continue
+            for md in ("10-31", "11-15", "11-30", "12-15", "12-31", "01-15", "01-31", "02-28", "03-31"):
+                y = y0 if md[:2] in ("10", "11", "12") else y0 + 1
+                gg = g.loc[:f"{y}-{md}"]
+                if len(gg) and gg.index[-1] >= pd.Timestamp(f"{y}-{md}") - pd.Timedelta(days=3):
+                    pts.append({"season": s, "md": md, "lakh": round(float(gg.iloc[-1]), 1), "share": round(float(gg.iloc[-1]) / fin, 3)})
+    for x in notes.get("arrivals_hist_extra") or []:
+        if x.get("lakh") and fins.get(x["season"]):
+            pts.append({"season": x["season"], "md": x["date"][5:], "lakh": x["lakh"], "share": round(x["lakh"] / fins[x["season"]], 3)})
+    for x in notes.get("arrivals_points") or []:
+        if fins.get(x["season"]):
+            pts.append({"season": x["season"], "md": x["date"][5:], "lakh": x["lakh"], "share": round(x["lakh"] / fins[x["season"]], 3), "source": x["source"]})
+    cur = page["projection"]["season"]
+    now = sorted([x for x in notes.get("arrivals_points") or [] if x["season"] == cur], key=lambda x: x["date"])
+    implied = None
+    if now:
+        last = now[-1]; md = last["date"][5:]
+        sh = sorted(p["share"] for p in pts if p["md"] == md and p["season"] != cur)
+        if sh:
+            implied = {"date": last["date"], "lakh": last["lakh"], "source": last["source"], "shares": sh,
+                       "crop_range": [round(last["lakh"] / max(sh)), round(last["lakh"] / min(sh))],
+                       "crop_mid": round(last["lakh"] / sh[len(sh) // 2]),
+                       "prev_same_date": next((p["lakh"] for p in pts if p["md"] == md and p["season"] == f"{int(cur[:4]) - 1}-{cur[2:4]}"), None)}
+    # typical share by date (min-max) to show when arrivals become informative
+    curve = {}
+    for p in pts:
+        if p["season"] != cur:
+            curve.setdefault(p["md"], []).append(p["share"])
+    order = ["10-31", "11-15", "11-30", "12-15", "12-31", "01-15", "01-31", "02-28", "03-31"]
+    curve = [{"md": m, "min": min(curve[m]), "max": max(curve[m]), "n": len(curve[m])} for m in order if m in curve]
+    return {"points": pts, "implied": implied, "curve": curve, "finals": fins}
+
+
 def outlook(page):
     import pandas as pd
     notes = page.get("notes") or {}; off = notes.get("official") or {}
@@ -783,6 +827,7 @@ def main():
     }
     page["desk_balance"] = desk_balance(page)
     page["origins"] = origin_section(page)
+    page["arrivals"] = arrivals_section(page)
     page["outlook"] = outlook(page)
     page["brief"] = brief(page, F)
     def _clean(o):

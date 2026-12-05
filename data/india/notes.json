@@ -93,5 +93,58 @@
    "h": "Arrivals and CCI",
    "t": "Kapas is trading 10–20% above the support price in Gujarat, Karnataka and Madhya Pradesh and up to ₹9,300–10,600 a quintal in Telangana, so CCI has bought little; arrivals by mid-November were about 45% behind last year. Slow arrivals with kapas over MSP are what a short crop looks like at the farm gate, even while lint is held down by imported stocks and weak spinning margins."
   }
+ ],
+ "arrivals_points": [
+  {
+   "season": "2026-27",
+   "date": "2026-10-09",
+   "lakh": 5.0,
+   "source": "CAI daily news (13 Oct 2026)"
+  },
+  {
+   "season": "2026-27",
+   "date": "2026-11-15",
+   "lakh": 30.0,
+   "source": "trade estimate reported in CAI daily news (Raichur sourcing agent), about 45% behind last year"
+  },
+  {
+   "season": "2025-26",
+   "date": "2025-11-15",
+   "lakh": 55.0,
+   "source": "same report, last year's figure"
+  }
+ ],
+ "arrivals_finals": {
+  "2022-23": 318.9,
+  "2023-24": 325.29,
+  "2024-25": 312.4,
+  "2025-26": 325.69
+ },
+ "arrivals_hist_extra": [
+  {
+   "season": "2022-23",
+   "date": "2022-10-31",
+   "lakh": null
+  },
+  {
+   "season": "2022-23",
+   "date": "2022-11-30",
+   "lakh": 50.29
+  },
+  {
+   "season": "2022-23",
+   "date": "2022-12-31",
+   "lakh": 80.13
+  },
+  {
+   "season": "2022-23",
+   "date": "2023-01-31",
+   "lakh": 115.7
+  },
+  {
+   "season": "2022-23",
+   "date": "2023-02-28",
+   "lakh": 154.84
+  }
  ]
 }

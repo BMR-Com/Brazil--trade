@@ -30,6 +30,7 @@ const IndiaCotton = (() => {
         ${kpi('Cotton area', `${f(P.area_lakh_ha, 1)} lakh ha`, `${P.area_change_pct > 0 ? '+' : ''}${f(P.area_change_pct, 1)}% vs last season, the Ministry's sowing change applied to the Cotton Advisory Board area · ${P.area_note || ''}`)}
       </div>
       ${D.outlook ? outlookCard() : ''}
+      ${D.arrivals?.curve?.length ? arrCard(D.arrivals) : ''}
       <div class="grid g2" style="margin-top:12px">
         <div class="card"><h2>Desk crop projection by region (${P.season})</h2><div class="tbl" id="inProj"></div>
           <p class="note">Variables used: ${P.variables.join('; ')}. * North (Punjab, Haryana, Rajasthan) is mostly irrigated. Range: the model's typical miss in past seasons.</p></div>
@@ -107,6 +108,17 @@ const IndiaCotton = (() => {
       <div class="grid g2" style="margin-top:8px"><div><div class="tbl"><table><tr><th class="l">US marketing year</th><th>Committed to India, late Nov</th><th>Exported to India, season</th></tr>${hist}</table></div></div>
       <div><p class="note">US upland commitments to India: <b>${f(c.commit_m)} m</b> (week of ${c.week}), ${f(c.shipped_m)} m shipped. US share: India's mix by month and duty status, weighted by each origin's exportable supply; ${L ? `in ${L.my} the US actually supplied ${fmt(L.share, 0)}% of India's imports (${f(L.us_m)} of ${f(L.india_m)} m), shown in brackets as the low case.` : ''}
       "To sell" = US exports to India in the case minus commitments so far. "Vs USDA-consistent" = the case against USDA's ${f(U.usda_india_imports, 1)} m India imports at the same US share: roughly the extra US exports USDA does not yet carry. India's season runs October–September; the US year August–July.</p></div></div>`;
+  }
+
+  function arrCard(A) {
+    const I = A.implied, k = D.conv.lakh170_to_m480, M = { '10': 'Oct', '11': 'Nov', '12': 'Dec', '01': 'Jan', '02': 'Feb', '03': 'Mar' };
+    const lab = md => `${M[md.slice(0, 2)]} ${+md.slice(3)}`;
+    const rows = A.curve.map(c => `<tr><td class="l">${lab(c.md)}</td><td>${fmt(100 * c.min, 0)}–${fmt(100 * c.max, 0)}%</td><td>${c.n}</td><td>${I ? `${fmt(I.lakh / c.max, 0)}–${fmt(I.lakh / c.min, 0)}` : ''}</td></tr>`).join('');
+    return `<div class="card" style="margin-top:12px"><h2>Arrivals: what the pace says about the crop</h2>
+      ${I ? `<p><b>${f(I.lakh, 0)} lakh bales</b> had arrived by ${I.date}${I.prev_same_date ? ` against ${f(I.prev_same_date, 0)} lakh a year earlier (${pc(100 * (I.lakh / I.prev_same_date - 1))})` : ''}. At the shares of the final crop that had arrived by the same date in past seasons (${I.shares.map(s => fmt(100 * s, 1) + '%').join(', ')}), that points to a crop of <b>${fmt(I.crop_range[0], 0)}–${fmt(I.crop_range[1], 0)} lakh</b> (${f(I.crop_range[0] * k, 1)}–${f(I.crop_range[1] * k, 1)} m 480-lb bales), middle ${fmt(I.crop_mid, 0)}.</p>` : ''}
+      <div class="grid g2"><div class="tbl"><table><tr><th class="l">By</th><th>Share of final crop arrived</th><th>Seasons</th><th>Crop implied by this season's latest arrivals if reached at that share</th></tr>${rows}</table></div>
+      <p class="note">Arrivals = CAI's season-to-date arrivals (pressing) including its monthly adjustment, which ends each season at CAI's final crop (2023-24: 325.3, 2024-25: 312.4 lakh). History: CAI's daily arrivals table (2023-24, 2024-25), its monthly reports (2022-23) and, for 2025-26 and this season, arrivals figures reported in CAI's daily news, since CAI stopped publishing the arrivals table in October 2025.
+      Early in the season arrivals say more about farmer selling than about the crop: in 2022-23, when farmers held cotton, only 25% had arrived by December 31 against 36–43% in the next two seasons; this season kapas is above MSP and duty-free imports end on December 31, both reasons to hold. Arrivals start to pin down the crop from late January, when half or more has usually arrived, the same way US ginnings do after mid-December.</p></div></div>`;
   }
 
   function cciCard(c) {
