@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05 02:59 UTC",
+ "generated": "2026-12-05 03:05 UTC",
  "asof": "2026-12-04",
  "markets": [
   {
@@ -47,16 +47,16 @@
     "sign": "front minus next; negative = carry",
     "carry": {
      "date": "2026-12-04",
-     "next_over_front": 2.52,
+     "next_over_front": 2.17,
      "full_carry": 5.67,
-     "pct_of_full_carry": 44.5,
+     "pct_of_full_carry": 38.3,
      "pct_1w_ago": 57.3,
      "storage": 3.01,
-     "financing": 1.15,
+     "financing": 1.16,
      "penalties": 1.49,
      "cert_premium_pts": 547.0,
      "basis": "certs on board",
-     "shortfall": 3.15,
+     "shortfall": 3.5,
      "src": "data/cotton/carry_history.csv (certs tab)"
     }
    },
@@ -160,7 +160,7 @@
    "index_roll_past": true,
    "read": [
     "Dec 26 is in its delivery period (first notice was 2026-11-23); last trading day 2026-12-08 (2 business days).",
-    "Dec 26/Mar 27 pays +2.52¢, 44.5% of full carry (5.67¢) on 2026-12-04, down from 57.3% a week earlier. Taking certs and redelivering does not cover storage, financing and penalties (3.15¢ short), and the certs on board carry an average ICE premium of +547 pts that a taker pays.",
+    "Dec 26/Mar 27 pays +2.17¢, 38.3% of full carry (5.67¢) on 2026-12-04, down from 57.3% a week earlier. Taking certs and redelivering does not cover storage, financing and penalties (3.50¢ short), and the certs on board carry an average ICE premium of +547 pts that a taker pays.",
     "On-call against December 2026 (2026-11-27): 17 lots unfixed sales (mills still to buy futures to fix) and 88 lots unfixed purchases (sellers still to fix by selling); net -71 lots."
    ]
   },
