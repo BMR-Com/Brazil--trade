@@ -12,9 +12,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: pip install -q requests
-      - name: arrivals
-        env: {ARR_START: '2016-10-01', ARR_MAX: '4000', ARR_SECS: '2700'}
-        run: python pipelines/india_arrivals.py
+      - name: CAI news (arrivals text)
+        continue-on-error: true
+        timeout-minutes: 45
+        env: {NEWS_MAX: '5000', NEWS_SECS: '2400'}
+        run: python pipelines/india_cai_news.py
       - name: commit
         if: always()
         run: |

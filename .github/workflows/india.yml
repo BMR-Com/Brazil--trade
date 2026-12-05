@@ -29,6 +29,11 @@ jobs:
         timeout-minutes: 30
         env: {ARR_START: '2016-10-01', ARR_MAX: '1500', ARR_SECS: '1500'}
         run: python pipelines/india_arrivals.py
+      - name: CAI news (arrivals text)
+        continue-on-error: true
+        timeout-minutes: 45
+        env: {NEWS_MAX: '200', NEWS_SECS: '600'}
+        run: python pipelines/india_cai_news.py
       - name: India crop model and page data
         run: '[ -f models/india_cotton.py ] && python -W ignore models/india_cotton.py || true'
       - name: commit
