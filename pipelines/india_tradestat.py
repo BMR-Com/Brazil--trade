@@ -1,7 +1,7 @@
 """India customs trade by country (Ministry of Commerce TradeStat, MEIDB): raw cotton HS 520100, monthly.
 Imports and exports, quantity (tonnes) and US$ million, by partner country, each month since 2018.
 Writes data/india/tradestat.csv  month, flow, country, qty_t, usd_m   (new months only; last 3 months refreshed)."""
-import csv, io, os, re, sys, time
+import csv, html, io, os, re, sys, time
 from datetime import date
 from pathlib import Path
 import requests
@@ -89,7 +89,7 @@ def main():
                 for r in rows:
                     if len(r) <= max(ci, cc):
                         continue
-                    c = r[cc].strip().upper()
+                    c = html.unescape(r[cc]).strip().upper()
                     if not c or c.startswith("TOTAL"):
                         continue
                     v = num(r[ci]); pv = num(r[pi]) if pi is not None else None

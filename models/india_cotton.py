@@ -606,6 +606,32 @@ def arrivals_section(page):
     return {"points": pts, "implied": implied, "curve": curve, "finals": fins}
 
 
+def tradestat_origins():
+    """India's raw cotton imports by origin (customs, TradeStat HS 520100): shares by India season (Oct-Sep)."""
+    import pandas as pd
+    f = D / "tradestat.csv"
+    if not f.exists():
+        return None
+    d = pd.read_csv(f); i = d[(d.flow == "import") & d.qty_t.notna()].copy()
+    if not len(i):
+        return None
+    i["season"] = i.month.map(lambda s: f"{int(s[:4])}-{str(int(s[:4]) + 1)[2:]}" if int(s[5:]) >= 10 else f"{int(s[:4]) - 1}-{s[2:4]}")
+    names = {"U S A": "USA", "BRAZIL": "Brazil", "AUSTRALIA": "Australia", "EGYPT A RP": "Egypt", "MALI": "Mali", "BENIN": "Benin",
+             "COTE D' IVOIRE": "Côte d'Ivoire", "BURKINA FASO": "Burkina Faso", "TANZANIA REP": "Tanzania", "CAMEROON": "Cameroon", "GREECE": "Greece"}
+    i["o"] = i.country.map(lambda c: names.get(c, "Other"))
+    afr = {"Mali", "Benin", "Côte d'Ivoire", "Burkina Faso", "Tanzania", "Cameroon", "SUDAN", "TOGO", "SENEGAL", "CHAD", "NIGERIA", "GHANA", "GUINEA",
+           "ZAMBIA", "ZIMBABWE", "MALAWI", "MOZAMBIQUE", "UGANDA", "KENYA", "ETHIOPIA", "C AFRI REP", "MAURITANIA", "DJIBOUTI"}
+    hubs = {"SINGAPORE", "SWITZERLAND", "U ARAB EMTS", "HONG KONG", "NETHERLAND", "U K", "BELGIUM"}
+    i["o"] = [("Africa" if (o in afr or c in afr) else "Merchant hubs (origin not stated)" if c in hubs else o) for o, c in zip(i.o, i.country)]
+    tot = i.groupby("season").qty_t.sum(); months = i.groupby("season").month.nunique()
+    p = i.pivot_table(index="season", columns="o", values="qty_t", aggfunc="sum").fillna(0)
+    rows = []
+    for s in sorted(tot.index)[-8:]:
+        rows.append({"season": s, "months": int(months[s]), "kt": round(float(tot[s]) / 1000, 0), "m480": round(float(tot[s]) * 1000 / 217.72 / 1e6, 2),
+                     "shares": {o: round(100 * float(p.loc[s, o]) / float(tot[s]), 0) for o in p.columns}})
+    return {"rows": rows, "latest_month": i.month.max(), "order": ["USA", "Brazil", "Australia", "Africa", "Egypt", "Merchant hubs (origin not stated)", "Other"]}
+
+
 def outlook(page):
     import pandas as pd
     notes = page.get("notes") or {}; off = notes.get("official") or {}
@@ -675,9 +701,17 @@ def outlook(page):
                                    "to_sell": round(us - (uc.get("commit_m") or 0), 2),
                                    "vs_usda": round(us - (usda_imp or 0) * shares[key], 2) if usda_imp else None}
             rows.append(r)
-        # last completed US marketing year: US exports to India as a share of India's customs imports (same Aug-Jul months)
+        # realised US share: India customs (TradeStat) in the last full India season; US export sales as a cross-check
         last_share = None
+        TS = tradestat_origins()
+        if TS:
+            full = [r for r in TS["rows"] if r["months"] == 12]
+            if full:
+                r0 = full[-1]
+                last_share = {"my": r0["season"], "share": r0["shares"].get("USA", 0), "india_m": r0["m480"], "us_m": round(r0["m480"] * r0["shares"].get("USA", 0) / 100, 2), "source": "India customs"}
         try:
+            if last_share:
+                raise StopIteration
             fin = [h for h in hist if h.get("final_exports_m")][-1]; y0 = int(fin["my"][:4])
             TI = (page.get("trade") or {}).get("raw_import") or {}
             ind = sum(v["t"] for kk, v in TI.items() if f"{y0}-08" <= kk <= f"{y0 + 1}-07" and v.get("t")) * 1000 / 217.72 / 1e6
@@ -686,9 +720,15 @@ def outlook(page):
                 for r in rows:
                     for v in r["cases"].values():
                         v["us_m480_at_last"] = round(v["imports_m480"] * last_share["share"] / 100, 2)
+        except StopIteration:
+            pass
         except Exception as ex_:
             print("us last share", repr(ex_)[:100])
-        usx = {"rows": rows, "last_share": last_share, "commit": uc, "usda_india_imports": usda_imp, "history": hist,
+        if last_share:
+            for r in rows:
+                for v in r["cases"].values():
+                    v["us_m480_at_last"] = round(v["imports_m480"] * last_share["share"] / 100, 2)
+        usx = {"rows": rows, "last_share": last_share, "origins_customs": TS, "commit": uc, "usda_india_imports": usda_imp, "history": hist,
                "labels": {k2: l for k2, l, _ in DUTY_CASES}, "use_case": "Use +3%"}
     return {"official": off, "record": {k2: v for k2, v in rec.items()}, "opening_lakh": open_, "use0_lakh": use0, "exports_lakh": exp_,
             "grid": grid, "central": {"imports_lakh": round(central), "imports_m480": round(central * k, 1), "usda_imports_m480": (base and (DB.get("cases") or {}).get("usda", {}).get("usda_imports"))},
