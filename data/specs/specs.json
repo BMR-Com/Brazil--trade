@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-04",
+"generated": "2026-12-05",
 "margins_asof": "2026-10-21",
 "groups": {
 "grains": [
@@ -452,7 +452,7 @@
 "quote": "\u00a2/lb",
 "tick": "0.01\u00a2 = $5",
 "usd": 500,
-"price": 88.43,
+"price": 89.27,
 "months": "Mar, May, Jul, Oct, Dec",
 "settle": "Physical (certificated cotton at ICE warehouses)",
 "options": "Yes",
@@ -460,12 +460,12 @@
 "of": "CT",
 "front_contract": "Mar 27",
 "price_date": "2026-12-04",
-"notional": 44215,
-"day_move": 662,
-"hv20": 23.8,
-"maint_est": 2181,
-"margin_pct": 4.9,
-"leverage": 20.3
+"notional": 44635,
+"day_move": 671,
+"hv20": 23.9,
+"maint_est": 2211,
+"margin_pct": 5.0,
+"leverage": 20.2
 }
 ],
 "sugar": [
@@ -478,7 +478,7 @@
 "quote": "\u00a2/lb",
 "tick": "0.01\u00a2 = $11.20",
 "usd": 1120,
-"price": 18.0,
+"price": 18.08,
 "months": "Mar, May, Jul, Oct",
 "settle": "Physical, raw cane sugar FOB the receiver's vessel at a port in the country of origin (30 origins)",
 "options": "Yes",
@@ -486,12 +486,12 @@
 "of": "SB",
 "front_contract": "Mar 27",
 "price_date": "2026-12-04",
-"notional": 20160,
-"day_move": 396,
-"hv20": 31.2,
-"maint_est": 1305,
+"notional": 20250,
+"day_move": 397,
+"hv20": 31.1,
+"maint_est": 1308,
 "margin_pct": 6.5,
-"leverage": 15.4
+"leverage": 15.5
 },
 {
 "sym": "W",
@@ -519,7 +519,7 @@
 "quote": "\u00a2/lb",
 "tick": "0.05\u00a2 = $18.75",
 "usd": 375,
-"price": 271.05,
+"price": 267.45,
 "months": "Mar, May, Jul, Sep, Dec",
 "settle": "Physical, washed arabica from 19 origins in ICE-licensed warehouses (US and Europe), with origin and port differentials",
 "options": "Yes",
@@ -527,12 +527,12 @@
 "of": "KC",
 "front_contract": "Mar 27",
 "price_date": "2026-12-04",
-"notional": 101644,
-"day_move": 1859,
-"hv20": 29.0,
-"maint_est": 6126,
-"margin_pct": 6.0,
-"leverage": 16.6
+"notional": 100294,
+"day_move": 1869,
+"hv20": 29.6,
+"maint_est": 6159,
+"margin_pct": 6.1,
+"leverage": 16.3
 },
 {
 "sym": "RC",
