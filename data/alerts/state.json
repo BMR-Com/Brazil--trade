@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-05 04:47 UTC",
+ "generated": "2026-12-05 10:40 UTC",
  "asof": "2026-12-04",
- "today": "2026-12-04",
+ "today": "2026-12-05",
  "active": [
   {
    "id": "KC_certs_week",
@@ -89,7 +89,7 @@
    "text": "ICE options settlements (uploaded ICE files): late (latest 2026-11-27, limit 2 business days)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-12-02"
   },
@@ -99,7 +99,7 @@
    "text": "ICE certs: stock by warehouse (upload): late (latest 2026-11-16, limit 9 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-11-26"
   },
@@ -109,7 +109,7 @@
    "text": "ICE certs: grade / staple (upload): late (latest 2026-11-16, limit 9 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-11-26"
   },
@@ -119,7 +119,7 @@
    "text": "ICE certs: year of growth (upload): late (latest 2026-11-16, limit 9 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-11-26"
   },
@@ -129,7 +129,7 @@
    "text": "ICE certs: strength (upload): late (latest 2026-11-16, limit 9 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-11-26"
   },
@@ -139,7 +139,7 @@
    "text": "ICE certs: stock by delivery point (upload): late (latest 2026-11-27, limit 2 business days)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-12-02"
   },
@@ -149,7 +149,7 @@
    "text": "ICE certs: four months and older (upload): late (latest 2026-11-02, limit 9 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-11-17"
   },
@@ -159,7 +159,7 @@
    "text": "EWR receipts (upload): late (latest 2026-11-09, limit 9 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-11-24"
   },
@@ -169,7 +169,7 @@
    "text": "CFR Far East quotes (upload): late (latest 2026-11-09, limit 9 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-11-24"
   },
@@ -179,7 +179,7 @@
    "text": "ICE certs detail: pending, transition, passed/failed, rebagging (upload): late (latest 2026-11-30, limit 2 business days)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-12-03"
   },
@@ -189,7 +189,7 @@
    "text": "Certs profile and delivery economics (built from the ICE files): late (latest 2026-11-30, limit 2 business days)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-12-03"
   },
@@ -199,7 +199,7 @@
    "text": "Brazil export differentials, public quotes (manual: data/coffee/manual/brazil_export_diffs.csv): late (latest 2026-04-07, limit 120 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-11-17"
   },
@@ -209,7 +209,7 @@
    "text": "Brazil FOB differentials by quality, SAFRAS (about monthly): late (latest 2026-04-24, limit 75 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-11-26"
   },
@@ -219,7 +219,7 @@
    "text": "EC balance sheet and EU price (manual): late (latest 2026-08-27, limit 45 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-11-17"
   },
@@ -229,7 +229,7 @@
    "text": "Reports: CIC PNG weekly differential indications: late (latest 2026-11-15, limit 10 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-11-26"
   },
@@ -239,7 +239,7 @@
    "text": "Reports: Sucafina / StoneX / Rabobank key points (weekly read): late (latest 2026-11-16, limit 10 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-11-27"
   },
@@ -249,7 +249,7 @@
    "text": "Options terminal, cotton (BMR-Com/softs--options-): late (latest 2026-11-27, limit 3 business days)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-12-03"
   },
@@ -259,7 +259,7 @@
    "text": "Options terminal, coffee (BMR-Com/softs--options-): late (latest 2026-11-27, limit 3 business days)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-12-03"
   }
@@ -267,7 +267,7 @@
  "watch": [
   {
    "market": "Cotton",
-   "text": "Dec 26/Mar 27 80% of full carry at 4.54¢ Mar 27 over Dec 26 (now +2.52¢, 2026-12-04)"
+   "text": "Dec 26/Mar 27 80% of full carry at 4.54¢ Mar 27 over Dec 26 (now +2.17¢, 2026-12-04)"
   },
   {
    "market": "Cotton",
