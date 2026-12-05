@@ -1,53 +1,60 @@
 {
- "updated": "2026-12-04",
- "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
- "markets": {
-  "cotton": {
-   "fundamental": "Old-crop Mar has pushed through the 88.6 resistance late in the session to ~89.4 (+0.9%), its best level in about a week, with no new supply headline behind it; the move keeps the old-crop tightness story intact and puts the 89.80 55-day high, where trend funds turn buyers, within reach. Grade quality of new certificated stock into Mar is still the risk for longs.",
-   "events": [
-    "Mar ~89.44 (+0.9%), session high 89.45, above R1 88.6 and below 89.80 (ICE/TradingView)",
-    "Cotton at a near one-week high (Trading Economics)",
-    "Crude -1.5%, ULSD -3.5% on supply-glut focus (NYMEX/TradingView, OilPrice.com)"
-   ],
-   "date": "2026-12-04",
-   "by": "claude",
-   "time": "14:45 CT"
+  "updated": "2026-12-04",
+  "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
+  "markets": {
+    "cotton": {
+      "date": "2026-12-04",
+      "by": "bot",
+      "time": "21:05 CT",
+      "claude_date": "2026-12-04",
+      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "events": [
+        "Mar ~89.44 (+0.9%), session high 89.45, above R1 88.6 and below 89.80 (ICE/TradingView)",
+        "Cotton at a near one-week high (Trading Economics)",
+        "Crude -1.5%, ULSD -3.5% on supply-glut focus (NYMEX/TradingView, OilPrice.com)"
+      ]
+    },
+    "sugar": {
+      "date": "2026-12-04",
+      "by": "bot",
+      "time": "21:05 CT",
+      "claude_date": "2026-12-04",
+      "fundamental": "5 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 2 up, 3 down by keyword).",
+      "events": [
+        "Bunge Plans to Exit Sugar Trading After Prolonged Market Slump (Bloomberg.com, 2026-12-04)",
+        "Global Food Prices Ease on Cheaper Sugar, Cereal, UN Says (WSJ, 2026-12-04)",
+        "Sugar Prices Slip as Supply Concerns Ease (Barchart.com, 2026-12-04)"
+      ],
+      "claude_fund_score": -0.15,
+      "fund_score": -0.15
+    },
+    "coffee": {
+      "date": "2026-12-04",
+      "by": "bot",
+      "time": "21:05 CT",
+      "claude_date": "2026-12-04",
+      "fundamental": "3 headlines in the last 30 hours; the news flow leans bearish (bigger supplies or weaker demand outnumber supply risks), prices mostly reported lower (0 supply-tight, 1 supply-loose, 0 up, 2 down by keyword).",
+      "events": [
+        "Robust Supplies and Brazilian Real Weakness Push Coffee Prices Lower (Barchart.com, 2026-12-04)",
+        "Coffee Prices Slip on Brazilian Real Weakness and Ample Supplies (Barchart.com, 2026-12-04)",
+        "Coffee Prices Mixed as Arabica Consolidates (Nasdaq, 2026-12-03)"
+      ],
+      "claude_fund_score": -0.5,
+      "fund_score": -0.4
+    },
+    "cocoa": {
+      "date": "2026-12-04",
+      "by": "bot",
+      "time": "21:05 CT",
+      "claude_date": "2026-12-04",
+      "fundamental": "2 headlines in the last 30 hours; the news flow leans bearish (bigger supplies or weaker demand outnumber supply risks), prices mostly reported higher (0 supply-tight, 1 supply-loose, 1 up, 0 down by keyword).",
+      "events": [
+        "Record Surplus Weighs on Cocoa (ADMIS, 2026-12-04)",
+        "Cocoa Prices Climb on Ivory Coast Weather Woes (Barchart.com, 2026-12-04)"
+      ],
+      "claude_fund_score": -0.1,
+      "fund_score": -0.2
+    }
   },
-  "sugar": {
-   "fundamental": "Mar has slipped back to ~18.04, below the 18.11 level it reclaimed this morning, as the real weakened to ~5.71 and revived Centre-South hedge interest. India's longer duty-free import window remains the only fresh supply-demand change and is a mild support; no new Brazil crush data.",
-   "events": [
-    "Mar ~18.04 (-0.6%), range 17.69-18.28, back below R1 18.11 (ICE/TradingView)",
-    "USD/BRL +0.9% to ~5.71 (FX/TradingView)",
-    "India extends duty-free raw-sugar imports to March 2027 (Nasdaq, Bloomberg)"
-   ],
-   "date": "2026-12-04",
-   "by": "claude",
-   "time": "14:45 CT",
-   "fund_score": -0.15
-  },
-  "coffee": {
-   "fundamental": "Arabica keeps grinding lower (Mar ~267.5, -1.6%), now under the 268.2 support, as more Brazilian coffee is graded into ICE warehouses and eases front-month deliverability; a weaker real (~5.71) adds producer selling. Nothing in the Brazil weather flow is strong enough to offset the stock build.",
-   "events": [
-    "Mar ~267.45 (-1.6%), low 267.0, below S2 268.2 (ICE/TradingView)",
-    "ICE certified arabica continues to rebuild from its lows (ICE, Nasdaq)",
-    "Real weakens ~0.9% vs dollar (FX/TradingView)"
-   ],
-   "date": "2026-12-04",
-   "by": "claude",
-   "time": "14:45 CT",
-   "fund_score": -0.5
-  },
-  "cocoa": {
-   "fundamental": "Mar is holding most of the day's gain (~5,459, +1.8%) near a three-week high as Ivory Coast arrivals keep lagging last season. Rising ICE stocks and weak grind demand still argue the surplus is intact, so the bounce looks like a supply-timing story rather than a shift in balance.",
-   "events": [
-    "Mar ~5,459 (+1.8%), high 5,497, below R1 5,517 (ICE/TradingView)",
-    "Ivory Coast arrivals keep slipping behind last season (Finimize, Webull)",
-    "Cocoa near a three-week high (Trading Economics)"
-   ],
-   "date": "2026-12-04",
-   "by": "claude",
-   "time": "14:45 CT",
-   "fund_score": -0.1
-  }
- }
+  "bot_note": "Automatic backup read (GitHub Actions) at 2026-12-04 21:05 CT: Claude's desk read had not run for 5+ hours."
 }
