@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05 04:45 UTC",
+ "generated": "2026-12-05 04:48 UTC",
  "today": "2026-12-04",
  "sources": [
   {
@@ -617,9 +617,9 @@
   {
    "group": "Coffee",
    "source": "Brazil domestic quotes by quality, SAFRAS (2-3 a week)",
-   "latest": "2026-12-01",
+   "latest": "2026-12-02",
    "cadence": "2-3 a week",
-   "age": 3,
+   "age": 2,
    "age_unit": "business days",
    "limit": 7,
    "state": "ok",
@@ -1241,12 +1241,12 @@
   {
    "group": "Embedded dashboards",
    "source": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update",
-   "latest": "2026-12-05",
+   "latest": null,
    "cadence": "monthly",
-   "age": 0,
+   "age": null,
    "age_unit": "days",
    "limit": 40,
-   "state": "ok",
+   "state": "missing",
    "manual": false,
    "used_in": "Cotton: WASDE tab (full dashboard)"
   },
@@ -1275,7 +1275,7 @@
    "used_in": "options terminal"
   }
  ],
- "late": 18,
+ "late": 19,
  "inbox": {
   "updated": "2026-12-05 04:43 UTC",
   "last": [
