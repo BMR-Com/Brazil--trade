@@ -38,4 +38,3 @@ data/cotton/spot_hist_raw
 vendor/
 # India import model fit and leave-one-out errors (repo only; added 2026-12-05)
 data/india/import_model_eval.json
-probe/

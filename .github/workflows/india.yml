@@ -24,6 +24,11 @@ jobs:
         timeout-minutes: 22
         env: {CAI_START: '2016-10-01', CAI_MAX: '1500', CAI_SECS: '1200'}
         run: python pipelines/india_cai.py
+      - name: CAI daily and monthly arrivals, history backfill
+        continue-on-error: true
+        timeout-minutes: 30
+        env: {ARR_START: '2016-10-01', ARR_MAX: '1500', ARR_SECS: '1500'}
+        run: python pipelines/india_arrivals.py
       - name: India crop model and page data
         run: '[ -f models/india_cotton.py ] && python -W ignore models/india_cotton.py || true'
       - name: commit
