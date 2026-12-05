@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05 03:05 UTC",
+ "generated": "2026-12-05 04:18 UTC",
  "asof": "2026-12-04",
  "today": "2026-12-04",
  "active": [
@@ -16,7 +16,7 @@
   {
    "id": "CT_55hi",
    "market": "Cotton",
-   "text": "Mar 27 settled 89.44 ¢/lb, a new 55-day high (above 88.68)",
+   "text": "Mar 27 settled 89.27 ¢/lb, a new 55-day high (above 88.68)",
    "on": true,
    "level": "88.68",
    "date": "2026-12-04",
@@ -56,30 +56,30 @@
   {
    "id": "wx_br_sp_wet",
    "market": "Sugar No. 11",
-   "text": "Ribeirão Preto, São Paulo: next-15-day ensemble read wet (2026-12-04 to 2026-12-18; ECMWF ENS + AIFS)",
+   "text": "Ribeirão Preto, São Paulo: next-15-day ensemble read wet (2026-12-05 to 2026-12-19; ECMWF ENS + AIFS)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-11-30"
   },
   {
    "id": "wx_br_spw_wet",
    "market": "Sugar No. 11",
-   "text": "Araçatuba, western São Paulo: next-15-day ensemble read wet (2026-12-04 to 2026-12-18; ECMWF ENS + AIFS)",
+   "text": "Araçatuba, western São Paulo: next-15-day ensemble read wet (2026-12-05 to 2026-12-19; ECMWF ENS + AIFS)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-12-03"
   },
   {
    "id": "wx_gh_ku_dry",
    "market": "Cocoa",
-   "text": "Kumasi, Ashanti (Ghana): next-15-day ensemble read dry (2026-12-04 to 2026-12-18; ECMWF ENS + AIFS)",
+   "text": "Kumasi, Ashanti (Ghana): next-15-day ensemble read dry (2026-12-05 to 2026-12-19; ECMWF ENS + AIFS)",
    "on": true,
    "level": null,
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "new": false,
    "since": "2026-12-04"
   },
@@ -279,19 +279,19 @@
   },
   {
    "market": "Cotton",
-   "text": "Mar 27: 55-day high 89.44, 55-day low 78.88 ¢/lb (settle 89.44 on 2026-12-04)"
+   "text": "Mar 27: 55-day high 89.27, 55-day low 78.88 ¢/lb (settle 89.27 on 2026-12-04)"
   },
   {
    "market": "Sugar No. 11",
-   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 18.04 on 2026-12-04)"
+   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 18.08 on 2026-12-04)"
   },
   {
    "market": "Coffee C",
-   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 267.45 on 2026-12-04)"
+   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 267.95 on 2026-12-04)"
   },
   {
    "market": "Cocoa",
-   "text": "Mar 27: 55-day high 5,989, 55-day low 4,871 $/t (settle 5,459 on 2026-12-04)"
+   "text": "Mar 27: 55-day high 5,989, 55-day low 4,871 $/t (settle 5,470 on 2026-12-04)"
   },
   {
    "market": "Cotton",
@@ -315,7 +315,7 @@
   },
   {
    "market": "Sugar No. 11",
-   "text": "Ethanol parity 15.66¢/lb: No. 11 Mar 27 now 18.04¢ (2026-12-04)"
+   "text": "Ethanol parity 15.54¢/lb: No. 11 Mar 27 now 18.08¢ (2026-12-04)"
   }
  ],
  "rules_checked": 179,
