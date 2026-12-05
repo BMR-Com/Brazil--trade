@@ -8,8 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q requests
-      - run: python probe/india_probe.py
+      - run: python probe/india_probe2.py
       - run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
-          git add probe/india_probe_out.json; git commit -qm "probe: india sources" || exit 0
+          git add probe/; git commit -qm "probe: india sources" || exit 0
           git pull -q --rebase && git push -q
