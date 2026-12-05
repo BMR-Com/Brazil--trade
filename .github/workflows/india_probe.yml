@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q requests
-      - run: sudo apt-get -qq install -y poppler-utils >/dev/null; python probe/p4.py
+      - run: sudo apt-get -qq install -y poppler-utils >/dev/null; TS_MAX=2 TS_DEBUG=1 python pipelines/india_tradestat.py; cp data/india/tradestat.csv probe/ || true
       - run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
           git add probe/; git commit -qm "probe: india sources" || exit 0
