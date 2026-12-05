@@ -1,6 +1,17 @@
 {
-"generated": "2026-12-05 04:26 UTC",
+"generated": "2026-12-05 22:22 UTC",
 "items": [
+{
+"title": "Saudi Arabia Cuts All Oil Prices to Asia for January 2027",
+"link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORDllbWU4ZGRSaDVOSk9MVDJLWVJVVHp4TG5mZkFVZDU3a04weGpWbVd2X2FjZmNRRUxNVnN3bXpzZWpuNTVOYWhRWnpVekdzRjVqaU5hMzZWUGxWM1Z0MDM4WGhzVnVBRG1RWUtUM3RGQWVFZGpoenJSdEpZY05GWEd5Y1RzQ3hNVkkzWXliUXFzS2dZZGF3LUJ6R1JkYmlURTQyTVNPX2Utcjl3?oc=5",
+"source": "Bloomberg.com",
+"time": "2026-12-05T08:22Z",
+"topic": "corn",
+"tags": [
+"crude"
+],
+"tier": 1
+},
 {
 "title": "Grain futures settle lower as soybean and wheat export sales climb.",
 "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQX3FJYlIzSDFLVmQyMnlFdVBkWEJSVlo0ZUFZbDhtaGFlSjBSaE9QMEdHTkJubjRGekxxMGljbEtaU2hIay0wcDVzNXFFNFpvZnVGTER5VVFhcTRPVl9WTEthWFY2YWhrdjRVLTVBWDVTeTg2LVlsZGxGTlNvZm5aSWdlSnZ2b3NZaXl6cVB5YzR0ZDFkTDdOMnRSQWk4dERWWWg4YUtlMjNhV1U2ODFlSzdn?oc=5",
@@ -31,7 +42,7 @@
 "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQRHJtWmxCMVJOQnprSGpuVFp4bThQRC1Xblc3UHVwa1R6aFhiNjdDb2pEeDVlZmUtYjZZNGJMd3l3X29rZ1FRNGY2VTNpQV9rTW9YN0tyVy1qM1hZZkFSV2ZPdG91dmlVeFQ4OHNTUHQzRC1ySWNaTGxJX3VnR3IyVlB5RDBIOFVyOEtR?oc=5",
 "source": "AgWeb",
 "time": "2026-12-04T23:23Z",
-"topic": "outlet:agriculture.com",
+"topic": "outlet:farmprogress.com",
 "tags": [
 "cattle"
 ],
@@ -42,21 +53,10 @@
 "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPQ09FYkdQTVNQUVVrVFNyTEdjNklzc25VNXhtNlhqVWxQM2hEaW5MTV9WNXFNeGVOSEpBQ2xBSVFmUWpJd3docmdpQmJpLVI1aFpiV2pUME82Rng0WXdKRlYta1lKLWZqZ0NPc3lSRnBNWUtCMUtFZEY0MmczTndzd2gzaUN5aE5FS2hlSGEwNy1ZdVU4MW00?oc=5",
 "source": "AgroLatam",
 "time": "2026-12-04T23:11Z",
-"topic": "outlet:barrons.com",
+"topic": "outlet:nationalhogfarmer.com",
 "tags": [
 "hogs",
 "cotton"
-],
-"tier": 3
-},
-{
-"title": "Wheat Falls on Friday",
-"link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8tX1NveXBxR25POGkwdWtYa1kwMVRocGRqeVA2aHNQMnRvUENfV0ctbTZMZnNKZWJ2STg5RDZCZVJ0ZDFrN1BaVUNzSUVYdjRaXzNaY004aUxqZ0tvaUdHdGdBS0ZsWVFTQ2h5NEIyUGpDSzA?oc=5",
-"source": "Barchart.com",
-"time": "2026-12-04T23:10Z",
-"topic": "outlet:marketwatch.com",
-"tags": [
-"wheat"
 ],
 "tier": 3
 },
@@ -72,11 +72,22 @@
 "tier": 3
 },
 {
+"title": "Wheat Falls on Friday",
+"link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8tX1NveXBxR25POGkwdWtYa1kwMVRocGRqeVA2aHNQMnRvUENfV0ctbTZMZnNKZWJ2STg5RDZCZVJ0ZDFrN1BaVUNzSUVYdjRaXzNaY004aUxqZ0tvaUdHdGdBS0ZsWVFTQ2h5NEIyUGpDSzA?oc=5",
+"source": "Barchart.com",
+"time": "2026-12-04T23:10Z",
+"topic": "outlet:farmprogress.com",
+"tags": [
+"wheat"
+],
+"tier": 3
+},
+{
 "title": "Soybeans Fade Export Business into the Weekend",
 "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOY0JycGhpOGRXamdoN0R6c3NObmZfcWE3T3UwbldnUXVmR2x1Sl9BMlhJN0lkc0ZFM0ppTWtkMHV6NkYtd3hVTEQ0SlMtTTREMklXaFlwWGVoWUlCNGFqOUtlRk43YWlscFBDcUhFeWJXS2g5bUZQdHk2QXJPeDREb3lQSU1yWVdtWUZGMHoycFVzRnBV?oc=5",
 "source": "Barchart.com",
 "time": "2026-12-04T23:10Z",
-"topic": "outlet:reuters.com",
+"topic": "outlet:nationalhogfarmer.com",
 "tags": [
 "soybeans"
 ],
@@ -87,7 +98,7 @@
 "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1VWGRBYTh2QXc2UVdoVHlKRUlNMjlwZGVIcWpwSURPMDFaSzEySGxaclpmYW91dFNmdVE0TURMbHM4b01mYlJrMnhUWnB5bHJRdjNvUHZteXFZeHJ2ekUwWjNhRXFIb2dzNHZvT3Z4MnlpUQ?oc=5",
 "source": "Barchart.com",
 "time": "2026-12-04T23:10Z",
-"topic": "outlet:marketwatch.com",
+"topic": "outlet:bloomberg.com",
 "tags": [
 "hogs"
 ],
@@ -220,6 +231,17 @@
 "tier": 3
 },
 {
+"title": "CME dairy markets mixed Friday",
+"link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5TbTJURmFNSGRHb0FNa0w3R1JZZlliRWRZS0ZKNFBud3Z5ODQ5dDMzS3ZyTnJpYkU3amcwS1RQb0EzUmg0SWQwY3ZZSlhIS0JWZ3pQdWlkby1WNGtzSFRqWnZ0MW0tWE03eUJBeVJPWW9EZHRjVEE?oc=5",
+"source": "Brownfield Ag News",
+"time": "2026-12-04T19:21Z",
+"topic": "outlet:hoards.com",
+"tags": [
+"dairy"
+],
+"tier": 3
+},
+{
 "title": "Beef Demand Holds as Pork Struggles and Cattle Swing",
 "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQS2lYQ3FXSVE1TUVIRzN2ODBISFFRX1QxR3dGS090ZjVPOHZSd1J1NlRSMGxrU0s5ZENyanNqRlAxZGNVOFlIa0E3UXZMMkswWGN6cy1NYk9RRnhIWXVJYktIRTc5VnJUdW1YOE5KQ05naHotWXlBZ2IxZUhSeDlOWjktRW10RUtOcDdzbmZWSnd1b2ZkLUVxTkI2SU5rVlE?oc=5",
 "source": "American Ag Network",
@@ -232,22 +254,11 @@
 "tier": 3
 },
 {
-"title": "CME dairy markets mixed Friday",
-"link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5TbTJURmFNSGRHb0FNa0w3R1JZZlliRWRZS0ZKNFBud3Z5ODQ5dDMzS3ZyTnJpYkU3amcwS1RQb0EzUmg0SWQwY3ZZSlhIS0JWZ3pQdWlkby1WNGtzSFRqWnZ0MW0tWE03eUJBeVJPWW9EZHRjVEE?oc=5",
-"source": "Brownfield Ag News",
-"time": "2026-12-04T19:21Z",
-"topic": "outlet:hoards.com",
-"tags": [
-"dairy"
-],
-"tier": 3
-},
-{
 "title": "Bunge Plans to Exit Sugar Trading After Prolonged Market Slump",
 "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZ0dxWFdkbWlwZG55UEpubDVDMXlkQ3Q2UmdKZU11SGtzYlJnOFV5bW5kdExydWZ3YjRGbzlBalhoSm9tNXlvcXotUS1KZkhEdzZBMVVMU0hoYWpPLWFRV0FRTndJNDRDSkdBcUVqNExUb1VpbjRtMUI2Z2tKMXk3eUdWWk5yUExQRE5jQThJMkVsdnY0VkF1SzVSZnRnMUduTVJyLWtCT0tzRGM3Q2h0bGlEcw?oc=5",
 "source": "Bloomberg.com",
 "time": "2026-12-04T19:14Z",
-"topic": "outlet:brownfieldagnews.com",
+"topic": "soybeans",
 "tags": [
 "sugar"
 ],
@@ -276,11 +287,23 @@
 "tier": 3
 },
 {
+"title": "Brazil's trade surplus rises 33% as higher oil prices boost exports",
+"link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQOUtvY1BDS000WFoyZ2dONVZKamxjUUMwRUl5YWRUTTE5M3Z5SlZJaldvM1RPMVM2T0gwVmFPUWtxNGlMMWUzY3hmNEFocDBKdnVkZi1SZElpZUdBSmZoUEVwTUowUG1PajFxTVRfckwtdzFUYVJ6NmZPOW1uTV84SUIzQTFkWGkwMmVhZnB5S3FtR2I2Z0dmSVZmZ2hWU2VCNlRNRFEyNHhRVkE1UGtqckJqOA?oc=5",
+"source": "Reuters",
+"time": "2026-12-04T18:42Z",
+"topic": "corn",
+"tags": [
+"south_america",
+"crude"
+],
+"tier": 1
+},
+{
 "title": "USDA Weighs $8B Harvest Fuel Relief for Livestock and Specialty Crops Amid Congress Farm Aid Debate",
 "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNbk1QclVBMXRZY3lqdXdmMkxEX1pmUUpOZTNRekM2Sy1yUmhteGJmeEtmSTdrRGxMTVU1RlVBbS10bGRZM01MbmNOT1dTSkVENjFOaVY0MC11ZjRGUmxiS3dKMzZMZUJwcWRlcktsRlczY1M2UzE5QW1UNWRMcmNfSHFDYmI5eW5yUTFOMVZFZjFjYkNnVWs2YmozTGxGTW1BazJqdno5eVQtV2VlbzNvMGtZTEJWNWk2SjBB?oc=5",
 "source": "AgWeb",
 "time": "2026-12-04T18:26Z",
-"topic": "outlet:reuters.com",
+"topic": "outlet:barrons.com",
 "tags": [
 "usda"
 ],
@@ -352,17 +375,6 @@
 "south_america"
 ],
 "tier": 3
-},
-{
-"title": "Projected Cattle Finishing Breakeven Prices for 2027",
-"link": "https://farmdocdaily.illinois.edu/2026/12/projected-cattle-finishing-breakeven-prices-for-2027.html",
-"source": "farmdoc daily",
-"time": "2026-12-04T15:39Z",
-"topic": "feeds",
-"tags": [
-"cattle"
-],
-"tier": 2
 },
 {
 "title": "Argentina’s Pampa Energia Nears Deal for $2.7 Billion Fertilizer Plant",
@@ -472,7 +484,7 @@
 "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQYTVjTVhDZjNzRXM4WVpfb3RHdHFKc0pVWU1iNUJtejJGZnF2WTJnZjg5ZVgtMDlKLWR0ZlBzeE8wbUJtN3VTYVFiNzZZTFlXZDFMQW44UHRXV0x3UTRyMTFmbDZDd1dCMUpsaUJGYng5MVd6TXUzb3Zad0hZcGh2WW1OSk9TZkJ0UmpWQjNfVFN4TG5IX3diRG1OSVNrbVU0bk82OE5waE03WWRWT0xMQjVNeGtKaGvSAbwBQVVfeXFMT0hVc0RLWHlNSk5ZRHdPQk5iZE9iUnJRRzd2MUVrLWpDN0pzckNJZWZHRHhoYlFXVUpJd0lkcmhBTjVvRjFHaWxyYzd0RzI0Y1ZaOHFUNVpBeEZtcHZqUDR4YmRQbXdfbGFINVN2QTdZbFlGQ3huRFlIQVhmWm83RVN5WVp4dHBkczV5Rzl5cXhIdEpLMWlaZE9nRTlTZkk4dkswYi1nV05pYkN3WUdTaVZGWFR0WVpZSVI2YmU?oc=5",
 "source": "Crude Oil Prices Today | OilPrice.com",
 "time": "2026-12-04T12:00Z",
-"topic": "crude",
+"topic": "natgas",
 "tags": [
 "natgas"
 ],
@@ -578,6 +590,17 @@
 "tier": 3
 },
 {
+"title": "Wheat Closes Mixed Despite Increased Export Business",
+"link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQnp1c3I1ZzdESzA5U2pJeUxvU3lyeHF4MkJtQTA3dzhaUGZ4ckt6RTFDSFA5b0h1eEg4YkVYVjNXcWhmYVlCTXlYUm1CZHVpU1lWNTA4dmVXTURfY09RMFJxSkZ1VTZ1eVBJWGc5aXZwUVBUUzZtUTRMcnlCTHJFVU45OXhIUDc0ZEgtWFB4LXhKbU83QzVTVGVnRmQ?oc=5",
+"source": "Barchart.com",
+"time": "2026-12-03T23:27Z",
+"topic": "outlet:agriculture.com",
+"tags": [
+"wheat"
+],
+"tier": 3
+},
+{
 "title": "Soybeans Fall as Meal Leads the Way",
 "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPTmRNbmxHLTJnT2p0LS1XdXV2bUxEOWM3SjZzUXNzczk5VlY4QXQ0TllGajZBOTQ1NGpfRlJ2dzVEYTYwU3lQN3N2SzRpREFzSlRNellWdDVNNTdPMzQ4bGRMWTlwcm9pSThsV1UwQkJKcEtNZ2hNS0ZpdUxaalBsX29kbVlPdw?oc=5",
 "source": "Barchart.com",
@@ -586,17 +609,6 @@
 "tags": [
 "soybeans",
 "meal"
-],
-"tier": 3
-},
-{
-"title": "Wheat Closes Mixed Despite Increased Export Business",
-"link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQnp1c3I1ZzdESzA5U2pJeUxvU3lyeHF4MkJtQTA3dzhaUGZ4ckt6RTFDSFA5b0h1eEg4YkVYVjNXcWhmYVlCTXlYUm1CZHVpU1lWNTA4dmVXTURfY09RMFJxSkZ1VTZ1eVBJWGc5aXZwUVBUUzZtUTRMcnlCTHJFVU45OXhIUDc0ZEgtWFB4LXhKbU83QzVTVGVnRmQ?oc=5",
-"source": "Barchart.com",
-"time": "2026-12-03T23:27Z",
-"topic": "outlet:agriculture.com",
-"tags": [
-"wheat"
 ],
 "tier": 3
 },
@@ -668,6 +680,17 @@
 "teaser": "CORN Prices were steady to $.01 lower closing at roughly the midpoint of the session’s…"
 },
 {
+"title": "Oil settles $2 per barrel lower as market weighs mounting supply and Gulf tanker attacks",
+"link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUTNfYW40dGhPUWJtbjlEck5kUWRoQUFZMDFpVEFKM0oyYV9fS25DczdwUnNiNGFWeXNYX1NKelMxUWxLOVVLQ2RueHZyYWtIWVcybjNxeVA1amJxUjFudk1iQ1dlTEtUaEl0Q1VEOEYxVUtSaFgxcUc2NEpyS0F3eTMxR3gxYnRRanVYVER1VHpyeWxENHF1ZTF1UlhkckRFdkp1UXlOQnVVVHFYTGRoVmM3bFFvSzQx?oc=5",
+"source": "Reuters",
+"time": "2026-12-03T20:48Z",
+"topic": "wheat",
+"tags": [
+"crude"
+],
+"tier": 1
+},
+{
 "title": "USDA School Meals Rule Increases Protein Intake, Creates Healthier Eating Routines",
 "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOSHZxQ3F5eHhWeE9nNEtHX0dwSXpaS0J5M3R4VUdKa2t1NnVGUXd5cUxHZ2s0aFJhR1NkZHdkSkdBVnpITGdLMzNlU0pUSnNnQXBMUlpBZVhhV3pSVTBZYk5iSTFHMTNFcTJWamZfVGREb2Z5TlhiNFJGNlY0OU85bmpwN2NQWm9zVS1jY0tKQ0xYYW5ub2l2Tm45MlJjcGptc081S2k1UXZWbWtDVi1nTzRaYzRIQQ?oc=5",
 "source": "Pork Business",
@@ -677,17 +700,6 @@
 "usda"
 ],
 "tier": 3
-},
-{
-"title": "Oil settles $2 per barrel lower as market weighs mounting supply and Gulf tanker attacks",
-"link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUTNfYW40dGhPUWJtbjlEck5kUWRoQUFZMDFpVEFKM0oyYV9fS25DczdwUnNiNGFWeXNYX1NKelMxUWxLOVVLQ2RueHZyYWtIWVcybjNxeVA1amJxUjFudk1iQ1dlTEtUaEl0Q1VEOEYxVUtSaFgxcUc2NEpyS0F3eTMxR3gxYnRRanVYVER1VHpyeWxENHF1ZTF1UlhkckRFdkp1UXlOQnVVVHFYTGRoVmM3bFFvSzQx?oc=5",
-"source": "Reuters",
-"time": "2026-12-03T20:39Z",
-"topic": "crude",
-"tags": [
-"crude"
-],
-"tier": 1
 },
 {
 "title": "USDA Grants Extension for ARC/PLC Enrollment",
@@ -705,7 +717,7 @@
 "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOTEhTbk56SFo0aHpVQXF5RlhDa2tqdGstcmVoQkJ1SHUwSXNqMWQ1NUJaNnlUZGdVQUkwSHE5cFFVcF93anlyVWlkcmxMUVQ3SjNOZ2w0YkxqcHlvNkNaRWxJRGYtZ2R4SERod2dwemdfeGhONUpKc09CR0xabmJ5dXEyZWRXTGRaclNENWs1eE9oSFZwd21Gci12aXBKYm9VWExMb0VWdGU2UDlmQ0lhTzVERDlLX0HSAbwBQVVfeXFMUEtnbFhnby13N19pTlctV3Z0dmEtaExEYXl6QU55ZmVMaS1VRmpTNFRWd0FjZDlRMkU0SXVHbWpWOFliN2o1S25HbDhCM181dVVPYXNxeUhqb2M4Q1g1eXNOektYZFlxTzBzcFpXTmgxSXRlemxPV0xxRW9wS3VldHZvTU01VFJJbVhlbFhDTHRtNW13d0NXN25Lb2hsbU5EU3lSQ1l0ZnVSVW1YR3ptTXcxdDdvdXRwSFJFd04?oc=5",
 "source": "Crude Oil Prices Today | OilPrice.com",
 "time": "2026-12-03T18:31Z",
-"topic": "crude",
+"topic": "natgas",
 "tags": [
 "products"
 ],
@@ -716,7 +728,7 @@
 "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPRUU2ZUExdEZBbFlHX3RtSFZwa2I5a2NYOWFpN2xzUjFXcmlwUUhtdlFmWmVCdDJ4bzdwVVppeFVOZHhDNlF2SV8tbW9QTlJMTG82T1lhb0ozUGp5VWRzb3NLZy1DTlZhSGtiZ3RRVEhubHB6Wl9NeVRJVjBsaVhKZC12VE5UUU9pNklYNHNObVFTMGNYQ09UcjUzMnU3WUxacjdKcNIBqgFBVV95cUxNaXl3UURScTA4VFo1elVnVi03RzBZb3ZjcGdkYXduelpTaEMtUFEzSm45ZFFpN25PTnhxYTBXbFBNNXg0eExWQUpkaTNNcy01bWwybzdxZFpVblRFSXJWQnZyZjl4Q3hpV0hZcXB6dERZZHF6ZFlHVFVqeGZpQUFXOFdLZ3F6OE9TeWZOUnJtcVdxcC10SmZZZ3hMZ3JUZGNHNDN4cjJmdENyQQ?oc=5",
 "source": "Crude Oil Prices Today | OilPrice.com",
 "time": "2026-12-03T18:30Z",
-"topic": "natgas",
+"topic": "crude",
 "tags": [
 "products"
 ],
@@ -886,7 +898,7 @@
 "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVU1Cdy02VFRRSjJXR3d5M2phNGl2NEY4dmZKeC1HY0NEakZzbEo4d0FKQ3B5dS0xVnFQSnY5Unl3VmJXaDlWNXJwNUVuTzdUYTdoamFtWWJoc2s1eVRtd1Ffa3NZMnYwSW9RVE1BdVBtaGdmYU1QOGhydmNGTVFScVZmamIyQTR5UWNFZF9sdFhrcFFQZ24xdnJod2JIWnhJMkplTjJkZGNEdw?oc=5",
 "source": "USDA (.gov)",
 "time": "2026-12-03T14:00Z",
-"topic": "outlet:farmprogress.com",
+"topic": "outlet:drovers.com",
 "tags": [
 "usda"
 ],
@@ -1049,6 +1061,17 @@
 "teaser": "CORN Prices were $.03-$.05 higher while spreads were steady to weaker. Mch-27 traded to a…"
 },
 {
+"title": "Grains and Soy Gain as New Month Draws Investors to Commodities",
+"link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOaDF5WHFxaXpqSTdmWHU2NlItLTk5LUV4TnVUSXpHWVc2RGtHX0p2bHBnQ0RxQ0dENzhoa0JaLVlybElIa3ZqUzFLc1N5QkoxdEtIV1JLZGt4cUlXS0tTRHZXTHRrYXZvbzR3MWRrWjN4eDdlSDNBMnE0NW9md3hxVGgtVDEzSDRabUtnbXFpYnh6TU1KSnlpc1Y0WEN6TWtXOUJUN0szaElmWVI2M1NWLVo3aWo?oc=5",
+"source": "Bloomberg.com",
+"time": "2026-12-02T20:05Z",
+"topic": "soybeans",
+"tags": [
+"soybeans"
+],
+"tier": 1
+},
+{
 "title": "Corn and Wheat Gain as New Month Draws Investors to Commodities",
 "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOaDF5WHFxaXpqSTdmWHU2NlItLTk5LUV4TnVUSXpHWVc2RGtHX0p2bHBnQ0RxQ0dENzhoa0JaLVlybElIa3ZqUzFLc1N5QkoxdEtIV1JLZGt4cUlXS0tTRHZXTHRrYXZvbzR3MWRrWjN4eDdlSDNBMnE0NW9md3hxVGgtVDEzSDRabUtnbXFpYnh6TU1KSnlpc1Y0WEN6TWtXOUJUN0szaElmWVI2M1NWLVo3aWo?oc=5",
 "source": "Bloomberg.com",
@@ -1057,17 +1080,6 @@
 "tags": [
 "corn",
 "wheat"
-],
-"tier": 1
-},
-{
-"title": "Grains and Soy Gain as New Month Draws Investors to Commodities",
-"link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOaDF5WHFxaXpqSTdmWHU2NlItLTk5LUV4TnVUSXpHWVc2RGtHX0p2bHBnQ0RxQ0dENzhoa0JaLVlybElIa3ZqUzFLc1N5QkoxdEtIV1JLZGt4cUlXS0tTRHZXTHRrYXZvbzR3MWRrWjN4eDdlSDNBMnE0NW9md3hxVGgtVDEzSDRabUtnbXFpYnh6TU1KSnlpc1Y0WEN6TWtXOUJUN0szaElmWVI2M1NWLVo3aWo?oc=5",
-"source": "Bloomberg.com",
-"time": "2026-12-02T20:05Z",
-"topic": "corn",
-"tags": [
-"soybeans"
 ],
 "tier": 1
 },
@@ -1098,7 +1110,7 @@
 "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbE5nc3pLN09veTdMM1ZUOFZHOHVFT2tDY2RpdEF2V2J0b0VVZk5XNUtBV0ZuTGVJNUQ1d0pYMk9vT0ZHd2R4bWw2eFlDSkx5SzM1OHZBVmF3TnJqOEZscmtfM0VpakpuTDJOSlFPbkUyMFZmNWlXczB6c0dGZEJnREQ5Y0JVN1hNS1FGLXZ1VF9OVXg3WGkydzRueV9kUUhjc1HSAacBQVVfeXFMTkg5M1oydGk5SDAyTHhKOGY3SWJEMUxmV0RYbGFrVkNxXzlsQy1yd3BNcGZmT3RMY3h0NjFmYVMzYW05WWt1bWpJTGVRbG9YT2gwdExYY2o4WHp5M3VpbEZLLUVDSzdVZHR4YnZEeHZSWWNfOXRoVXluX09BQzZBcWhscTZRbUV6UFFERDJVczdxU1B1SG9PeFRaeUpCV0xLRU1LV29wQVU?oc=5",
 "source": "Crude Oil Prices Today | OilPrice.com",
 "time": "2026-12-02T17:30Z",
-"topic": "natgas",
+"topic": "crude",
 "tags": [
 "natgas"
 ],
@@ -1131,7 +1143,7 @@
 "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPSk5mUGFiMHJGMzRVd3NZNTlCczBqMVFqOTg3d00zY25HSGtpYUM5akdoZVFPSGRRTW1Bak1IYWZLaUxwT2V3ZF9LSGZ4QmFfQVl3QW1TSWxXc0tfZ00tVTEwWlZvcUg2LTJPck1JNmFoWWVLbUkweXhXN2tETGZHYXZhSGFYQkJwbkpCR2M0dGFMeUXSAZgBQVVfeXFMTW5USXZmTlluQ2ZwdE9PaHY0NkhyUl8yWTJfaVdzRUliZldRYXJGdHNCTFJubjhQZWxWUkpNeWozWWh4MEI5YTF4cHZ5UkFRS0g0NkNsLXZhZVJ3dEprU1ByYWZBNVpZck5OY284SDBqOUhEZTl5blNSVEc3Qjc2ckJybnYxeXZ5N00tV3BqTEJCNjhPS2MxaXY?oc=5",
 "source": "Crude Oil Prices Today | OilPrice.com",
 "time": "2026-12-02T15:39Z",
-"topic": "natgas",
+"topic": "crude",
 "tags": [
 "crude"
 ],
@@ -1252,6 +1264,17 @@
 "tier": 3
 },
 {
+"title": "COMMENTARY: Japan's coal-fired power generation overtakes gas as LNG prices bite",
+"link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOX3JUQWZMM2ZyR0tVQVFrVTJNclNPQ0lONTkxNTB5aG0zRTBMaVhXM0hZeUtTQ0hwREN5U19SV3I3SnR0SENFWEVlQ25PamhKUS1TS0Jkdi1qcXhFS2J5MTk5VEVGTFVYeWp3c0NzYmRVdTNjVC1xa01nTWhWMXNrcWV0TDl1TEZjZlp1OThZMmZ1d1F0Z1hYSGtraF9HQ045dGFzNGZvcURBeUNqNTRoa1FQVGxYU3IydDY5RU82YkNlbmJRZjFMYkQ5WFowZw?oc=5",
+"source": "Reuters",
+"time": "2026-12-02T13:21Z",
+"topic": "natgas",
+"tags": [
+"natgas"
+],
+"tier": 1
+},
+{
 "title": "Mapping the Market: Gasoline could be headed lower still",
 "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOOC0tRUJwd0Frenh0VkxTQWRJa29tSm1EZzZ6TllqU0VJeHU4OHM1aUo2X3BVNnNCbFJ4NGVIZ2dRWDMyMXdmcHhsOXNxRWdmTi1KYWN0c2NET3pIVDg5cTdHUUZJSGlZOFVUcmRYSHlKQkZ1TDBFTlN0X2F0TjkzTEhodURfekZH?oc=5",
 "source": "Reuters",
@@ -1267,7 +1290,7 @@
 "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZU14UTRUN0RUZjBad204UzBMd2V3Zm0zR2tEZlE0Y19GWnEzX0J1bzdFd01rNWZPd1JPaV9Id3l5ekdhTUpvdTRrSEhJZnlIN3dRcHBwYVMyRTBTNWdmdWx0UWFHTC1KdVFKaTRWUFZaQzFqdUZhMm1za1NoUXp4MUN3X1pJRGRseDQtVVJ3WUpfQ3hfbnV4SC1TUFU2cUV6aEd5XzJFa1NGcUx0c1EtWmV4MjBpaWPSAbwBQVVfeXFMUFlESlZRZVROTDhicXlSdHk3M19Nc3F6YjllaFRMTjN1b3BQbkZLS0stTG8zUDZQYWFjUkl4U3RqSThFMnB4VUNyS3c4TElIQWJyTEY3dFB5WndOdzRuSTFqMWFma0NJRWtqbzlXelYwemFUcU1IZHlDanRONWZpNHNXbjYwYVhfeDVoNzZpSmV6WnY4RlAtMW9PQjNUUHJCb2w2bTVNRUViTXlyVndGSllmWFVfbndwNXdtMWQ?oc=5",
 "source": "Crude Oil Prices Today | OilPrice.com",
 "time": "2026-12-02T10:25Z",
-"topic": "crude",
+"topic": "natgas",
 "tags": [
 "natgas"
 ],
@@ -1319,6 +1342,17 @@
 "tier": 3
 },
 {
+"title": "Screwworm.gov | Animal and Plant Health Inspection Service",
+"link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNUzc2WGdFNVZjSHFEWUM2M2ZGYmhIZ0lpd2FiMzlYSVU3eUNQUEl0bHBpNjI3Z1JwOEo3djV1UHJiV3ptREJVRE5jbVNxZTZ3QjZpcFZReWZJTGVBSUhIYlh3aXRjeFo1Ml9DREUyQUEzZ2dheU5COTB5dFNidHNoSkdiQjNtWm1rQnVTeWFpa1RBZ0FnRHJlZw?oc=5",
+"source": "USDA (.gov)",
+"time": "2026-12-02T08:00Z",
+"topic": "outlet:agweb.com",
+"tags": [
+"cattle"
+],
+"tier": 2
+},
+{
 "title": "USDA Designates Ten Washington Counties as Natural Disaster Areas",
 "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQnpfZ25QVGdNR2VicEMwTlpuS2tDaWFOZlhTUlJWVU8xaDRxYXVibTJaSEhINVBqQXBsT281ZkhIbGhJbVBhNXd4ZVVfS2hFLXl3SHNVNlJ0Vndtc3B6WXdaaFZ6M0xBQXRzbWZ2WkJQdkhWeHdmRTlsQWZhUE82S3lIeUFGYllIVm5uTTRPZUxCdGlfcE1HaElzTjBhRjNGZU13cGhzWXBOQ1psLXdkd1ZuQnNJUQ?oc=5",
 "source": "USDA FSA (.gov)",
@@ -1326,17 +1360,6 @@
 "topic": "boards",
 "tags": [
 "usda"
-],
-"tier": 2
-},
-{
-"title": "Screwworm.gov | Animal and Plant Health Inspection Service",
-"link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNUzc2WGdFNVZjSHFEWUM2M2ZGYmhIZ0lpd2FiMzlYSVU3eUNQUEl0bHBpNjI3Z1JwOEo3djV1UHJiV3ptREJVRE5jbVNxZTZ3QjZpcFZReWZJTGVBSUhIYlh3aXRjeFo1Ml9DREUyQUEzZ2dheU5COTB5dFNidHNoSkdiQjNtWm1rQnVTeWFpa1RBZ0FnRHJlZw?oc=5",
-"source": "USDA (.gov)",
-"time": "2026-12-02T08:00Z",
-"topic": "outlet:reuters.com",
-"tags": [
-"cattle"
 ],
 "tier": 2
 },
@@ -1394,17 +1417,6 @@
 "topic": "soybeans",
 "tags": [
 "oil"
-],
-"tier": 1
-},
-{
-"title": "COMMENTARY: Japan's coal-fired power generation overtakes gas as LNG prices bite",
-"link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOX3JUQWZMM2ZyR0tVQVFrVTJNclNPQ0lONTkxNTB5aG0zRTBMaVhXM0hZeUtTQ0hwREN5U19SV3I3SnR0SENFWEVlQ25PamhKUS1TS0Jkdi1qcXhFS2J5MTk5VEVGTFVYeWp3c0NzYmRVdTNjVC1xa01nTWhWMXNrcWV0TDl1TEZjZlp1OThZMmZ1d1F0Z1hYSGtraF9HQ045dGFzNGZvcURBeUNqNTRoa1FQVGxYU3IydDY5RU82YkNlbmJRZjFMYkQ5WFowZw?oc=5",
-"source": "Reuters",
-"time": "2026-12-02T06:00Z",
-"topic": "natgas",
-"tags": [
-"natgas"
 ],
 "tier": 1
 },
@@ -1549,7 +1561,7 @@
 "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQZjloWlFiOVhPVGJnaHZJZ0tybUltUmdPLWdEcl8tQ1B6VXF2cUc0UmlweDAxTFhySW0tYWMwNzg4RmV4WTZFbEdhaVhUSlpBM3pZWnNTZ0c3dHZCby01aEtyUXF4UzF6SkNzTGpZb3dTekVtcjlCTXdWM1c5MEhWQUVncGdBQlJyd1FHRUY0elRiQ3o0SmdIWXJ2cUR5Wm1yNEFrOWZQSGxfMHfSAbABQVVfeXFMTktpMDR1ZklzTWZrX21tUDhVZzlUeWxNczlBRG45QkFUQnFyTUJCZlJKTkxVMzNtY19EZEtLbDhMWWRxTEROMnc5WUFqQlV6bkw3VElKc0ZxWUpBVFlwRUhVMlNfeVNNeTVuYnJ2cDdnT3cyMDRXR0JGYTV2Z1lmRjZGZWZKak1yRUFMdWZWZ1pLUk1BcDcwcFVKNng4cXI2V0ZpTEg4bzM2TmR4a2RycmU?oc=5",
 "source": "Crude Oil Prices Today | OilPrice.com",
 "time": "2026-12-01T21:00Z",
-"topic": "crude",
+"topic": "natgas",
 "tags": [
 "crude",
 "products"
@@ -1623,6 +1635,17 @@
 "tier": 3
 },
 {
+"title": "EXCLUSIVE: Brazil eyes solo trade deal with Canada, breaking with Mercosur, sources say",
+"link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPYVh2MTk2Q3lkMzdibTlabDl5al9HVm84b2NTaU9XRUJpTldtdDF6Q0REeEhwckJsaWZxUmxRcXNFYlR2WlNoR3Z2SGNMMEg4eXRBQURqVDhVX2hwa2x1NkQ2NUwxdE13WlBlTk5pQkc3bXlzYmYxU3BlRGtiUWlGdkhhc05odmx2cVNVZFhYRkVtSUNfM0RVWXpCZU9sN1pVZVpwMld4eHRna00zNS1BVkYxYkQ5UndIaGRSUEVaNldETUFUbVFEc1VR?oc=5",
+"source": "Reuters",
+"time": "2026-12-01T18:49Z",
+"topic": "corn",
+"tags": [
+"south_america"
+],
+"tier": 1
+},
+{
 "title": "Enel Agrees to Buy More LNG From Cheniere as Output Expands",
 "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZjJFazVFTTdCZzNWbnptcHRpZy1rRXBlUzJUaGcwRjVhemdaeFRJOWgyWTUydUhzWkRtUWNCUjNoMVFORVVWYU1sR3A2Vmx0RDBqaHhKcjNJZ1Q3T09takF1djI0Zk16NjlfQ05JV0JDTVFGQjNzdjdDTUIwY2JfejRadGIzQkxHM3IzMm8wbXdOU1NtcS1YRU5kWHlXdw?oc=5",
 "source": "Natural Gas Intelligence",
@@ -1693,7 +1716,7 @@
 "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONWJJV0xlT3lVTklzRko3ODhXOTNnWG0tZGx6cVJSdDN1VWJFd191dUItTm1YTTJJWFZtWXljYUtwUjdPSVZyUklzZi1XQUVKdzN6UkF4dzM3SFJvY1hFNmFscE8wSzAwNzdQZGRZUVZHUV80eEgwa3phWE5TNU9iWU54bko4MEstTzRKUXJuTjRvMDNIelQ2bnlLbjZQeDYzLVNhQkVTTTVnR3QxQkJCYU130gG3AUFVX3lxTE5tWlhrUTBvVVBjZW1rZ3NNelRvUkV5QkMxRVQ1cVZHa2d5aU11Q0xlajVfUURud1JxWTZ0cy00Qmp1eDQ3X0lyVkhUUnI1ZTdTbzJLbGtMQmZXZWgzVTJ6RTZESWJ2YTdmSTA4UWZidUMwZmgyb2l3UXlLdjNWM2lwb1dhRlFaU1lMaDdhLXRyLTZBMy16SDdyZjhGTGlYOVppbmYtaDhNemlWQzQ4S1ZYWmpvdlRoSQ?oc=5",
 "source": "Crude Oil Prices Today | OilPrice.com",
 "time": "2026-12-01T16:30Z",
-"topic": "crude",
+"topic": "natgas",
 "tags": [
 "natgas"
 ],
@@ -1818,7 +1841,7 @@
 "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOM3djX2xYNTFjcWc1Sy0tYnAxc2gwVkRqdy1IYkZkREZMb042Z3R6cFNZc1RmdHFIQm9xcmVJZGg2a0ZvQkxNSGhIYmhRdGRpYlhNUWNkTXhIamVZRUFMMUtnNHROU0ZHdm9aWVVnWnFROTJDTE9kWTQ4dG4yUWxDV25oOXl2ZnNpTV84d3BjT29EVFhuaFdkR3V4NkxPR0lmRGV4dzFqYkN5MmVuWGRJQ3JrYVprWUdZSUpER3hpakJEaWhI0gHKAUFVX3lxTE1Vc0JtVXRVVHo4U3kwRmJhRVRNZTRaZjFvUjV5cFhLc3VDRkhnRWtiZzAwMjRKeXpoTHI2aE9Hems4MHVscnBzNy1LY2wwTnRndjJMX3hHeURabUxKRFZJY0I0aDFhdGhnX0xfWG5fczFpeFdFUVNTcmhLLW1PVG01cVhFeUc2WHdzdk5qbFJvRXpPOUhHcVpGcTgwbVAwT05Bd3lvU0ttQm9jTFN3SVdHZ3ZkTmpaUUNQUFp0OGNCRXZvOHhrX3VCQ3c?oc=5",
 "source": "Crude Oil Prices Today | OilPrice.com",
 "time": "2026-12-01T11:15Z",
-"topic": "natgas",
+"topic": "crude",
 "tags": [
 "products"
 ],
@@ -1898,11 +1921,22 @@
 "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeGJlN2RuUzMzVk4tM01uTWlkMDBqNEN3VUV0N3dTZXUzR0lhaFJJT2paeVJXS0gxMnZ5MFR5Vk0tR01kSU92WGpIUXVFem5xeTZJVWMtTWRlbEUwQ2dpUktSbXE1WUpNZWwxNmxvanh6blFTWHB5WkdoVXdEZHIzLTB3cDFUMGp0VkRJQjhzdE1JdVpsYXNJOHFweHFjVHc0ZmVzbVFaWmRoZWNmRkJoctIBtgFBVV95cUxNQnRFNDFLajNGS1pXU1V2dko5OURrZVozZDVveDI0V0R1cU9nZGJBVUhwTjg5NzQ3Z2hXdkJkRExnU3VPVTNXM244VkNCZF9CM3FxWHJYTWV5V3lEZ3dHdFRoSzZUSW0zNkhJRzQtWEJndDRRNzlITHI0dnFaZUttUm0xdGQzSmpfdVpTekpyZ3dIeFc2eVZrSjBJUlA4NHFfMnRoanJ3WUZ6cE9iVHdKSVRKbFlQdw?oc=5",
 "source": "Crude Oil Prices Today | OilPrice.com",
 "time": "2026-12-01T06:00Z",
-"topic": "natgas",
+"topic": "crude",
 "tags": [
 "crude"
 ],
 "tier": 3
+},
+{
+"title": "India’s BPCL Plans to Raise $9 Billion Debt for New Refinery",
+"link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQdGdRdXd2TG1mbTE5eUxFUl9xOThPcWItVF85V3dsMEZRTEJIQVlzY2dtU0VHUG9reTlfdXBHc0xXbjZ3cUlPQk5TNks1SzhJTWtGdXdCUEltNGJicGFLMUZXRnhRaF9QaGc2Ni1UY3ZVaTJSLWxYYTZRMWVfUmFQR1VvMTJEVHRKM09wNldNMXM3WmNiWi00Uk53bGcwYlJxM3N2TTh2TDlvZ3BBWUpV?oc=5",
+"source": "Bloomberg.com",
+"time": "2026-12-01T03:04Z",
+"topic": "corn",
+"tags": [
+"products"
+],
+"tier": 1
 },
 {
 "title": "US pork prices slump amid weak demand, high supply - Rabobank",
@@ -1931,7 +1965,7 @@
 "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPUTliNWM0NnJPNGNxYVNlendpbUc3U3NfRl9RZHRtY1V0MVdRWnlYN0g0NnYyQmxTN2xVVjliY2hmLUEtdTdjbWh3WERVQ0xpbUFIeVRHSlhMWnN6N2RXZklWcmVMV3J3ZzZUcjRrOXpteGNUdG9hcXVzcm1XNmlHS19VOEpEWlg2V3Nj?oc=5",
 "source": "WSJ",
 "time": "2026-12-01T00:10Z",
-"topic": "outlet:agweb.com",
+"topic": "outlet:wsj.com",
 "tags": [
 "sugar"
 ],
@@ -2006,13 +2040,13 @@
 "tier": 1
 },
 {
-"title": "Wheat Retreat with Weaker Exports on Monday",
-"link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcVJlcVI3N2NLenFHZmV0ZTJmcEJueFA1b0lfSkQwdjNhbzVwalRMdkJEeXMwaHRZTkFRdVl4OVJEdW1fODYzYXhfMDFYRGlpRWZUN25HOVZXYk5zbnV2RmFfcVlSSVFXeWUzS0pQd0ZsY09WYXBiaC1wZkM1RmNJZm4wZzBra3RnY3p6RUtQNG0?oc=5",
+"title": "Cotton Closes Monday with Gains",
+"link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPX3g0RjF6TVQ5X2RTdVdmY0JrV0pqb2w5MGluZk9rOXFYQ3RoczZBUDgwM2Q2dFhHZ2dhV0oxQ0dEUTVXamJ4dVNSUl9IeDhFNnVNYzhBNTNiZnFqRDdaSXNxNnk4TnhoU2M0a3ZLaWd6UTFkSlpHRUFpM2JBbTJQNA?oc=5",
 "source": "Barchart.com",
 "time": "2026-11-30T22:55Z",
-"topic": "outlet:nationalhogfarmer.com",
+"topic": "outlet:drovers.com",
 "tags": [
-"wheat"
+"cotton"
 ],
 "tier": 3
 },
@@ -2024,17 +2058,6 @@
 "topic": "outlet:farmprogress.com",
 "tags": [
 "corn"
-],
-"tier": 3
-},
-{
-"title": "Cotton Closes Monday with Gains",
-"link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPX3g0RjF6TVQ5X2RTdVdmY0JrV0pqb2w5MGluZk9rOXFYQ3RoczZBUDgwM2Q2dFhHZ2dhV0oxQ0dEUTVXamJ4dVNSUl9IeDhFNnVNYzhBNTNiZnFqRDdaSXNxNnk4TnhoU2M0a3ZLaWd6UTFkSlpHRUFpM2JBbTJQNA?oc=5",
-"source": "Barchart.com",
-"time": "2026-11-30T22:55Z",
-"topic": "outlet:drovers.com",
-"tags": [
-"cotton"
 ],
 "tier": 3
 },
@@ -2057,6 +2080,17 @@
 "topic": "outlet:dairyherd.com",
 "tags": [
 "soybeans"
+],
+"tier": 3
+},
+{
+"title": "Wheat Retreat with Weaker Exports on Monday",
+"link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcVJlcVI3N2NLenFHZmV0ZTJmcEJueFA1b0lfSkQwdjNhbzVwalRMdkJEeXMwaHRZTkFRdVl4OVJEdW1fODYzYXhfMDFYRGlpRWZUN25HOVZXYk5zbnV2RmFfcVlSSVFXeWUzS0pQd0ZsY09WYXBiaC1wZkM1RmNJZm4wZzBra3RnY3p6RUtQNG0?oc=5",
+"source": "Barchart.com",
+"time": "2026-11-30T22:55Z",
+"topic": "outlet:nationalhogfarmer.com",
+"tags": [
+"wheat"
 ],
 "tier": 3
 },
@@ -2187,17 +2221,6 @@
 "tier": 3
 },
 {
-"title": "USDA releases Harvest Fuel Relief rates for Title I commodities",
-"link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZGZSM0RMT1BPRVNDQ1ZzdTRaZDU4TUFqXy1kNnZISXJGa194cXpvaUZfTHhLNGRzQlZEZ05FOWpVb2ROSnd6RnJCUzZzSUVGMnNVX3FBUXhRV2tCUkR6YjA1eU02VzIzclZOcDgtTGo1cEpCeExTUnBqZzUwQ0psWG51OURuSGdLZXF4WkNfeW12VHA1?oc=5",
-"source": "Agri-Pulse Communications, Inc.",
-"time": "2026-11-30T19:28Z",
-"topic": "outlet:reuters.com",
-"tags": [
-"usda"
-],
-"tier": 2
-},
-{
 "title": "Expectations for Stronger Brazil Production Weigh on Sugar Prices",
 "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTGlERXhId1VGazhoSmhnVG5vS0YwaGdQUjVQeUs4VThCLTRVaFZkYmd2ZWZqTVYyeG1SWlVxV1gydThkcUM5ak1fZHVsdGdHZ3VRMDE5bjRyWHliVm5fdW11SnNVMWFYa2pDaDFHQkw4SHRIdV9XbmF5eFdyMVB4ckZ3RURMdDlzbzllZDZ1dmpIR0JaNHFuRXpWdE1DbWQyUWhSN2FYaDN6LU5zdUE?oc=5",
 "source": "Barchart.com",
@@ -2208,6 +2231,17 @@
 "south_america"
 ],
 "tier": 3
+},
+{
+"title": "USDA releases Harvest Fuel Relief rates for Title I commodities",
+"link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZGZSM0RMT1BPRVNDQ1ZzdTRaZDU4TUFqXy1kNnZISXJGa194cXpvaUZfTHhLNGRzQlZEZ05FOWpVb2ROSnd6RnJCUzZzSUVGMnNVX3FBUXhRV2tCUkR6YjA1eU02VzIzclZOcDgtTGo1cEpCeExTUnBqZzUwQ0psWG51OURuSGdLZXF4WkNfeW12VHA1?oc=5",
+"source": "Agri-Pulse Communications, Inc.",
+"time": "2026-11-30T19:28Z",
+"topic": "outlet:reuters.com",
+"tags": [
+"usda"
+],
+"tier": 2
 },
 {
 "title": "Cocoa Prices Retreat on Dollar Strength and Ample Supplies",
@@ -2348,7 +2382,7 @@
 "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdmMtOUppdy11a0hNdWlubGhjelRMRU91Q0J3akFSaUo0MExQWXREMDJCWkhoRlhmSTNnbmp0RnBENUkzRFhnXzdXOWxwS1J0SWdpSUJCVHZ0Y3I5QnNDOEJXZDYxWFFQekdBUlJCcjBSNjBfeE5BOXc2d1pvZm45QVlITGhpZzZfWVlLbU14anJjUDZPOGhrMDN6VGhQVlJNZDZpRnI2SHdsd9IBrwFBVV95cUxPZGdacGJrU0VqYVYzRWNOeDQzc1p5SDdhVjFsR3hjVmM1Z3BkSEpkVFZBX3Y5bkxGWDdTV05LTmFLd0w4LUR3THlvXzN2ZXRudmNIdjhraHJReVE0c0hudGxxTzhyd3pfLTVMbjU1N2hNRE1wTTBoNThPVTlEN1RzNC1uc1hyS2Zob2dOeUV2b1VYYVA5d2ZRV29KdkNFeXZLWnZFZHJ6dEpuLXROaktB?oc=5",
 "source": "Crude Oil Prices Today | OilPrice.com",
 "time": "2026-11-30T15:21Z",
-"topic": "natgas",
+"topic": "corn",
 "tags": [
 "south_america",
 "natgas"
@@ -2714,6 +2748,28 @@
 "tier": 3
 },
 {
+"title": "Cattle Rally Out of Thanksgiving with Friday Gains",
+"link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPQXZpRHdjSzBSUDJDUmROUTV1bVEwMkdMUl8yZlNHNnVrNTRPdGtuZzdkMGRNRVlNWFNqd0xyNkJZNlQ1OWV4QlFSeEsyNzN1QWZqS2ZkR042VFBxRW55Yk1TcjVVOE01SmRCZm0zeThQQ0xUWWdKS2hHT0xyc2Z3WlI4WUNoS3otdjc2bng5blE4eTdpdXA2eWV3?oc=5",
+"source": "Barchart.com",
+"time": "2026-11-27T21:14Z",
+"topic": "outlet:bloomberg.com",
+"tags": [
+"cattle"
+],
+"tier": 3
+},
+{
+"title": "Hogs Close with Gains on Short Friday Session",
+"link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPMGFQWjFTY1c0QmQ4UVRaM0t4NkxRb0huMlVmb0E2TnVlN0Jjd1g5QzNrcGwxNWJBQUtoYW5KYklkd1NiV3hZRVJoVFZlVVlHZ2J1V1EwMGdyamhmUDZOWlBfZGdZc2NrVDJ0czhfZ2wxRnNiMjdqUFZKenV3c0ZPU0xkQThHNk5FSE1VVm0xbURKY2M?oc=5",
+"source": "Barchart.com",
+"time": "2026-11-27T21:14Z",
+"topic": "outlet:brownfieldagnews.com",
+"tags": [
+"hogs"
+],
+"tier": 3
+},
+{
 "title": "Wheat Round Out Post-Thanksgiving Trade with Gains",
 "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPcUo4Ynd0ODBVbDZxelNGN1FEZkxTQ3VpakRPNzcyZW5GcTNMZGVqRTB2N0U2cHc3THY2NFhwVTBuaEVJMEdDRlhzeE5pVFhDeC1SY29PdTFJM3VEZzNoTXJGVVloYXE1NW1McUoyVy1ha3IwWENzV21WYXI3REg4bi02LVNGNGFSZ0tjUS1ickFyQ21CYVdnamd3?oc=5",
 "source": "Barchart.com",
@@ -2743,28 +2799,6 @@
 "topic": "outlet:bloomberg.com",
 "tags": [
 "soybeans"
-],
-"tier": 3
-},
-{
-"title": "Cattle Rally Out of Thanksgiving with Friday Gains",
-"link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPQXZpRHdjSzBSUDJDUmROUTV1bVEwMkdMUl8yZlNHNnVrNTRPdGtuZzdkMGRNRVlNWFNqd0xyNkJZNlQ1OWV4QlFSeEsyNzN1QWZqS2ZkR042VFBxRW55Yk1TcjVVOE01SmRCZm0zeThQQ0xUWWdKS2hHT0xyc2Z3WlI4WUNoS3otdjc2bng5blE4eTdpdXA2eWV3?oc=5",
-"source": "Barchart.com",
-"time": "2026-11-27T21:14Z",
-"topic": "outlet:bloomberg.com",
-"tags": [
-"cattle"
-],
-"tier": 3
-},
-{
-"title": "Hogs Close with Gains on Short Friday Session",
-"link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPMGFQWjFTY1c0QmQ4UVRaM0t4NkxRb0huMlVmb0E2TnVlN0Jjd1g5QzNrcGwxNWJBQUtoYW5KYklkd1NiV3hZRVJoVFZlVVlHZ2J1V1EwMGdyamhmUDZOWlBfZGdZc2NrVDJ0czhfZ2wxRnNiMjdqUFZKenV3c0ZPU0xkQThHNk5FSE1VVm0xbURKY2M?oc=5",
-"source": "Barchart.com",
-"time": "2026-11-27T21:14Z",
-"topic": "outlet:brownfieldagnews.com",
-"tags": [
-"hogs"
 ],
 "tier": 3
 },
@@ -3066,17 +3100,6 @@
 "tier": 3
 },
 {
-"title": "Wheat Looks to Shortened Friday Trade",
-"link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNUDVDaXcxa29QTE0tWkpkTU5XOXFRRHkwZ3ZDZ0RjWXdWX25ZS3BfdzVUQzdDVXNWMG50ajhTdEFzMlUwY3VpY0t4SjE2N1ZvcWs5TzQ2TVVlNjc5SkduNUJaV252TTN1WWJOaGFsZjRzQVllSEZFWVI5X3cwdVZPZ2VNcUd4djFu?oc=5",
-"source": "Barchart.com",
-"time": "2026-11-27T13:32Z",
-"topic": "outlet:marketwatch.com",
-"tags": [
-"wheat"
-],
-"tier": 3
-},
-{
 "title": "Cattle Traders Look to Closer Out the Week",
 "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPbExSMktTekJfMG1KV2txZm9yUmJLZUtUNHVWRURVSTFKU1pKN1drQkVLNkVtY1JrSzRVa21xRExuRUV2NGlCSmIxclZPcWQtMXVkVXRxRGhmajdudG9fZEczQXRvcXd0R0xubkpvWVVycU1rbFE1aDNVZHY4Rzc0RWFpNGo4UjJITWxNZDRTcw?oc=5",
 "source": "Barchart.com",
@@ -3106,6 +3129,17 @@
 "topic": "outlet:marketwatch.com",
 "tags": [
 "hogs"
+],
+"tier": 3
+},
+{
+"title": "Wheat Looks to Shortened Friday Trade",
+"link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNUDVDaXcxa29QTE0tWkpkTU5XOXFRRHkwZ3ZDZ0RjWXdWX25ZS3BfdzVUQzdDVXNWMG50ajhTdEFzMlUwY3VpY0t4SjE2N1ZvcWs5TzQ2TVVlNjc5SkduNUJaV252TTN1WWJOaGFsZjRzQVllSEZFWVI5X3cwdVZPZ2VNcUd4djFu?oc=5",
+"source": "Barchart.com",
+"time": "2026-11-27T13:32Z",
+"topic": "outlet:marketwatch.com",
+"tags": [
+"wheat"
 ],
 "tier": 3
 },
@@ -3210,13 +3244,13 @@
 "tier": 3
 },
 {
-"title": "Demand bulls run up post-holiday soybean prices",
-"link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9mZGpWUmdxczNpcjQyLWM1OTJzejQzajRseVh0LTlweUdLa3hPVGROdkJPeTZ1MUYzS1FvT1JaU2g4Y1JaVXVEZm44bE5meFFyeFlHVE9wWElRbExqLTEwOGRUMTBlcFVNaGk0dEM4YWEwcmtfZHJLd2dR?oc=5",
-"source": "Farm Progress",
+"title": "Oil Price Charts",
+"link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5zeFdKQ01ZN2hMT2g5YUJSMkNRSEM3em9MVTN1d2phNUszR2FKQUM1cml1TTU1ZUdJOGowNm8wemhrY19NZzloNDdBVjczVkk?oc=5",
+"source": "Crude Oil Prices Today | OilPrice.com",
 "time": "2026-11-27T08:00Z",
-"topic": "outlet:agweb.com",
+"topic": "crude",
 "tags": [
-"soybeans"
+"crude"
 ],
 "tier": 3
 },
@@ -3233,13 +3267,13 @@
 "tier": 3
 },
 {
-"title": "Oil Price Charts",
-"link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5zeFdKQ01ZN2hMT2g5YUJSMkNRSEM3em9MVTN1d2phNUszR2FKQUM1cml1TTU1ZUdJOGowNm8wemhrY19NZzloNDdBVjczVkk?oc=5",
-"source": "Crude Oil Prices Today | OilPrice.com",
+"title": "Demand bulls run up post-holiday soybean prices",
+"link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9mZGpWUmdxczNpcjQyLWM1OTJzejQzajRseVh0LTlweUdLa3hPVGROdkJPeTZ1MUYzS1FvT1JaU2g4Y1JaVXVEZm44bE5meFFyeFlHVE9wWElRbExqLTEwOGRUMTBlcFVNaGk0dEM4YWEwcmtfZHJLd2dR?oc=5",
+"source": "Farm Progress",
 "time": "2026-11-27T08:00Z",
-"topic": "crude",
+"topic": "outlet:agweb.com",
 "tags": [
-"crude"
+"soybeans"
 ],
 "tier": 3
 },
@@ -3369,17 +3403,6 @@
 "tier": 3
 },
 {
-"title": "Iran Says LNG Carrier Exploded After Hitting a Mine in Hormuz",
-"link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVUJmUEhLYXFuUlRZRUw5QWNUcXAtUEp3Y1l3V3FiNUI0TDBoS0ZDUnJzdzBta3QtQzhiU2NRaW1uc1NLdG1haUtSc3dZQnVLOFV2ZEJUNkNOUXJMaHhsQlQyQWRZQUt0Q3RhOWszc1cwdTNGZUlXXzB2djUzcFhFcXVQd1RtYThTRnFYWHVuM1hpbnltRS1Sak50QkJieWZxRHpMZEZJNVFTMHdKNG9GSDZlUEFxZ21J0gG-AUFVX3lxTFBBZ0c1b3hkV1ZxZko0bkZnRFFhX2xITV8xc2RBLWhvT2FJMHBKeU5fcnNqTlgzNUpyOEIyX2hkUkctZWxOczBBRGJUNk9MaFp3Mm9Wb0NrbU9CaGxGVXVCa2s4OHpJaWpKNjgyeEg4d3k5VzRRSUlkRlJzTm40SjFFOWw4NnRGcHJaTXlUQVB4XzZYM2MxLWYwR0hPVDJQdkxaUm1NNXBXRFE0Z2ZJRWQzaHBFOGJNNTNmRlFxZXc?oc=5",
-"source": "Crude Oil Prices Today | OilPrice.com",
-"time": "2026-11-26T12:30Z",
-"topic": "crude",
-"tags": [
-"natgas"
-],
-"tier": 3
-},
-{
 "title": "Oil Prices Rebound as Middle East Supply Fears Return",
 "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPdXhQWm1iclNBSEpwX1lUZW0xUEd3bkxwdXROQlFhNElIeUVmU2FtWUZ2T0QwRVVxV3dhR0NxQjFneTZ0WnJzQkxwWDR0NzkzUi1Ccl9FYTMzY3liWDJZUGFSRlJYcEdVUzZaWVhNMmt5N0JqRlFqbk5TZjlGcnFJcE4zTWo4N01kMVlGcU9Ia2hZZm1zaDZyT2NIOGY1MlgyM2ZF0gGoAUFVX3lxTE9VejBUQXZxWFN6LWcxQng1bHhkeVM2cy04QnV0Z1dBR29LWEF4Z0FQbURFbUtrcm5IWHdRTnd4QTNYT3ZUZTV1b1dsSmw4dXVzZ1FfWU0tdTMyY041THAzOTB4NVIzUVUyOVAtVUZ4ZUZaemFnT3UzRVNja3MwYVpkeHZJanMtdFNjMkRHQ2MtU0pRdFc1eDFONjdrMXZLMm1uWFg1MFhoaA?oc=5",
 "source": "Crude Oil Prices Today | OilPrice.com",
@@ -3387,6 +3410,17 @@
 "topic": "natgas",
 "tags": [
 "crude"
+],
+"tier": 3
+},
+{
+"title": "Iran Says LNG Carrier Exploded After Hitting a Mine in Hormuz",
+"link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVUJmUEhLYXFuUlRZRUw5QWNUcXAtUEp3Y1l3V3FiNUI0TDBoS0ZDUnJzdzBta3QtQzhiU2NRaW1uc1NLdG1haUtSc3dZQnVLOFV2ZEJUNkNOUXJMaHhsQlQyQWRZQUt0Q3RhOWszc1cwdTNGZUlXXzB2djUzcFhFcXVQd1RtYThTRnFYWHVuM1hpbnltRS1Sak50QkJieWZxRHpMZEZJNVFTMHdKNG9GSDZlUEFxZ21J0gG-AUFVX3lxTFBBZ0c1b3hkV1ZxZko0bkZnRFFhX2xITV8xc2RBLWhvT2FJMHBKeU5fcnNqTlgzNUpyOEIyX2hkUkctZWxOczBBRGJUNk9MaFp3Mm9Wb0NrbU9CaGxGVXVCa2s4OHpJaWpKNjgyeEg4d3k5VzRRSUlkRlJzTm40SjFFOWw4NnRGcHJaTXlUQVB4XzZYM2MxLWYwR0hPVDJQdkxaUm1NNXBXRFE0Z2ZJRWQzaHBFOGJNNTNmRlFxZXc?oc=5",
+"source": "Crude Oil Prices Today | OilPrice.com",
+"time": "2026-11-26T12:30Z",
+"topic": "crude",
+"tags": [
+"natgas"
 ],
 "tier": 3
 },
@@ -3710,17 +3744,6 @@
 "tier": 3
 },
 {
-"title": "Corn Rallying Heading into Thanksgiving Break",
-"link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPRXBFWEFDc2NGU1pNYUlJTXdVRWFsNFpOWFM2dmExeW5WeHhIaW9vaDlBM2dhTUxSdWNMTk9PbDZrdDB3UUVZS3k2UmF5WmlTa0psQzk2X01WSDlWOHM3cG9CZGhlQi1OaFFyaWVDN04xR1JxRXRtTGZOSGJFRnBNZ3NyUVJyb1RDZVluQkxWbHY1Mm8?oc=5",
-"source": "Barchart.com",
-"time": "2026-11-25T18:14Z",
-"topic": "outlet:farmprogress.com",
-"tags": [
-"corn"
-],
-"tier": 3
-},
-{
 "title": "Wheat Posting Mixed Trade on Wednesday",
 "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNdDAxMGlmTVlWeTVpREp3VUlKb2FMcTBrQmkxSUxwa0RpTGpEcE9DQ3k3THB5cEFhNWxIX3FjTjY2dlJ4UmtHRzRkUHhULWx3ZFJtRDJGNy1VXzNpWTVXcnhNWW4tSUdxNm9ZZTUxWVBsVkhOMXFpS1Q5bFk0UzBObjA0SVRNdTNzX0E?oc=5",
 "source": "Barchart.com",
@@ -3728,6 +3751,17 @@
 "topic": "outlet:hoards.com",
 "tags": [
 "wheat"
+],
+"tier": 3
+},
+{
+"title": "Corn Rallying Heading into Thanksgiving Break",
+"link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPRXBFWEFDc2NGU1pNYUlJTXdVRWFsNFpOWFM2dmExeW5WeHhIaW9vaDlBM2dhTUxSdWNMTk9PbDZrdDB3UUVZS3k2UmF5WmlTa0psQzk2X01WSDlWOHM3cG9CZGhlQi1OaFFyaWVDN04xR1JxRXRtTGZOSGJFRnBNZ3NyUVJyb1RDZVluQkxWbHY1Mm8?oc=5",
+"source": "Barchart.com",
+"time": "2026-11-25T18:14Z",
+"topic": "outlet:farmprogress.com",
+"tags": [
+"corn"
 ],
 "tier": 3
 },
@@ -3912,17 +3946,6 @@
 "tier": 1
 },
 {
-"title": "Cotton Fading Back on Wednesday Morning Trade",
-"link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNYURwdWtNalk1R2JDRGd6Zmkyc0NNcUVXV3hYY2VEbW1lcFlZaHhzMjhUTFJwQl91cGdtVHhwdzduMEh0Yk9aWU53eGRYRjJMQ2IySGtheV9vMEdidjU0bGNsenllOEtscG9BemhnWFJCdW5wcnRBUlQ3ME5jRDlKWDRuNXFQWGFGLUxpbTJuMDlzdms?oc=5",
-"source": "Barchart.com",
-"time": "2026-11-25T13:31Z",
-"topic": "outlet:nationalhogfarmer.com",
-"tags": [
-"cotton"
-],
-"tier": 3
-},
-{
 "title": "Corn Starting Wednesday with Thin Trade",
 "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPWjJ6M2VqLWh6XzIxbHZYSl9yMVhEVUNKOWZxN2x1SFNlb0pqWWZYNW9POVlTNTVsWXBFX0JsSTNWaGdmMkJ3NUUyUkZtaTFBLVNxVW0wNk5RRC1ITU85VHk4cFBiVUdBUUc5Zi05dG1Edm52dkJoM2ZzNlh4dTQxVVk0MExJWV9scXlB?oc=5",
 "source": "Barchart.com",
@@ -3934,13 +3957,13 @@
 "tier": 3
 },
 {
-"title": "Iran War Is Pushing Record Numbers of Fuel Tankers Into Crude Trade",
-"link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPd0xrRjNXRkJIMlI1MkRZdUZ3YmdwS2dhSHA1dVFfbE1DWHdzR09vV19qb2lObWp3eDRxTUlJSDhCMWttSHZVSjF5VGx3OXRXYXBwNVIyU1F3a28xRkFsRXFYWHpJbTVLZXhQbVQySS0wYklfSVNIaFV6S25DOVRUNjJWWHVIZTdaTjJ3UXc0N3ZRVjlwdU9EcjZ1WDYzVDlvQmNQc3FvYUF1OGc5d3lSZzZkalJGVFlJM0Nmd3lubHTSAcYBQVVfeXFMTnl6bTVmRzQ4TDRKOFpvMkZBYUpQUTR6QTZLdmU5S0xqejFnWjJxZW9ERUYyRVlLaEo4NEdKaS1IYU9hSk0xaEtTQnE5aGwwMXh6SkFFLU5nWng1V2s0SFczbUVmNmk4cEphX09fSnd1aUctUi1xa2hJN2tVd1ZfTnJJMkNKdEtxWENXZ3JtdHhSc0cxRTVHcHJTczdJZTJ2QjJYYlY2a1Mwak8tOTJReDV1Z3o5X2tRNzNpRHYwRFVvSXpoNGVn?oc=5",
-"source": "Crude Oil Prices Today | OilPrice.com",
-"time": "2026-11-25T13:00Z",
-"topic": "crude",
+"title": "Cotton Fading Back on Wednesday Morning Trade",
+"link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNYURwdWtNalk1R2JDRGd6Zmkyc0NNcUVXV3hYY2VEbW1lcFlZaHhzMjhUTFJwQl91cGdtVHhwdzduMEh0Yk9aWU53eGRYRjJMQ2IySGtheV9vMEdidjU0bGNsenllOEtscG9BemhnWFJCdW5wcnRBUlQ3ME5jRDlKWDRuNXFQWGFGLUxpbTJuMDlzdms?oc=5",
+"source": "Barchart.com",
+"time": "2026-11-25T13:31Z",
+"topic": "outlet:nationalhogfarmer.com",
 "tags": [
-"crude"
+"cotton"
 ],
 "tier": 3
 },
@@ -3966,6 +3989,17 @@
 "meal"
 ],
 "tier": 1
+},
+{
+"title": "Iran War Is Pushing Record Numbers of Fuel Tankers Into Crude Trade",
+"link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPd0xrRjNXRkJIMlI1MkRZdUZ3YmdwS2dhSHA1dVFfbE1DWHdzR09vV19qb2lObWp3eDRxTUlJSDhCMWttSHZVSjF5VGx3OXRXYXBwNVIyU1F3a28xRkFsRXFYWHpJbTVLZXhQbVQySS0wYklfSVNIaFV6S25DOVRUNjJWWHVIZTdaTjJ3UXc0N3ZRVjlwdU9EcjZ1WDYzVDlvQmNQc3FvYUF1OGc5d3lSZzZkalJGVFlJM0Nmd3lubHTSAcYBQVVfeXFMTnl6bTVmRzQ4TDRKOFpvMkZBYUpQUTR6QTZLdmU5S0xqejFnWjJxZW9ERUYyRVlLaEo4NEdKaS1IYU9hSk0xaEtTQnE5aGwwMXh6SkFFLU5nWng1V2s0SFczbUVmNmk4cEphX09fSnd1aUctUi1xa2hJN2tVd1ZfTnJJMkNKdEtxWENXZ3JtdHhSc0cxRTVHcHJTczdJZTJ2QjJYYlY2a1Mwak8tOTJReDV1Z3o5X2tRNzNpRHYwRFVvSXpoNGVn?oc=5",
+"source": "Crude Oil Prices Today | OilPrice.com",
+"time": "2026-11-25T13:00Z",
+"topic": "crude",
+"tags": [
+"crude"
+],
+"tier": 3
 },
 {
 "title": "Utah’s Weird Crude Is Attracting Big Oil’s Attention After Market Chaos",
@@ -4104,6 +4138,17 @@
 "tier": 3
 },
 {
+"title": "Hogs Close Lower on Tuesday as Cutout Goes on Pre-Thanksgiving Sale",
+"link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNMnBiWlpFREFfQlFIdnU2NDdoSk1raUVpNDA0VkZYZXA5NmExVkJwZGR5bjk1MjNzeXpldHFUVkFpWldjb1REZC1jT0JaX1FUcDNGdW9lMk9iczdmSWVia1d2VkwtdnlUZGpTaWRCQzNUN3AxaDdXLUhLbExwS0lVNk9jMmhqWFNoY2VsT2JFbXoyZ0JHNXBKN0k1enJTSFFxQUYwOENlOE42RDFXdWhfdQ?oc=5",
+"source": "Barchart.com",
+"time": "2026-11-24T23:16Z",
+"topic": "outlet:nationalhogfarmer.com",
+"tags": [
+"hogs"
+],
+"tier": 3
+},
+{
 "title": "Corn Closes Tuesday with Slight Gains",
 "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNQVlFVFVNSzNyd1NNOEhheTRYOHc5QnNwYUJZbUk5REJJdzlsdWN2c3BhR1dpdWdMY0lBb0FTQ3FlLTVsQ0tuMEVnUU9CWk9yMDNYaWJPMUI2WmVkM1JRTGRMdFY0ZGxNNnFJUEYwOHZJdEM5elJpUzdvNkJMZVA3VnhvdS15MnJ3?oc=5",
 "source": "Barchart.com",
@@ -4122,17 +4167,6 @@
 "topic": "outlet:drovers.com",
 "tags": [
 "cotton"
-],
-"tier": 3
-},
-{
-"title": "Hogs Close Lower on Tuesday as Cutout Goes on Pre-Thanksgiving Sale",
-"link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNMnBiWlpFREFfQlFIdnU2NDdoSk1raUVpNDA0VkZYZXA5NmExVkJwZGR5bjk1MjNzeXpldHFUVkFpWldjb1REZC1jT0JaX1FUcDNGdW9lMk9iczdmSWVia1d2VkwtdnlUZGpTaWRCQzNUN3AxaDdXLUhLbExwS0lVNk9jMmhqWFNoY2VsT2JFbXoyZ0JHNXBKN0k1enJTSFFxQUYwOENlOE42RDFXdWhfdQ?oc=5",
-"source": "Barchart.com",
-"time": "2026-11-24T23:16Z",
-"topic": "outlet:nationalhogfarmer.com",
-"tags": [
-"hogs"
 ],
 "tier": 3
 },
@@ -4431,22 +4465,22 @@
 "tier": 3
 },
 {
-"title": "Hogs Falling on Tuesday",
-"link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9Qa0Nud1k2ZEJfY0dURHVCY19MQURveUM5LV9QaVdGTm5SMjlZV0hQMlVIZTB0ZFlwVFJuOHhlTFBhMm1wZ1JISUV0MS1vbTRwazFwYUxNSUFJT0VOX2lVQ3lFWXVlNzZHcEtCenRGUFFhQnNhOUE?oc=5",
-"source": "Barchart.com",
+"title": "Three strategies to build a resilient pork production business",
+"link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOV2J5U0N5ZFdhNHM3YldKYnVSRXhBS244WUdGeFVDV1JucXByd1IzU29hY29nNU56VUY1Qi04Znl1M3ZTaWVnWWhrUEF3WGpZTE9ibXhuNWU2NlZjeGQ4S2F2R3RSU0d3cTVYaXpFMTFWT21iZmd5ajJWSnFaS3cwQVp6UXpKM1A0cEpTRzVjTVVIRUpQOXNlNjlNT1VONmw5c1lhWFJIdTllakJuNGFaUjBOcXQ5NUtvaUQ0NXNiWUU2QQ?oc=5",
+"source": "National Hog Farmer",
 "time": "2026-11-24T18:18Z",
-"topic": "outlet:bloomberg.com",
+"topic": "outlet:brownfieldagnews.com",
 "tags": [
 "hogs"
 ],
 "tier": 3
 },
 {
-"title": "Three strategies to build a resilient pork production business",
-"link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOV2J5U0N5ZFdhNHM3YldKYnVSRXhBS244WUdGeFVDV1JucXByd1IzU29hY29nNU56VUY1Qi04Znl1M3ZTaWVnWWhrUEF3WGpZTE9ibXhuNWU2NlZjeGQ4S2F2R3RSU0d3cTVYaXpFMTFWT21iZmd5ajJWSnFaS3cwQVp6UXpKM1A0cEpTRzVjTVVIRUpQOXNlNjlNT1VONmw5c1lhWFJIdTllakJuNGFaUjBOcXQ5NUtvaUQ0NXNiWUU2QQ?oc=5",
-"source": "National Hog Farmer",
+"title": "Hogs Falling on Tuesday",
+"link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9Qa0Nud1k2ZEJfY0dURHVCY19MQURveUM5LV9QaVdGTm5SMjlZV0hQMlVIZTB0ZFlwVFJuOHhlTFBhMm1wZ1JISUV0MS1vbTRwazFwYUxNSUFJT0VOX2lVQ3lFWXVlNzZHcEtCenRGUFFhQnNhOUE?oc=5",
+"source": "Barchart.com",
 "time": "2026-11-24T18:18Z",
-"topic": "outlet:brownfieldagnews.com",
+"topic": "outlet:bloomberg.com",
 "tags": [
 "hogs"
 ],
@@ -4780,17 +4814,6 @@
 "tier": 1
 },
 {
-"title": "‘Weekend Weather Wipeout’ Sends Natural Gas Futures Reeling",
-"link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZ3JqZEhQanBackJRTms5TDl6M1JwU3dKN2c4bzFzMmhHRi02SlNPcU9qSkhiSlFKS2FzaUxhcEJWRkF2UWlfaThXWTFuem41ak9kWXphRjVQdUd1MkNhV0dSajZXSUJLQVJodkdMejNqSmxGbzA5MlNWSk4tOERad1pVMUJSZ1gyT3l6MllUYlRWQjJVbjhmVFlLOA?oc=5",
-"source": "Natural Gas Intelligence",
-"time": "2026-11-23T20:33Z",
-"topic": "products",
-"tags": [
-"natgas"
-],
-"tier": 3
-},
-{
 "title": "What moves soybean prices? Diesel holds the answer",
 "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQSmlTaGhTbFpYTEZXU19iVUdtNTBPU0xZdW5hSmNpZE1MRnR2RmpvekpZdFRkeDczY2hzRHFPS2ZqNTdWMjhaSWdGN08zWlhsOFRFX1U5bjlEUVdSOFN1ZWR0UUhJRGVLVUNLQzYxUWdxcU81UkRuZHBMbjZhc1dPcEgxYVNiTUlpMXBBZE9ndmF3R2hvTDllaE0weG5zQQ?oc=5",
 "source": "Farm Progress",
@@ -4799,6 +4822,17 @@
 "tags": [
 "soybeans",
 "products"
+],
+"tier": 3
+},
+{
+"title": "‘Weekend Weather Wipeout’ Sends Natural Gas Futures Reeling",
+"link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZ3JqZEhQanBackJRTms5TDl6M1JwU3dKN2c4bzFzMmhHRi02SlNPcU9qSkhiSlFKS2FzaUxhcEJWRkF2UWlfaThXWTFuem41ak9kWXphRjVQdUd1MkNhV0dSajZXSUJLQVJodkdMejNqSmxGbzA5MlNWSk4tOERad1pVMUJSZ1gyT3l6MllUYlRWQjJVbjhmVFlLOA?oc=5",
+"source": "Natural Gas Intelligence",
+"time": "2026-11-23T20:33Z",
+"topic": "products",
+"tags": [
+"natgas"
 ],
 "tier": 3
 },
@@ -5278,17 +5312,6 @@
 "tier": 3
 },
 {
-"title": "Cattle Post Mixed Trade Heading into Another Bullish Cattle on Feed Report",
-"link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZ3JJMHBwc0JCTmd0WXFQbmJJa0hSM1drTi1uLVNiWnRQV1Y1NUJLbmMwT1VPUktMMW9MYk41REZ1RzhsWHNXTFBob1dUeTlyNnVXenp5ZUFlNlFUX1ZabllBNnkzd2VacDd2cTBCTjVOSGRVM1lDSjZndHM1VkVGZlBRNWFEMnhJT2xSbjZwZXFRbkVkeFNPanl3blZXZENVaWtqSmhWYnk1M3JmajNVQ0ZtaFRCVFVaTWc?oc=5",
-"source": "Barchart.com",
-"time": "2026-11-20T22:52Z",
-"topic": "outlet:bloomberg.com",
-"tags": [
-"cattle"
-],
-"tier": 3
-},
-{
 "title": "Hogs Falls Lower on Friday as Pork Hits 6+ Year Low",
 "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQbmdySHVBbVdaQ1N3M1NVcHUwTFlfY00wamhncS1DLXRaVFVrRktQNWdYTW0zdmJlN1RXZUp1NjNvZnVuQlpxaTdEeklJclFKbmhyVkpmTzJ1OWxZeU5yakg3RHVlM19QSmNHRGkwNlRLeU1kQmdjTmZMVXhiX0hjMFcyM2ExdklESkxhUW4yX01jZnlxb2kwSUN3?oc=5",
 "source": "Barchart.com",
@@ -5296,6 +5319,17 @@
 "topic": "outlet:barrons.com",
 "tags": [
 "hogs"
+],
+"tier": 3
+},
+{
+"title": "Cattle Post Mixed Trade Heading into Another Bullish Cattle on Feed Report",
+"link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZ3JJMHBwc0JCTmd0WXFQbmJJa0hSM1drTi1uLVNiWnRQV1Y1NUJLbmMwT1VPUktMMW9MYk41REZ1RzhsWHNXTFBob1dUeTlyNnVXenp5ZUFlNlFUX1ZabllBNnkzd2VacDd2cTBCTjVOSGRVM1lDSjZndHM1VkVGZlBRNWFEMnhJT2xSbjZwZXFRbkVkeFNPanl3blZXZENVaWtqSmhWYnk1M3JmajNVQ0ZtaFRCVFVaTWc?oc=5",
+"source": "Barchart.com",
+"time": "2026-11-20T22:52Z",
+"topic": "outlet:bloomberg.com",
+"tags": [
+"cattle"
 ],
 "tier": 3
 },
@@ -5602,22 +5636,22 @@
 "tier": 3
 },
 {
-"title": "Cattle Pause Awaiting Higher Cash or Bullish COF Report? Is This a Packer Inventory Grab?",
+"title": "Cattle Pricing in Higher Cash or Bullish COF Report? Is This a Packer Inventory Grab?",
 "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTDI3dm00eVUwMG14d3p1OUkyUS15OEVyQktXUk5fc2RyeTlpc3p0S0plY1pJR0NUdmdmTHQ1eGRRWnd5T2NLUWtEeC04WExqMHpYSlAyemljcEZFU2doU1JKSE5QTTZpUDlna0lvZ1hfaWFHby11ekRWWjI0NlZZZUt5WFhCcm1aeWtmVnFpRjhnRnlRMkxITTlSa1V0NFR3enBZTVktRGpVM2NsMXhTZDYzZTVZVnc?oc=5",
 "source": "AgWeb",
 "time": "2026-11-20T16:45Z",
-"topic": "outlet:dairyherd.com",
+"topic": "outlet:drovers.com",
 "tags": [
 "cattle"
 ],
 "tier": 3
 },
 {
-"title": "Cattle Pricing in Higher Cash or Bullish COF Report? Is This a Packer Inventory Grab?",
+"title": "Cattle Pause Awaiting Higher Cash or Bullish COF Report? Is This a Packer Inventory Grab?",
 "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTDI3dm00eVUwMG14d3p1OUkyUS15OEVyQktXUk5fc2RyeTlpc3p0S0plY1pJR0NUdmdmTHQ1eGRRWnd5T2NLUWtEeC04WExqMHpYSlAyemljcEZFU2doU1JKSE5QTTZpUDlna0lvZ1hfaWFHby11ekRWWjI0NlZZZUt5WFhCcm1aeWtmVnFpRjhnRnlRMkxITTlSa1V0NFR3enBZTVktRGpVM2NsMXhTZDYzZTVZVnc?oc=5",
 "source": "AgWeb",
 "time": "2026-11-20T16:45Z",
-"topic": "outlet:drovers.com",
+"topic": "outlet:dairyherd.com",
 "tags": [
 "cattle"
 ],
@@ -5740,17 +5774,6 @@
 "tier": 1
 },
 {
-"title": "How high by next July? Assessing corn’s ’27 rally prospects",
-"link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE8wMVR3UDJBR1lJUmU1b2NGQjlmQ2phY1htUnVYeE01c1BrOU4wcEl2SS1KZDJMYnRxaXB1Vm5iUVZVYjVwdDh4ajVKVzA0dnRtcHFpRFhLeUFzUUNxU1VFd1FSTjdCZ2x3OXRoZzdpT0dmREhkZTZGRw?oc=5",
-"source": "Farm Progress",
-"time": "2026-11-20T08:00Z",
-"topic": "outlet:farmprogress.com",
-"tags": [
-"corn"
-],
-"tier": 3
-},
-{
 "title": "USDA Exports: Spain buys soymeal",
 "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAybEVQWEtsVGJTNGlHYlFzWC0wRUNNb0cwWGVzN1RHUmpFaVIzVjBJekV1cjJxVklzNUV6UzZnWmk4NW5CdVBYVGE1V0lnZGx6S2V2Yk9hR2U3VmRSS01v?oc=5",
 "source": "Farm Progress",
@@ -5759,6 +5782,17 @@
 "tags": [
 "meal",
 "usda"
+],
+"tier": 3
+},
+{
+"title": "How high by next July? Assessing corn’s ’27 rally prospects",
+"link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE8wMVR3UDJBR1lJUmU1b2NGQjlmQ2phY1htUnVYeE01c1BrOU4wcEl2SS1KZDJMYnRxaXB1Vm5iUVZVYjVwdDh4ajVKVzA0dnRtcHFpRFhLeUFzUUNxU1VFd1FSTjdCZ2x3OXRoZzdpT0dmREhkZTZGRw?oc=5",
+"source": "Farm Progress",
+"time": "2026-11-20T08:00Z",
+"topic": "outlet:farmprogress.com",
+"tags": [
+"corn"
 ],
 "tier": 3
 },
@@ -6068,6 +6102,17 @@
 "tier": 3
 },
 {
+"title": "Wheat Rallying Back on Thursday",
+"link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQVUZXWUpEcnRUdzh5TkUxWVprOGgyZWpCb2ZMR1hxVnhEcEY0cXZESjdlY09wZTNBOWNycXUtVHgwMFl6ZEpSdTZVckE4bjlNbHgxcXhMT0N2SDUzQllHb3M3Nkg0d1NRNUZmYzNqQ1NJMEN4UWFtaWhqMW5WZ3hZcQ?oc=5",
+"source": "Barchart.com",
+"time": "2026-11-19T18:08Z",
+"topic": "outlet:nationalhogfarmer.com",
+"tags": [
+"wheat"
+],
+"tier": 3
+},
+{
 "title": "Corn Posting Midday Thursday Gains",
 "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQeUxSS1FFbXZ0OG5mdzZmMEwzTzVfeW5yVmljQUdKYTBQdS1ITTRrNFNHUWJJdzZKVVZwekttZF9CLWdhSzhGNEVmQmVfNXVPQzZhZDFodXhLRFZpcF9VWXlNN2xFR2E4Nmd4ekE0bTlEa2QzLVZsX2Y2VEUxWEk5RS0zc3Y?oc=5",
 "source": "Barchart.com",
@@ -6108,17 +6153,6 @@
 "topic": "outlet:reuters.com",
 "tags": [
 "soybeans"
-],
-"tier": 3
-},
-{
-"title": "Wheat Rallying Back on Thursday",
-"link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQVUZXWUpEcnRUdzh5TkUxWVprOGgyZWpCb2ZMR1hxVnhEcEY0cXZESjdlY09wZTNBOWNycXUtVHgwMFl6ZEpSdTZVckE4bjlNbHgxcXhMT0N2SDUzQllHb3M3Nkg0d1NRNUZmYzNqQ1NJMEN4UWFtaWhqMW5WZ3hZcQ?oc=5",
-"source": "Barchart.com",
-"time": "2026-11-19T18:08Z",
-"topic": "outlet:nationalhogfarmer.com",
-"tags": [
-"wheat"
 ],
 "tier": 3
 },
@@ -6339,17 +6373,6 @@
 "tier": 3
 },
 {
-"title": "Oil prices settle lower as traders weigh surplus supply outlook",
-"link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQbmp3REJQam1xdjkyMkpCN1JlSkotTnJNM0JEWDVFNmJqZ2FHbmNIN2E0V2twa2N3djBLTXlNNVJvcDJmZVNXMlBlQnk2VG1FTThnX0hQbVRqS2dKbVVBdXl6MWR5ZHo0S2VneWt2bUdwVjE4TnNxaHFLN0hHNU9IUVljVnNXLWJTeHdORFFJX3BfQXhPTThEbGFYQXhYaGNneHRHcVRGS2NyOFhxTzVN?oc=5",
-"source": "Reuters",
-"time": "2026-11-19T08:00Z",
-"topic": "crude",
-"tags": [
-"crude"
-],
-"tier": 1
-},
-{
 "title": "USDA DLA Fresh Service Representatives",
 "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9nNVJ2ejlja3oyaW8xa3F5SjIzbG5xOVpzWHJXYU42SGw3YWNSQ3l1OFZCRzk3ZDhRUllMWjVkV0tFejItV1dqTmVLUnZ3VXMwZDgwMmZueUJwb3ZXUDlSX0hUSHo?oc=5",
 "source": "USDA Food and Nutrition (.gov)",
@@ -6359,6 +6382,17 @@
 "usda"
 ],
 "tier": 2
+},
+{
+"title": "Oil prices settle lower as traders weigh surplus supply outlook",
+"link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQbmp3REJQam1xdjkyMkpCN1JlSkotTnJNM0JEWDVFNmJqZ2FHbmNIN2E0V2twa2N3djBLTXlNNVJvcDJmZVNXMlBlQnk2VG1FTThnX0hQbVRqS2dKbVVBdXl6MWR5ZHo0S2VneWt2bUdwVjE4TnNxaHFLN0hHNU9IUVljVnNXLWJTeHdORFFJX3BfQXhPTThEbGFYQXhYaGNneHRHcVRGS2NyOFhxTzVN?oc=5",
+"source": "Reuters",
+"time": "2026-11-19T08:00Z",
+"topic": "crude",
+"tags": [
+"crude"
+],
+"tier": 1
 },
 {
 "title": "Without Iranian oil, China's small refiners face pain but not collapse",
@@ -6416,7 +6450,7 @@
 "tier": 1
 },
 {
-"title": "Oil prices rise as Middle East shipping attacks counter supply surplus outlook",
+"title": "Oil prices inch up as tanker disruptions offset surplus supply outlook",
 "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOMnV0bXBXX1ZzNHpkcHFmanlPQ2FmczM3Z2xCcXRqRjYwTVB6SlFhZ29vbGcyM3V5a3lOMHZ3OXprMDM0ang4RVEwQmhFMTZ2QU1GT2lQN0ZPUXQyZWJ4MHR1S0JQTmE5Y0Z5dkZlemdFU0V6TWFId0pZZlFtbHVzaU1EeVl1S2RiSFdrcE95d1ZqQW9NRWlZUFNHWU9QVHNXRlZiTmEtckdWZEpScFREcVpPQ0x3MDNQeFhiZHJHMUlVQXFRNkE?oc=5",
 "source": "Reuters",
 "time": "2026-11-19T02:47Z",
@@ -6427,7 +6461,7 @@
 "tier": 1
 },
 {
-"title": "Oil prices inch up as tanker disruptions offset surplus supply outlook",
+"title": "Oil prices rise as Middle East shipping attacks counter supply surplus outlook",
 "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOMnV0bXBXX1ZzNHpkcHFmanlPQ2FmczM3Z2xCcXRqRjYwTVB6SlFhZ29vbGcyM3V5a3lOMHZ3OXprMDM0ang4RVEwQmhFMTZ2QU1GT2lQN0ZPUXQyZWJ4MHR1S0JQTmE5Y0Z5dkZlemdFU0V6TWFId0pZZlFtbHVzaU1EeVl1S2RiSFdrcE95d1ZqQW9NRWlZUFNHWU9QVHNXRlZiTmEtckdWZEpScFREcVpPQ0x3MDNQeFhiZHJHMUlVQXFRNkE?oc=5",
 "source": "Reuters",
 "time": "2026-11-19T02:47Z",
@@ -6483,17 +6517,6 @@
 "tier": 3
 },
 {
-"title": "Corn Falls to Outside Pressure on Wednesday",
-"link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUE9qQWxnVG4zR08xVnFtX0VUVGRRaUd0X1YxaWptTGhLSm9SQXFMZnpiWHNkTU5ENWZfSDlqN1JGSDRfZTJDWHBzRUthR2ZVT0xkN2RUeDExRXlWOFU4LXhiTTltaldzeHI2ZFdRcERCWjVCMS1yb3pNSDlCRGNYY0trNGZuTVY4b0poRUlSMjg?oc=5",
-"source": "Barchart.com",
-"time": "2026-11-18T22:09Z",
-"topic": "outlet:agriculture.com",
-"tags": [
-"corn"
-],
-"tier": 3
-},
-{
 "title": "Soybeans Fall on Wednesday",
 "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9uZEY2a1ZmR2szenRoT282ZHdNTy16V2pWTTRvTGtwWmwzSHRjUjFsTUtPWmFkbUpKMEZUeDRteGJVVXJzTkRCc3FUNHpwMFNZcFhMUnlkZnRyZUVzQ29mVGdLQ2ZJY0xHQ094ZGtOaTdZUlpOcnM4QUx3?oc=5",
 "source": "Barchart.com",
@@ -6501,6 +6524,17 @@
 "topic": "outlet:dairyherd.com",
 "tags": [
 "soybeans"
+],
+"tier": 3
+},
+{
+"title": "Corn Falls to Outside Pressure on Wednesday",
+"link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUE9qQWxnVG4zR08xVnFtX0VUVGRRaUd0X1YxaWptTGhLSm9SQXFMZnpiWHNkTU5ENWZfSDlqN1JGSDRfZTJDWHBzRUthR2ZVT0xkN2RUeDExRXlWOFU4LXhiTTltaldzeHI2ZFdRcERCWjVCMS1yb3pNSDlCRGNYY0trNGZuTVY4b0poRUlSMjg?oc=5",
+"source": "Barchart.com",
+"time": "2026-11-18T22:09Z",
+"topic": "outlet:agriculture.com",
+"tags": [
+"corn"
 ],
 "tier": 3
 },
@@ -6654,28 +6688,6 @@
 "tier": 3
 },
 {
-"title": "Hogs Head to New Contract Lows on Wednesday",
-"link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxONUljWF8ybWJSZHpuamwyQTc5bEJsNjhlXzkwcUZOUWFuYWpvbEdocnpISXRkMUtReDdySW96Y0ZGWmxrMHRvb3NxLU5talNidlZIcm56cVhPTVNDM0FDS0RKZzVBamVnaExrTTU4R3Z3SVZXM0Q3Sm51djJQU3BSQTlOVVVadFVaM3hQVU5tMng?oc=5",
-"source": "Barchart.com",
-"time": "2026-11-18T18:11Z",
-"topic": "outlet:barrons.com",
-"tags": [
-"hogs"
-],
-"tier": 3
-},
-{
-"title": "Soybeans Falling Lower at Midday",
-"link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNZVJNWVNmcHBsOHVVT2Q1eWVCZV8xYTA0c1RrT0liQ21feWdTRzJXOEU0QVZmODJNdUJVck0yNGNma3NiUUZfN2Z5T1VSY1VTTXpnU2hfMExoX2Jua3ZaTXFrYnlsc21tWW1FUlZVSlp6UktDNzVTaVhfYTNPeEhXTDZB?oc=5",
-"source": "Barchart.com",
-"time": "2026-11-18T18:11Z",
-"topic": "outlet:bloomberg.com",
-"tags": [
-"soybeans"
-],
-"tier": 3
-},
-{
 "title": "Wheat Falling with Outside Pressure on Wednesday",
 "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNaXhIQ0hiYzYwNVFnSjFOMDRRRFE2SFRQdUY2aFI1ekw1cENWZWN1SnFLUnhBRmkydkU2dk1sQ3UyeWNOcGhQX1BoMXNSWW9qRVptdDlwRVM3Q0pjdmF5TlhjMUtwbU94UWdiT3RfUV92RUpyTXlBV3FoUzdYY1IxTTA4bHphR2pMNGRCcmgtNUs2X2taeWdz?oc=5",
 "source": "Barchart.com",
@@ -6694,6 +6706,28 @@
 "topic": "outlet:barrons.com",
 "tags": [
 "cotton"
+],
+"tier": 3
+},
+{
+"title": "Soybeans Falling Lower at Midday",
+"link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNZVJNWVNmcHBsOHVVT2Q1eWVCZV8xYTA0c1RrT0liQ21feWdTRzJXOEU0QVZmODJNdUJVck0yNGNma3NiUUZfN2Z5T1VSY1VTTXpnU2hfMExoX2Jua3ZaTXFrYnlsc21tWW1FUlZVSlp6UktDNzVTaVhfYTNPeEhXTDZB?oc=5",
+"source": "Barchart.com",
+"time": "2026-11-18T18:11Z",
+"topic": "outlet:bloomberg.com",
+"tags": [
+"soybeans"
+],
+"tier": 3
+},
+{
+"title": "Hogs Head to New Contract Lows on Wednesday",
+"link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxONUljWF8ybWJSZHpuamwyQTc5bEJsNjhlXzkwcUZOUWFuYWpvbEdocnpISXRkMUtReDdySW96Y0ZGWmxrMHRvb3NxLU5talNidlZIcm56cVhPTVNDM0FDS0RKZzVBamVnaExrTTU4R3Z3SVZXM0Q3Sm51djJQU3BSQTlOVVVadFVaM3hQVU5tMng?oc=5",
+"source": "Barchart.com",
+"time": "2026-11-18T18:11Z",
+"topic": "outlet:barrons.com",
+"tags": [
+"hogs"
 ],
 "tier": 3
 },
@@ -6944,17 +6978,6 @@
 "teaser": "SUGAR March Sugar gapped lower early Wednesday and broke below previous support around the 18-cent…"
 },
 {
-"title": "U.S. natural gas inventories end injection season above normal levels",
-"link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1URUhxajBZb3FkR2Q0ZENJM1JaVHNvc0RzMFNaVzJCcmh5QVVTTFFQNS1wLVFjYmdHVTNteEpSNF9PbEd3U1MyemZVYi1RZWRDRXY0SThZOXRwb1AydzBBaWtCbw?oc=5",
-"source": "U.S. Energy Information Administration (EIA) (.gov)",
-"time": "2026-11-18T14:04Z",
-"topic": "boards",
-"tags": [
-"natgas"
-],
-"tier": 2
-},
-{
 "title": "Kanata, Hanwha Advance Floating LNG Project Off Canada’s West Coast",
 "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNTmtnUFRoNU1kc0VQVWVUY3VWellJeFR6dTBEVmVhLUNiU21EVWVZZ0NySG4taTJQNEliZmZKNGptR1lNbmVRVW04aUlBSXpicGhlYTBnMWpGLTlpNkdZdE5ybWZCeVRndUM0SDk4TFhSWFp2UmE2UGcwYzE3QnJGc2JlMC1EZE1NeE9TRE10OE4wQ1MzcG1lS1NPeGZDaWkz?oc=5",
 "source": "Natural Gas Intelligence",
@@ -6964,6 +6987,17 @@
 "natgas"
 ],
 "tier": 3
+},
+{
+"title": "U.S. natural gas inventories end injection season above normal levels",
+"link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1URUhxajBZb3FkR2Q0ZENJM1JaVHNvc0RzMFNaVzJCcmh5QVVTTFFQNS1wLVFjYmdHVTNteEpSNF9PbEd3U1MyemZVYi1RZWRDRXY0SThZOXRwb1AydzBBaWtCbw?oc=5",
+"source": "U.S. Energy Information Administration (EIA) (.gov)",
+"time": "2026-11-18T14:04Z",
+"topic": "boards",
+"tags": [
+"natgas"
+],
+"tier": 2
 },
 {
 "title": "New Natural Gas Production Flowing from European, Asian Fields Heading Into Winter",
@@ -7251,6 +7285,17 @@
 "tier": 1
 },
 {
+"title": "Soybeans Fail to Hold Front Month Gains on Tuesday",
+"link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPMEFQeEdmNFRxTnhkMG5zbTVBWUNqRF8zZXA5WUo1YXRDTW5xX3VRQVZ4TE5wUmNpQmk2SnFBRVdvLWREMjRBYXZkUGFmLTEzeDRKU0pxME1UY2pkT05IQ2dlZ3ZDdHNjTjl0a1hWTEFkZXl3aUZZWDVFV1JXSlMxSE1yRHBIbzZUX1dJQkMzU2c0VXd0aWpFdFdn?oc=5",
+"source": "Barchart.com",
+"time": "2026-11-17T22:17Z",
+"topic": "outlet:dairyherd.com",
+"tags": [
+"soybeans"
+],
+"tier": 3
+},
+{
 "title": "Wheat Posts Tuesday Rally Following Black Sea Strikes",
 "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSGxUYlp6Q0lGZ0ZCQVRiMlA2ZU5UTEpQNHVsU241V01wS2VrY1ZZblE2WEQ0R3cybS1hc0tsYy1RMGFsNDd3cXFuTzhUT3lqSk05UWRZVHc3MUVpS0hFbXBKbTN0emZIS1ZzV2xUNEs2WU5MRF9XYnBQWlg4eTFnNWF3MVRVRk5ibDhER3B5RVZxSHdpcUZ2WHU2RTN3dw?oc=5",
 "source": "Barchart.com",
@@ -7280,17 +7325,6 @@
 "topic": "outlet:hoards.com",
 "tags": [
 "cattle"
-],
-"tier": 3
-},
-{
-"title": "Soybeans Fail to Hold Front Month Gains on Tuesday",
-"link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPMEFQeEdmNFRxTnhkMG5zbTVBWUNqRF8zZXA5WUo1YXRDTW5xX3VRQVZ4TE5wUmNpQmk2SnFBRVdvLWREMjRBYXZkUGFmLTEzeDRKU0pxME1UY2pkT05IQ2dlZ3ZDdHNjTjl0a1hWTEFkZXl3aUZZWDVFV1JXSlMxSE1yRHBIbzZUX1dJQkMzU2c0VXd0aWpFdFdn?oc=5",
-"source": "Barchart.com",
-"time": "2026-11-17T22:17Z",
-"topic": "outlet:dairyherd.com",
-"tags": [
-"soybeans"
 ],
 "tier": 3
 },
@@ -7363,19 +7397,6 @@
 "tier": 3
 },
 {
-"title": "Wheat Gains While Corn and Soybeans Unwind Bull Spreads, Livestock Trade Lower | Tuesday, Nov. 17, 2026",
-"link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPVkQ4TWFrNFJyckpLX2hiakVMbEdRVnNvWUhFUFRFeHFXaWdNcXZ6YW5pRUFPTDVsV21WSEhTZExRX2F2NUJTRGNlQVlLTURZXy1wdFJwS3FTdDV4a3FUV3VZTl8yT3JRWEx4VkdJMjlHQ2NLVUJKTFZmZldHSFh3bEdITjI4cmFTTmNlRGpBODNTRFBOd1BzcVNNZkJEVG5YamMybjV1QWYzX0VUaVhKeklkb2g3TnRpVUxoZU1rU3FFQWVRdTZZUnNWZzlFa2hRdlgw?oc=5",
-"source": "Successful Farming",
-"time": "2026-11-17T20:46Z",
-"topic": "outlet:drovers.com",
-"tags": [
-"corn",
-"soybeans",
-"wheat"
-],
-"tier": 3
-},
-{
 "title": "Ag Market View for Nov 17.2026",
 "link": "https://www.admis.com/ag-market-view-for-nov-17-2026/",
 "source": "ADMIS",
@@ -7386,28 +7407,6 @@
 ],
 "tier": 2,
 "teaser": "CORN Prices were mixed while holding within $.02 of unchanged as spreads weakened. Nearby contracts…"
-},
-{
-"title": "Looking ahead to Friday’s Cattle on Feed report",
-"link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNcjhUVDh2Q09PYjNad0Y2a1JGaFVIdU5ROEFCcVQ2aUwwcVZ2YjJRbnJ1bGhCX1BCMUh0TzZSM3VCcHlpeTJYdUhyVnlHREUtNVEySkVaWWJzZjZtY1NGc25BSDZ6RGdfWVFpSDBKcGRwQXZEemRLSHRpM1U3ZTNnTVUyWERXcFppcXFF?oc=5",
-"source": "Brownfield Ag News",
-"time": "2026-11-17T20:28Z",
-"topic": "outlet:agriculture.com",
-"tags": [
-"cattle"
-],
-"tier": 3
-},
-{
-"title": "From Pasture to Feedbunk: Cargill Puts Cattle Performance First in 2026 Impact Report",
-"link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcVJkME50SWREbXJadHpfaHRUUEV4aVo3Tk40TmFtRV9UcXloU2FjOFJYVUE1MjBHN2xoaDFZX3BoTUZFc3Z5RjdqRG5kLXhRVnlLMHRoVDFuOHEyVVdSalNkQzJSU0Y4WVpseFVVVVA4b050dFFkSWp2ZTZoWGFVaVdhbkZULWExZFhXSzFqS1hkdHdBS1oxcGFWWGYwNmJLbDFlcGRLUDJnWkN2bmVlUg?oc=5",
-"source": "Drovers Magazine",
-"time": "2026-11-17T20:17Z",
-"topic": "outlet:bloomberg.com",
-"tags": [
-"cattle"
-],
-"tier": 3
 },
 {
 "title": "Wkly Futures Market Summary For 11.16.26",
@@ -7422,18 +7421,6 @@
 "teaser": "SOYBEANS No major news for the bean market over the weekend, and prices traded both…"
 },
 {
-"title": "Jan Crude Oil Higher Early in The Session",
-"link": "https://www.admis.com/jan-crude-oil-higher-early-in-the-session/",
-"source": "ADMIS",
-"time": "2026-11-17T15:14Z",
-"topic": "admis:energies",
-"tags": [
-"crude"
-],
-"tier": 2,
-"teaser": "CRUDE OIL January Crude Oil was higher early Tuesday after falling to its lowest level…"
-},
-{
 "title": "Arabica Stocks Hit 1999 Low",
 "link": "https://www.admis.com/arabica-stocks-hit-1999-low/",
 "source": "ADMIS",
@@ -7444,6 +7431,18 @@
 ],
 "tier": 2,
 "teaser": "COFFEE March Coffee was higher early Tuesday and reached its highest level in two weeks…."
+},
+{
+"title": "Jan Crude Oil Higher Early in The Session",
+"link": "https://www.admis.com/jan-crude-oil-higher-early-in-the-session/",
+"source": "ADMIS",
+"time": "2026-11-17T15:14Z",
+"topic": "admis:energies",
+"tags": [
+"crude"
+],
+"tier": 2,
+"teaser": "CRUDE OIL January Crude Oil was higher early Tuesday after falling to its lowest level…"
 },
 {
 "title": "With Harvest Almost Over, FC Demand Should Increase",
@@ -7820,18 +7819,6 @@
 "teaser": "SOYBEANS There was a mostly steady start to the week this morning on limited market…"
 },
 {
-"title": "Attack Threats Ease, Talk of Surplus",
-"link": "https://www.admis.com/attack-threats-ease-talk-of-surplus/",
-"source": "ADMIS",
-"time": "2026-11-09T15:10Z",
-"topic": "admis:energies",
-"tags": [
-"crude"
-],
-"tier": 2,
-"teaser": "CRUDE OIL January Crude Oil is back near support around $85 that it has held…"
-},
-{
 "title": "Brazil Coffee Exports Jump 23%",
 "link": "https://www.admis.com/brazil-coffee-exports-jump-23/",
 "source": "ADMIS",
@@ -7843,6 +7830,18 @@
 ],
 "tier": 2,
 "teaser": "COFFEE March Coffee managed to hold above last week’s low early Monday but just barely…."
+},
+{
+"title": "Attack Threats Ease, Talk of Surplus",
+"link": "https://www.admis.com/attack-threats-ease-talk-of-surplus/",
+"source": "ADMIS",
+"time": "2026-11-09T15:10Z",
+"topic": "admis:energies",
+"tags": [
+"crude"
+],
+"tier": 2,
+"teaser": "CRUDE OIL January Crude Oil is back near support around $85 that it has held…"
 },
 {
 "title": "Technically Lean Hog Futures Becoming Oversold",
