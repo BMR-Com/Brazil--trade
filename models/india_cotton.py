@@ -216,6 +216,13 @@ def spot():
     else:
         m = pd.read_csv(ROOT / "data" / "markets" / "closes.csv", index_col=0, parse_dates=True)
     idx = m.index.union(s.index)
+    cf = ROOT / "data" / "markets" / "closes.csv"
+    if cf.exists():
+        c = pd.read_csv(cf, index_col=0, parse_dates=True)
+        for col in ("INR=X", "CT=F"):
+            if col in c:
+                m[col] = m[col].combine_first(c[col]) if col in m else c[col]
+        idx = m.index.union(s.index)
     fx = m["INR=X"].reindex(idx).ffill().reindex(s.index)
     ice = m["CT=F"].reindex(idx).ffill().reindex(s.index)
     clb = s / fx / CANDY_LB * 100
@@ -630,7 +637,16 @@ def main():
     page["desk_balance"] = desk_balance(page)
     page["origins"] = origin_section(page)
     page["brief"] = brief(page, F)
-    (D / "india.json").write_text(json.dumps(page, separators=(",", ":"), default=float))
+    def _clean(o):
+        if isinstance(o, float):
+            return None if o != o or o in (float("inf"), float("-inf")) else o
+        if isinstance(o, dict):
+            return {k: _clean(v) for k, v in o.items()}
+        if isinstance(o, (list, tuple)):
+            return [_clean(v) for v in o]
+        return o
+    page = _clean(json.loads(json.dumps(page, default=float)))
+    (D / "india.json").write_text(json.dumps(page, separators=(",", ":"), allow_nan=False))
     (D / "model_eval.json").write_text(json.dumps({"coef": [round(float(v), 4) for v in b], "names": ["const", "jj", "as_shortfall", "irrigated"], "base_n": BASE_N, "fit_from": FIT_FROM,
                                                    "resid_sd": round(sd, 4), "backtest": stats, "seasons": res}, indent=1))
     print("projection", page["projection"]["season"], round(tot_all, 1), "lakh =", m480(tot_all), "m 480-lb; backtest", stats)
