@@ -83,7 +83,7 @@ const IndiaCotton = (() => {
       Variables used: ${O.variables.join('; ')}.</p>
       <div class="grid g2" style="margin-top:12px">
         <div><h3>Is the price saying "short crop"? Shankar-6 premium to ICE in early December, and what followed</h3><div class="tbl"><table><tr><th class="l">Season</th><th>Early Dec ₹/candy</th><th>Premium to ICE</th><th>Highest premium later</th><th>Highest ₹ later</th></tr>${dec}</table></div>
-        <p class="note">Peak arrivals (November–January), heavy carry-in stocks and CCI buying at the support price keep Indian prices flat early in the season. A short crop shows up later, when arrivals thin: in 2021-22 the premium went from +3¢ in December to +48¢ and Shankar-6 from ₹64,900 to ₹1,03,000.</p></div>
+        <p class="note">Early in the season Indian lint is held down by carry-in stocks, duty-free imports bought ahead of the December 31 deadline and squeezed spinning margins. A short crop shows up later, when arrivals thin: in 2021-22 the premium went from +3¢ in December to +48¢ and Shankar-6 from ₹64,900 to ₹1,03,000.</p></div>
         <div><h3>Demand: what moves Indian mill use this season</h3>${(O.demand || []).map(d => `<p><b>${d.h}.</b> ${md(d.t)}</p>`).join('') || '<p class="note">–</p>'}</div>
       </div></div>`;
   }

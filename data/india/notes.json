@@ -67,5 +67,31 @@
   "consumption": 365.0,
   "exports": 12.0,
   "closing": 40.88
- }
+ },
+ "demand": [
+  {
+   "h": "Mill use",
+   "t": "Official 2025-26 use was 336 lakh bales; the southern mills put it at 340 and see 350–360 for 2026-27, CAI 365, USDA about 339. Our central case is **+3% (about 346 lakh)**; CAI's 365 needs everything below to go right."
+  },
+  {
+   "h": "Exports of yarn and apparel",
+   "t": "April–October 2026: textiles and apparel $21.5bn (+5.5%), cotton yarn, fabric and made-ups $7.5bn (+11.8%), apparel $8.6bn (−3.0%). October alone +26%, partly a low base after the 2025 US tariffs. Lint near ₹68,000/candy against flat yarn prices is squeezing spinning margins."
+  },
+  {
+   "h": "Bangladesh",
+   "t": "Wage strikes (hundreds of factories shut in November; minimum wage raised 36%) and a gas shortage that shut over 900 textile mills in August are cutting Bangladesh's own spinning and pushing some garment orders to India (Tiruppur). Limits: Bangladesh still bars Indian yarn through land ports (sea only), its LDC trade preferences now run to 2029, and its total exports are still growing (+5% July–November). USDA cut Bangladesh's 2026/27 imports to 7.2m bales."
+  },
+  {
+   "h": "Trade deals",
+   "t": "**UK**: in force since July 15, 2026, zero duty on Indian textiles and apparel. **EU**: signing planned for December 16; the 11–12% EU apparel duty goes to zero only once it takes effect, expected in 2027. **Australia**: the 51,000 t duty-free cotton quota is fully used every year (98–99%). **US**: the US charges 10% on Indian goods now; a proposed Section 301 tariff of up to 25% (17% with a deal) is open for comment to January 5; the interim deal is unsigned, but garments made from US cotton would enter the US duty-free. Oman (June) and New Zealand (October) deals are also in force."
+  },
+  {
+   "h": "Import duty",
+   "t": "The 11% duty waiver ends December 31. The mills (SIMA) want it removed for five years and the textile industry (CITI) until domestic supply meets demand; no decision yet. SIMA expects 15–20 lakh bales of duty-free imports in October–December."
+  },
+  {
+   "h": "Arrivals and CCI",
+   "t": "Kapas is trading 10–20% above the support price in Gujarat, Karnataka and Madhya Pradesh and up to ₹9,300–10,600 a quintal in Telangana, so CCI has bought little; arrivals by mid-November were about 45% behind last year. Slow arrivals with kapas over MSP are what a short crop looks like at the farm gate, even while lint is held down by imported stocks and weak spinning margins."
+  }
+ ]
 }
