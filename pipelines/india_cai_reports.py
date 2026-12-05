@@ -8,7 +8,7 @@ import requests
 RAW = Path(__file__).resolve().parent.parent / "data" / "india" / "raw"
 F = RAW / "cai_report_arrivals.json"
 H = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
-BASES = ["https://www.caionline.in/uploads/publications/doc/", "https://www.caionline.in/uploads/cai_monthly/", "https://www.caionline.in/uploads/reports/",
+BASES = ["https://www.caionline.in/uploads/publications/doc/", "https://www.caionline.in/uploads/cards/doc/", "https://www.caionline.in/uploads/cai_monthly/", "https://www.caionline.in/uploads/reports/",
          "https://www.caionline.in/uploads/monthly/", "https://www.caionline.in/uploads/"]
 
 
@@ -45,23 +45,33 @@ def main():
     d = json.loads(F.read_text()) if F.exists() else {}
     cm = json.loads((RAW / "cai_monthly.json").read_text()) if (RAW / "cai_monthly.json").exists() else {}
     files = {v["file"]: v.get("posted") for v in cm.values() if v.get("file")}
+    for u in links():
+        files.setdefault(u.rsplit("/", 1)[1], None)
+    files.setdefault("CAI_FIRST_ESTIMATE_REPORT_2026-2027.pdf", "2026-11-14")
     urls = links()
     byname = {u.rsplit("/", 1)[1]: u for u in urls}
     print("listed pdfs", len(urls), "known files", len(files))
     for name, posted in sorted(files.items(), key=lambda x: x[1] or ""):
-        if name in d and d[name].get("arrivals_lakh") is not None:
+        if name in d and (d[name].get("arrivals_lakh") is not None or d[name].get("sentences")):
             continue
-        cands = [byname[name]] if name in byname else [b + name for b in BASES]
-        got = None
+        from urllib.parse import quote
+        cands = ([byname[name]] if name in byname else []) + [b + quote(name) for b in BASES]
+        got, codes = None, []
         for u in cands:
-            try:
-                r = requests.get(u, headers=H, timeout=60)
-                if r.status_code == 200 and r.content[:4] == b"%PDF":
-                    got = (u, r.content); break
-            except Exception:
-                pass
+            for attempt in range(3):
+                try:
+                    r = requests.get(u, headers=H, timeout=90)
+                    codes.append(r.status_code)
+                    if r.status_code == 200 and r.content[:4] == b"%PDF":
+                        got = (u, r.content)
+                    break
+                except Exception as e:
+                    codes.append(type(e).__name__); time.sleep(3)
+            if got:
+                break
+            time.sleep(0.5)
         if not got:
-            d[name] = {"posted": posted, "error": "not found"}; continue
+            d[name] = {"posted": posted, "error": f"not found {codes[:6]}"}; print(name, codes[:6]); continue
         with tempfile.NamedTemporaryFile(suffix=".pdf") as tf:
             tf.write(got[1]); tf.flush()
             txt = subprocess.run(["pdftotext", "-layout", tf.name, "-"], capture_output=True, text=True).stdout
