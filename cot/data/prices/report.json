@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-05 02:04 UTC",
+ "fetched_at": "2026-12-05 02:40 UTC",
  "source": "Yahoo Finance via yfinance (front-month continuous)",
  "markets": {
   "CO": {
@@ -46,9 +46,9 @@
   },
   "SM": {
    "yahoo": "ZM=F",
-   "rows_fetched": 0,
-   "last": null,
-   "status": "no data"
+   "rows_fetched": 22,
+   "last": "2026-12-04",
+   "status": "ok"
   },
   "BO": {
    "yahoo": "ZL=F",
@@ -307,7 +307,7 @@
   "risk_off": false
  },
  "summary": {
-  "markets_ok": 20,
+  "markets_ok": 21,
   "markets_total": 21,
   "carry_ok": 20
  }
