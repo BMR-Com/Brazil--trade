@@ -13,8 +13,13 @@
    "kind": "gain",
    "country": "Kenya",
    "tag": "FAS attaché",
-   "key_points": [],
-   "auto": true
+   "key_points": [
+    "Field tour, no balance sheet. Kenya main-crop arabica mixed: Kirinyaga and Embu showing good cherry with little berry disease; parts of Nyeri lighter after patchy flowering.",
+    "Heavy short rains on Mt Kenya raise late-season leaf rust/berry disease risk and could slow wet-milling and parchment drying into December.",
+    "North Rift trees flowered heavily after the mid-year dry spell plus prompt October rains — Post expects a bigger fly crop Apr–Jun 2027, adding mid-year exportable supply.",
+    "Sugarcane in Trans Nzoia recovering on the rains; North Rift corn largely unplanted (no money for inputs), corn prices up ~10% m/m."
+   ],
+   "auto": false
   },
   {
    "date": "2026-12-03",
@@ -24,11 +29,15 @@
    "country": "Vietnam",
    "tag": "FAS attaché",
    "key_points": [
+    "Post lifts Vietnam 2026/27 to 33.2m bags (robusta 32.0m, arabica 1.2m), 0.7m above USDA's 32.5m — USDA is still on Post's May number.",
+    "Post's own revisions since May: 2026/27 output +0.7m (robusta 31.4→32.0m, arabica 1.1→1.2m); 2025/26 exports raised 1.6m to a record 30.1m as stocks were released and Jul–Sep shipments stayed strong instead of tailing off.",
+    "Post vs USDA on trade: 2026/27 exports 30.5m vs 28.95m official; ending stocks 0.69m vs 0.49m — Post sees more robusta available, not less.",
+    "Risk flagged: Vietnam's weather agency expects a strong El Niño Dec–Feb, with a possible Feb–Apr drought at bud formation — a threat to the 2027/28 crop, not this one. Farmers still hold beans and sell into rallies.",
     "MY 2026/27, Post vs USDA official: production 33.20m bags vs 32.50m bags (+700k bags); arabica 1.20m bags vs 1.10m bags (+100k bags); robusta 32.00m bags vs 31.40m bags (+600k bags); exports 30.50m bags vs 28.95m bags (+1.55m bags); ending stocks 689k bags vs 489k bags (+200k bags).",
     "MY 2025/26, Post vs USDA: exports 30.10m bags vs 28.50m bags; ending stocks 839k bags vs 689k bags.",
     "Post's own revision since its Coffee Annual (May 2026), MY 2026/27: production 33.20m bags from 32.50m bags (+2.2%); exports 30.50m bags from 28.95m bags (+5.4%); ending stocks 689k bags from 489k bags (+40.9%)."
    ],
-   "auto": true,
+   "auto": false,
    "post_vs_usda": [
     {
      "my": "2026/27",
@@ -1902,5 +1911,5 @@
    }
   ]
  },
- "built": "2026-12-05 04:34 UTC"
+ "built": "2026-12-05 19:46 UTC"
 }

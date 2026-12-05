@@ -1,6 +1,15 @@
 {
- "last_run_utc": "2026-11-28T19:50:00Z",
- "urls": [],
+ "last_run_utc": "2026-12-05T20:00:00Z",
+ "urls": [
+  "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0050.pdf",
+  "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Ankara_Turkiye_TU2026-0031.pdf",
+  "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Dakar_Senegal_SG2026-0005.pdf",
+  "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Islamabad_Pakistan_PK2026-0019.pdf",
+  "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Mexico%20City_Mexico_MX2026-0057.pdf",
+  "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_New%20Delhi_India_IN2026-0068.pdf",
+  "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Tashkent_Uzbekistan%20-%20Republic%20of_UZ2026-0004.pdf",
+  "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Kenya%20Crop%20Assessment%20-%20%20Field%20Report%20_Nairobi_Kenya_KE2026-0028.pdf"
+ ],
  "last_monthly": null,
- "note": "2026-11-28 run: every web source blocked (fetch permission prompts unanswered in the unattended run); only the two pending USDA notes were written, from the stored PDF text. No URLs marked read so the next run retries them. Monthly sugar items not done."
+ "note": "2026-12-05 run: all web sources (Sucden, Sucafina, StoneX, CIC PNG, Rabobank, ED&F Man, Sucden technicals) blocked again - fetch permission prompts unanswered, no built-in browser in the cloud run. Eight pending USDA GAIN notes written from stored PDF text. Monthly sugar items (Dec) still not done. Web search lists a Sucden outlook 'Coffee Crop Update - Weathering the Range' not in data/coffee/reports/sucden.json; check its date next run."
 }
