@@ -1,11 +1,11 @@
 {
- "built": "2026-12-04 11:48 UTC",
+ "built": "2026-12-05 04:22 UTC",
  "region": "Brazil Centre-South",
  "unica_last_position": "2026-09-01",
  "current_season": {
   "season": "2026/2027",
   "mapa_last": "2026-11-15",
-  "weather_to": "2026-12-02",
+  "weather_to": "2026-12-03",
   "to_date": {
    "cane_mt": 574.67,
    "sugar_mt": 34.93
@@ -19,7 +19,7 @@
    "sugar_mt": 40.31
   },
   "sepoct_crush_lost_to_rain_mt": 18.7,
-  "sugar_premium_30d_c_lb": 1.94,
+  "sugar_premium_30d_c_lb": 1.96,
   "fortnights": [
    {
     "start": "2026-11-16",
@@ -50,8 +50,8 @@
     "end": "2026-12-31",
     "fn": 18,
     "weather": "forecast",
-    "stop_days": 8.5,
-    "cane_mt": 1.04,
+    "stop_days": 8.1,
+    "cane_mt": 1.05,
     "mix": 31.2,
     "kgt": 43.0,
     "atr": 145.5,
@@ -139,9 +139,9 @@
    },
    "catchup_50": {
     "cane_mt": 609.7,
-    "sugar_mt": 36.49,
+    "sugar_mt": 36.5,
     "cane_yoy_pct": 0.2,
-    "sugar_yoy_pct": -9.5
+    "sugar_yoy_pct": -9.4
    },
    "catchup_70": {
     "cane_mt": 613.4,
