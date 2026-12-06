@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05 11:17 UTC",
+ "generated": "2026-12-06 04:07 UTC",
  "today": "2026-12-05",
  "sources": [
   {
@@ -365,7 +365,7 @@
   {
    "group": "Cotton",
    "source": "Australia (synced from US desk)",
-   "latest": "2026-12-05",
+   "latest": "2026-12-06",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -1145,9 +1145,9 @@
   {
    "group": "Macro",
    "source": "Events calendar",
-   "latest": "2026-12-04",
+   "latest": "2026-12-05",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
