@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-05 11:11 UTC",
+ "checked": "2026-12-06 10:54 UTC",
  "repo": "BMR-Com/Brazil--trade",
  "mode": "wait+recheck",
  "late_or_failed_at_start": [
@@ -245,21 +245,21 @@
    "workflow": "BMR-Com/Brazil--trade/coffee.yml",
    "file": "coffee.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-05T11:11+00:00",
+   "at": "2026-12-06T10:54+00:00",
    "ok": true,
    "for": "coffee_certs_profile",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/47513223966"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/47640945741"
   },
   {
    "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
    "file": "coffee_diffs.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-05T11:11+00:00",
+   "at": "2026-12-06T10:54+00:00",
    "ok": true,
    "for": "safras_en",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/47513225689"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/47640947607"
   }
  ],
  "still_late": [
@@ -718,6 +718,26 @@
    "for": "safras_en",
    "result": "success",
    "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/47513225689"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/coffee.yml",
+   "file": "coffee.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-06T10:54+00:00",
+   "ok": true,
+   "for": "coffee_certs_profile",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/47640945741"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
+   "file": "coffee_diffs.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-06T10:54+00:00",
+   "ok": true,
+   "for": "safras_en",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/47640947607"
   }
  ],
  "last_email": null
