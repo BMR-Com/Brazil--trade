@@ -1,6 +1,6 @@
 {
  "history": {
-  "built": "2026-12-05 11:15 UTC",
+  "built": "2026-12-06 10:58 UTC",
   "rows": 7535,
   "last": "2026-12-04",
   "first": {
@@ -6974,7 +6974,7 @@
  "manual_inputs": "CEPEA/ESALQ arabica and robusta indices: manual weekly download by Ma from cepea.org.br, dropped into inbox/ (cepea.org.br disallows automated access)",
  "cepea_download": "not fetched automatically (cepea.org.br disallows automated access); CEPEA files come only from Ma's downloads dropped into inbox/",
  "ptax": {
-  "2026-10-26": "HTTP 200, 28 days",
+  "2026-10-27": "HTTP 200, 27 days",
   "first": "1996-09-02",
   "last": "2026-12-04",
   "n": 7597
@@ -7010,7 +7010,7 @@
   }
  },
  "log": [
-  "PTAX {'2026-10-26': 'HTTP 200, 28 days', 'first': '1996-09-02', 'last': '2026-12-04', 'n': 7597}"
+  "PTAX {'2026-10-27': 'HTTP 200, 27 days', 'first': '1996-09-02', 'last': '2026-12-04', 'n': 7597}"
  ],
  "backfill": {
   "ran": "2026-12-04"
