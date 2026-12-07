@@ -16,11 +16,11 @@
     "sugar": {
       "date": "2026-12-07",
       "by": "claude",
-      "time": "11:50 CT",
-      "fundamental": "Mar slid about 2.3% to ~17.66 late morning, through 17.92 support, with the real steady near 5.65, so the selling is not currency-led. No new Brazil tonnage data has come out; with Centre-South crush winding down and India's duty-free import window extended, trade commentary is leaning toward a bigger global surplus, and the next UNICA report is what can confirm or reverse it.",
+      "time": "14:45 CT",
+      "fundamental": "The slide extended into the afternoon with Mar near 17.60 (about -2.6%), well under the 17.92 support. The trade narrative is that supply worries are fading as Brazil's Centre-South season closes out with no fresh shortfall, while the real has drifted only slightly weaker (~5.69), so it adds little. A UNICA report showing stronger late-season sugar output would confirm the move; an Indian export or ethanol-diversion surprise is the upside risk.",
       "events": [
-        "Mar ~17.66 (-2.3%), below 17.92 support (ICE)",
-        "Surplus talk weighs on sugar (Barchart)",
+        "Mar ~17.60 (-2.6%), extending the break below 17.92 (ICE)",
+        "Easing supply concerns weigh on sugar (Nasdaq/Barchart)",
         "Bunge to exit sugar trading after prolonged slump (Bloomberg)"
       ],
       "fund_score": -0.2
@@ -40,14 +40,14 @@
     "cocoa": {
       "date": "2026-12-07",
       "by": "claude",
-      "time": "07:55 CT",
-      "fundamental": "The supply tone firmed over the past week: Ivory Coast port arrivals keep trailing last season and dry-weather worries lifted Mar to about a three-week high. Against that, Reuters sources say less Ivorian cocoa is being smuggled into Ghana than feared, and the season balance still points to a sizeable surplus; no new ICCO quarterly bulletin was found.",
+      "time": "14:45 CT",
+      "fundamental": "Midday trade turned firmer on the supply side: drier weather in Ivory Coast and smaller port shipments are lifting prices again (Dec +1.1% to ~5,305). That offsets the lower-than-feared smuggling to Ghana; the season balance still points to a surplus, so the bid relies on arrivals continuing to lag. No new ICCO quarterly bulletin.",
       "events": [
-        "Cocoa climbs as Ivory Coast arrivals keep slipping (Finimize, Barchart)",
+        "Ivory Coast weather and smaller shipments support cocoa (Barchart)",
         "Ivory Coast smuggling to Ghana lower than expected, sources say (Reuters/The Star)",
-        "Mar ~5,511, up about 6% on the week, near a three-week high (ICE, Trading Economics)"
+        "Dec ~5,305 (+1.1%) (ICE)"
       ],
-      "fund_score": -0.05
+      "fund_score": 0.0
     }
   }
 }
