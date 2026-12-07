@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07 11:35 UTC",
+ "generated": "2026-12-07 11:37 UTC",
  "asof": "2026-12-04",
  "today": "2026-12-07",
  "active": [
@@ -272,6 +272,16 @@
    "date": "2026-12-07",
    "new": false,
    "since": "2026-11-27"
+  },
+  {
+   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
+   "market": "Data",
+   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
+   "on": true,
+   "level": null,
+   "date": "2026-12-07",
+   "new": true,
+   "since": "2026-12-07"
   },
   {
    "id": "data_Options_terminal__cotton__BMR_Com_softs__options__",
@@ -634,6 +644,16 @@
    "id": "wx_ci_dl_dry",
    "market": "Cocoa",
    "text": "Daloa, Haut-Sassandra (Côte d'Ivoire): next-15-day ensemble read dry (2026-12-07 to 2026-12-21; ECMWF ENS + AIFS)",
+   "on": true,
+   "level": null,
+   "date": "2026-12-07",
+   "new": true,
+   "since": "2026-12-07"
+  },
+  {
+   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
+   "market": "Data",
+   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
    "on": true,
    "level": null,
    "date": "2026-12-07",
