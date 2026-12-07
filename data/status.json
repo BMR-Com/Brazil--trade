@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07 12:15 UTC",
+ "generated": "2026-12-07 12:55 UTC",
  "today": "2026-12-07",
  "sources": [
   {
@@ -677,7 +677,7 @@
   {
    "group": "Coffee",
    "source": "Brazil coffee weather (weighted)",
-   "latest": "2026-12-06",
+   "latest": "2026-12-07",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
