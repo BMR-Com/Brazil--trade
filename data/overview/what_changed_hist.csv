@@ -467,9 +467,9 @@ asof,sym,item,value,d1,d5,flag
 2026-12-04,SB,Certified stocks,,,,0
 2026-12-04,SB,Managed money net,157366.0,,8526.0,0
 2026-12-04,SB,Front implied vol (JAN27),29.6,,,0
-2026-12-04,SB,wx:br_sp,wet,,,0
+2026-12-04,SB,wx:br_sp,near normal,,,0
 2026-12-04,SB,wx:br_spw,wet,,,0
-2026-12-04,SB,wx:br_gos,near normal,,,0
+2026-12-04,SB,wx:br_gos,split,,,0
 2026-12-04,SB,wx:br_mgc,split,,,0
 2026-12-04,SB,wx:in_sl,near normal,,,0
 2026-12-04,SB,wx:th_kk,wet,,,0
@@ -483,7 +483,7 @@ asof,sym,item,value,d1,d5,flag
 2026-12-04,KC,wx:br_cer,near normal,,,0
 2026-12-04,KC,wx:br_zm,near normal,,,0
 2026-12-04,KC,wx:br_es,dry,,,0
-2026-12-04,KC,wx:vn_dl,split,,,0
+2026-12-04,KC,wx:vn_dl,near normal,,,0
 2026-12-04,KC,cot_date,2026-12-01,,,0
 2026-12-04,CC,Flat price (Mar 27),5470.0,105.0,-29.0,0
 2026-12-04,CC,Front spread (Mar 27/May 27),-52.0,-3.0,11.0,0

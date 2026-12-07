@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-07 11:37 UTC",
+ "generated": "2026-12-07 13:13 UTC",
  "asof": "2026-12-04",
  "rule": "A move is flagged when it is larger than the 80th percentile of the same series' absolute changes over the past year (same horizon: one business day or one week).",
  "weather": {
-  "generated": "2026-12-07 03:18 UTC",
+  "generated": "2026-12-07 11:52 UTC",
   "prev_generated": null
  },
  "markets": [
@@ -134,10 +134,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 1.0,
-     "rain_normal": 8.7,
+     "rain_p50": 0.6,
+     "rain_normal": 9.1,
      "frost": 1.0,
-     "window": "2026-12-07 to 2026-12-20"
+     "window": "2026-12-07 to 2026-12-21"
     },
     {
      "region": "br_mt",
@@ -146,10 +146,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 96.1,
-     "rain_normal": 97.1,
+     "rain_p50": 105.9,
+     "rain_normal": 107.8,
      "frost": 0.0,
-     "window": "2026-12-07 to 2026-12-20"
+     "window": "2026-12-07 to 2026-12-21"
     },
     {
      "region": "br_ba",
@@ -158,7 +158,7 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 40.4,
+     "rain_p50": 39.5,
      "rain_normal": 79.4,
      "frost": 0.0,
      "window": "2026-12-07 to 2026-12-21"
@@ -182,7 +182,7 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 30.1,
+     "rain_p50": 36.7,
      "rain_normal": 27.9,
      "frost": 0.0,
      "window": "2026-12-07 to 2026-12-21"
@@ -277,11 +277,11 @@
     {
      "region": "br_sp",
      "name": "Ribeirão Preto, São Paulo",
-     "read": "wet",
+     "read": "near normal",
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 129.5,
+     "rain_p50": 150.1,
      "rain_normal": 85.5,
      "frost": 0.0,
      "window": "2026-12-07 to 2026-12-21"
@@ -293,7 +293,7 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 139.0,
+     "rain_p50": 162.9,
      "rain_normal": 83.8,
      "frost": 0.0,
      "window": "2026-12-07 to 2026-12-21"
@@ -301,11 +301,11 @@
     {
      "region": "br_gos",
      "name": "Rio Verde, Goiás (cane)",
-     "read": "near normal",
+     "read": "split",
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 104.9,
+     "rain_p50": 121.9,
      "rain_normal": 90.3,
      "frost": 0.0,
      "window": "2026-12-07 to 2026-12-21"
@@ -317,7 +317,7 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 148.0,
+     "rain_p50": 156.4,
      "rain_normal": 111.0,
      "frost": 0.0,
      "window": "2026-12-07 to 2026-12-21"
@@ -341,7 +341,7 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 5.1,
+     "rain_p50": 7.2,
      "rain_normal": 3.9,
      "frost": 0.0,
      "window": "2026-12-07 to 2026-12-21"
@@ -442,7 +442,7 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 133.2,
+     "rain_p50": 141.5,
      "rain_normal": 93.4,
      "frost": 0.0,
      "window": "2026-12-07 to 2026-12-21"
@@ -454,7 +454,7 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 101.4,
+     "rain_p50": 117.2,
      "rain_normal": 117.0,
      "frost": 0.0,
      "window": "2026-12-07 to 2026-12-21"
@@ -466,7 +466,7 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 100.8,
+     "rain_p50": 109.1,
      "rain_normal": 98.5,
      "frost": 0.0,
      "window": "2026-12-07 to 2026-12-21"
@@ -478,7 +478,7 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 27.1,
+     "rain_p50": 32.0,
      "rain_normal": 94.8,
      "frost": 0.0,
      "window": "2026-12-07 to 2026-12-21"
@@ -486,11 +486,11 @@
     {
      "region": "vn_dl",
      "name": "Buon Ma Thuot, Dak Lak",
-     "read": "split",
+     "read": "near normal",
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 10.1,
+     "rain_p50": 9.4,
      "rain_normal": 15.9,
      "frost": 0.0,
      "window": "2026-12-07 to 2026-12-21"
@@ -589,7 +589,7 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 5.9,
+     "rain_p50": 6.8,
      "rain_normal": 19.1,
      "frost": 0.0,
      "window": "2026-12-07 to 2026-12-21"
@@ -601,7 +601,7 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 1.3,
+     "rain_p50": 0.9,
      "rain_normal": 9.0,
      "frost": 0.0,
      "window": "2026-12-07 to 2026-12-21"
@@ -613,7 +613,7 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 0.9,
+     "rain_p50": 1.4,
      "rain_normal": 18.9,
      "frost": 0.0,
      "window": "2026-12-07 to 2026-12-21"
