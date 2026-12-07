@@ -677,7 +677,8 @@
    "wf": "watchdog.yml",
    "cron": "43 2 * * *",
    "tz": "UTC",
-   "input": true
+   "input": true,
+   "retry": false
   },
   {
    "wf": "weather.yml",
