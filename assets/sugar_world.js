@@ -238,7 +238,13 @@ const SugarWorld = (() => {
   }
 
   // ---------- India: monthly domestic sales quota ----------
-  const QEXPLAIN = '<p class="note">Explainer being written.</p>';
+  const QEXPLAIN = `<div class="grid g2" style="margin-top:6px"><div>
+    <p><b>What it is.</b> Since June 2018 the Department of Food and Public Distribution tells each of India's roughly 585 sugar mills how much sugar it may sell in the home market each month. Legally it is a stockholding order under the Sugar (Control) Order (2025, which replaced the 1966 order) and the Essential Commodities Act: everything above the release must stay in the mill's godown. The all-India "quota" is the sum of the mill orders, published around the 25th–30th for the next month.</p>
+    <p><b>How it is set.</b> There is no published formula. The ministry starts from consumption in the same month a year earlier (about 23–25 lakh t), then adjusts for festivals (Diwali in October–November, summer demand in April–June), stocks, the pace of the crush and, above all, prices. Each mill's share follows its "notional stock" (opening stock plus sugar made), so the state split mirrors where cane is crushed: Maharashtra, Uttar Pradesh and Karnataka hold about four-fifths, and Maharashtra and Karnataka's shares rise from December as their crush peaks.</p>
+    <p><b>The rules around it.</b> The release is a ceiling and, since February 2024, a floor too: a mill that sells under 90% of its quota has the next month cut in proportion, and since November 2026 it is capped at what it actually sold. Selling over the quota is deducted tonne for tonne later (106 mills in July 2024, about 132 in December 2024). Every sale is reported on the National Single Window portal and checked against GST invoices. The minimum price a mill may sell at is Rs 31/kg ex-mill, unchanged since February 2019; a government panel is reviewing it.</p></div><div>
+    <p><b>Why it moves prices.</b> The quota is the valve between mill godowns and the market. A release below what the market expects (or below the same month last year) lets mills hold stock and firms ex-mill prices: the December 2018 cut and August 2019 (+Rs 50–60/qtl on the order) are textbook cases, as was March 2026 (22.5 against 23–23.5 expected; UP up Rs 10–15). A larger release weighs on prices, which is why mills protested September 2022's 23.5. Traders read it against three yardsticks: monthly consumption, the same month last year and the trade's own expectation.</p>
+    <p><b>Why the link looks weak in the data.</b> The government sets the quota in response to prices, not the other way round. In surplus years it holds releases low to protect mill cash flow (early 2026, when season-to-date output ran about 18% ahead of the year before); when prices spike it releases more (September–November 2026). So bigger quotas often coincide with high prices, and the month-by-month correlation is small. The quota explains the direction of a policy push, not the price level, which the crop and stocks decide.</p>
+    <p><b>What changed in 2026.</b> After ex-mill prices hit records in August (UP M/30 about Rs 5,400/qtl), the ministry switched to fortnightly releases from September with at least 40% (then 45%) to be sold in the first week, a 7-day dispatch rule, dealer registration and stock limits, all aimed at mills and traders holding sugar back. December returns to a single monthly release, but mills must sell all of it: at least 45% by 15 December and the rest in the second fortnight.</p></div></div>`;
   function quotaCard(Q) {
     if (!Q || !Q.rows || !Q.rows.length) return '';
     const L = Q.latest, rows = Q.rows.slice().reverse(), lmt = v => v == null ? '–' : f2(v);
@@ -248,13 +254,16 @@ const SugarWorld = (() => {
     const S = Q.price_stats, G = Q.grid;
     const mname = m => new Date(m + '-15').toLocaleString('en-GB', { month: 'short', year: 'numeric' });
     const gridRows = Object.entries(G.seasons).reverse().map(([s, v]) => `<tr><td class="l">${s}</td>${v.map(x => `<td class="n">${x == null ? '–' : f1(x)}</td>`).join('')}<td class="n"><b>${G.totals[s] != null ? f1(G.totals[s]) : '–'}</b></td></tr>`).join('');
+    const qHead = `<tr><th class="l">Month</th><th>Quota</th><th>Fortnights / extra</th><th>vs year ago</th><th>vs previous month</th><th>vs consumption</th><th>Maharashtra price, month avg</th><th>Price change on month</th><th class="l">Announced</th><th class="l" style="min-width:240px">Rule / note</th><th class="l">Source</th></tr>`;
+    const qRow = r => `<tr><td class="l">${mname(r.month)}</td><td class="n"><b>${lmt(r.quota)}</b></td><td class="n">${r.h1 ? f2(r.h1) + ' + ' + f2(r.h2) : ''}${r.extra ? ' +' + f2(r.extra) + ' extra' : ''}</td><td class="n">${r.yoy != null ? sgn(r.yoy, 2) : '–'}</td><td class="n">${r.mom != null ? sgn(r.mom, 2) : '–'}</td><td class="n">${r.vs_cons_pct != null ? sgn(r.vs_cons_pct, 0, '%') : '–'}</td><td class="n">${r.mh_avg ? f0(r.mh_avg) : '–'}</td><td class="n">${r.mh_month_chg_pct != null ? sgn(r.mh_month_chg_pct, 1, '%') : '–'}</td><td class="l">${r.announced || ''}</td><td class="l">${esc(r.rule || '')}</td><td class="l">${link(r.source, r.url)}</td></tr>`;
     return `<div class="card" style="margin-top:12px"><h2>Monthly sales quota: how much sugar mills may sell at home</h2>
       <div class="grid g4">
         ${kpi(`Quota for ${mname(L.month)}`, lmt(L.quota) + ' lakh t', `${L.mom != null ? sgn(L.mom, 2) + ' vs previous month' : ''}${L.yoy != null ? '; ' + sgn(L.yoy, 2) + ' vs a year ago' : ''}`)}
         ${kpi('Against monthly consumption', L.vs_cons_pct != null ? sgn(L.vs_cons_pct, 1, '%') : '–', `consumption about ${f2(L.cons_month)} lakh t a month (season estimate ÷ 12)`)}
         ${kpi('Same month, previous 3 years', L.avg3 != null ? f2(L.avg3) + ' lakh t' : '–', L.avg3 != null ? sgn(L.quota - L.avg3, 2) + ' lakh t this year' : '')}
         ${kpi('Selling rule this month', L.h1 ? `${f2(L.h1)} + ${f2(L.h2)}` : 'monthly', esc(L.rule || ''))}</div>
-      <details open style="margin-top:10px"><summary><b>What the quota is and why it moves prices</b></summary>${QEXPLAIN}</details>
+      ${qRead(Q)}
+      <details style="margin-top:10px"><summary><b>What the quota is, how it is set and why it moves prices</b></summary>${QEXPLAIN}</details>
       <div class="grid g2" style="margin-top:10px">
         <div><div style="position:relative;height:280px"><canvas id="swQuota"></canvas></div><p class="note">Monthly quota (bars) and Maharashtra S/30 ex-mill price, monthly average (line, right axis, Rs per quintal excl. GST, from the desk's daily collector).</p></div>
         <div>${st.length ? `<div class="tbl"><table><tr><th class="l">State</th><th>${mname(L.month)}</th>${yr ? `<th>${mname(yr.month)}</th><th>Change</th>` : ''}<th>Share</th></tr>
@@ -265,9 +274,18 @@ const SugarWorld = (() => {
       <h3 style="margin-top:12px">Quota by month and season (lakh t, October–September)</h3>
       <div class="tbl"><table><tr><th class="l">Season</th>${G.months.map(m => `<th>${m}</th>`).join('')}<th>Season</th></tr>${gridRows}</table></div>
       <h3 style="margin-top:12px">Every order</h3>
-      <div class="tbl"><table><tr><th class="l">Month</th><th>Quota</th><th>Fortnights / extra</th><th>vs year ago</th><th>vs previous month</th><th>vs consumption</th><th>Maharashtra price, month avg</th><th>Price change on month</th><th class="l">Announced</th><th class="l">Rule / note</th><th class="l">Source</th></tr>
-        ${rows.map(r => `<tr><td class="l">${mname(r.month)}</td><td class="n"><b>${lmt(r.quota)}</b></td><td class="n">${r.h1 ? f2(r.h1) + ' + ' + f2(r.h2) : ''}${r.extra ? ' +' + f2(r.extra) + ' extra' : ''}</td><td class="n">${r.yoy != null ? sgn(r.yoy, 2) : '–'}</td><td class="n">${r.mom != null ? sgn(r.mom, 2) : '–'}</td><td class="n">${r.vs_cons_pct != null ? sgn(r.vs_cons_pct, 0, '%') : '–'}</td><td class="n">${r.mh_avg ? f0(r.mh_avg) : '–'}</td><td class="n">${r.mh_month_chg_pct != null ? sgn(r.mh_month_chg_pct, 1, '%') : '–'}</td><td class="l">${r.announced || ''}</td><td class="l">${esc(r.rule || '')}</td><td class="l">${link(r.source, r.url)}</td></tr>`).join('')}</table></div>
+      <div class="tbl"><table>${qHead}${rows.slice(0, 12).map(qRow).join('')}</table></div>
+      <details><summary>Older orders (${rows.length - 12})</summary><div class="tbl"><table>${qHead}${rows.slice(12).map(qRow).join('')}</table></div></details>
       <p class="note">Quotas from the Department of Food and Public Distribution orders as reported (lakh tonnes); new orders are picked up automatically from ChiniMandi's reports${Q.collector ? ` (last check ${esc(Q.collector.run)})` : ''}. Consumption per month = the season's consumption estimate ÷ 12. Price columns need the desk's daily ex-mill series, which starts ${esc(Q.price_from || 'May 2023')} and is being extended back.</p></div>`;
+  }
+  function qRead(Q) {
+    const L = Q.latest, s = Q.std, mn = new Date(L.month + '-15').toLocaleString('en-GB', { month: 'long', year: 'numeric' });
+    const sameMonth = Q.rows.filter(r => r.month.slice(5) === L.month.slice(5) && r.month < L.month).slice(-4).reverse();
+    return `<p style="margin-top:10px"><b>${mn}:</b> ${f2(L.quota)} lakh t${L.mom != null ? `, ${L.mom < 0 ? 'down' : 'up'} ${f2(Math.abs(L.mom))} on the month` : ''}${L.yoy != null ? ` and ${L.yoy < 0 ? 'down' : 'up'} ${f2(Math.abs(L.yoy))} on a year ago` : ''}.
+      Same month in earlier years: ${sameMonth.map(r => `${r.month.slice(0, 4)} ${f1(r.quota)}`).join(', ')}.
+      ${L.vs_cons_pct != null ? `That is ${f0(Math.abs(L.vs_cons_pct))}% ${L.vs_cons_pct >= 0 ? 'above' : 'below'} a month of consumption (about ${f1(L.cons_month)} lakh t).` : ''}
+      ${s && s.ly != null ? `Season to date (${s.months} months of ${s.season}) the government has released ${f1(s.now)} lakh t against ${f1(s.ly)} in the same months last season.` : ''}
+      ${L.rule ? `Rule: ${esc(L.rule)}.` : ''}</p>`;
   }
   function quotaChart(Q) {
     const el = document.getElementById('swQuota'); if (!el || !Q) return;

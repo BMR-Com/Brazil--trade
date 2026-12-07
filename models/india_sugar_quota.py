@@ -122,8 +122,14 @@ def build(cons_default=278.0):
         stats = {"n": len(pairs), "corr": rd(x.corr(y), 2), "bigger_n": len(up), "bigger_med": rd(pd.Series(up).median(), 2) if up else None,
                  "smaller_n": len(dn), "smaller_med": rd(pd.Series(dn).median(), 2) if dn else None}
     last = rows[-1]
+    cur_s = last["season"]
+    ms = [r["month"] for r in rows if r["season"] == cur_s]
+    ly = {f"{int(m[:4]) - 1}{m[4:]}" for m in ms}
+    lyq = [r["quota"] for r in rows if r["month"] in ly]
+    std = {"season": cur_s, "months": len(ms), "now": rd(sum(r["quota"] for r in rows if r["season"] == cur_s), 1),
+           "ly": rd(sum(lyq), 1) if len(lyq) == len(ms) else None}
     return {"rows": rows, "latest": last, "grid": {"months": ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"], "seasons": grid, "totals": totals},
-            "price_stats": stats, "first": rows[0]["month"], "n": len(rows),
+            "price_stats": stats, "std": std, "first": rows[0]["month"], "n": len(rows),
             "collector": json.loads((ROOT / "data/sugar/india_quota_status.json").read_text()) if (ROOT / "data/sugar/india_quota_status.json").exists() else None}
 
 
