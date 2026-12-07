@@ -22379,10 +22379,261 @@
    ],
    "text": true,
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0050.pdf"
+  },
+  "VM2026-0052": {
+   "country": "Vietnam",
+   "date": "2026-12-07",
+   "file": "Cotton and Products Semi-Annual_Ho Chi Minh City_Vietnam_VM2026-0052",
+   "highlights": "Post forecasts cotton imports will increase to 8.4 million bales in marketing year (MY) 2026/27 due to strong demand for cotton yarn from China, South Korea, and Japan. Estimated MY 2025/26 imports are revised higher to 8.1 million bales due to a sharp increase in the second half of the marketing year. Stocks remain low as producers try to limit risks caused by price volatility. U.S. cotton market share rose to 54 percent in MY 2025/26.",
+   "key": "VM2026-0052",
+   "markets": [
+    "cotton"
+   ],
+   "name": "Cotton and Products Semi-Annual",
+   "post": "Ho Chi Minh City",
+   "tables": [
+    {
+     "country": "Vietnam",
+     "rows": {
+      "Area Harvested": [
+       [
+        1.0,
+        0.0
+       ],
+       [
+        1.0,
+        0.0
+       ],
+       [
+        1.0,
+        0.0
+       ]
+      ],
+      "Beginning Stocks": [
+       [
+        1034.0,
+        1034.0
+       ],
+       [
+        1016.0,
+        1001.0
+       ],
+       [
+        1024.0,
+        1006.0
+       ]
+      ],
+      "Domestic Use": [
+       [
+        8000.0,
+        8000.0
+       ],
+       [
+        8150.0,
+        8150.0
+       ],
+       [
+        8300.0,
+        8300.0
+       ]
+      ],
+      "Domestic Use and": [
+       [
+        8000.0,
+        8000.0
+       ],
+       [
+        8150.0,
+        8150.0
+       ],
+       [
+        8300.0,
+        8300.0
+       ]
+      ],
+      "Ending Stocks": [
+       [
+        1016.0,
+        1001.0
+       ],
+       [
+        1024.0,
+        1006.0
+       ],
+       [
+        1027.0,
+        1106.0
+       ]
+      ],
+      "Exports": [
+       [
+        null,
+        null
+       ],
+       [
+        null,
+        null
+       ],
+       [
+        null,
+        0.0
+       ]
+      ],
+      "Imports": [
+       [
+        7979.0,
+        7967.0
+       ],
+       [
+        8155.0,
+        8155.0
+       ],
+       [
+        8300.0,
+        8400.0
+       ]
+      ],
+      "Loss": [
+       [
+        null,
+        null
+       ],
+       [
+        null,
+        null
+       ],
+       [
+        null,
+        0.0
+       ]
+      ],
+      "Production": [
+       [
+        3.0,
+        null
+       ],
+       [
+        3.0,
+        null
+       ],
+       [
+        3.0,
+        0.0
+       ]
+      ],
+      "Stock to Use %": [
+       [
+        13.0,
+        13.0
+       ],
+       [
+        13.0,
+        12.0
+       ],
+       [
+        12.0,
+        13.33
+       ]
+      ],
+      "Stocks to Use": [
+       [
+        2.0,
+        2.0
+       ],
+       [
+        2.0,
+        2.0
+       ],
+       [
+        2.0,
+        1.6
+       ]
+      ],
+      "Supply Less Imports": [
+       [
+        1037.0,
+        1034.0
+       ],
+       [
+        1019.0,
+        1001.0
+       ],
+       [
+        1027.0,
+        1006.0
+       ]
+      ],
+      "Total Distribution": [
+       [
+        9016.0,
+        9001.0
+       ],
+       [
+        9174.0,
+        9156.0
+       ],
+       [
+        9327.0,
+        9406.0
+       ]
+      ],
+      "Total Supply": [
+       [
+        9016.0,
+        9001.0
+       ],
+       [
+        9174.0,
+        9156.0
+       ],
+       [
+        9327.0,
+        9406.0
+       ]
+      ],
+      "Total Use": [
+       [
+        8000.0,
+        8000.0
+       ],
+       [
+        8150.0,
+        8150.0
+       ],
+       [
+        8300.0,
+        8300.0
+       ]
+      ],
+      "Yield": [
+       [
+        653.0,
+        null
+       ],
+       [
+        653.0,
+        null
+       ],
+       [
+        653.0,
+        0.0
+       ]
+      ]
+     },
+     "title": " Table 1: Production, Supply, and Distribution Cotton Market Begin Year Aug 2024 Aug 2025 Aug 2026",
+     "years": [
+      "2024/25",
+      "2025/26",
+      "2026/27"
+     ]
+    }
+   ],
+   "text": true,
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0052.pdf"
   }
  },
- "last_ok": "2026-12-05T04:34Z",
- "updated": "2026-12-05T04:34Z",
+ "last_ok": "2026-12-07T20:40Z",
+ "updated": "2026-12-07T20:40Z",
  "wmt": {
   "wmt-coffee-2026-07": {
    "first_seen": "2026-11-18",
