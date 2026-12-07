@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05 03:48 UTC",
+ "generated": "2026-12-07 09:42 UTC",
  "beet": {
   "eu_fr_b": "Picardie / Hauts-de-France (Amiens)",
   "su_fr_ce": "Centre-Val de Loire / Beauce (Pithiviers)",
@@ -21,10 +21,6 @@
   [
    "archive-api.open-meteo.com",
    "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=120)"
-  ],
-  [
-   "ensemble-api.open-meteo.com",
-   "HTTPSConnectionPool(host='ensemble-api.open-meteo.com', port=443): Read timed out. (read timeout=90)"
   ]
  ]
 }
