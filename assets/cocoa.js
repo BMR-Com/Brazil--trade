@@ -23,6 +23,7 @@ const Cocoa = (() => {
   function render() {
     history.replaceState(null, '', '#' + tab);
     body().innerHTML = '<div class="card"><p class="note">Loading…</p></div>';
+    if (typeof Enso !== 'undefined') Enso.strip(body(), tab);
     ({ 'cc-primer': guard(primer), 'cc-bal': guard(balance), 'cc-wx': guard(weather), 'cc-certs': guard(certs), 'cc-flows': guard(flows),
       'cc-seas': () => MktStudy.mount(body(), ['CC']), 'cc-news': guard(news), 'cc-grind': () => Consumers.mount(body(), 'cocoa'), 'cc-outlook': guard(outlook) })[tab]();
   }

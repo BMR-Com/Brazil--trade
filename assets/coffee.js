@@ -23,6 +23,7 @@ const Coffee = (() => {
   function render() {
     history.replaceState(null, '', '#' + tab);
     body().innerHTML = '<div class="card"><p class="note">Loading…</p></div>';
+    if (typeof Enso !== 'undefined') Enso.strip(body(), tab);
     ({ 'kc-primer': primer, 'kc-geo': () => Geo.mount(body(), 'coffee'), 'kc-bal': guard(balance), 'kc-br': guard(brazil), 'kc-certs': guard(certs), 'kc-cprof': guard(cprof), 'kc-deliv': guard(() => Deliveries.mount(body(), 'KC')), 'kc-newc': guard(kcnew), 'kc-cecafe': guard(cecafe), 'kc-wx': guard(weather),
       'kc-arb': guard(arb), 'kc-orig': guard(origins), 'kc-col': guard(centrals), 'kc-diffs': guard(diffs), 'kc-flows': guard(flows), 'kc-rv': guard(async () => { body().innerHTML = '<div id="kcSA"></div><div id="kcRV" style="margin-top:12px"></div>'; await SpreadTables.mount($('#kcSA'), 'coffee'); await RVView.mount($('#kcRV'), 'KC'); }), 'kc-reports': guard(() => ReportsView.mount(body(), 'coffee')),
       'kc-outlook': guard(outlook), 'kc-cons': () => Consumers.mount(body(), 'coffee'), 'kc-seas': () => MktStudy.mount(body(), ['KC']) })[tab]();
