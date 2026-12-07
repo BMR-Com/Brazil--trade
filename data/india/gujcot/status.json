@@ -1,32 +1,32 @@
 {
- "run": "2026-12-07 10:32 UTC",
+ "run": "2026-12-07 10:50 UTC",
  "http": {
-  "200": 374
+  "200": 127
  },
  "sections": {
   "balance_sheet": {
    "rows": 396,
-   "updated": 396
+   "updated": 22
   },
   "crop_estimate": {
    "rows": 573,
-   "updated": 573
+   "updated": 51
   },
   "msp_kapas": {
    "rows": 285,
-   "updated": 285
+   "updated": 30
   },
   "cci_procurement": {
    "rows": 429,
-   "updated": 676
+   "updated": 52
   },
   "trade_monthly": {
    "rows": 1853,
-   "updated": 2038
+   "updated": 768
   },
   "gujarat_pressing": {
    "rows": 735,
-   "updated": 735
+   "updated": 7
   },
   "spot_daily": {
    "rows": 2073,
@@ -34,10 +34,10 @@
    "pdftotext": true
   },
   "pdf_index": {
-   "rows": 548
+   "rows": 709
   }
  },
  "robots_disallowed": 0,
- "mode": "full backfill",
- "secs": 929
+ "mode": "incremental",
+ "secs": 434
 }
