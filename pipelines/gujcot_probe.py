@@ -1,34 +1,29 @@
-"""One-off probe: save raw HTML of GUJCOT statistics pages (robots.txt checked) for parser development."""
-import re, sys, time, json, urllib.robotparser
+"""One-off probe 2: PDF layouts and older-season pages."""
+import re, time, json, subprocess
 from pathlib import Path
 import requests
 UA = {"User-Agent": "Mozilla/5.0 (compatible; BMR-Com research desk; github.com/BMR-Com)"}
 OUT = Path("probe_out"); OUT.mkdir(exist_ok=True)
 B = "https://www.gujcot.com"
-pages = ["/statistics/balance-sheet", "/reports/crop-estimate", "/statistics/cci-procurement", "/statistics/msp-kapas", "/statistics/cotton-import",
-         "/statistics/cotton-export", "/statistics/yarn-export", "/statistics/yarn-import", "/reports/monthly-rate", "/reports/monthly-pressing", "/reports/annual",
-         "/desk/spot-rates", "/reports/weekly", "/reports/press-releases", "/news/publications", "/reports/trade-condition"]
-r = requests.get(B + "/robots.txt", headers=UA, timeout=30); (OUT / "robots.txt").write_text(r.text)
-rp = urllib.robotparser.RobotFileParser(); rp.parse(r.text.splitlines())
-seen, log = set(), []
-def get(u):
-    if u in seen or len(seen) > 120: return None
-    seen.add(u)
-    if not rp.can_fetch(UA["User-Agent"], u): log.append([u, "robots-disallow"]); return None
-    try: x = requests.get(u, headers=UA, timeout=40)
-    except Exception as e: log.append([u, repr(e)]); return None
-    log.append([u, x.status_code, len(x.text)])
-    fn = re.sub(r"[^A-Za-z0-9]+", "_", u.replace(B, ""))[:150] + ".html"
-    (OUT / fn).write_text(x.text); time.sleep(1.5); return x.text
-for p in pages:
-    h = get(B + p)
-    if not h: continue
-    # follow selector links on the same page (season/unit/variety/query params)
-    for href in sorted(set(re.findall(r'href="([^"]+)"', h))):
-        if href.startswith("/"): href = B + href
-        if href.startswith(B + p) and href != B + p and "?" in href:
-            if sum(1 for s in seen if s.startswith(B + p)) < 6: get(href)
-    for s in sorted(set(re.findall(r'src="([^"]+\.js[^"]*)"', h)))[:5]:
-        if s.startswith("/"): get(B + s)
-(OUT / "log.json").write_text(json.dumps(log, indent=1))
-print(json.dumps(log[:80]))
+def get(u, fn, binary=False):
+    x = requests.get(u, headers=UA, timeout=60); time.sleep(1.5)
+    (OUT / fn).write_bytes(x.content); return x
+mr = requests.get(B + "/reports/monthly-rate", headers=UA, timeout=60).text
+links = re.findall(r'href="(/storage/reports/monthly-rate/[^"]+\.pdf)"', mr)
+for i, l in enumerate([links[0], links[len(links)//2], links[-1]]):
+    get(B + l, f"mr{i}.pdf")
+an = requests.get(B + "/reports/annual", headers=UA, timeout=60).text
+al = re.findall(r'href="(/storage/reports/annual/[^"]+\.pdf)"', an)
+get(B + al[0], "an0.pdf")
+wk = requests.get(B + "/reports/weekly", headers=UA, timeout=60).text
+wl = re.findall(r'href="(/storage/reports/weekly/[^"]+\.pdf)"', wk)
+get(B + wl[0], "wk0.pdf")
+for f in OUT.glob("*.pdf"):
+    subprocess.run(["pdftotext", "-layout", str(f), str(f) + ".txt"])
+get(B + "/statistics/balance-sheet?season_id=20", "bs20.html")
+get(B + "/statistics/balance-sheet?season_id=5", "bs5.html")
+get(B + "/reports/crop-estimate?season_id=20", "ce20.html")
+get(B + "/desk/spot-rates?date=2018-01-05", "spot2018.html")
+get(B + "/desk/spot-rates?date=2012-01-05", "spot2012.html")
+get(B + "/reports/monthly-pressing?month=12&year=2016", "press2016.html")
+print("ok")
