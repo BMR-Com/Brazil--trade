@@ -1,60 +1,53 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-07",
   "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
   "markets": {
     "cotton": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "21:05 CT",
-      "claude_date": "2026-12-04",
-      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "date": "2026-12-07",
+      "by": "claude",
+      "time": "07:55 CT",
+      "fundamental": "India is the new demand story: its cotton imports look set for a record this season after El Niño cut the domestic crop, adding a buyer for US and Brazilian old-crop fibre and backing the Dec/Mar/May strength. Friday's push to a near one-week high held; the caution for longs is any growth in high-grade certificated stocks, which would add deliverable supply against Mar.",
       "events": [
-        "Mar ~89.44 (+0.9%), session high 89.45, above R1 88.6 and below 89.80 (ICE/TradingView)",
-        "Cotton at a near one-week high (Trading Economics)",
-        "Crude -1.5%, ULSD -3.5% on supply-glut focus (NYMEX/TradingView, OilPrice.com)"
+        "India's cotton imports set for a record as El Niño cuts output (Reuters)",
+        "Mar ~89.7, up about 5.7% on the week (ICE)",
+        "Cotton and hogs rallied while grains closed the week lower (AgroLatam)"
       ]
     },
     "sugar": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "21:05 CT",
-      "claude_date": "2026-12-04",
-      "fundamental": "5 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 2 up, 3 down by keyword).",
+      "date": "2026-12-07",
+      "by": "claude",
+      "time": "07:55 CT",
+      "fundamental": "No fresh Brazil data since Friday; the Centre-South crush is winding down and the next UNICA half-month report is the real test. Weekend headlines lean soft without adding tonnes: Bunge plans to leave sugar trading after a long slump and FAO credited cheaper sugar for its lower food index, while a weak real keeps Brazilian offers competitive.",
       "events": [
-        "Bunge Plans to Exit Sugar Trading After Prolonged Market Slump (Bloomberg.com, 2026-12-04)",
-        "Global Food Prices Ease on Cheaper Sugar, Cereal, UN Says (WSJ, 2026-12-04)",
-        "Sugar Prices Slip as Supply Concerns Ease (Barchart.com, 2026-12-04)"
+        "Bunge plans to exit sugar trading after a prolonged slump (Bloomberg)",
+        "FAO food price index eases on cheaper sugar and cereals (WSJ)",
+        "Mar ~17.95, slightly lower early Monday (ICE)"
       ],
-      "claude_fund_score": -0.15,
       "fund_score": -0.15
     },
     "coffee": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "21:05 CT",
-      "claude_date": "2026-12-04",
-      "fundamental": "3 headlines in the last 30 hours; the news flow leans bearish (bigger supplies or weaker demand outnumber supply risks), prices mostly reported lower (0 supply-tight, 1 supply-loose, 0 up, 2 down by keyword).",
+      "date": "2026-12-07",
+      "by": "claude",
+      "time": "07:55 CT",
+      "fundamental": "The weekend news is less bearish for nearby arabica: Bloomberg reports Brazil's record crop may not rebuild ICE certified stocks, since quality and bean-size problems limit how much grades as deliverable, the factor that matters most for Mar. StoneX's first Brazil 2027/28 view has a smaller arabica crop and record robusta. Certs are still rising from the November low, so the deliverability case needs confirming in daily grading results.",
       "events": [
-        "Robust Supplies and Brazilian Real Weakness Push Coffee Prices Lower (Barchart.com, 2026-12-04)",
-        "Coffee Prices Slip on Brazilian Real Weakness and Ample Supplies (Barchart.com, 2026-12-04)",
-        "Coffee Prices Mixed as Arabica Consolidates (Nasdaq, 2026-12-03)"
+        "Record Brazil crop may fail to rebuild exchange stocks (Bloomberg)",
+        "StoneX's first Brazil 2027/28 view: arabica lower, robusta at a record (Comunicaffe)",
+        "Brazil December export registrations off to a slow start (Cecafé)"
       ],
-      "claude_fund_score": -0.5,
-      "fund_score": -0.4
+      "fund_score": -0.2
     },
     "cocoa": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "21:05 CT",
-      "claude_date": "2026-12-04",
-      "fundamental": "2 headlines in the last 30 hours; the news flow leans bearish (bigger supplies or weaker demand outnumber supply risks), prices mostly reported higher (0 supply-tight, 1 supply-loose, 1 up, 0 down by keyword).",
+      "date": "2026-12-07",
+      "by": "claude",
+      "time": "07:55 CT",
+      "fundamental": "The supply tone firmed over the past week: Ivory Coast port arrivals keep trailing last season and dry-weather worries lifted Mar to about a three-week high. Against that, Reuters sources say less Ivorian cocoa is being smuggled into Ghana than feared, and the season balance still points to a sizeable surplus; no new ICCO quarterly bulletin was found.",
       "events": [
-        "Record Surplus Weighs on Cocoa (ADMIS, 2026-12-04)",
-        "Cocoa Prices Climb on Ivory Coast Weather Woes (Barchart.com, 2026-12-04)"
+        "Cocoa climbs as Ivory Coast arrivals keep slipping (Finimize, Barchart)",
+        "Ivory Coast smuggling to Ghana lower than expected, sources say (Reuters/The Star)",
+        "Mar ~5,511, up about 6% on the week, near a three-week high (ICE, Trading Economics)"
       ],
-      "claude_fund_score": -0.1,
-      "fund_score": -0.2
+      "fund_score": -0.05
     }
-  },
-  "bot_note": "Automatic backup read (GitHub Actions) at 2026-12-04 21:05 CT: Claude's desk read had not run for 5+ hours."
+  }
 }
