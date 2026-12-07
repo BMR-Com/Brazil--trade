@@ -35,16 +35,16 @@ const Enso = (() => {
   }
   function pathChart(name) {
     const p = D.paths[name]; if (!p) return '';
-    const W = 520, H = 190, M = 37, ks = Object.keys(p), all = ks.flatMap(k => p[k].filter(v => v != null)), lo = Math.min(60, ...all), hi = Math.max(140, ...all);
+    const W = 520, H = 190, M = 37, ks = Object.keys(p), all = ks.flatMap(k => p[k].filter(v => v != null)), lo = Math.max(40, Math.min(60, ...all)), hi = Math.min(220, Math.max(140, ...all));
     const x = i => 36 + i * (W - 46) / (M - 1), y = v => 10 + (hi - v) * (H - 34) / (hi - lo);
     const cols = ['#999', '#b9b9b9', '#c6a15b', '#7a9a5a', '#d4532f', '#8a5cb0', '#2f6fc4', '#c43f8a', '#444'];
     const med = Array.from({ length: M }, (_, i) => { const v = ks.map(k => p[k][i]).filter(v => v != null).sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : null; });
-    const pl = (arr, c, w, d) => `<path d="${arr.map((v, i) => v == null ? '' : `${i && arr[i - 1] != null ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('')}" fill="none" stroke="${c}" stroke-width="${w}" ${d ? 'stroke-dasharray="4 3"' : ''}/>`;
+    const pl = (arr0, c, w, d) => { const arr = arr0.map(v => v == null ? null : Math.max(lo, Math.min(hi, v))); return `<path d="${arr.map((v, i) => v == null ? '' : `${i && arr[i - 1] != null ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('')}" fill="none" stroke="${c}" stroke-width="${w}" ${d ? 'stroke-dasharray="4 3"' : ''}/>`; };
     const g = [lo, 100, hi].map(v => `<line x1="36" x2="${W - 8}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 100 ? '#aaa' : '#eee'}"/><text x="2" y="${y(v) + 3}" font-size="10" fill="#777">${Math.round(v)}</text>`).join('');
     const tick = [0, 6, 12, 18, 24, 30, 36].map(i => `<text x="${x(i) - 8}" y="${H - 6}" font-size="10" fill="#666">${['Dec−1', 'Jun', 'Dec', 'Jun+1', 'Dec+1', 'Jun+2', 'Dec+2'][i / 6]}</text>`).join('');
     const leg = ks.map((k, i) => `<span style="color:${cols[i % cols.length]};font-size:12px;margin-right:8px">● ${k}</span>`).join('') + '<span style="font-size:12px"><b>— median</b></span>';
     return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px">${g}${ks.map((k, i) => pl(p[k], cols[i % cols.length], 1.2)).join('')}${pl(med, '#111', 2.6)}<line x1="${x(6)}" x2="${x(6)}" y1="10" y2="${H - 24}" stroke="#d4532f" stroke-dasharray="2 3"/>${tick}</svg><div>${leg}</div>
-      <p class="note">Price indexed to 100 in June of each strong El Niño year (World Bank monthly, nominal US$).</p>`;
+      <p class="note">Price indexed to 100 in June of each strong El Niño year (World Bank monthly, nominal US$); axis capped at 40–220.</p>`;
   }
 
   function mount(el, opts = {}) {
@@ -105,7 +105,7 @@ const Enso = (() => {
       const drawPath = () => {
         document.getElementById('enPath').innerHTML = `<h3>${esc(pathSel)}: path through strong El Niños</h3>${pathChart(pathSel)}`;
         const r = D.prices.find(x => x.commodity === pathSel);
-        document.getElementById('enPathNote').innerHTML = r ? `<h3>Read</h3><p>Across strong El Niños, ${esc(r.commodity.toLowerCase())} moved ${pc(r.nino_strong_E)} in the event year (up in ${r.nino_strong_E_up}% of cases) and ${pc(r.nino_strong_E1)} in the year after, against ${pc(r.base_E)} in a typical year. In La Niña years it moved ${pc(r.nina_E)} and then ${pc(r.nina_E1)}.</p>${r.commodity === 'Natural gas (US)' && D.natgas_winter ? ngNote() : ''}<p class="note">Click a commodity name in the table to change the chart.</p>` : '';
+        document.getElementById('enPathNote').innerHTML = r ? `<h3>Read</h3><p>Across strong El Niños, ${esc(r.commodity)} moved ${pc(r.nino_strong_E)} in the event year (up in ${r.nino_strong_E_up}% of cases) and ${pc(r.nino_strong_E1)} in the year after, against ${pc(r.base_E)} in a typical year. In La Niña years it moved ${pc(r.nina_E)} and then ${pc(r.nina_E1)}.</p>${r.commodity === 'Natural gas (US)' && D.natgas_winter ? ngNote() : ''}<p class="note">Click a commodity name in the table to change the chart.</p>` : '';
       };
       const ngNote = () => { const s = D.natgas_winter.summary; return `<p><b>Winter, November to March (US gas):</b> strong El Niño winters ${pc(s.nino_strong.median)} median, up in ${s.nino_strong.up}% of ${s.nino_strong.n}; all El Niño winters ${pc(s.nino.median)}; La Niña ${pc(s.nina.median)}; neutral ${pc(s.neutral.median)}. ${esc((N.natgas || {}).eia_stoe || '')}. ${esc((N.natgas || {}).risk || '')}</p>`; };
       drawImp(); drawPx();
@@ -120,8 +120,8 @@ const Enso = (() => {
     'kc-br': ['Coffee', ['Brazil arabica', 'Brazil conilon']], 'kc-wx': ['Coffee', ['Brazil arabica', 'Brazil conilon']], 'kc-orig': ['Coffee', ['Colombia', 'Vietnam', 'Indonesia']], 'kc-col': ['Coffee', ['Colombia', 'Central America / Honduras']],
     'cc-wx': ['Cocoa', ['Côte d\'Ivoire / Ghana', 'Ecuador']],
     // commodity desk tabs
-    'enso-grains-us': ['Corn', ['United States']], 'enso-soy-sa': ['Soybeans', ['Argentina', 'Brazil south', 'Brazil centre-north']], 'enso-wheat': ['Wheat', ['Australia', 'Argentina', 'United States (HRW)']],
-    'enso-palm': ['Palm oil', ['Malaysia', 'Indonesia']], 'enso-ng': ['Natural gas', ['United States']]
+    'enso-corn': ['Corn', ['United States', 'Argentina', 'South Africa']], 'enso-soy': ['Soybeans', ['Argentina', 'Brazil south', 'Brazil centre-north', 'United States']], 'enso-wheat': ['Wheat', ['Australia', 'Argentina', 'United States (HRW)', 'Canada / Russia / EU']],
+    'enso-meal': ['Fishmeal', ['Peru']], 'enso-palm': ['Palm oil', ['Malaysia', 'Indonesia']], 'enso-ng': ['Natural gas', ['United States']]
   };
   function strip(el, tab, link) {
     const m = MAP[tab]; if (!m || !el) return;
@@ -135,7 +135,7 @@ const Enso = (() => {
       let tries = 0, t0 = Date.now();
       const put = () => {
         const has = el.querySelector('.enso-strip');
-        const ready = [...el.querySelectorAll('.card')].some(c => !/Loading|loading…/.test(c.textContent.slice(0, 60)));
+        const ready = [...el.querySelectorAll('.card')].some(c => !/Loading|loading…/.test(c.textContent.slice(0, 60))) || (Date.now() - t0 > 3000 && el.children.length > 0 && !/Loading/.test(el.textContent.slice(0, 80)));
         if (!has && ready) {
           el.insertAdjacentHTML('afterbegin', html);
           const a = el.querySelector('[data-enso-go]');
