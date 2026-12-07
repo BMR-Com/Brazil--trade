@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-07 13:13 UTC",
- "asof": "2026-12-04",
+ "generated": "2026-12-07 23:54 UTC",
+ "asof": "2026-12-07",
  "today": "2026-12-07",
  "active": [
   {
@@ -16,10 +16,10 @@
   {
    "id": "CT_55hi",
    "market": "Cotton",
-   "text": "Mar 27 settled 89.27 ¢/lb, a new 55-day high (above 88.68)",
+   "text": "Mar 27 settled 89.38 ¢/lb, a new 55-day high (above 89.27)",
    "on": true,
-   "level": "88.68",
-   "date": "2026-12-04",
+   "level": "89.27",
+   "date": "2026-12-07",
    "new": false,
    "since": "2026-12-04"
   },
@@ -287,7 +287,7 @@
  "watch": [
   {
    "market": "Cotton",
-   "text": "Dec 26/Mar 27 80% of full carry at 4.54¢ Mar 27 over Dec 26 (now +2.17¢, 2026-12-04)"
+   "text": "Dec 26/Mar 27 80% of full carry at 4.54¢ Mar 27 over Dec 26 (now +1.68¢, 2026-12-07)"
   },
   {
    "market": "Cotton",
@@ -299,19 +299,19 @@
   },
   {
    "market": "Cotton",
-   "text": "Mar 27: 55-day high 89.27, 55-day low 78.88 ¢/lb (settle 89.27 on 2026-12-04)"
+   "text": "Mar 27: 55-day high 89.38, 55-day low 78.88 ¢/lb (settle 89.38 on 2026-12-07)"
   },
   {
    "market": "Sugar No. 11",
-   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 18.08 on 2026-12-04)"
+   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 17.60 on 2026-12-07)"
   },
   {
    "market": "Coffee C",
-   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 267.95 on 2026-12-04)"
+   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 267.80 on 2026-12-07)"
   },
   {
    "market": "Cocoa",
-   "text": "Mar 27: 55-day high 5,989, 55-day low 4,871 $/t (settle 5,470 on 2026-12-04)"
+   "text": "Mar 27: 55-day high 5,989, 55-day low 4,871 $/t (settle 5,567 on 2026-12-07)"
   },
   {
    "market": "Cotton",
@@ -335,7 +335,7 @@
   },
   {
    "market": "Sugar No. 11",
-   "text": "Ethanol parity 15.54¢/lb: No. 11 Mar 27 now 18.08¢ (2026-12-04)"
+   "text": "Ethanol parity 15.59¢/lb: No. 11 Mar 27 now 17.60¢ (2026-12-07)"
   }
  ],
  "rules_checked": 179,
