@@ -72,7 +72,7 @@ def cpc_probs():
 
 
 CROPS = {"Cotton": None, "Coffee, Green": None, "Sugar, Centrifugal": None, "Corn": None, "Soybeans": None, "Wheat": None, "Rice, Milled": None,
-         "Oil, Palm": None, "Rapeseed": None, "Sorghum": None, "Barley": None, "Peanut": None, "Meal, Fish": None}
+         "Oil, Palm": None, "Oilseed, Rapeseed": None, "Oilseed, Soybean": None, "Oilseed, Peanut": None, "Sorghum": None, "Barley": None, "Meal, Fish": None, "Orange, Fresh": None, "Orange Juice": None}
 
 
 def psd():
