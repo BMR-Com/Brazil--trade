@@ -696,6 +696,18 @@
    "cron": "59 21 * * *",
    "tz": "UTC",
    "input": true
+  },
+  {
+   "wf": "india_mandi.yml",
+   "cron": "20 14 * * *",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "india_mandi.yml",
+   "cron": "50 3 * * *",
+   "tz": "UTC",
+   "input": true
   }
  ]
 }
