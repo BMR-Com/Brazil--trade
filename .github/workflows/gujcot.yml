@@ -1,0 +1,34 @@
+name: GUJCOT India cotton statistics
+on:
+  schedule:
+    - cron: "35 11 * * 1-6"   # 17:05 IST, after the day's Gujarat spot sheet
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Full backfill (1) or incremental (0)"
+        default: "0"
+permissions: { contents: write }
+concurrency: { group: gujcot, cancel-in-progress: false }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q requests && sudo apt-get install -y -q poppler-utils >/dev/null
+      - name: Fetch GUJCOT statistics
+        continue-on-error: true
+        env:
+          GUJCOT_FULL: ${{ github.event.inputs.full || '0' }}
+          GUJCOT_BUDGET_SECS: ${{ github.event.inputs.full == '1' && '2700' || '600' }}
+        run: python -u pipelines/gujcot.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/india/gujcot
+          git diff --cached --quiet && echo "no changes" && exit 0
+          git commit -m "india: GUJCOT statistics $(date -u +%F) [bot]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 10; done
