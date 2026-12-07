@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07 19:44 UTC",
+ "built": "2026-12-07 22:41 UTC",
  "now": {
   "date": "2026-11-11",
   "sw": 236.5,
@@ -886,12 +886,12 @@
   "sw_proxy_note": "semi-washed modelled at CEPEA + 17.2¢ (nowcast from B3 good cup vs CEPEA; typical error ±2¢)",
   "sw_model": {
    "premium_over_cepea": 17.2,
-   "semi_washed": 231.4,
-   "beta": 0.32,
+   "semi_washed": 231.5,
+   "beta": 0.318,
    "last_quote_date": "2026-11-11",
    "last_quote_premium": 19.9,
-   "b3_over_cepea_20d_then": 45.6,
-   "b3_over_cepea_20d_now": 37.2,
+   "b3_over_cepea_20d_then": 45.4,
+   "b3_over_cepea_20d_now": 37.0,
    "error_median_c": 2.0,
    "error_p90_c": 6.5,
    "method": "last co-op semi-washed premium over CEPEA + beta x change in the 20-day B3 4/5-over-CEPEA spread"
