@@ -82,6 +82,7 @@ const SugarWorld = (() => {
         ${kpi('White import parity, full duty', 'Rs ' + f0(P.white_full_duty_rs_qtl) + '/qtl', `No. 5 Mar $${f1(inp.w_mar27_usd_t)}/t × INR × (1 + ${f0(inp.duty_full_pct)}% duty); at zero duty Rs ${f0(P.white_zero_duty_rs_qtl)}`)}
         ${dom ? kpi('Domestic ex-mill (latest public quote)', 'Rs ' + f0(dom.value) + '/qtl', `${esc(dom.item)}, ${dom.date}${age(dom.date)}`) : ''}</div>
       ${crushCards(I.crush, P)}
+      ${quotaCard(I.quota)}
       <div class="grid g2" style="margin-top:12px">
         <div class="card"><h2>Production by state (ISMA)</h2><div class="tbl"><table><tr><th class="l">As of</th><th class="l">Item</th><th>2026/27</th><th>Year ago</th><th class="l">Note</th><th class="l">Source</th></tr>
           ${prod.map(r => `<tr><td class="l">${r.date}${age(r.date)}</td><td class="l">${esc(r.item)}</td><td class="n"><b>${f2(+r.value)}</b> ${esc(r.unit)}</td><td class="n">${r.prev_value ? f2(+r.prev_value) : '–'}</td><td class="l">${esc(r.note)}</td><td class="l">${link(r.source, r.url)}</td></tr>`).join('')}</table></div>
@@ -106,6 +107,7 @@ const SugarWorld = (() => {
         ${pr.map(r => `<tr><td class="l">${r.date}${age(r.date)}</td><td class="l">${esc(r.item)}</td><td class="n">${f0(+r.value)} ${esc(r.unit)}</td><td class="l">${esc(r.note)}</td><td class="l">${link(r.source, r.url)}</td></tr>`).join('')}</table></div>
         <p class="note">Fortnightly sales quotas (DFPD) are entered when the order is published. Weather in the Indian cane belt is on the "Where it's grown" tab.</p></div>${foot()}`;
     crushChart(I.crush);
+    quotaChart(I.quota);
     const zb = document.getElementById('swCrushZ'), rs = document.getElementById('swCrushReg');
     if (zb) zb.onclick = () => { const z = zb.dataset.z !== '1'; zb.dataset.z = z ? '1' : '0'; zb.textContent = z ? 'Show full season' : 'Show first weeks'; crushChart(I.crush, z); };
     if (rs) rs.onchange = () => crushChart(I.crush, zb ? zb.dataset.z === '1' : undefined);
@@ -235,6 +237,46 @@ const SugarWorld = (() => {
                   y: { min: 0, title: { display: true, text: 'lakh tonnes, season to date' } } } } });
   }
 
+  // ---------- India: monthly domestic sales quota ----------
+  const QEXPLAIN = '<p class="note">Explainer being written.</p>';
+  function quotaCard(Q) {
+    if (!Q || !Q.rows || !Q.rows.length) return '';
+    const L = Q.latest, rows = Q.rows.slice().reverse(), lmt = v => v == null ? '–' : f2(v);
+    const yr = Q.rows.find(r => r.month === `${+L.month.slice(0, 4) - 1}${L.month.slice(4)}`);
+    const SN = { mh: 'Maharashtra', up: 'Uttar Pradesh', ka: 'Karnataka', gj: 'Gujarat', tn: 'Tamil Nadu', other: 'Other states' };
+    const st = Object.keys(SN).filter(k => L.states[k] != null || (yr && yr.states[k] != null));
+    const S = Q.price_stats, G = Q.grid;
+    const mname = m => new Date(m + '-15').toLocaleString('en-GB', { month: 'short', year: 'numeric' });
+    const gridRows = Object.entries(G.seasons).reverse().map(([s, v]) => `<tr><td class="l">${s}</td>${v.map(x => `<td class="n">${x == null ? '–' : f1(x)}</td>`).join('')}<td class="n"><b>${G.totals[s] != null ? f1(G.totals[s]) : '–'}</b></td></tr>`).join('');
+    return `<div class="card" style="margin-top:12px"><h2>Monthly sales quota: how much sugar mills may sell at home</h2>
+      <div class="grid g4">
+        ${kpi(`Quota for ${mname(L.month)}`, lmt(L.quota) + ' lakh t', `${L.mom != null ? sgn(L.mom, 2) + ' vs previous month' : ''}${L.yoy != null ? '; ' + sgn(L.yoy, 2) + ' vs a year ago' : ''}`)}
+        ${kpi('Against monthly consumption', L.vs_cons_pct != null ? sgn(L.vs_cons_pct, 1, '%') : '–', `consumption about ${f2(L.cons_month)} lakh t a month (season estimate ÷ 12)`)}
+        ${kpi('Same month, previous 3 years', L.avg3 != null ? f2(L.avg3) + ' lakh t' : '–', L.avg3 != null ? sgn(L.quota - L.avg3, 2) + ' lakh t this year' : '')}
+        ${kpi('Selling rule this month', L.h1 ? `${f2(L.h1)} + ${f2(L.h2)}` : 'monthly', esc(L.rule || ''))}</div>
+      <details open style="margin-top:10px"><summary><b>What the quota is and why it moves prices</b></summary>${QEXPLAIN}</details>
+      <div class="grid g2" style="margin-top:10px">
+        <div><div style="position:relative;height:280px"><canvas id="swQuota"></canvas></div><p class="note">Monthly quota (bars) and Maharashtra S/30 ex-mill price, monthly average (line, right axis, Rs per quintal excl. GST, from the desk's daily collector).</p></div>
+        <div>${st.length ? `<div class="tbl"><table><tr><th class="l">State</th><th>${mname(L.month)}</th>${yr ? `<th>${mname(yr.month)}</th><th>Change</th>` : ''}<th>Share</th></tr>
+          ${st.map(k => `<tr><td class="l">${SN[k]}</td><td class="n"><b>${lmt(L.states[k])}</b></td>${yr ? `<td class="n">${lmt(yr.states[k])}</td><td class="n">${L.states[k] != null && yr.states[k] != null ? sgn(L.states[k] - yr.states[k], 2) : '–'}</td>` : ''}<td class="n">${L.states[k] != null ? f0(100 * L.states[k] / L.quota) + '%' : '–'}</td></tr>`).join('')}
+          <tr><td class="l"><b>All India</b></td><td class="n"><b>${lmt(L.quota)}</b></td>${yr ? `<td class="n">${lmt(yr.quota)}</td><td class="n">${sgn(L.quota - yr.quota, 2)}</td>` : ''}<td class="n">100%</td></tr></table></div>
+          <p class="note">Lakh tonnes. Each mill's share follows its production and stocks, so the state split mirrors where the cane is crushed: Maharashtra, Uttar Pradesh and Karnataka hold about four-fifths.</p>` : ''}
+          ${S ? `<p><b>Does the quota move prices?</b> Across ${S.n} months with both numbers, when the quota was more than 0.5 lakh t above the same month a year earlier (${S.bigger_n} months), Maharashtra ex-mill prices changed a median ${sgn(S.bigger_med, 2, '%')} that month; when it was more than 0.5 lakh t below (${S.smaller_n} months), ${sgn(S.smaller_med, 2, '%')}. Correlation ${f2(S.corr)}.</p>` : ''}</div></div>
+      <h3 style="margin-top:12px">Quota by month and season (lakh t, October–September)</h3>
+      <div class="tbl"><table><tr><th class="l">Season</th>${G.months.map(m => `<th>${m}</th>`).join('')}<th>Season</th></tr>${gridRows}</table></div>
+      <h3 style="margin-top:12px">Every order</h3>
+      <div class="tbl"><table><tr><th class="l">Month</th><th>Quota</th><th>Fortnights / extra</th><th>vs year ago</th><th>vs previous month</th><th>vs consumption</th><th>Maharashtra price, month avg</th><th>Price change on month</th><th class="l">Announced</th><th class="l">Rule / note</th><th class="l">Source</th></tr>
+        ${rows.map(r => `<tr><td class="l">${mname(r.month)}</td><td class="n"><b>${lmt(r.quota)}</b></td><td class="n">${r.h1 ? f2(r.h1) + ' + ' + f2(r.h2) : ''}${r.extra ? ' +' + f2(r.extra) + ' extra' : ''}</td><td class="n">${r.yoy != null ? sgn(r.yoy, 2) : '–'}</td><td class="n">${r.mom != null ? sgn(r.mom, 2) : '–'}</td><td class="n">${r.vs_cons_pct != null ? sgn(r.vs_cons_pct, 0, '%') : '–'}</td><td class="n">${r.mh_avg ? f0(r.mh_avg) : '–'}</td><td class="n">${r.mh_month_chg_pct != null ? sgn(r.mh_month_chg_pct, 1, '%') : '–'}</td><td class="l">${r.announced || ''}</td><td class="l">${esc(r.rule || '')}</td><td class="l">${link(r.source, r.url)}</td></tr>`).join('')}</table></div>
+      <p class="note">Quotas from the Department of Food and Public Distribution orders as reported (lakh tonnes); new orders are picked up automatically from ChiniMandi's reports${Q.collector ? ` (last check ${esc(Q.collector.run)})` : ''}. Consumption per month = the season's consumption estimate ÷ 12. Price columns need the desk's daily ex-mill series, which starts ${esc(Q.price_from || 'May 2023')} and is being extended back.</p></div>`;
+  }
+  function quotaChart(Q) {
+    const el = document.getElementById('swQuota'); if (!el || !Q) return;
+    const R = Q.rows.slice(-48);
+    new Chart(el, { data: { labels: R.map(r => r.month), datasets: [
+      { type: 'bar', label: 'Quota, lakh t', data: R.map(r => r.quota), backgroundColor: R.map(r => r.month === Q.latest.month ? PAL[1] : PAL[0]), yAxisID: 'y' },
+      { type: 'line', label: 'Maharashtra S/30, Rs/qtl', data: R.map(r => r.mh_avg ?? null), borderColor: PAL[3], pointRadius: 0, borderWidth: 2, spanGaps: true, yAxisID: 'y1' }] },
+      options: { maintainAspectRatio: false, scales: { y: { title: { display: true, text: 'lakh t' } }, y1: { position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Rs/qtl' } } } } });
+  }
   function histCard(H) {
     if (!H || !H.rows || !H.rows.length) return '';
     const wk = H.weekly.slice(-26).reverse();

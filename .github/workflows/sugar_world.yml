@@ -40,6 +40,9 @@ jobs:
       - name: India ex-mill prices (ChiniMandi daily update)
         continue-on-error: true
         run: timeout 600 python -u pipelines/india_sugar_prices.py
+      - name: India domestic sales quota (ChiniMandi reports of DFPD orders)
+        continue-on-error: true
+        run: timeout 300 python -u pipelines/india_sugar_quota.py
       - name: India crush releases (ISMA / Maharashtra news; at most once a day)
         continue-on-error: true
         run: timeout 300 python -u pipelines/india_crush.py

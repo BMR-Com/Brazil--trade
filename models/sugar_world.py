@@ -470,7 +470,13 @@ def india(fri):
         crush["collector"] = jl(ROOT / "data/sugar/india_crush_status.json")
     except Exception as e:                      # the rest of the India panel still builds
         print("india crush tracker failed:", repr(e))
-    return {"releases": rows.to_dict("records"), "parity": par, "prices": prices, "collector": st, "history": india_history(), "crush": crush}
+    quota = None
+    try:
+        import india_sugar_quota
+        quota = india_sugar_quota.build()
+    except Exception as e:
+        print("india quota tracker failed:", repr(e))
+    return {"releases": rows.to_dict("records"), "parity": par, "prices": prices, "collector": st, "history": india_history(), "crush": crush, "quota": quota}
 
 
 def india_history():
