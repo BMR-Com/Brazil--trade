@@ -34,6 +34,22 @@ def balance():
     for s, d in latest.items():
         x = b[(b.season == s) & (b.report_date == d)].set_index("item").value
         hist[s] = {"report_date": d or None, **{k: rd(x.get(k), 2) for k in ITEMS}}
+    # the desk's CAI collector (data/india/raw/cocpc_balance.json, 2010-11 on) carries the latest COCPC meeting;
+    # GUJCOT matches it season for season but can be a revision behind, so CAI wins where both exist
+    cai = ROOT / "data/india/raw/cocpc_balance.json"
+    if cai.exists():
+        M = {"Opening Stock": "opening_stock", "Crop": "crop", "Import": "import", "Mill Consumption": "mill_consumption", "S.S.I Consumption": "ssi_consumption",
+             "Non Textile Consumption": "non_texttile_consumption", "Export": "export", "Closing Stock": "closing"}
+        for s, v in json.loads(cai.read_text()).items():
+            h = {k: rd(v.get(c), 2) for k, c in M.items()}
+            h["Total Supply"] = rd((h["Opening Stock"] or 0) + (h["Crop"] or 0) + (h["Import"] or 0), 2)
+            h["Total Consumption"] = rd((h["Mill Consumption"] or 0) + (h["S.S.I Consumption"] or 0) + (h["Non Textile Consumption"] or 0), 2)
+            h["Total Demand"] = rd(h["Total Consumption"] + (h["Export"] or 0), 2)
+            import re as _re
+            mdt = _re.search(r"(\d{2})\.(\d{2})\.(\d{4})", v.get("remark") or "")
+            h["report_date"] = f"{mdt.group(3)}-{mdt.group(2)}-{mdt.group(1)}" if mdt else (hist.get(s, {}).get("report_date"))
+            h["src"] = "CAI"
+            hist[s] = h
     seasons = sorted(hist)
     for s in seasons:
         h = hist[s]
@@ -44,6 +60,31 @@ def balance():
         x = b[b.season == s].pivot_table(index="report_date", columns="item", values="value", aggfunc="last").sort_index()
         revs[s] = [{"report_date": d or None, **{k: rd(r.get(k), 2) for k in ("Crop", "Import", "Total Consumption", "Export", "Closing Stock")}} for d, r in x.iterrows()]
     return {"history": {s: hist[s] for s in seasons}, "revisions": revs, "seasons": seasons}
+
+
+FIXNAME = {"Andhara Pradesh": "Andhra Pradesh", "Karanataka": "Karnataka", "Tamilnadu": "Tamil Nadu", "Orissa": "Odisha"}
+
+
+def crop_states_cai():
+    """State table from the desk's CAI collector (COCPC area and production, newest season), when it is ahead of GUJCOT."""
+    p = ROOT / "data/india/raw/cab_area_production.json"
+    if not p.exists(): return None
+    a = json.loads(p.read_text())
+    ys = sorted(a, key=int)
+    if len(ys) < 2: return None
+    cur, prev = a[ys[-1]], a[ys[-2]]
+    pv = {FIXNAME.get(r["state"], r["state"]): r for r in prev["rows"] if r["state"] != "TOTAL"}
+    rows, tot, totp, area, areap = [], 0, 0, 0, 0
+    for r in cur["rows"]:
+        if r["state"] == "TOTAL": continue
+        st = FIXNAME.get(r["state"], r["state"]); q = pv.get(st, {})
+        rows.append({"state": st, "zone": r["zone"].title(), "area": rd(r["area"], 2), "prod": rd(r["prod"], 2), "yield": rd(r["yield"], 0),
+                     "prod_prev": rd(q.get("prod"), 2), "area_prev": rd(q.get("area"), 2), "yield_prev": rd(q.get("yield"), 0), "prod_first": None})
+        tot += r["prod"] or 0; totp += q.get("prod") or 0; area += r["area"] or 0; areap += q.get("area") or 0
+    rows.append({"state": "Grand Total", "zone": "", "area": rd(area, 2), "prod": rd(tot, 2), "yield": rd(tot * 170 / area, 0) if area else None,
+                 "prod_prev": rd(totp, 2), "area_prev": rd(areap, 2), "yield_prev": rd(totp * 170 / areap, 0) if areap else None, "prod_first": None})
+    lab = lambda s: f"{s[:4]}-{s[:2]}{s[-2:]}" if len(s) == 7 else s
+    return {"season": lab(cur["season"]), "report_date": "latest COCPC", "first_report": "latest COCPC", "prev_season": lab(prev["season"]), "prev_report": None, "rows": rows, "src": "CAI"}
 
 
 def crop_states():
@@ -147,7 +188,12 @@ def build():
     except Exception:
         st = None
     B = balance()
-    return {"balance": B, "crop": crop_states(), "msp": msp(), "cci": cci(B["history"] if B else None), "trade": trade(), "spot": spot(), "pressing": pressing(),
+    C = crop_states()
+    CA = crop_states_cai()
+    if CA and (not C or CA["season"] > C["season"]):
+        CA["national"] = (C or {}).get("national")
+        C = CA
+    return {"balance": B, "crop": C, "msp": msp(), "cci": cci(B["history"] if B else None), "trade": trade(), "spot": spot(), "pressing": pressing(),
             "status": {"run": st.get("run"), "sections": {k: v.get("rows") for k, v in st.get("sections", {}).items()}} if st else None,
             "conv_lakh_to_m480": round(L2M, 5)}
 
