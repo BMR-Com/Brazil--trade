@@ -1,6 +1,6 @@
 {
- "built": "2026-12-07 11:37 UTC",
- "asof": "2026-12-04",
+ "built": "2026-12-07 13:12 UTC",
+ "asof": "2026-12-07",
  "coffee": [
   {
    "group": "Settlements: ICE arabica",
@@ -9,9 +9,9 @@
     "KCH2027"
    ],
    "unit": "c/lb",
-   "value": 267.95,
-   "chg": -3.85,
-   "date": "2026-12-04"
+   "value": 265.15,
+   "chg": -2.8,
+   "date": "2026-12-07"
   },
   {
    "group": "Settlements: ICE arabica",
@@ -20,9 +20,9 @@
     "KCK2027"
    ],
    "unit": "c/lb",
-   "value": 262.4,
-   "chg": -3.45,
-   "date": "2026-12-04"
+   "value": 259.55,
+   "chg": -2.85,
+   "date": "2026-12-07"
   },
   {
    "group": "Settlements: ICE robusta",
@@ -31,9 +31,9 @@
     "RCF2027"
    ],
    "unit": "$/t",
-   "value": 2903.0,
-   "chg": -17.0,
-   "date": "2026-12-04"
+   "value": 2835.0,
+   "chg": -68.0,
+   "date": "2026-12-07"
   },
   {
    "group": "Settlements: ICE robusta",
@@ -42,9 +42,9 @@
     "RCH2027"
    ],
    "unit": "$/t",
-   "value": 2872.0,
-   "chg": -26.0,
-   "date": "2026-12-04"
+   "value": 2808.0,
+   "chg": -64.0,
+   "date": "2026-12-07"
   },
   {
    "group": "Arabica switches",
@@ -55,11 +55,11 @@
    ],
    "position": "1/2",
    "unit": "c/lb",
-   "value": 5.55,
-   "pct_of_deferred": 2.12,
-   "chg": -0.4,
+   "value": 5.6,
+   "pct_of_deferred": 2.16,
+   "chg": 0.05,
    "pctile_1y": 18.0,
-   "date": "2026-12-04"
+   "date": "2026-12-07"
   },
   {
    "group": "Arabica switches",
@@ -70,11 +70,11 @@
    ],
    "position": "2/3",
    "unit": "c/lb",
-   "value": 4.5,
-   "pct_of_deferred": 1.74,
-   "chg": -0.1,
-   "pctile_1y": 27.0,
-   "date": "2026-12-04"
+   "value": 4.25,
+   "pct_of_deferred": 1.66,
+   "chg": -0.25,
+   "pctile_1y": 22.0,
+   "date": "2026-12-07"
   },
   {
    "group": "Arabica switches",
@@ -85,11 +85,11 @@
    ],
    "position": "3/4",
    "unit": "c/lb",
-   "value": 4.1,
-   "pct_of_deferred": 1.62,
-   "chg": -0.1,
-   "pctile_1y": 60.0,
-   "date": "2026-12-04"
+   "value": 4.8,
+   "pct_of_deferred": 1.92,
+   "chg": 0.7,
+   "pctile_1y": 69.0,
+   "date": "2026-12-07"
   },
   {
    "group": "Arabica switches",
@@ -100,11 +100,11 @@
    ],
    "position": "4/5",
    "unit": "c/lb",
-   "value": 4.9,
-   "pct_of_deferred": 1.97,
-   "chg": -0.1,
-   "pctile_1y": 83.0,
-   "date": "2026-12-04"
+   "value": 4.2,
+   "pct_of_deferred": 1.71,
+   "chg": -0.7,
+   "pctile_1y": 75.0,
+   "date": "2026-12-07"
   },
   {
    "group": "Arabica switches",
@@ -115,11 +115,11 @@
    ],
    "position": "5/6",
    "unit": "c/lb",
-   "value": 4.4,
-   "pct_of_deferred": 1.8,
-   "chg": 0.0,
-   "pctile_1y": 97.0,
-   "date": "2026-12-04"
+   "value": 1.8,
+   "pct_of_deferred": 0.74,
+   "chg": -2.6,
+   "pctile_1y": 36.0,
+   "date": "2026-12-07"
   },
   {
    "group": "Robusta switches",
@@ -130,11 +130,11 @@
    ],
    "position": "1/2",
    "unit": "$/t",
-   "value": 31.0,
-   "pct_of_deferred": 1.08,
-   "chg": 9.0,
-   "pctile_1y": 36.0,
-   "date": "2026-12-04"
+   "value": 27.0,
+   "pct_of_deferred": 0.96,
+   "chg": -4.0,
+   "pctile_1y": 33.0,
+   "date": "2026-12-07"
   },
   {
    "group": "Robusta switches",
@@ -145,11 +145,11 @@
    ],
    "position": "2/3",
    "unit": "$/t",
-   "value": 27.0,
-   "pct_of_deferred": 0.95,
-   "chg": 4.0,
-   "pctile_1y": 32.0,
-   "date": "2026-12-04"
+   "value": 24.0,
+   "pct_of_deferred": 0.86,
+   "chg": -3.0,
+   "pctile_1y": 28.0,
+   "date": "2026-12-07"
   },
   {
    "group": "Robusta switches",
@@ -160,11 +160,11 @@
    ],
    "position": "3/4",
    "unit": "$/t",
-   "value": 15.0,
-   "pct_of_deferred": 0.53,
-   "chg": 3.0,
-   "pctile_1y": 22.0,
-   "date": "2026-12-04"
+   "value": 11.0,
+   "pct_of_deferred": 0.4,
+   "chg": -4.0,
+   "pctile_1y": 10.0,
+   "date": "2026-12-07"
   },
   {
    "group": "Robusta switches",
@@ -175,11 +175,11 @@
    ],
    "position": "4/5",
    "unit": "$/t",
-   "value": 14.0,
-   "pct_of_deferred": 0.5,
-   "chg": -1.0,
-   "pctile_1y": 15.0,
-   "date": "2026-12-04"
+   "value": -1.0,
+   "pct_of_deferred": -0.04,
+   "chg": -15.0,
+   "pctile_1y": 0.0,
+   "date": "2026-12-07"
   },
   {
    "group": "Arabica / robusta arb",
@@ -189,12 +189,12 @@
     "RCH2027"
    ],
    "unit": "c/lb",
-   "value": 137.68,
-   "chg": -2.67,
+   "value": 137.78,
+   "chg": 0.1,
    "pctile_1y": 53.0,
-   "date": "2026-12-04",
-   "ratio": 2.057,
-   "ratio_pctile_1y": 93.0
+   "date": "2026-12-07",
+   "ratio": 2.082,
+   "ratio_pctile_1y": 97.0
   },
   {
    "group": "Arabica / robusta arb",
@@ -204,12 +204,12 @@
     "RCK2027"
    ],
    "unit": "c/lb",
-   "value": 133.35,
-   "chg": -2.09,
+   "value": 133.27,
+   "chg": -0.08,
    "pctile_1y": 60.0,
-   "date": "2026-12-04",
-   "ratio": 2.033,
-   "ratio_pctile_1y": 98.0
+   "date": "2026-12-07",
+   "ratio": 2.055,
+   "ratio_pctile_1y": 99.0
   },
   {
    "group": "Brazil arb",
@@ -220,7 +220,7 @@
    ],
    "unit": "c/lb",
    "value": -15.98,
-   "chg": 4.19,
+   "chg": 2.79,
    "pctile_1y": 89.0,
    "date": "2026-12-04",
    "note": "B3 US$/bag converted at 132.277 lb/bag; B3 front month may differ from the KC month"
@@ -234,9 +234,9 @@
     "SBH2027"
    ],
    "unit": "c/lb",
-   "value": 18.08,
-   "chg": -0.07,
-   "date": "2026-12-04"
+   "value": 18.1,
+   "chg": 0.02,
+   "date": "2026-12-07"
   },
   {
    "group": "Settlements: ICE No. 11",
@@ -245,9 +245,9 @@
     "SBK2027"
    ],
    "unit": "c/lb",
-   "value": 17.52,
-   "chg": -0.06,
-   "date": "2026-12-04"
+   "value": 17.54,
+   "chg": 0.02,
+   "date": "2026-12-07"
   },
   {
    "group": "Settlements: ICE No. 5",
@@ -281,10 +281,10 @@
    "position": "1/2",
    "unit": "c/lb",
    "value": 0.56,
-   "pct_of_deferred": 3.2,
-   "chg": -0.01,
-   "pctile_1y": 87.0,
-   "date": "2026-12-04"
+   "pct_of_deferred": 3.19,
+   "chg": 0.0,
+   "pctile_1y": 88.0,
+   "date": "2026-12-07"
   },
   {
    "group": "No. 11 switches",
@@ -295,11 +295,11 @@
    ],
    "position": "2/3",
    "unit": "c/lb",
-   "value": 0.31,
-   "pct_of_deferred": 1.8,
-   "chg": -0.02,
-   "pctile_1y": 69.0,
-   "date": "2026-12-04"
+   "value": 0.33,
+   "pct_of_deferred": 1.92,
+   "chg": 0.02,
+   "pctile_1y": 72.0,
+   "date": "2026-12-07"
   },
   {
    "group": "No. 11 switches",
@@ -312,9 +312,9 @@
    "unit": "c/lb",
    "value": -0.07,
    "pct_of_deferred": -0.41,
-   "chg": 0.01,
+   "chg": 0.0,
    "pctile_1y": 42.0,
-   "date": "2026-12-04"
+   "date": "2026-12-07"
   },
   {
    "group": "No. 11 switches",
@@ -325,11 +325,11 @@
    ],
    "position": "4/5",
    "unit": "c/lb",
-   "value": -0.44,
-   "pct_of_deferred": -2.48,
-   "chg": -0.01,
-   "pctile_1y": 25.0,
-   "date": "2026-12-04"
+   "value": -0.43,
+   "pct_of_deferred": -2.43,
+   "chg": 0.01,
+   "pctile_1y": 26.0,
+   "date": "2026-12-07"
   },
   {
    "group": "No. 5 switches",
