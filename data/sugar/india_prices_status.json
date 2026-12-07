@@ -1,11 +1,11 @@
 {
- "run": "2026-12-07 09:47 UTC",
- "from": "2026-12-05",
- "tried": 3,
- "pages_with_prices": 1,
+ "run": "2026-12-07 10:18 UTC",
+ "from": "2026-12-06",
+ "tried": 2,
+ "pages_with_prices": 0,
  "http": {
-  "200": 75,
-  "404": 7
+  "404": 32,
+  "200": 33
  },
  "latest": "2026-12-05",
  "earliest": "2023-02-27",
@@ -13,10 +13,10 @@
  "robots_txt": "read",
  "disallowed": 0,
  "backfill": {
-  "cursor": "2023-02-02",
-  "miss_run": 20,
+  "cursor": "2022-11-21",
+  "miss_run": 83,
   "done": false,
-  "tried_this_run": 79,
-  "pages_this_run": 56
+  "tried_this_run": 63,
+  "pages_this_run": 0
  }
 }
