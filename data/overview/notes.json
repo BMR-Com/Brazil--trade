@@ -16,24 +16,24 @@
     "sugar": {
       "date": "2026-12-07",
       "by": "claude",
-      "time": "07:55 CT",
-      "fundamental": "No fresh Brazil data since Friday; the Centre-South crush is winding down and the next UNICA half-month report is the real test. Weekend headlines lean soft without adding tonnes: Bunge plans to leave sugar trading after a long slump and FAO credited cheaper sugar for its lower food index, while a weak real keeps Brazilian offers competitive.",
+      "time": "11:50 CT",
+      "fundamental": "Mar slid about 2.3% to ~17.66 late morning, through 17.92 support, with the real steady near 5.65, so the selling is not currency-led. No new Brazil tonnage data has come out; with Centre-South crush winding down and India's duty-free import window extended, trade commentary is leaning toward a bigger global surplus, and the next UNICA report is what can confirm or reverse it.",
       "events": [
-        "Bunge plans to exit sugar trading after a prolonged slump (Bloomberg)",
-        "FAO food price index eases on cheaper sugar and cereals (WSJ)",
-        "Mar ~17.95, slightly lower early Monday (ICE)"
+        "Mar ~17.66 (-2.3%), below 17.92 support (ICE)",
+        "Surplus talk weighs on sugar (Barchart)",
+        "Bunge to exit sugar trading after prolonged slump (Bloomberg)"
       ],
-      "fund_score": -0.15
+      "fund_score": -0.2
     },
     "coffee": {
       "date": "2026-12-07",
       "by": "claude",
-      "time": "07:55 CT",
-      "fundamental": "The weekend news is less bearish for nearby arabica: Bloomberg reports Brazil's record crop may not rebuild ICE certified stocks, since quality and bean-size problems limit how much grades as deliverable, the factor that matters most for Mar. StoneX's first Brazil 2027/28 view has a smaller arabica crop and record robusta. Certs are still rising from the November low, so the deliverability case needs confirming in daily grading results.",
+      "time": "11:50 CT",
+      "fundamental": "Nothing new on certified stocks since the morning; the Bloomberg point that Brazil's big crop may not grade into enough exchange-deliverable coffee remains the key support for nearby arabica. Dec traded ~269 (-1.1%) by mid-morning, so the market is not yet pricing a tight Mar delivery; daily ICE grading results are the confirmation to watch.",
       "events": [
-        "Record Brazil crop may fail to rebuild exchange stocks (Bloomberg)",
-        "StoneX's first Brazil 2027/28 view: arabica lower, robusta at a record (Comunicaffe)",
-        "Brazil December export registrations off to a slow start (Cecafé)"
+        "Record Brazil crop may fail to rebuild ICE stocks (Bloomberg)",
+        "Dec ~269, down about 1% (ICE)",
+        "Brazil December export registrations start slowly (Cecafé)"
       ],
       "fund_score": -0.2
     },

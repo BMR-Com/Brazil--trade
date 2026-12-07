@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 13:55 UTC",
+ "updated": "2026-12-07 17:50 UTC",
  "by": "claude",
  "views": {
   "cotton": {
@@ -8,9 +8,9 @@
    "score": 0.79
   },
   "sugar": {
-   "view": "mildly bullish",
-   "shade": "bull1",
-   "score": 0.08
+   "view": "neutral",
+   "shade": "neutral",
+   "score": 0.07
   },
   "coffee": {
    "view": "bearish",
@@ -25,7 +25,9 @@
  },
  "alerts": {
   "cotton": [],
-  "sugar": [],
+  "sugar": [
+   "Broke below S1 17.92"
+  ],
   "coffee": [],
   "cocoa": []
  },
@@ -79,6 +81,7 @@
   "2026-12-03 14:45 CT: cocoa Mar ~5,349 (-1.7%) after third rejection under 5,500; coffee Mar ~270.6 (+1.5%); sugar ~18.15; cotton ~88.8; BRL 5.66. No view changes.",
   "2026-12-04 08:00 CT: views sugar to mildly bullish (score 0.09; Mar trades ~17.91, back under 17.92 support as BRL -1.9% to 5.70), cocoa to neutral (Dec ~5,191 after -2.5%); India extends 1 mt duty-free raw sugar imports to Mar 2027 (Bloomberg)",
   "2026-12-04 14:45 CT: cotton Mar ~89.44 (+0.9%) through 88.6 R1, toward 89.80; coffee Mar ~267.45 (-1.6%) below 268.2 S2; sugar Mar ~18.04 back below 18.11; cocoa Mar ~5,459 (+1.8%). No view changes.",
-  "2026-12-07 07:55 CT: cocoa view to bullish (score 0.23; Mar ~5,511, near three-week high on slipping Ivory Coast arrivals); Bloomberg: record Brazil coffee crop may not rebuild ICE certified stocks (coffee fund_score -0.4 to -0.2); India cotton imports seen at record (Reuters); cotton Mar ~89.7, sugar Mar ~17.95."
+  "2026-12-07 07:55 CT: cocoa view to bullish (score 0.23; Mar ~5,511, near three-week high on slipping Ivory Coast arrivals); Bloomberg: record Brazil coffee crop may not rebuild ICE certified stocks (coffee fund_score -0.4 to -0.2); India cotton imports seen at record (Reuters); cotton Mar ~89.7, sugar Mar ~17.95.",
+  "2026-12-07 11:50 CT: sugar Mar ~17.66 (-2.3%) breaks below S1 17.92 with BRL steady ~5.65; sugar view to neutral (score 0.07; fund_score -0.15 to -0.2). Coffee Dec ~269 (-1.1%), cotton Mar ~89.7, cocoa unchanged read."
  ]
 }
