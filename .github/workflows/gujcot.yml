@@ -24,6 +24,8 @@ jobs:
           GUJCOT_FULL: ${{ github.event.inputs.full || '0' }}
           GUJCOT_BUDGET_SECS: ${{ github.event.inputs.full == '1' && '2700' || '600' }}
         run: python -u pipelines/gujcot.py
+      - name: Remove the temporary probe branch (one-off)
+        run: git push origin --delete probe-gujcot || true
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
