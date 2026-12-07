@@ -1,0 +1,43 @@
+{
+ "run": "2026-12-07 10:32 UTC",
+ "http": {
+  "200": 374
+ },
+ "sections": {
+  "balance_sheet": {
+   "rows": 396,
+   "updated": 396
+  },
+  "crop_estimate": {
+   "rows": 573,
+   "updated": 573
+  },
+  "msp_kapas": {
+   "rows": 285,
+   "updated": 285
+  },
+  "cci_procurement": {
+   "rows": 429,
+   "updated": 676
+  },
+  "trade_monthly": {
+   "rows": 1853,
+   "updated": 2038
+  },
+  "gujarat_pressing": {
+   "rows": 735,
+   "updated": 735
+  },
+  "spot_daily": {
+   "rows": 2073,
+   "updated": 2073,
+   "pdftotext": true
+  },
+  "pdf_index": {
+   "rows": 548
+  }
+ },
+ "robots_disallowed": 0,
+ "mode": "full backfill",
+ "secs": 929
+}
