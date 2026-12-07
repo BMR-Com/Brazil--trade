@@ -1,23 +1,21 @@
 {
- "built": "2026-12-07 14:20 UTC",
+ "built": "2026-12-07 23:11 UTC",
  "source": "https://exportadoresdecafe.com/cifras",
  "latest": {
   "crop_year": "2026/2027",
-  "as_of": "2026-11-28",
+  "as_of": "2026-12-04",
   "export_forecast_m": 5.1,
   "export_forecast_yoy_pct": -8.0,
   "production_forecast_m": 5.5,
-  "sales_k": 253.0,
-  "sales_yoy_pct": -45.0,
-  "exports_k": 105.0,
-  "exports_yoy_pct": -18.0,
-  "exports_value_musd": 38.6,
-  "month": "2026-10",
-  "month_exports_k": 21.0,
-  "month_yoy_pct": -33.0,
+  "exports_k": 167.0,
+  "exports_yoy_pct": 2.0,
+  "exports_value_musd": 62.3,
+  "month": "2026-11",
+  "month_exports_k": 64.0,
+  "month_yoy_pct": -13.0,
   "prev_crop": "2025/2026",
   "prev_crop_exports_m": 5.61,
-  "destinations": "Estados Unidos de América (42.3%); Bélgica (10.8%), República Dominicana (5.7%), Países Bajos (5.6%), Australia (4.9%), Alemania (4.9%), Canadá (4.5%), Colombia (3.2%), Italia (2.2%), Japón (2.1%); others (13.7%)"
+  "destinations": "Estados Unidos de América (42.4%); Bélgica (13.4%), Países Bajos (8.4%), Alemania (5.9%), República Dominicana (3.9%), España (3.3%), Australia (3.3%), Canadá (3.0%), Francia (2.6%), Colombia (2.0%); others (11.7%)"
  },
  "history": [
   {
@@ -59,20 +57,38 @@
   {
    "as_of": "2026-11-28",
    "crop_year": "2026/2027",
+   "export_forecast_m": "5.1",
+   "export_forecast_yoy_pct": "-8.0",
+   "production_forecast_m": "5.5",
+   "sales_k": "253.0",
+   "sales_yoy_pct": "-45.0",
+   "exports_k": "105.0",
+   "exports_yoy_pct": "-18.0",
+   "exports_value_musd": "38.6",
+   "month": "2026-10",
+   "month_exports_k": "21.0",
+   "month_yoy_pct": "-33.0",
+   "prev_crop": "2025/2026",
+   "prev_crop_exports_m": "5.61",
+   "destinations": "Estados Unidos de América (42.3%); Bélgica (10.8%), República Dominicana (5.7%), Países Bajos (5.6%), Australia (4.9%), Alemania (4.9%), Canadá (4.5%), Colombia (3.2%), Italia (2.2%), Japón (2.1%); others (13.7%)"
+  },
+  {
+   "as_of": "2026-12-04",
+   "crop_year": "2026/2027",
    "export_forecast_m": 5.1,
    "export_forecast_yoy_pct": -8.0,
    "production_forecast_m": 5.5,
-   "sales_k": 253.0,
-   "sales_yoy_pct": -45.0,
-   "exports_k": 105.0,
-   "exports_yoy_pct": -18.0,
-   "exports_value_musd": 38.6,
-   "month": "2026-10",
-   "month_exports_k": 21.0,
-   "month_yoy_pct": -33.0,
+   "sales_k": "",
+   "sales_yoy_pct": "",
+   "exports_k": 167.0,
+   "exports_yoy_pct": 2.0,
+   "exports_value_musd": 62.3,
+   "month": "2026-11",
+   "month_exports_k": 64.0,
+   "month_yoy_pct": -13.0,
    "prev_crop": "2025/2026",
    "prev_crop_exports_m": 5.61,
-   "destinations": "Estados Unidos de América (42.3%); Bélgica (10.8%), República Dominicana (5.7%), Países Bajos (5.6%), Australia (4.9%), Alemania (4.9%), Canadá (4.5%), Colombia (3.2%), Italia (2.2%), Japón (2.1%); others (13.7%)"
+   "destinations": "Estados Unidos de América (42.4%); Bélgica (13.4%), Países Bajos (8.4%), Alemania (5.9%), República Dominicana (3.9%), España (3.3%), Australia (3.3%), Canadá (3.0%), Francia (2.6%), Colombia (2.0%); others (11.7%)"
   }
  ]
 }
