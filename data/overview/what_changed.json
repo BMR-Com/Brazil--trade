@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-07 11:36 UTC",
+ "generated": "2026-12-07 11:37 UTC",
  "asof": "2026-12-04",
  "rule": "A move is flagged when it is larger than the 80th percentile of the same series' absolute changes over the past year (same horizon: one business day or one week).",
  "weather": {
   "generated": "2026-12-07 03:18 UTC",
-  "prev_generated": "2026-12-06 03:21 UTC"
+  "prev_generated": null
  },
  "markets": [
   {
@@ -123,8 +123,7 @@
     "Spot basis (US average) +4 pts on the day (normal within ±0)",
     "Spot basis (US average) −28 pts on the week (normal within ±11)",
     "Managed money net +11,028 lots in the week to 2026-12-01 (normal within ±10,974)",
-    "On-call sales, old crop +3,681 lots in the week to 2026-11-27 (normal within ±3,520)",
-    "Weather LEM, western Bahia: next-15-day read turned dry (was near normal)"
+    "On-call sales, old crop +3,681 lots in the week to 2026-11-27 (normal within ±3,520)"
    ],
    "errors": [],
    "weather": [
@@ -132,7 +131,7 @@
      "region": "us_tx",
      "name": "Lubbock, West Texas",
      "read": "near normal",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 1.0,
@@ -144,7 +143,7 @@
      "region": "br_mt",
      "name": "Sorriso, Mato Grosso",
      "read": "near normal",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 96.1,
@@ -156,8 +155,8 @@
      "region": "br_ba",
      "name": "LEM, western Bahia",
      "read": "dry",
-     "prev": "near normal",
-     "flip": true,
+     "prev": null,
+     "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 40.4,
      "rain_normal": 79.4,
@@ -168,7 +167,7 @@
      "region": "in_gj",
      "name": "Rajkot, Gujarat",
      "read": "near normal",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 0.0,
@@ -180,7 +179,7 @@
      "region": "au_nsw",
      "name": "Moree, New South Wales",
      "read": "near normal",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 30.1,
@@ -189,7 +188,7 @@
      "window": "2026-12-07 to 2026-12-21"
     }
    ],
-   "summary": "Flat price (Mar 27) +5.03 ¢/lb on the week (normal within ±3.44); Spot basis (US average) +4 pts on the day (normal within ±0); Spot basis (US average) −28 pts on the week (normal within ±11); Managed money net +11,028 lots in the week to 2026-12-01 (normal within ±10,974); On-call sales, old crop +3,681 lots in the week to 2026-11-27 (normal within ±3,520); Weather LEM, western Bahia: next-15-day read turned dry (was near normal)"
+   "summary": "Flat price (Mar 27) +5.03 ¢/lb on the week (normal within ±3.44); Spot basis (US average) +4 pts on the day (normal within ±0); Spot basis (US average) −28 pts on the week (normal within ±11); Managed money net +11,028 lots in the week to 2026-12-01 (normal within ±10,974); On-call sales, old crop +3,681 lots in the week to 2026-11-27 (normal within ±3,520)"
   },
   {
    "sym": "SB",
@@ -279,7 +278,7 @@
      "region": "br_sp",
      "name": "Ribeirão Preto, São Paulo",
      "read": "wet",
-     "prev": "wet",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 129.5,
@@ -291,7 +290,7 @@
      "region": "br_spw",
      "name": "Araçatuba, western São Paulo",
      "read": "wet",
-     "prev": "wet",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 139.0,
@@ -303,7 +302,7 @@
      "region": "br_gos",
      "name": "Rio Verde, Goiás (cane)",
      "read": "near normal",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 104.9,
@@ -315,7 +314,7 @@
      "region": "br_mgc",
      "name": "Uberaba, Triângulo Mineiro",
      "read": "split",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 148.0,
@@ -327,7 +326,7 @@
      "region": "in_sl",
      "name": "Solapur, Maharashtra",
      "read": "near normal",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 0.0,
@@ -339,7 +338,7 @@
      "region": "th_kk",
      "name": "Khon Kaen, upper Northeast Thailand",
      "read": "wet",
-     "prev": "wet",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 5.1,
@@ -440,7 +439,7 @@
      "region": "br_mg",
      "name": "Varginha, Sul de Minas",
      "read": "near normal",
-     "prev": "wet",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 133.2,
@@ -452,7 +451,7 @@
      "region": "br_cer",
      "name": "Patrocínio, Cerrado Mineiro",
      "read": "near normal",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 101.4,
@@ -464,7 +463,7 @@
      "region": "br_zm",
      "name": "Manhuaçu, Zona da Mata (MG)",
      "read": "near normal",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 100.8,
@@ -476,7 +475,7 @@
      "region": "br_es",
      "name": "Linhares, Espírito Santo",
      "read": "dry",
-     "prev": "dry",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 27.1,
@@ -488,7 +487,7 @@
      "region": "vn_dl",
      "name": "Buon Ma Thuot, Dak Lak",
      "read": "split",
-     "prev": "near normal",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 10.1,
@@ -580,18 +579,15 @@
      "kind": "daily"
     }
    ],
-   "flags": [
-    "Weather Soubré, Nawa (Côte d'Ivoire): next-15-day read turned dry (was near normal)",
-    "Weather Daloa, Haut-Sassandra (Côte d'Ivoire): next-15-day read turned dry (was near normal)"
-   ],
+   "flags": [],
    "errors": [],
    "weather": [
     {
      "region": "ci_sb",
      "name": "Soubré, Nawa (Côte d'Ivoire)",
      "read": "dry",
-     "prev": "near normal",
-     "flip": true,
+     "prev": null,
+     "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 5.9,
      "rain_normal": 19.1,
@@ -602,8 +598,8 @@
      "region": "ci_dl",
      "name": "Daloa, Haut-Sassandra (Côte d'Ivoire)",
      "read": "dry",
-     "prev": "near normal",
-     "flip": true,
+     "prev": null,
+     "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 1.3,
      "rain_normal": 9.0,
@@ -614,7 +610,7 @@
      "region": "gh_ku",
      "name": "Kumasi, Ashanti (Ghana)",
      "read": "dry",
-     "prev": "dry",
+     "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 0.9,
@@ -623,7 +619,7 @@
      "window": "2026-12-07 to 2026-12-21"
     }
    ],
-   "summary": "Weather Soubré, Nawa (Côte d'Ivoire): next-15-day read turned dry (was near normal); Weather Daloa, Haut-Sassandra (Côte d'Ivoire): next-15-day read turned dry (was near normal)"
+   "summary": "No notable change."
   }
  ]
 }

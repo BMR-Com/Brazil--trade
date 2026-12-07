@@ -458,7 +458,7 @@ asof,sym,item,value,d1,d5,flag
 2026-12-04,CT,"On-call sales, old crop",67132.0,,3681.0,1
 2026-12-04,CT,wx:us_tx,near normal,,,0
 2026-12-04,CT,wx:br_mt,near normal,,,0
-2026-12-04,CT,wx:br_ba,dry,,,1
+2026-12-04,CT,wx:br_ba,dry,,,0
 2026-12-04,CT,wx:in_gj,near normal,,,0
 2026-12-04,CT,wx:au_nsw,near normal,,,0
 2026-12-04,CT,cot_date,2026-12-01,,,0
@@ -490,7 +490,7 @@ asof,sym,item,value,d1,d5,flag
 2026-12-04,CC,Certified stocks,,,,0
 2026-12-04,CC,Managed money net,-17641.0,,-230.0,0
 2026-12-04,CC,Front implied vol (FEB27),40.6,,,0
-2026-12-04,CC,wx:ci_sb,dry,,,1
-2026-12-04,CC,wx:ci_dl,dry,,,1
+2026-12-04,CC,wx:ci_sb,dry,,,0
+2026-12-04,CC,wx:ci_dl,dry,,,0
 2026-12-04,CC,wx:gh_ku,dry,,,0
 2026-12-04,CC,cot_date,2026-12-01,,,0
