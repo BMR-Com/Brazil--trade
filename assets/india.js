@@ -49,6 +49,7 @@ const IndiaCotton = (() => {
         The sources differ a lot in level, so the revisions matter more than the gaps between them.</p><p class="note" id="inDeskNote"></p>
         <h3 style="margin-top:12px">Imports and the 11% duty (USDA year, m 480-lb bales)</h3><div class="tbl" id="inImpSc"></div><p class="note" id="inImpScNote"></p></div>
       ${D.notes?.cci ? cciCard(D.notes.cci) : ''}
+      ${D.gujcot ? gjCard(D.gujcot) : ''}
       <div class="grid g2" style="margin-top:12px">
         <div class="card"><h2>CAI estimate revisions, this season and last</h2><div class="chart"><canvas id="cInRev"></canvas></div><p class="note" id="inRevNote"></p></div>
         <div class="card"><h2>Monthly trade by season (thousand t)</h2><div class="ctrls" id="inTrSel"></div><div class="chart"><canvas id="cInTr"></canvas></div><p class="note" id="inTrNote"></p></div>
@@ -63,6 +64,54 @@ const IndiaCotton = (() => {
       ${(D.notes?.policy || []).length ? `<div class="card" style="margin-top:12px"><h2>Policy</h2>${D.notes.policy.map(p => `<p>${md(p.t)}</p>`).join('')}</div>` : ''}`;
     if (D.outlook) outlookGrid();
     proj(); prodChart(); rainTable(); idxChart(); rainSel(); balance(); deskNote(); impScen(); origins(); revChart(); tradeSel(); pxChart();
+    if (D.gujcot) gjChart(D.gujcot);
+  }
+
+  // ---------- GUJCOT: COCPC history, state crop, MSP, CCI, trade, Gujarat spot and pressing ----------
+  function gjCard(G) {
+    const B = G.balance, C = G.crop, S = G.spot, T = G.trade, M = G.msp || [], CC = G.cci || [], P = G.pressing || [];
+    const lk = v => v == null ? '–' : f(v, 1), chg = (a2, b2, d = 1) => a2 == null || b2 == null ? '–' : `${a2 - b2 > 0 ? '+' : ''}${f(a2 - b2, d)}`;
+    const ss = B ? B.seasons.slice(-12).reverse() : [];
+    const cur = B ? B.history[B.seasons[B.seasons.length - 1]] : null;
+    const m0 = M[M.length - 1], c0 = CC.filter(x => x.lakh > 0.1).slice(-1)[0];
+    const st = C ? C.rows.filter(r => r.state !== 'Grand Total').sort((x, y) => (y.prod || 0) - (x.prod || 0)) : [], gt = C ? C.rows.find(r => r.state === 'Grand Total') : null;
+    const imp = T && T.import, exp = T && T.export, tSeasons = imp ? imp.seasons.slice(-12).reverse() : [];
+    const sLast = imp ? imp.seasons[imp.seasons.length - 1] : null, sPrev = imp ? imp.seasons[imp.seasons.length - 2] : null;
+    const cum = (arr) => { let s2 = 0, n = 0; (arr || []).forEach(v => { if (v != null) { s2 += v; n++; } }); return [s2, n]; };
+    const [ci, ni] = imp ? cum(imp.monthly[sLast]) : [0, 0], [cp] = imp ? cum((imp.monthly[sPrev] || []).slice(0, ni)) : [0];
+    return `<div class="card" style="margin-top:12px"><h2>India cotton statistics: the long record (COCPC, CCI, trade, Gujarat)</h2>
+      <div class="grid g4">
+        ${cur ? kpi(`COCPC ${B.seasons[B.seasons.length - 1]}`, `${lk(cur.Crop)} lakh bales`, `crop (${f(cur.Crop * G.conv_lakh_to_m480, 2)} m 480-lb) · closing ${lk(cur['Closing Stock'])} · stocks/use ${f(cur.stocks_use_pct, 1)}% · report ${cur.report_date || '–'}`) : ''}
+        ${m0 ? kpi(`Kapas MSP ${m0.season}`, `₹${fmt(m0.long_s6, 0)}/qtl`, `long staple (Shankar-6) · ${m0.chg_pct != null ? pc(m0.chg_pct) + ' on the year' : ''} · medium (V-797) ₹${fmt(m0.medium_v797, 0)}`) : ''}
+        ${c0 ? kpi(`CCI procurement ${c0.season}`, `${f(c0.lakh, 1)} lakh bales`, `${c0.share_pct != null ? f(c0.share_pct, 0) + '% of the COCPC crop' : ''} · Telangana ${f(c0.telangana, 1)}, Maharashtra ${f(c0.maharashtra, 1)}`) : ''}
+        ${S ? kpi('Gujarat Shankar-6 (GUJCOT)', `₹${fmt(S.latest.s6, 0)}/candy`, `${f(S.latest.clb, 1)}¢/lb at ₹${f(S.latest.usd_inr, 2)} · ${S.latest.s6_1y ? pc(100 * (S.latest.s6 / S.latest.s6_1y - 1)) + ' on the year' : ''} · ${S.latest.date}`) : ''}</div>
+      ${S && S.weekly.length > 20 ? `<h3 style="margin-top:12px">Gujarat Shankar-6 since ${S.first.slice(0, 4)} (weekly)</h3><div class="chart" style="height:280px"><canvas id="cGjSpot"></canvas></div>
+        <p class="note">GUJCOT daily spot, 29 mm / 3.8 mic, ₹ per candy (355.6 kg) and in ¢/lb at the day's USD/INR (candy = 784 lb). ${f(S.n, 0)} daily quotes, ${S.first} to ${S.last}.</p>` : ''}
+      ${B ? `<h3 style="margin-top:12px">COCPC balance sheet by season (lakh bales of 170 kg, last report of each season)</h3>
+        <div class="tbl"><table><tr><th>Season</th><th>Report (as posted)</th><th>Opening</th><th>Crop</th><th>Imports</th><th>Mill use</th><th>Small-scale</th><th>Non-textile</th><th>Total use</th><th>Exports</th><th>Closing</th><th>Stocks/use</th></tr>
+        ${ss.map(s2 => { const h = B.history[s2]; return `<tr><td>${s2}</td><td>${h.report_date || '–'}</td><td>${lk(h['Opening Stock'])}</td><td><b>${lk(h.Crop)}</b></td><td>${lk(h.Import)}</td><td>${lk(h['Mill Consumption'])}</td><td>${lk(h['S.S.I Consumption'])}</td><td>${lk(h['Non Textile Consumption'])}</td><td>${lk(h['Total Consumption'])}</td><td>${lk(h.Export)}</td><td><b>${lk(h['Closing Stock'])}</b></td><td>${h.stocks_use_pct != null ? f(h.stocks_use_pct, 1) + '%' : '–'}</td></tr>`; }).join('')}</table></div>
+        <details><summary>All seasons since ${B.seasons[0]} (${B.seasons.length})</summary><div class="tbl"><table><tr><th>Season</th><th>Crop</th><th>Imports</th><th>Total use</th><th>Exports</th><th>Closing</th></tr>${B.seasons.slice().reverse().map(s2 => { const h = B.history[s2]; return `<tr><td>${s2}</td><td>${lk(h.Crop)}</td><td>${lk(h.Import)}</td><td>${lk(h['Total Consumption'])}</td><td>${lk(h.Export)}</td><td>${lk(h['Closing Stock'])}</td></tr>`; }).join('')}</table></div></details>
+        <h3 style="margin-top:12px">COCPC revisions within each season</h3><div class="tbl"><table><tr><th>Season</th><th>Report</th><th>Crop</th><th>Imports</th><th>Total use</th><th>Exports</th><th>Closing</th><th>Crop revision</th></tr>
+        ${Object.entries(B.revisions).reverse().map(([s2, rs]) => rs.map((r, i) => `<tr><td>${i ? '' : s2}</td><td>${r.report_date || '–'}</td><td>${lk(r.Crop)}</td><td>${lk(r.Import)}</td><td>${lk(r['Total Consumption'])}</td><td>${lk(r.Export)}</td><td>${lk(r['Closing Stock'])}</td><td>${i ? chg(r.Crop, rs[i - 1].Crop, 2) : ''}</td></tr>`).join('')).join('')}</table></div>` : ''}
+      ${C ? `<h3 style="margin-top:12px">COCPC crop by state, ${C.season} (report ${C.report_date}) against ${C.prev_season || '–'}</h3>
+        <div class="tbl"><table><tr><th>State</th><th>Area, lakh ha</th><th>Production, lakh bales</th><th>Yield, kg lint/ha</th><th>Production ${C.prev_season || ''}</th><th>Change</th><th>First report ${C.first_report !== C.report_date ? C.first_report : ''}</th></tr>
+        ${st.map(r => `<tr><td>${r.state}</td><td>${f(r.area, 2)}</td><td><b>${f(r.prod, 2)}</b></td><td>${fmt(r.yield, 0)}</td><td>${f(r.prod_prev, 2)}</td><td class="${(r.prod - r.prod_prev) < 0 ? 'dn' : 'up'}">${chg(r.prod, r.prod_prev, 2)}</td><td>${C.first_report !== C.report_date ? f(r.prod_first, 2) : ''}</td></tr>`).join('')}
+        ${gt ? `<tr><td><b>India</b></td><td><b>${f(gt.area, 2)}</b></td><td><b>${f(gt.prod, 2)}</b></td><td><b>${fmt(gt.yield, 0)}</b></td><td>${f(gt.prod_prev, 2)}</td><td>${chg(gt.prod, gt.prod_prev, 2)}</td><td>${C.first_report !== C.report_date ? f(gt.prod_first, 2) : ''}</td></tr>` : ''}</table></div>` : ''}
+      <div class="grid g2" style="margin-top:12px">
+        <div>${M.length ? `<h3>Kapas minimum support price (₹/quintal)</h3><div class="tbl"><table><tr><th>Season</th><th>Long staple (Shankar-6)</th><th>Change</th><th>Medium (V-797)</th></tr>${M.slice(-12).reverse().map(r => `<tr><td>${r.season}</td><td><b>${fmt(r.long_s6, 0)}</b></td><td>${pc(r.chg_pct)}</td><td>${fmt(r.medium_v797, 0)}</td></tr>`).join('')}</table></div>` : ''}
+          ${CC.length ? `<h3 style="margin-top:12px">CCI procurement (lakh bales)</h3><div class="tbl"><table><tr><th>Season</th><th>Total</th><th>Share of COCPC crop</th><th>Telangana</th><th>Maharashtra</th></tr>${CC.slice(-12).reverse().map(r => `<tr><td>${r.season}</td><td><b>${f(r.lakh, 1)}</b></td><td>${r.share_pct != null ? f(r.share_pct, 0) + '%' : '–'}</td><td>${f(r.telangana, 1)}</td><td>${f(r.maharashtra, 1)}</td></tr>`).join('')}</table></div>` : ''}</div>
+        <div>${imp ? `<h3>Raw cotton trade, HS 5201 (lakh bales of 170 kg)</h3>
+          <p class="note">${sLast} so far (${ni} months): imports ${f(ci, 1)} lakh bales against ${f(cp, 1)} in the same months of ${sPrev}.</p>
+          <div class="tbl"><table><tr><th>Season</th><th>Imports</th><th>Exports</th><th>Net</th><th>Yarn exports, kt</th></tr>${tSeasons.map(s2 => `<tr><td>${s2}</td><td><b>${f(imp.totals[s2], 1)}</b></td><td>${f(exp.totals[s2], 1)}</td><td>${f((imp.totals[s2] || 0) - (exp.totals[s2] || 0), 1)}</td><td>${fmt(T.yarn_export_kt[s2], 0)}</td></tr>`).join('')}</table></div>` : ''}
+          ${P.length ? `<h3 style="margin-top:12px">Gujarat pressing (lakh bales of 170 kg)</h3><div class="tbl"><table><tr><th>Month</th><th>This month</th><th>Season to date</th></tr>${P.slice(-8).reverse().map(r => `<tr><td>${r.month}</td><td>${f(r.month_170, 2)}</td><td>${f(r.cum_170, 2)}</td></tr>`).join('')}</table></div>` : ''}</div></div>
+      <p class="note">Source: ${a('https://www.gujcot.com/statistics/balance-sheet', 'GUJCOT Trade Association')} statistics pages (COCPC / Cotton Advisory Board balance sheets and crop estimates, Ministry of Commerce trade, CCI, Ministry of Agriculture MSP) and its daily spot sheet and monthly rate reports; collected by the desk${G.status ? `, last run ${G.status.run}` : ''}. Full tables are kept in the repository (data/india/gujcot).</p></div>`;
+  }
+  function gjChart(G) {
+    const S = G.spot; if (!S || !document.getElementById('cGjSpot')) return;
+    chart('cGjSpot', { type: 'line', data: { labels: S.weekly.map(r => r.d), datasets: [
+      { label: 'Shankar-6, ₹/candy', data: S.weekly.map(r => r.s6), borderColor: '#2f6d3a', pointRadius: 0, borderWidth: 1.8, yAxisID: 'y' },
+      { label: 'Shankar-6, ¢/lb', data: S.weekly.map(r => r.clb), borderColor: '#c4581c', pointRadius: 0, borderWidth: 1.4, yAxisID: 'y1' }] },
+      options: { plugins: { legend: { position: 'bottom' } }, scales: { y: { title: { display: true, text: '₹/candy' } }, y1: { position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: '¢/lb' } } } } });
   }
 
   let olDuty = 'dec';

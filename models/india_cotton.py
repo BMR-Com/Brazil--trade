@@ -870,6 +870,11 @@ def main():
     page["arrivals"] = arrivals_section(page)
     page["outlook"] = outlook(page)
     page["brief"] = brief(page, F)
+    try:
+        import india_gujcot
+        page["gujcot"] = india_gujcot.build()
+    except Exception as e:
+        print("gujcot section failed:", repr(e))
     def _clean(o):
         if isinstance(o, float):
             return None if o != o or o in (float("inf"), float("-inf")) else o
