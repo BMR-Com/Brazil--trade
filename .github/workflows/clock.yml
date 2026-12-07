@@ -1,0 +1,20 @@
+name: clock
+# Starts every data workflow at its time from pipelines/clock_timetable.json (GitHub's own cron for this account runs
+# hours late or drops runs). One clock runs at a time and restarts itself before its 6-hour job limit; it also catches up
+# anything missed or failed in the last 30 hours. The crons below only restart the chain if it ever breaks.
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: '7 1,5,9,13,17,21 * * *'
+permissions: {actions: write, contents: read}
+concurrency: {group: clock, cancel-in-progress: false}
+jobs:
+  clock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "pipelines/clock.py\npipelines/clock_timetable.json", sparse-checkout-cone-mode: false}
+      - name: run the timetable
+        env: {GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: python3 -u pipelines/clock.py

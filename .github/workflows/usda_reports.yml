@@ -4,12 +4,14 @@ name: usda-reports
 # this runs weekdays after 15:30 ET (20:40 UTC = 15:40 EST / 16:40 EDT) with an evening re-run that picks up anything
 # missed (late postings, a failed afternoon run). Only new reports are downloaded (data/research/usda_reports_state.json).
 on:
-  workflow_dispatch: {}
-  schedule:
-    - cron: '40 20 * * 1-5'
-    - cron: '25 23 * * 1-5'    # catch-up
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
 permissions: {contents: write}
 concurrency: {group: usda-reports, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

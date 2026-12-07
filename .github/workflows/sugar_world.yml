@@ -7,9 +7,6 @@ on:
   workflow_run:
     workflows: ["Sugar — data refresh and model build"]
     types: [completed]
-  schedule:
-    - cron: "40 22 * * 5"     # Friday after the close (backup if the sugar refresh did not run)
-    - cron: "20 11 * * 1-5"   # morning ensemble refresh (00z runs)
   push:                         # a new hand-entered release (ISMA, state data, balance inputs) rebuilds the panels
     branches: [main]
     paths:
@@ -18,7 +15,8 @@ on:
       - "models/india_crush.py"
       - "models/india_imports.py"
   workflow_dispatch:
-
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
 permissions:
   contents: write
 
@@ -26,6 +24,9 @@ concurrency:
   group: sugar-world
   cancel-in-progress: false
 
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   build:
     runs-on: ubuntu-latest

@@ -7,9 +7,6 @@ name: Softs — KC, CT and white sugar expiry deliveries
 # (business days). Outside every window the first step exits in seconds and nothing else runs.
 # Spot-month open interest comes from the desk's own daily ICE files (ice_inbox.yml), so the rebuild runs after it.
 on:
-  schedule:
-    - cron: "30 14 * * 1-5"   # after the morning ICE file (13:41 UTC) and the overnight coffee/cotton reports
-    - cron: "10 22 * * 1-5"   # white sugar expiry-day trader figures
   push:
     branches: [main]
     paths:
@@ -22,6 +19,7 @@ on:
       - "models/softs_deliveries.py"
   workflow_dispatch:
     inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
       contract:
         description: "Force a capture for one contract, e.g. CTH27, KCH27 or WH27 (blank = normal window check)"
         required: false
@@ -34,6 +32,9 @@ concurrency:
   group: softs-deliveries
   cancel-in-progress: false
 
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -58,11 +59,11 @@ jobs:
       - name: In a delivery window?
         id: due
         run: |
-          if [ -n "${{ github.event.inputs.contract }}" ] || [ "${{ github.event_name }}" = "push" ]; then echo "due=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -n "${{ github.event.inputs.contract }}" ] || [ "${{ env.EVT }}" = "push" ]; then echo "due=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
           out=$(python pipelines/softs_deliveries.py --due); echo "$out"
           case "$out" in due=yes*) echo "due=yes" >> "$GITHUB_OUTPUT";; *) echo "due=no" >> "$GITHUB_OUTPUT";; esac
       - name: Capture from news
-        if: steps.due.outputs.due == 'yes' && github.event_name != 'push'
+        if: steps.due.outputs.due == 'yes' && env.EVT != 'push'
         continue-on-error: true
         run: |
           python pipelines/softs_deliveries.py --selftest

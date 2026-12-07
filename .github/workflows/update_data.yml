@@ -1,19 +1,20 @@
 name: Brazil Trade — Monthly Data Update
 
 on:
-  schedule:
-    - cron: "0 8 * * 1"     # Every Monday 08:00 UTC
-    - cron: "37 21 3-12 * *" # daily around MDIC's monthly release (first business days of the month)
   push:
     branches: [main]
     paths: [".github/workflows/update_data.yml", "scraper.py", "scheduler.py"]
   workflow_dispatch:
     inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
       years:
         description: "Years to fetch (space-separated e.g. '2025 2026'). Leave blank for auto."
         required: false
         default: ""
 
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   update:
     runs-on: ubuntu-latest

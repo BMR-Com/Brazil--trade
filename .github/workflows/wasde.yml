@@ -5,17 +5,14 @@ name: wasde
 # as a fallback only. This desk has no clock workflow, so the US desk's report-day times (12:05, 12:20 and 16:30 ET,
 # weekdays, days 8-14) are set as UTC crons for both EST and EDT; the "time" step drops the twin that is an hour off.
 on:
-  workflow_dispatch: {}
-  schedule:
-    - cron: '5 17 8-14 * 1-5'    # 12:05 EST
-    - cron: '20 17 8-14 * 1-5'   # 12:20 EST
-    - cron: '30 21 8-14 * 1-5'   # 16:30 EST
-    - cron: '5 16 8-14 * 1-5'    # 12:05 EDT
-    - cron: '20 16 8-14 * 1-5'   # 12:20 EDT
-    - cron: '30 20 8-14 * 1-5'   # 16:30 EDT
-    - cron: '53 23 * * 1-5'      # daily refresh: rebuild the briefs' "latest data" (COT, export sales, on-call, crop) without fetching USDA
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
 permissions: {contents: write}
 concurrency: {group: wasde, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -26,8 +23,8 @@ jobs:
         run: |
           go=1
           refresh=0
-          if [ "${{ github.event.schedule }}" = "53 23 * * 1-5" ]; then refresh=1
-          elif [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ "${{ env.SCHED }}" = "53 23 * * 1-5" ]; then refresh=1
+          elif [ "${{ env.EVT }}" = "schedule" ]; then
             go=$(python3 -c "
           from datetime import datetime; from zoneinfo import ZoneInfo
           n = datetime.now(ZoneInfo('America/New_York')); m = n.hour * 60 + n.minute

@@ -2,24 +2,17 @@ name: softs-trade
 # USDA FAS weekly export sales for upland and Pima cotton, then the cotton export-sales brief, balance sheet and price outlook.
 # A run started before 8:30 ET polls the FAS API every 2 minutes (ESR_WAIT) and publishes as soon as the new week appears.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   push:
     branches: [main]
     paths: ['pipelines/grains_trade.py', 'models/grains_esr_brief.py', 'models/balance_sheets.py', 'models/cotton_price_outlook.py', '.github/workflows/softs_trade.yml']
-  schedule:
-    - cron: '31 12 * * 4'     # Thursday weekly export sales, 8:30 ET in daylight time
-    - cron: '31 13 * * 4'     # same in standard time; exits at once if the week is already stored
-    - cron: '43 12 * * 4'     # retries: GitHub delays or drops scheduled runs at busy times
-    - cron: '37 13 * * 5'     # Friday catch-up: USDA moves the release to Friday in holiday weeks (or publishes late);
-    - cron: '37 14 * * 5'     #   exits at once if the week is already stored
-    - cron: '53 12 * * 4'
-    - cron: '7 13 * * 4'
-    - cron: '43 13 * * 4'
-    - cron: '53 13 * * 4'
-    - cron: '0 14 * * 5'      # Friday: catches a holiday-shifted report
-    - cron: '30 17 * * 4'     # Thursday backstop
 permissions: {contents: write}
 concurrency: {group: softs-trade, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

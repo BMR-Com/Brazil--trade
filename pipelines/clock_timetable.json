@@ -1,0 +1,701 @@
+{
+ "note": "Start times for every workflow, read by pipelines/clock.py. cron = minute hour day-of-month month day-of-week (day-of-month AND day-of-week must both match); tz = time zone of the cron; input = pass the cron line to the workflow as inputs.schedule (for workflows whose steps depend on which schedule fired).",
+ "entries": [
+  {
+   "wf": "australia_sync.yml",
+   "cron": "47 22 * * *",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "backtest.yml",
+   "cron": "30 15 * * 6",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cane_model.yml",
+   "cron": "15 23 * * 5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cepea_coffee.yml",
+   "cron": "37 19 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cepea_coffee.yml",
+   "cron": "37 22 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cepea_sugar.yml",
+   "cron": "41 22 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cepea_sugar.yml",
+   "cron": "41 2 * * 2-6",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "china.yml",
+   "cron": "40 8 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "china.yml",
+   "cron": "30 21 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "china.yml",
+   "cron": "15 23 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "coffee.yml",
+   "cron": "35 22 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "coffee_diffs.yml",
+   "cron": "27 16 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "coffee_diffs.yml",
+   "cron": "47 23 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "colombia_fnc.yml",
+   "cron": "7 23 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "colombia_fnc.yml",
+   "cron": "17 14 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "consumers.yml",
+   "cron": "20 16 * * 2,5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cot_full.yml",
+   "cron": "45 19 * * 5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cot_full.yml",
+   "cron": "45 20 * * 5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cot_full.yml",
+   "cron": "30 23 * * 5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cot_full.yml",
+   "cron": "0 14 * * 6",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cot_full.yml",
+   "cron": "0 14 * * 1",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cot_full.yml",
+   "cron": "50 20 * * 1",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cot_full.yml",
+   "cron": "35 1 * * 2",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cot_full.yml",
+   "cron": "20 22 * * 1-4",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cotton_diffs.yml",
+   "cron": "23 20 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cotton_diffs.yml",
+   "cron": "47 22 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cotton_loan.yml",
+   "cron": "37 15 * * 5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cotton_review.yml",
+   "cron": "17 16,19,22 * * 5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cotton_review.yml",
+   "cron": "23 14 * * 6",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cotton_review.yml",
+   "cron": "37 15 * * 0",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cotton_review.yml",
+   "cron": "41 14 * * 1",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "cotton_review.yml",
+   "cron": "29 15 * * 2-4",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "data_status.yml",
+   "cron": "13 12,23 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "desk_read_bot.yml",
+   "cron": "45 13,16,19,22 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "desk_watch.yml",
+   "cron": "52 23 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "desk_watch.yml",
+   "cron": "23 3 * * 2-6",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "enso.yml",
+   "cron": "17 21 * * 4",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "fiber.yml",
+   "cron": "17 11 * * 1",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "gujcot.yml",
+   "cron": "35 11 * * 1-6",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "ice_inbox.yml",
+   "cron": "41 13,19,23 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "india.yml",
+   "cron": "43 11 * * *",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "intel.yml",
+   "cron": "17 12,16,20,23 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "intel.yml",
+   "cron": "17 15 * * 0,6",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "markets.yml",
+   "cron": "7 11-23/2 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "markets.yml",
+   "cron": "7 23 * * 0",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "oncall.yml",
+   "cron": "37 19 * * 4",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "oncall.yml",
+   "cron": "7 20 * * 4",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "oncall.yml",
+   "cron": "37 20 * * 4",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "oncall.yml",
+   "cron": "9 21 * * 4",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "oncall.yml",
+   "cron": "43 21 * * 4",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "oncall.yml",
+   "cron": "17 22 * * 4",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "oncall.yml",
+   "cron": "23 23 * * 4",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "oncall.yml",
+   "cron": "19 0 * * 5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "oncall.yml",
+   "cron": "11 2 * * 5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "oncall.yml",
+   "cron": "13 13 * * 5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "oncall.yml",
+   "cron": "41 17 * * 5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "oncall.yml",
+   "cron": "47 21 * * 5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "oncall.yml",
+   "cron": "13 13 * * 1",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "oncall.yml",
+   "cron": "29 21 * * 1",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "oncall.yml",
+   "cron": "31 23 * * 1-6",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "overview.yml",
+   "cron": "27 11-23/2 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "overview.yml",
+   "cron": "53 15 * * 6",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "overview.yml",
+   "cron": "22 22 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "pages.yml",
+   "cron": "55 12,15,18,21,23 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "pages.yml",
+   "cron": "55 3 * * 2-6",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "pages.yml",
+   "cron": "55 16 * * 6",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "pages.yml",
+   "cron": "55 23 * * 0",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "price_backup.yml",
+   "cron": "17 15 * * 6",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_coffee.yml",
+   "cron": "20 11 * * 1-6",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_coffee.yml",
+   "cron": "20 23 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_contracts.yml",
+   "cron": "10 23 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_data.yml",
+   "cron": "41 20 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_data.yml",
+   "cron": "41 21 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_data.yml",
+   "cron": "47 20 * * 5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_data.yml",
+   "cron": "13 21 * * 5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_data.yml",
+   "cron": "29 19 * * 5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_data.yml",
+   "cron": "37 23 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_data.yml",
+   "cron": "11 2 * * 2-6",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_deliveries.yml",
+   "cron": "30 14 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_deliveries.yml",
+   "cron": "10 22 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_geo.yml",
+   "cron": "20 10 * * *",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_geo.yml",
+   "cron": "40 15 * * 1",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_options.yml",
+   "cron": "17 13 * * 1-6",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_options.yml",
+   "cron": "17 17 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_options.yml",
+   "cron": "53 3 * * *",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_trade.yml",
+   "cron": "31 12 * * 4",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_trade.yml",
+   "cron": "31 13 * * 4",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_trade.yml",
+   "cron": "43 12 * * 4",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_trade.yml",
+   "cron": "37 13 * * 5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_trade.yml",
+   "cron": "37 14 * * 5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_trade.yml",
+   "cron": "53 12 * * 4",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_trade.yml",
+   "cron": "7 13 * * 4",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_trade.yml",
+   "cron": "43 13 * * 4",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_trade.yml",
+   "cron": "53 13 * * 4",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_trade.yml",
+   "cron": "0 14 * * 5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_trade.yml",
+   "cron": "30 17 * * 4",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "sugar.yml",
+   "cron": "15 22 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "sugar_deliveries.yml",
+   "cron": "25 21 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "sugar_deliveries.yml",
+   "cron": "40 13 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "sugar_world.yml",
+   "cron": "40 22 * * 5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "sugar_world.yml",
+   "cron": "20 11 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "update_data.yml",
+   "cron": "0 8 * * 1",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "update_data.yml",
+   "cron": "37 21 3-12 * *",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "usda_reports.yml",
+   "cron": "40 20 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "usda_reports.yml",
+   "cron": "25 23 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "wasde.yml",
+   "cron": "5 17 8-14 * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "wasde.yml",
+   "cron": "20 17 8-14 * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "wasde.yml",
+   "cron": "30 21 8-14 * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "wasde.yml",
+   "cron": "5 16 8-14 * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "wasde.yml",
+   "cron": "20 16 8-14 * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "wasde.yml",
+   "cron": "30 20 8-14 * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "wasde.yml",
+   "cron": "53 23 * * 1-5",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "watchdog.yml",
+   "cron": "43 2 * * *",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "weather.yml",
+   "cron": "40 10 * * *",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "wx_ensemble.yml",
+   "cron": "37 9 * * *",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "wx_ensemble.yml",
+   "cron": "59 21 * * *",
+   "tz": "UTC",
+   "input": true
+  }
+ ]
+}

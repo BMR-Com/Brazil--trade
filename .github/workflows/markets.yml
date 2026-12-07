@@ -1,14 +1,16 @@
 name: markets
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   push:
     branches: [main]
     paths: ['pipelines/markets.py', 'pipelines/econ_calendar.py', 'pipelines/us_macro.py', 'models/macro.py', '.github/workflows/markets.yml']
-  schedule:
-    - cron: '7 11-22 * * 1-5'   # hourly, ~7 am to 6 pm ET (Yahoo: futures ~10-30 min delayed, FX/cash indices real time)
-    - cron: '7 23 * * 0'        # Sunday evening as Asia opens
 permissions: {contents: write}
 concurrency: {group: markets, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -26,7 +28,7 @@ jobs:
         run: |
           # GitHub starts only a few of the hourly runs, at random hours, so gate on the file's age rather than the clock hour
           age=$(python3 -c "import json,datetime as d;g=json.load(open('data/macro/us_econ.json'))['generated'][:16];print(int((d.datetime.utcnow()-d.datetime.strptime(g,'%Y-%m-%d %H:%M')).total_seconds()//3600))" 2>/dev/null || echo 99)
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$age" -lt 8 ]; then echo "snapshot is ${age}h old; next refresh after 8h"; exit 0; fi
+          if [ "$EVT" = "schedule" ] && [ "$age" -lt 8 ]; then echo "snapshot is ${age}h old; next refresh after 8h"; exit 0; fi
           python pipelines/us_macro.py
       - run: python models/macro.py
         continue-on-error: true

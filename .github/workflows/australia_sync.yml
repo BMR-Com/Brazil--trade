@@ -3,11 +3,14 @@ name: australia-sync
 # this copies its page data here so the softs desk shows the same numbers. No second collector runs.
 # Same pattern as the US desk's cotton_certs_sync.yml (which copies the other way).
 on:
-  workflow_dispatch: {}
-  schedule:
-    - cron: '47 22 * * *'
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
 permissions: {contents: write}
 concurrency: {group: australia-sync, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

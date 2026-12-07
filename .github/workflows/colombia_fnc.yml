@@ -4,15 +4,17 @@ name: coffee-centrals
 # Honduras (ADECAFEH cifras page, text only; snapshots kept per 'datos al' date): pipelines/honduras_adecafeh.py.
 # pipelines/colombia_fnc.py fails the run when FNC cannot be reached or a file cannot be read (it retries first).
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   push:
     branches: [main]
     paths: ['pipelines/colombia_fnc.py', 'pipelines/honduras_adecafeh.py', '.github/workflows/colombia_fnc.yml']
-  schedule:
-    - cron: '7 23 * * 1-5'     # after FNC sets the day's internal price from the NY close
-    - cron: '17 14 * * 1-5'    # morning retry (monthly files appear on any weekday)
 permissions: {contents: write}
 concurrency: {group: coffee-centrals, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

@@ -9,15 +9,16 @@ name: coffee-diffs
 on:
   workflow_dispatch:
     inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
       backfill: {description: 'Re-read every SAFRAS post', type: boolean, default: false}
   push:
     branches: [main]
     paths: ['pipelines/honduras_ihcafe.py', 'pipelines/safras_quotes.py', 'pipelines/brazil_stocks.py', 'pipelines/vietnam_exports.py', 'pipelines/coffee_diffs.py', '.github/workflows/coffee_diffs.yml']
-  schedule:
-    - cron: '27 16 * * 1-5'    # IHCAFE repost of the previous day's figures is usually up by mid-morning Central
-    - cron: '47 23 * * 1-5'    # after the FNC internal price (Colombia) and the KC settlement
 permissions: {contents: write}
 concurrency: {group: coffee-diffs, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -37,23 +38,23 @@ jobs:
         run: python pipelines/honduras_ihcafe.py
       - name: Brazil quotes by quality (SAFRAS)
         id: saf
-        if: github.event.schedule != '27 16 * * 1-5'
+        if: env.SCHED != '27 16 * * 1-5'
         continue-on-error: true
         run: python pipelines/safras_quotes.py ${{ inputs.backfill && '--backfill' || '' }}
       - name: Brazil stocks (IBGE)
         id: stk
-        if: github.event.schedule != '27 16 * * 1-5'
+        if: env.SCHED != '27 16 * * 1-5'
         continue-on-error: true
         run: |
-          if [ "${{ github.event_name }}" = schedule ] && [ "$(date -u +%u)" != 1 ]; then echo "IBGE is read on Mondays"; exit 0; fi
+          if [ "${{ env.EVT }}" = schedule ] && [ "$(date -u +%u)" != 1 ]; then echo "IBGE is read on Mondays"; exit 0; fi
           python pipelines/brazil_stocks.py
       - name: Vietnam exports (NSO)
         id: vn
-        if: github.event.schedule != '27 16 * * 1-5'
+        if: env.SCHED != '27 16 * * 1-5'
         continue-on-error: true
         timeout-minutes: 12
         run: |
-          if [ "${{ github.event_name }}" = schedule ] && [ "$(date -u +%-d)" -gt 12 ]; then echo "NSO is read on days 1-12"; exit 0; fi
+          if [ "${{ env.EVT }}" = schedule ] && [ "$(date -u +%-d)" -gt 12 ]; then echo "NSO is read on days 1-12"; exit 0; fi
           python pipelines/vietnam_exports.py
       - name: build the Differentials view
         run: python pipelines/coffee_diffs.py

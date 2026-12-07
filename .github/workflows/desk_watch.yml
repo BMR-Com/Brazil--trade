@@ -4,7 +4,9 @@ name: desk-watch
 # the CEPEA hydrous ethanol page and the CFTC on-call file (data/cotton/oncall, built by oncall.yml).
 # A model that fails marks the run failed; the remaining steps still run and the outputs that were built are committed.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   workflow_run:
     workflows: ['softs-data', 'softs-contracts']
     types: [completed]
@@ -12,11 +14,11 @@ on:
     branches: [main]
     paths: ['models/watch_common.py', 'models/what_changed.py', 'models/delivery_desk.py', 'models/alerts.py', 'models/desk_calls.py',
             'models/sugar_parity.py', 'pipelines/cepea_ethanol.py', 'assets/desk_watch.js', '.github/workflows/desk_watch.yml']
-  schedule:
-    - cron: '52 23 * * 1-5'   # evening backup after the settlement runs
-    - cron: '23 3 * * 2-6'    # late backup (GitHub often starts scheduled runs late)
 permissions: {contents: write}
 concurrency: {group: desk-watch, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

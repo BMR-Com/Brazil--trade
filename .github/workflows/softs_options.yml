@@ -2,16 +2,17 @@ name: softs-options
 # Softs option desk (cotton, sugar, coffee, cocoa) from the ICE settlement CSVs in BMR-Com/softs--options-:
 # vol desk plus open-interest positioning, and the Options pricer > Trade idea analysis inputs (models/trade_idea_hist.py). Runs a few times a day so new uploads show up soon after they land.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   push:
     branches: [main]
     paths: ['models/softs_options.py', 'models/trade_idea_hist.py', '.github/workflows/softs_options.yml']
-  schedule:
-    - cron: '17 13 * * 1-6'
-    - cron: '17 17 * * 1-5'
-    - cron: '53 3 * * *'        # once a day, 30 min after softs--options- collects the day's drop-box uploads (03:23 UTC)
 permissions: {contents: write}
 concurrency: {group: softs-options, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

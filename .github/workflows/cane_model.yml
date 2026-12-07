@@ -7,10 +7,9 @@ on:
   workflow_run:
     workflows: ["Sugar — data refresh and model build"]
     types: [completed]
-  schedule:
-    - cron: "15 23 * * 5"   # Fridays, after the week's MAPA/UNICA and PSD updates
   workflow_dispatch:
     inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
       only:
         description: "Input steps to run (comma list, e.g. fao,fx); blank = all"
         default: ""
@@ -22,6 +21,9 @@ concurrency:
   group: cane-model
   cancel-in-progress: false
 
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   build:
     runs-on: ubuntu-latest

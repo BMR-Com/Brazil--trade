@@ -4,12 +4,13 @@ name: Sugar — CEPEA Brazil crystal sugar (São Paulo and Santos FOB)
 on:
   workflow_dispatch:
     inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
       backfill: {description: 'also download the full CEPEA series files', type: boolean, default: false}
-  schedule:
-    - cron: '41 22 * * 1-5'
-    - cron: '41 2 * * 2-6'
 permissions: {contents: write}
 concurrency: {group: cepea-sugar, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

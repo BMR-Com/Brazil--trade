@@ -3,11 +3,9 @@ name: Coffee — CEPEA/ESALQ indices (daily)
 # CEPEA publishes ~16:00-16:30 BRT. Runs 16:30 and 19:30 BRT weekdays; the second run is the same-day catch-up and the
 # page lists recent days, so a missed day is filled on the next run. One request per run, robots.txt checked each time.
 on:
-  schedule:
-    - cron: "37 19 * * 1-5"   # ~16:37 BRT
-    - cron: "37 22 * * 1-5"   # ~19:37 BRT catch-up
   workflow_dispatch:
-
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
 permissions:
   contents: write
 
@@ -15,6 +13,9 @@ concurrency:
   group: coffee-refresh
   cancel-in-progress: false
 
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   cepea:
     runs-on: ubuntu-latest

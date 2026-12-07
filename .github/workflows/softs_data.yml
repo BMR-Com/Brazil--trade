@@ -2,20 +2,17 @@ name: softs-data
 # Daily after the ICE softs close: CFTC COT (Fridays), contract closes, technicals, vol, COT desk, balance sheets,
 # price outlook, briefs. The AMS/USDA dairy, livestock and CME steps of the US desk are not part of the softs desk.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   push:
     branches: [main]
     paths: ['pipelines/cot.py', 'pipelines/ohlc.py', 'models/**', '.github/workflows/softs_data.yml']
-  schedule:
-    - cron: '41 20 * * 1-5'   # ~3:40 pm CT weekdays, after the ICE cotton close (2:20 pm ET)
-    - cron: '41 21 * * 1-5'   # same in standard time
-    - cron: '47 20 * * 5'     # Friday after the 3:30 pm ET CFTC release
-    - cron: '13 21 * * 5'     # Friday backups (GitHub often starts scheduled runs hours late)
-    - cron: '29 19 * * 5'     # starts early in EDT and waits for the release (COT_WAIT)
-    - cron: '37 23 * * 1-5'   # evening catch-up: holiday weeks publish COT on Monday, and late-starting runs
-    - cron: '11 2 * * 2-6'    # second catch-up (evening US time)
 permissions: {contents: write}
 concurrency: {group: softs-data, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

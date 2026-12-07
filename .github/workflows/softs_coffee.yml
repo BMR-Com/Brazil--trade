@@ -2,15 +2,17 @@ name: softs-coffee
 # Cecafé daily export registrations (by type and port), Conab regional coffee survey, and Brazil coffee weather
 # weighted by Conab production. The Cecafé page shows only the latest day, so this must run every business day.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   push:
     branches: [main, softs-desk]
     paths: ['pipelines/cecafe_daily.py', 'pipelines/conab_coffee.py', 'models/coffee_weather.py', '.github/workflows/softs_coffee.yml']
-  schedule:
-    - cron: '20 11 * * 1-6'    # Brazil morning: the previous day's registrations
-    - cron: '20 23 * * 1-5'    # evening: same-day update when Cecafé posts it
 permissions: {contents: write}
 concurrency: {group: softs-bootstrap, cancel-in-progress: false}   # shares the queue with the other jobs that write data/geo/weather.json
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -31,7 +33,7 @@ jobs:
         timeout-minutes: 5
         run: python pipelines/conab_coffee.py
       - name: weather for new coffee regions (first run after a change only)
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        if: env.EVT == 'push' || env.EVT == 'workflow_dispatch'
         continue-on-error: true
         timeout-minutes: 45
         run: timeout 2600 python -u pipelines/geo_weather.py

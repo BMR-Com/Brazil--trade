@@ -6,33 +6,21 @@ name: cotton-on-call
 # not stored, and stops there if not. The catch-up job (watchdog.yml) reruns this workflow if a report is still missing.
 # The scrape fails the run (red) when the report is past its late limit and still not stored, or CFTC cannot be reached.
 on:
-  schedule:
-    - cron: '37 19 * * 4'    # Thu 15:37 EDT
-    - cron: '7 20 * * 4'
-    - cron: '37 20 * * 4'    # Thu 15:37 EST
-    - cron: '9 21 * * 4'
-    - cron: '43 21 * * 4'
-    - cron: '17 22 * * 4'
-    - cron: '23 23 * * 4'
-    - cron: '19 0 * * 5'     # Thu evening ET
-    - cron: '11 2 * * 5'
-    - cron: '13 13 * * 5'    # Friday catch-ups (holiday-shifted release, or a missed Thursday)
-    - cron: '41 17 * * 5'
-    - cron: '47 21 * * 5'
-    - cron: '13 13 * * 1'    # Monday catch-ups
-    - cron: '29 21 * * 1'
-    - cron: '31 23 * * 1-6'  # daily: rebuild the brief with the latest COT, export sales and prices (no scrape)
   push:
     branches: [main]
     paths: ['pipelines/oncall/**', '.github/workflows/oncall.yml']
   workflow_dispatch:
     inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
       force:
         description: 'Scrape even if the newest report looks stored (1 = yes)'
         required: false
         default: '0'
 permissions: {contents: write}
 concurrency: {group: cotton-oncall, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -44,22 +32,22 @@ jobs:
         env: {FORCE_SCRAPE: "${{ github.event.inputs.force }}"}
         run: |
           python3 pipelines/oncall/due.py
-          if [ "${{ github.event.schedule }}" = "31 23 * * 1-6" ]; then echo "brief=1" >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ env.SCHED }}" = "31 23 * * 1-6" ]; then echo "brief=1" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
-        if: steps.due.outputs.due == '1' || steps.due.outputs.brief == '1' || github.event_name != 'schedule'
+        if: steps.due.outputs.due == '1' || steps.due.outputs.brief == '1' || env.EVT != 'schedule'
         with: {python-version: '3.11'}
       - name: install
-        if: steps.due.outputs.due == '1' || steps.due.outputs.brief == '1' || github.event_name != 'schedule'
+        if: steps.due.outputs.due == '1' || steps.due.outputs.brief == '1' || env.EVT != 'schedule'
         run: pip install -q requests beautifulsoup4 matplotlib fpdf2 pandas numpy
       - name: scrape CFTC on-call (fails when the report is overdue)
         if: steps.due.outputs.due == '1'
         env: {ONCALL_RETRIES: "4", FORCE_SCRAPE: "${{ github.event.inputs.force == '1' && '1' || '' }}"}
         run: python pipelines/oncall/scrape.py
       - name: weekly brief
-        if: always() && (steps.due.outputs.due == '1' || steps.due.outputs.brief == '1' || github.event_name != 'schedule')
+        if: always() && (steps.due.outputs.due == '1' || steps.due.outputs.brief == '1' || env.EVT != 'schedule')
         run: python -W ignore pipelines/oncall/weekly_brief.py && python pipelines/data_status.py
       - name: commit
-        if: always() && (steps.due.outputs.due == '1' || steps.due.outputs.brief == '1' || github.event_name != 'schedule')
+        if: always() && (steps.due.outputs.due == '1' || steps.due.outputs.brief == '1' || env.EVT != 'schedule')
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
           git add data/cotton/oncall data/status.json
