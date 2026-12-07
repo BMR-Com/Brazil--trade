@@ -52,8 +52,11 @@ def parse(post):
     if not mon:
         return None
     row = {"month": mon, "announced": post["date"][:10], "source": "ChiniMandi", "url": post["link"]}
+    uy = re.findall(r"(20\d\d)", post["link"])
+    if uy and mon[:4] not in uy:
+        return None
     q = re.search(NUM + r"\s*(?:lmt|lakh (?:metric )?tonnes?|lakh mt|lakh tons?)", tl)
-    fort = re.search(r"(first|second|1st|2nd)\s+(?:half|fortnight)", tl)
+    fort = re.search(r"(first|second|1st|2nd)\s+(?:half|fortnight|tranche)", tl)
     body = clean(post.get("content", {}).get("rendered", ""))
     if fort and q:
         row["first_half" if fort.group(1) in ("first", "1st") else "second_half"] = q.group(1)
@@ -68,10 +71,7 @@ def parse(post):
                 if v > 1000:  # tonnes
                     v = v / 1e5
                 row[key] = f"{v:.2f}"
-        if "quota_lmt" not in row:
-            m = re.search(r"total[^0-9]{0,40}?" + NUM + r"\s*(lmt|lakh|tonnes|mt)?", body, re.I)
-            if m:
-                v = float(m.group(1)); row["quota_lmt"] = f"{v / 1e5 if v > 1000 else v:.2f}"
+        row.pop("quota_lmt", None)   # state tables: headline total comes from the main report, not the table
     if not any(k in row for k in ("quota_lmt", "first_half", "second_half", "mh")):
         return None
     return row
