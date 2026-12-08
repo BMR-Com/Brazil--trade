@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08 19:10 UTC",
+ "generated": "2026-12-08 21:10 UTC",
  "view": "headwind",
  "score": -6,
  "components": {
@@ -12,37 +12,37 @@
   "china": -1,
   "breadth": -1
  },
- "summary": "Macro backdrop for ags: headwind (score -6 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar \u2212; brl \u2212; mxn \u2212; risk 0; energy \u2212; china \u2212; breadth \u2212. Strongest ag/soft over the month: Cotton +11.8%; weakest: Soybean oil -7.4%. Key releases ahead: US Federal Funds Rate (12-09 2:00 PM ET); US FOMC Economic Projections (12-09 2:00 PM ET); US FOMC Statement (12-09 2:00 PM ET); US FOMC Press Conference (12-09 2:30 PM ET); US Core CPI m/m (12-10 8:30 AM ET); US Core CPI y/y (12-10 8:30 AM ET).",
+ "summary": "Macro backdrop for ags: headwind (score -6 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar \u2212; brl \u2212; mxn \u2212; risk 0; energy \u2212; china \u2212; breadth \u2212. Strongest ag/soft over the month: Cotton +11.8%; weakest: Orange juice -7.4%. Key releases ahead: US Federal Funds Rate (12-09 2:00 PM ET); US FOMC Economic Projections (12-09 2:00 PM ET); US FOMC Statement (12-09 2:00 PM ET); US FOMC Press Conference (12-09 2:30 PM ET); US Core CPI m/m (12-10 8:30 AM ET); US Core CPI y/y (12-10 8:30 AM ET).",
  "sections": [
   {
    "title": "Rates",
    "score": 0,
-   "text": "US 10-year 5.01% (+15 bp in a month), 2-year 4.79% (+28 bp); 2s10s curve +22 bp (-13 bp in a month). Yields are little changed on the month. T-bill yield 4.25% sets the cost of carrying inventory."
+   "text": "US 10-year 5.01% (+15 bp in a month), 2-year 4.83% (+32 bp); 2s10s curve +18 bp (-17 bp in a month). Yields are little changed on the month. T-bill yield 4.25% sets the cost of carrying inventory."
   },
   {
    "title": "Dollar & farm currencies",
    "score": -2,
-   "text": "Dollar index 104.75 (+2.4% in a month, +6.6% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.723 (+4.0% in a month): a weaker real encourages Brazilian farmer selling of soybeans, corn, sugar, coffee and cotton, pressuring world prices. USD/CNY 6.663 (-0.4%); USD/MXN 19.88 (+5.9%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four)."
+   "text": "Dollar index 104.73 (+2.4% in a month, +6.6% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.717 (+3.9% in a month): a weaker real encourages Brazilian farmer selling of soybeans, corn, sugar, coffee and cotton, pressuring world prices. USD/CNY 6.674 (-0.2%); USD/MXN 19.85 (+5.7%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four)."
   },
   {
    "title": "Risk appetite",
    "score": 0,
-   "text": "S&P 500 -1.7% in a month (+6.0% YTD); VIX 21.8. Neutral risk backdrop. "
+   "text": "S&P 500 -1.6% in a month (+6.0% YTD); VIX 21.5. Neutral risk backdrop. "
   },
   {
    "title": "Energy",
    "score": -1,
-   "text": "WTI 81.93 $/bbl (-8.6% in a month), Brent 90.39, ULSD 3.393 $/gal (-19.7%), natural gas 3.61 (+4.6%). Lower crude weighs on soybean oil and corn through biofuel margins and on cotton via cheaper polyester. "
+   "text": "WTI 82.21 $/bbl (-8.2% in a month), Brent 90.72, ULSD 3.401 $/gal (-19.5%), natural gas 3.60 (+4.1%). Lower crude weighs on soybean oil and corn through biofuel margins and on cotton via cheaper polyester. "
   },
   {
    "title": "China & industrial demand",
    "score": -1,
-   "text": "Copper -12.0% in a month, Shanghai Composite -0.3%, Hang Seng -7.9%, yuan +0.4% vs USD. Soft China/industrial signals point to weaker import demand. "
+   "text": "Copper -11.9% in a month, Shanghai Composite -0.3%, Hang Seng -7.9%, yuan +0.2% vs USD. Soft China/industrial signals point to weaker import demand. "
   },
   {
    "title": "Commodity breadth",
    "score": -1,
-   "text": "8 of 33 commodities trade above their 50-day average (24%); S&P GSCI -7.6% in a month; gold -7.7%. "
+   "text": "8 of 33 commodities trade above their 50-day average (24%); S&P GSCI -7.5% in a month; gold -7.8%. "
   }
  ],
  "caveat": "Directional channels from macro to ag prices are standard relationships, not signals tested on this desk; use as context.",
