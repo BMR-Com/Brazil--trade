@@ -929,9 +929,9 @@
   {
    "group": "Coffee",
    "source": "KC spread model: fair front spread from certified stocks",
-   "latest": "2026-12-07",
+   "latest": "2026-12-08",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 3,
    "state": "ok",
@@ -1277,7 +1277,7 @@
  ],
  "late": 19,
  "inbox": {
-  "updated": "2026-12-08 19:45 UTC",
+  "updated": "2026-12-08 23:43 UTC",
   "last": [
    {
     "type": "CT_options",
