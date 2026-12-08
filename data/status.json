@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08 13:45 UTC",
+ "generated": "2026-12-08 14:21 UTC",
  "today": "2026-12-08",
  "sources": [
   {
@@ -1049,9 +1049,9 @@
   {
    "group": "Cocoa",
    "source": "ICCO balance",
-   "latest": "2026-11-11",
+   "latest": "2026-12-08",
    "cadence": "monthly",
-   "age": 27,
+   "age": 0,
    "age_unit": "days",
    "limit": 40,
    "state": "ok",
