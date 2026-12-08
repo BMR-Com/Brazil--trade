@@ -146,3 +146,6 @@ date,id,market,event,text
 2026-12-07,wx_br_sp_wet,Sugar No. 11,cleared,"Ribeirão Preto, São Paulo: next-15-day ensemble read wet (2026-12-07 to 2026-12-21; ECMWF ENS + AIFS)"
 2026-12-07,data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat,Data,cleared,"WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)"
 2026-12-07,data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat,Data,triggered,"WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)"
+2026-12-08,data_ICO_group_prices_for_the_certs_physical_comparison,Data,triggered,"ICO group prices for the certs physical comparison: late (latest 2026-10-28, limit 40 days)"
+2026-12-08,wx_br_spw_wet,Sugar No. 11,cleared,"Araçatuba, western São Paulo: next-15-day ensemble read wet (2026-12-07 to 2026-12-21; ECMWF ENS + AIFS)"
+2026-12-08,data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat,Data,cleared,"WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)"

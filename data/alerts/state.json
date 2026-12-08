@@ -1,25 +1,25 @@
 {
- "generated": "2026-12-08 03:27 UTC",
- "asof": "2026-12-07",
- "today": "2026-12-07",
+ "generated": "2026-12-08 23:55 UTC",
+ "asof": "2026-12-08",
+ "today": "2026-12-08",
  "active": [
   {
    "id": "KC_certs_week",
    "market": "Coffee C",
-   "text": "ICE certified arabica +76,661 bags in a week to 2026-12-07 (threshold ±40,000 bags)",
+   "text": "ICE certified arabica +76,971 bags in a week to 2026-12-08 (threshold ±40,000 bags)",
    "on": true,
    "level": "±40,000 bags",
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-12-03"
   },
   {
    "id": "CT_55hi",
    "market": "Cotton",
-   "text": "Mar 27 settled 89.38 ¢/lb, a new 55-day high (above 89.27)",
+   "text": "Mar 27 settled 89.60 ¢/lb, a new 55-day high (above 89.44)",
    "on": true,
-   "level": "89.27",
-   "date": "2026-12-07",
+   "level": "89.44",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-12-04"
   },
@@ -56,50 +56,40 @@
   {
    "id": "wx_br_ba_dry",
    "market": "Cotton",
-   "text": "LEM, western Bahia: next-15-day ensemble read dry (2026-12-07 to 2026-12-21; ECMWF ENS + AIFS)",
+   "text": "LEM, western Bahia: next-15-day ensemble read dry (2026-12-08 to 2026-12-22; ECMWF ENS + AIFS)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-12-07"
   },
   {
-   "id": "wx_br_spw_wet",
-   "market": "Sugar No. 11",
-   "text": "Araçatuba, western São Paulo: next-15-day ensemble read wet (2026-12-07 to 2026-12-21; ECMWF ENS + AIFS)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-07",
-   "new": false,
-   "since": "2026-12-03"
-  },
-  {
    "id": "wx_ci_sb_dry",
    "market": "Cocoa",
-   "text": "Soubré, Nawa (Côte d'Ivoire): next-15-day ensemble read dry (2026-12-07 to 2026-12-21; ECMWF ENS + AIFS)",
+   "text": "Soubré, Nawa (Côte d'Ivoire): next-15-day ensemble read dry (2026-12-08 to 2026-12-22; ECMWF ENS only)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-12-07"
   },
   {
    "id": "wx_ci_dl_dry",
    "market": "Cocoa",
-   "text": "Daloa, Haut-Sassandra (Côte d'Ivoire): next-15-day ensemble read dry (2026-12-07 to 2026-12-21; ECMWF ENS + AIFS)",
+   "text": "Daloa, Haut-Sassandra (Côte d'Ivoire): next-15-day ensemble read dry (2026-12-08 to 2026-12-22; ECMWF ENS only)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-12-07"
   },
   {
    "id": "wx_gh_ku_dry",
    "market": "Cocoa",
-   "text": "Kumasi, Ashanti (Ghana): next-15-day ensemble read dry (2026-12-07 to 2026-12-21; ECMWF ENS + AIFS)",
+   "text": "Kumasi, Ashanti (Ghana): next-15-day ensemble read dry (2026-12-08 to 2026-12-22; ECMWF ENS only)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-12-04"
   },
@@ -109,7 +99,7 @@
    "text": "ICE options settlements (uploaded ICE files): late (latest 2026-11-27, limit 2 business days)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-12-02"
   },
@@ -119,7 +109,7 @@
    "text": "ICE certs: stock by warehouse (upload): late (latest 2026-11-16, limit 9 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-11-26"
   },
@@ -129,7 +119,7 @@
    "text": "ICE certs: grade / staple (upload): late (latest 2026-11-16, limit 9 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-11-26"
   },
@@ -139,7 +129,7 @@
    "text": "ICE certs: year of growth (upload): late (latest 2026-11-16, limit 9 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-11-26"
   },
@@ -149,7 +139,7 @@
    "text": "ICE certs: strength (upload): late (latest 2026-11-16, limit 9 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-11-26"
   },
@@ -159,7 +149,7 @@
    "text": "ICE certs: stock by delivery point (upload): late (latest 2026-11-27, limit 2 business days)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-12-02"
   },
@@ -169,7 +159,7 @@
    "text": "ICE certs: four months and older (upload): late (latest 2026-11-02, limit 9 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-11-17"
   },
@@ -179,7 +169,7 @@
    "text": "EWR receipts (upload): late (latest 2026-11-09, limit 9 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-11-24"
   },
@@ -189,7 +179,7 @@
    "text": "CFR Far East quotes (upload): late (latest 2026-11-09, limit 9 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-11-24"
   },
@@ -199,7 +189,7 @@
    "text": "ICE certs detail: pending, transition, passed/failed, rebagging (upload): late (latest 2026-11-30, limit 2 business days)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-12-03"
   },
@@ -209,9 +199,19 @@
    "text": "Certs profile and delivery economics (built from the ICE files): late (latest 2026-11-30, limit 2 business days)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-12-03"
+  },
+  {
+   "id": "data_ICO_group_prices_for_the_certs_physical_comparison",
+   "market": "Data",
+   "text": "ICO group prices for the certs physical comparison: late (latest 2026-10-28, limit 40 days)",
+   "on": true,
+   "level": null,
+   "date": "2026-12-08",
+   "new": true,
+   "since": "2026-12-08"
   },
   {
    "id": "data_Brazil_export_differentials__public_quotes__manual__data_cof",
@@ -219,7 +219,7 @@
    "text": "Brazil export differentials, public quotes (manual: data/coffee/manual/brazil_export_diffs.csv): late (latest 2026-04-07, limit 120 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-11-17"
   },
@@ -229,7 +229,7 @@
    "text": "Brazil FOB differentials by quality, SAFRAS (about monthly): late (latest 2026-04-24, limit 75 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-11-26"
   },
@@ -239,7 +239,7 @@
    "text": "EC balance sheet and EU price (manual): late (latest 2026-08-27, limit 45 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-11-17"
   },
@@ -249,7 +249,7 @@
    "text": "Reports: CIC PNG weekly differential indications: late (latest 2026-11-15, limit 10 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-11-26"
   },
@@ -259,19 +259,9 @@
    "text": "Reports: Sucafina / StoneX / Rabobank key points (weekly read): late (latest 2026-11-16, limit 10 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-11-27"
-  },
-  {
-   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
-   "market": "Data",
-   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-07",
-   "new": true,
-   "since": "2026-12-07"
   },
   {
    "id": "data_Options_terminal__cotton__BMR_Com_softs__options__",
@@ -279,7 +269,7 @@
    "text": "Options terminal, cotton (BMR-Com/softs--options-): late (latest 2026-11-27, limit 3 business days)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-12-03"
   },
@@ -289,7 +279,7 @@
    "text": "Options terminal, coffee (BMR-Com/softs--options-): late (latest 2026-11-27, limit 3 business days)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": false,
    "since": "2026-12-03"
   }
@@ -297,7 +287,7 @@
  "watch": [
   {
    "market": "Cotton",
-   "text": "Dec 26/Mar 27 80% of full carry at 4.54¢ Mar 27 over Dec 26 (now +1.68¢, 2026-12-07)"
+   "text": "Dec 26/Mar 27 80% of full carry at 4.54¢ Mar 27 over Dec 26 (now +1.87¢, 2026-12-08)"
   },
   {
    "market": "Cotton",
@@ -305,23 +295,23 @@
   },
   {
    "market": "Coffee C",
-   "text": "Certs weekly change beyond ±40,000 bags (latest +76,661, 2026-12-07)"
+   "text": "Certs weekly change beyond ±40,000 bags (latest +76,971, 2026-12-08)"
   },
   {
    "market": "Cotton",
-   "text": "Mar 27: 55-day high 89.38, 55-day low 78.88 ¢/lb (settle 89.38 on 2026-12-07)"
+   "text": "Mar 27: 55-day high 89.60, 55-day low 78.88 ¢/lb (settle 89.60 on 2026-12-08)"
   },
   {
    "market": "Sugar No. 11",
-   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 17.60 on 2026-12-07)"
+   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 17.60 on 2026-12-08)"
   },
   {
    "market": "Coffee C",
-   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 267.80 on 2026-12-07)"
+   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 269.95 on 2026-12-08)"
   },
   {
    "market": "Cocoa",
-   "text": "Mar 27: 55-day high 5,989, 55-day low 4,871 $/t (settle 5,567 on 2026-12-07)"
+   "text": "Mar 27: 55-day high 5,989, 55-day low 4,871 $/t (settle 5,415 on 2026-12-08)"
   },
   {
    "market": "Cotton",
@@ -345,7 +335,7 @@
   },
   {
    "market": "Sugar No. 11",
-   "text": "Ethanol parity 15.59¢/lb: No. 11 Mar 27 now 17.60¢ (2026-12-07)"
+   "text": "Ethanol parity 15.52¢/lb: No. 11 Mar 27 now 17.60¢ (2026-12-08)"
   }
  ],
  "rules_checked": 179,
@@ -521,16 +511,6 @@
    "since": "2026-12-02"
   },
   {
-   "id": "wx_br_spw_wet",
-   "market": "Sugar No. 11",
-   "text": "Araçatuba, western São Paulo: next-15-day ensemble read wet (2026-12-03 to 2026-12-17; ECMWF ENS + AIFS)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-03",
-   "new": true,
-   "since": "2026-12-03"
-  },
-  {
    "id": "data_ICE_certs_detail__pending__transition__passed_failed__rebagg",
    "market": "Data",
    "text": "ICE certs detail: pending, transition, passed/failed, rebagging (upload): late (latest 2026-11-30, limit 2 business days)",
@@ -631,14 +611,14 @@
    "since": "2026-12-07"
   },
   {
-   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
+   "id": "data_ICO_group_prices_for_the_certs_physical_comparison",
    "market": "Data",
-   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
+   "text": "ICO group prices for the certs physical comparison: late (latest 2026-10-28, limit 40 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "new": true,
-   "since": "2026-12-07"
+   "since": "2026-12-08"
   }
  ],
  "last_email": null,

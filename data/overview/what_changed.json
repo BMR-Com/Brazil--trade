@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-08 03:26 UTC",
- "asof": "2026-12-07",
+ "generated": "2026-12-08 23:55 UTC",
+ "asof": "2026-12-08",
  "rule": "A move is flagged when it is larger than the 80th percentile of the same series' absolute changes over the past year (same horizon: one business day or one week).",
  "weather": {
-  "generated": "2026-12-07 22:23 UTC",
+  "generated": "2026-12-08 22:06 UTC",
   "prev_generated": null
  },
  "markets": [
@@ -15,14 +15,14 @@
      "item": "Flat price (Mar 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 89.38,
-     "d1": 0.11,
-     "d5": 4.5,
+     "now": 89.6,
+     "d1": 0.16,
+     "d5": 1.06,
      "norm1": 1.18,
      "norm5": 3.47,
      "flag1": false,
-     "flag5": true,
-     "date": "2026-12-07",
+     "flag5": false,
+     "date": "2026-12-08",
      "note": "",
      "kind": "daily"
     },
@@ -30,14 +30,14 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": -1.13,
-     "d1": 0.16,
-     "d5": 0.41,
+     "now": -0.97,
+     "d1": 0.15,
+     "d5": 0.38,
      "norm1": 0.16,
      "norm5": 0.36,
      "flag1": false,
      "flag5": true,
-     "date": "2026-12-07",
+     "date": "2026-12-08",
      "note": "Mar 27 minus May 27; negative = carry",
      "kind": "daily"
     },
@@ -60,14 +60,14 @@
      "item": "Spot basis (US average)",
      "unit": "pts",
      "dp": 0,
-     "now": -396.0,
-     "d1": 7.0,
-     "d5": -21.0,
+     "now": -417.0,
+     "d1": -21.0,
+     "d5": -42.0,
      "norm1": 0.0,
      "norm5": 11.0,
      "flag1": true,
      "flag5": true,
-     "date": "2026-12-07",
+     "date": "2026-12-08",
      "note": "USDA spot 41-4-34 minus Mar-27 futures, points",
      "kind": "daily"
     },
@@ -99,7 +99,7 @@
      "flag1": false,
      "flag5": false,
      "date": "2026-11-27",
-     "note": "ATM vol of the first option series with at least 15 days to expiry (JAN27); ICE settlement files to 2026-11-27; normal range from 68 sessions only; option data 6 business days old",
+     "note": "ATM vol of the first option series with at least 15 days to expiry (JAN27); ICE settlement files to 2026-11-27; normal range from 68 sessions only; option data 7 business days old",
      "kind": "daily"
     },
     {
@@ -119,10 +119,9 @@
     }
    ],
    "flags": [
-    "Flat price (Mar 27) +4.50 ¢/lb on the week (normal within ±3.47)",
-    "Front spread (Mar 27/May 27) +0.41 ¢/lb on the week (normal within ±0.36)",
-    "Spot basis (US average) +7 pts on the day (normal within ±0)",
-    "Spot basis (US average) −21 pts on the week (normal within ±11)",
+    "Front spread (Mar 27/May 27) +0.38 ¢/lb on the week (normal within ±0.36)",
+    "Spot basis (US average) −21 pts on the day (normal within ±0)",
+    "Spot basis (US average) −42 pts on the week (normal within ±11)",
     "Managed money net +11,028 lots in the week to 2026-12-01 (normal within ±10,974)",
     "On-call sales, old crop +3,681 lots in the week to 2026-11-27 (normal within ±3,532)"
    ],
@@ -135,10 +134,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 0.6,
-     "rain_normal": 9.1,
+     "rain_p50": 3.6,
+     "rain_normal": 8.9,
      "frost": 1.0,
-     "window": "2026-12-07 to 2026-12-21"
+     "window": "2026-12-08 to 2026-12-22"
     },
     {
      "region": "br_mt",
@@ -147,10 +146,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 113.0,
-     "rain_normal": 107.8,
+     "rain_p50": 94.2,
+     "rain_normal": 111.2,
      "frost": 0.0,
-     "window": "2026-12-07 to 2026-12-21"
+     "window": "2026-12-08 to 2026-12-22"
     },
     {
      "region": "br_ba",
@@ -159,10 +158,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 37.9,
-     "rain_normal": 79.4,
+     "rain_p50": 40.2,
+     "rain_normal": 81.5,
      "frost": 0.0,
-     "window": "2026-12-07 to 2026-12-21"
+     "window": "2026-12-08 to 2026-12-22"
     },
     {
      "region": "in_gj",
@@ -174,7 +173,7 @@
      "rain_p50": 0.0,
      "rain_normal": 0.1,
      "frost": 0.0,
-     "window": "2026-12-08 to 2026-12-21"
+     "window": "2026-12-09 to 2026-12-22"
     },
     {
      "region": "au_nsw",
@@ -183,13 +182,13 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 30.5,
-     "rain_normal": 26.0,
+     "rain_p50": 37.8,
+     "rain_normal": 28.4,
      "frost": 0.0,
-     "window": "2026-12-08 to 2026-12-21"
+     "window": "2026-12-09 to 2026-12-22"
     }
    ],
-   "summary": "Flat price (Mar 27) +4.50 ¢/lb on the week (normal within ±3.47); Front spread (Mar 27/May 27) +0.41 ¢/lb on the week (normal within ±0.36); Spot basis (US average) +7 pts on the day (normal within ±0); Spot basis (US average) −21 pts on the week (normal within ±11); Managed money net +11,028 lots in the week to 2026-12-01 (normal within ±10,974); On-call sales, old crop +3,681 lots in the week to 2026-11-27 (normal within ±3,532)"
+   "summary": "Front spread (Mar 27/May 27) +0.38 ¢/lb on the week (normal within ±0.36); Spot basis (US average) −21 pts on the day (normal within ±0); Spot basis (US average) −42 pts on the week (normal within ±11); Managed money net +11,028 lots in the week to 2026-12-01 (normal within ±10,974); On-call sales, old crop +3,681 lots in the week to 2026-11-27 (normal within ±3,532)"
   },
   {
    "sym": "SB",
@@ -200,13 +199,13 @@
      "unit": "¢/lb",
      "dp": 2,
      "now": 17.6,
-     "d1": -0.48,
-     "d5": -1.08,
+     "d1": -0.02,
+     "d5": -0.7,
      "norm1": 0.34,
      "norm5": 0.84,
-     "flag1": true,
-     "flag5": true,
-     "date": "2026-12-07",
+     "flag1": false,
+     "flag5": false,
+     "date": "2026-12-08",
      "note": "",
      "kind": "daily"
     },
@@ -214,14 +213,14 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 0.56,
-     "d1": 0.0,
-     "d5": -0.02,
+     "now": 0.59,
+     "d1": 0.03,
+     "d5": -0.01,
      "norm1": 0.05,
      "norm5": 0.09,
      "flag1": false,
      "flag5": false,
-     "date": "2026-12-07",
+     "date": "2026-12-08",
      "note": "Mar 27 minus May 27; negative = carry",
      "kind": "daily"
     },
@@ -268,63 +267,60 @@
      "flag1": false,
      "flag5": false,
      "date": "2026-11-27",
-     "note": "ATM vol of the first option series with at least 15 days to expiry (JAN27); ICE settlement files to 2026-11-27; normal range from 68 sessions only; option data 6 business days old",
+     "note": "ATM vol of the first option series with at least 15 days to expiry (JAN27); ICE settlement files to 2026-11-27; normal range from 68 sessions only; option data 7 business days old",
      "kind": "daily"
     }
    ],
-   "flags": [
-    "Flat price (Mar 27) −0.48 ¢/lb on the day (normal within ±0.34)",
-    "Flat price (Mar 27) −1.08 ¢/lb on the week (normal within ±0.84)"
-   ],
+   "flags": [],
    "errors": [],
    "weather": [
     {
      "region": "br_sp",
      "name": "Ribeirão Preto, São Paulo",
-     "read": "wet",
-     "prev": null,
-     "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 160.4,
-     "rain_normal": 85.5,
-     "frost": 0.0,
-     "window": "2026-12-07 to 2026-12-21"
-    },
-    {
-     "region": "br_spw",
-     "name": "Araçatuba, western São Paulo",
-     "read": "wet",
-     "prev": null,
-     "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 156.6,
-     "rain_normal": 83.8,
-     "frost": 0.0,
-     "window": "2026-12-07 to 2026-12-21"
-    },
-    {
-     "region": "br_gos",
-     "name": "Rio Verde, Goiás (cane)",
-     "read": "near normal",
-     "prev": null,
-     "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 120.9,
-     "rain_normal": 90.3,
-     "frost": 0.0,
-     "window": "2026-12-07 to 2026-12-21"
-    },
-    {
-     "region": "br_mgc",
-     "name": "Uberaba, Triângulo Mineiro",
      "read": "split",
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 157.8,
-     "rain_normal": 111.0,
+     "rain_p50": 120.4,
+     "rain_normal": 85.9,
      "frost": 0.0,
-     "window": "2026-12-07 to 2026-12-21"
+     "window": "2026-12-08 to 2026-12-22"
+    },
+    {
+     "region": "br_spw",
+     "name": "Araçatuba, western São Paulo",
+     "read": "near normal",
+     "prev": null,
+     "flip": false,
+     "src": "ECMWF ENS only",
+     "rain_p50": 104.8,
+     "rain_normal": 84.1,
+     "frost": 0.0,
+     "window": "2026-12-08 to 2026-12-22"
+    },
+    {
+     "region": "br_gos",
+     "name": "Rio Verde, Goiás (cane)",
+     "read": "split",
+     "prev": null,
+     "flip": false,
+     "src": "ECMWF ENS + AIFS",
+     "rain_p50": 95.4,
+     "rain_normal": 84.5,
+     "frost": 0.0,
+     "window": "2026-12-08 to 2026-12-22"
+    },
+    {
+     "region": "br_mgc",
+     "name": "Uberaba, Triângulo Mineiro",
+     "read": "near normal",
+     "prev": null,
+     "flip": false,
+     "src": "ECMWF ENS only",
+     "rain_p50": 129.5,
+     "rain_normal": 114.3,
+     "frost": 0.0,
+     "window": "2026-12-08 to 2026-12-22"
     },
     {
      "region": "in_sl",
@@ -332,11 +328,11 @@
      "read": "near normal",
      "prev": null,
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
+     "src": "ECMWF ENS only",
      "rain_p50": 0.0,
      "rain_normal": 2.6,
      "frost": 0.0,
-     "window": "2026-12-08 to 2026-12-21"
+     "window": "2026-12-09 to 2026-12-22"
     },
     {
      "region": "th_kk",
@@ -344,14 +340,14 @@
      "read": "wet",
      "prev": null,
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 7.8,
-     "rain_normal": 3.9,
+     "src": "ECMWF ENS only",
+     "rain_p50": 7.4,
+     "rain_normal": 3.6,
      "frost": 0.0,
-     "window": "2026-12-08 to 2026-12-21"
+     "window": "2026-12-09 to 2026-12-22"
     }
    ],
-   "summary": "Flat price (Mar 27) −0.48 ¢/lb on the day (normal within ±0.34); Flat price (Mar 27) −1.08 ¢/lb on the week (normal within ±0.84)"
+   "summary": "No notable change."
   },
   {
    "sym": "KC",
@@ -361,14 +357,14 @@
      "item": "Flat price (Mar 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 267.8,
-     "d1": -0.15,
-     "d5": -0.4,
-     "norm1": 8.2,
+     "now": 269.95,
+     "d1": 0.55,
+     "d5": 6.5,
+     "norm1": 8.15,
      "norm5": 18.6,
      "flag1": false,
      "flag5": false,
-     "date": "2026-12-07",
+     "date": "2026-12-08",
      "note": "",
      "kind": "daily"
     },
@@ -376,14 +372,14 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 6.2,
-     "d1": 0.65,
-     "d5": 0.5,
+     "now": 6.15,
+     "d1": -0.05,
+     "d5": 0.6,
      "norm1": 1.45,
      "norm5": 3.7,
      "flag1": false,
      "flag5": false,
-     "date": "2026-12-07",
+     "date": "2026-12-08",
      "note": "Mar 27 minus May 27; negative = carry",
      "kind": "daily"
     },
@@ -391,14 +387,14 @@
      "item": "ICE certified arabica",
      "unit": "bags",
      "dp": 0,
-     "now": 370544.0,
-     "d1": 34832.0,
-     "d5": 76661.0,
-     "norm1": 8932.0,
-     "norm5": 52261.0,
-     "flag1": true,
+     "now": 375341.0,
+     "d1": 4797.0,
+     "d5": 76971.0,
+     "norm1": 8917.0,
+     "norm5": 56001.0,
+     "flag1": false,
      "flag5": true,
-     "date": "2026-12-07",
+     "date": "2026-12-08",
      "note": "ICE daily certified-stock report",
      "kind": "daily"
     },
@@ -430,13 +426,12 @@
      "flag1": false,
      "flag5": false,
      "date": "2026-11-27",
-     "note": "ATM vol of the first option series with at least 15 days to expiry (MAR27); ICE settlement files to 2026-11-27; normal range from 68 sessions only; option data 6 business days old",
+     "note": "ATM vol of the first option series with at least 15 days to expiry (MAR27); ICE settlement files to 2026-11-27; normal range from 68 sessions only; option data 7 business days old",
      "kind": "daily"
     }
    ],
    "flags": [
-    "ICE certified arabica +34,832 bags on the day (normal within ±8,932)",
-    "ICE certified arabica +76,661 bags on the week (normal within ±52,261)"
+    "ICE certified arabica +76,971 bags on the week (normal within ±56,001)"
    ],
    "errors": [],
    "weather": [
@@ -446,11 +441,11 @@
      "read": "near normal",
      "prev": null,
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 142.3,
-     "rain_normal": 93.4,
+     "src": "ECMWF ENS only",
+     "rain_p50": 125.5,
+     "rain_normal": 92.7,
      "frost": 0.0,
-     "window": "2026-12-07 to 2026-12-21"
+     "window": "2026-12-08 to 2026-12-22"
     },
     {
      "region": "br_cer",
@@ -458,23 +453,23 @@
      "read": "near normal",
      "prev": null,
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 121.3,
-     "rain_normal": 117.0,
+     "src": "ECMWF ENS only",
+     "rain_p50": 96.3,
+     "rain_normal": 114.5,
      "frost": 0.0,
-     "window": "2026-12-07 to 2026-12-21"
+     "window": "2026-12-08 to 2026-12-22"
     },
     {
      "region": "br_zm",
      "name": "Manhuaçu, Zona da Mata (MG)",
-     "read": "near normal",
+     "read": "wet",
      "prev": null,
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 110.8,
-     "rain_normal": 98.5,
+     "src": "ECMWF ENS only",
+     "rain_p50": 137.6,
+     "rain_normal": 93.4,
      "frost": 0.0,
-     "window": "2026-12-07 to 2026-12-21"
+     "window": "2026-12-08 to 2026-12-22"
     },
     {
      "region": "br_es",
@@ -482,26 +477,26 @@
      "read": "dry",
      "prev": null,
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 30.9,
-     "rain_normal": 94.8,
+     "src": "ECMWF ENS only",
+     "rain_p50": 39.0,
+     "rain_normal": 93.1,
      "frost": 0.0,
-     "window": "2026-12-07 to 2026-12-21"
+     "window": "2026-12-08 to 2026-12-22"
     },
     {
      "region": "vn_dl",
      "name": "Buon Ma Thuot, Dak Lak",
-     "read": "split",
+     "read": "near normal",
      "prev": null,
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 9.6,
-     "rain_normal": 14.3,
+     "src": "ECMWF ENS only",
+     "rain_p50": 6.1,
+     "rain_normal": 13.9,
      "frost": 0.0,
-     "window": "2026-12-08 to 2026-12-21"
+     "window": "2026-12-09 to 2026-12-22"
     }
    ],
-   "summary": "ICE certified arabica +34,832 bags on the day (normal within ±8,932); ICE certified arabica +76,661 bags on the week (normal within ±52,261)"
+   "summary": "ICE certified arabica +76,971 bags on the week (normal within ±56,001)"
   },
   {
    "sym": "CC",
@@ -511,14 +506,14 @@
      "item": "Flat price (Mar 27)",
      "unit": "$/t",
      "dp": 0,
-     "now": 5567.0,
-     "d1": 97.0,
-     "d5": 374.0,
+     "now": 5415.0,
+     "d1": -119.0,
+     "d5": 199.0,
      "norm1": 204.0,
      "norm5": 549.0,
      "flag1": false,
      "flag5": false,
-     "date": "2026-12-07",
+     "date": "2026-12-08",
      "note": "",
      "kind": "daily"
     },
@@ -526,14 +521,14 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "$/t",
      "dp": 0,
-     "now": -55.0,
-     "d1": -3.0,
-     "d5": 2.0,
+     "now": -56.0,
+     "d1": 1.0,
+     "d5": 0.0,
      "norm1": 8.0,
      "norm5": 18.0,
      "flag1": false,
      "flag5": false,
-     "date": "2026-12-07",
+     "date": "2026-12-08",
      "note": "Mar 27 minus May 27; negative = carry",
      "kind": "daily"
     },
@@ -580,7 +575,7 @@
      "flag1": false,
      "flag5": false,
      "date": "2026-11-27",
-     "note": "ATM vol of the first option series with at least 15 days to expiry (FEB27); ICE settlement files to 2026-11-27; normal range from 17 sessions only; option data 6 business days old",
+     "note": "ATM vol of the first option series with at least 15 days to expiry (FEB27); ICE settlement files to 2026-11-27; normal range from 17 sessions only; option data 7 business days old",
      "kind": "daily"
     }
    ],
@@ -593,11 +588,11 @@
      "read": "dry",
      "prev": null,
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 7.4,
-     "rain_normal": 19.1,
+     "src": "ECMWF ENS only",
+     "rain_p50": 4.7,
+     "rain_normal": 18.6,
      "frost": 0.0,
-     "window": "2026-12-07 to 2026-12-21"
+     "window": "2026-12-08 to 2026-12-22"
     },
     {
      "region": "ci_dl",
@@ -605,11 +600,11 @@
      "read": "dry",
      "prev": null,
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 1.0,
-     "rain_normal": 9.0,
+     "src": "ECMWF ENS only",
+     "rain_p50": 0.0,
+     "rain_normal": 8.8,
      "frost": 0.0,
-     "window": "2026-12-07 to 2026-12-21"
+     "window": "2026-12-08 to 2026-12-22"
     },
     {
      "region": "gh_ku",
@@ -617,11 +612,11 @@
      "read": "dry",
      "prev": null,
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 1.4,
-     "rain_normal": 18.9,
+     "src": "ECMWF ENS only",
+     "rain_p50": 0.2,
+     "rain_normal": 16.2,
      "frost": 0.0,
-     "window": "2026-12-07 to 2026-12-21"
+     "window": "2026-12-08 to 2026-12-22"
     }
    ],
    "summary": "No notable change."
