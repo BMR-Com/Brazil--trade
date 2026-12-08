@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08 21:29 UTC",
+ "generated": "2026-12-08 22:26 UTC",
  "note": "Support tests in tight markets: a selloff down to the active contract's own 200-day average while the market still looks tight. Research only, not investment advice; option prices are model values from settlement vols, check live prices.",
  "markets": {
   "SB": {
@@ -20,8 +20,8 @@
    },
    "confirm_kind": "parity",
    "brazil": {
-    "ethanol_parity": 16.63,
-    "cushion": 0.97,
+    "ethanol_parity": 16.47,
+    "cushion": 1.13,
     "sp_cristal_over_ny": 3.8,
     "sp_cristal_over_ny_pct_1y": 92.0,
     "santos_fob_over_ny": 4.04,
@@ -68,7 +68,7 @@
     "Mar 27 is 17% off its 60-day high",
     "200-day average 17.04 (+3.3% from price)",
     "Mar 27/May 27 spread +0.56 (90th percentile of the past year, -0.02 over 5 sessions)",
-    "No. 11 is 0.97 c/lb over Brazil hydrous-ethanol parity (16.63)",
+    "No. 11 is 1.13 c/lb over Brazil hydrous-ethanol parity (16.47)",
     "CEPEA São Paulo crystal sugar +3.80 c/lb over No. 11 (92nd percentile of the year; rich, which has backed the better selloff buys); Santos FOB +4.04 (28th pct)"
    ]
   },
