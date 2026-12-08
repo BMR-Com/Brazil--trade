@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-11",
+  "updated": "2026-12-08",
   "about": "ICCO Quarterly Bulletin of Cocoa Statistics (QBCS) headline world balance, as published in ICCO's free press releases (thousand tonnes; cocoa year Oct-Sep). Surplus/deficit = production minus grindings minus a 1% loss-in-weight allowance. The full bulletin (by country) is paid. Update when a new bulletin is released (end of Feb, May, Aug/Sep, Nov).",
   "source": "https://www.icco.org/statistics/",
   "releases": [
@@ -15,7 +15,9 @@
     {"source": "Rabobank", "season": "2025/26", "surplus": 250, "when": "early 2026", "note": "cut from 328"},
     {"source": "ING", "season": "2025/26", "surplus": 175, "when": "2026"},
     {"source": "Transgraph", "season": "2025/26", "surplus": 415, "when": "2026"},
-    {"source": "Transgraph", "season": "2026/27", "surplus": 80, "when": "2026"}
+    {"source": "Transgraph", "season": "2026/27", "surplus": 80, "when": "2026"},
+    {"source": "StoneX", "season": "2025/26", "surplus": 494, "when": "Dec 2026", "note": "raised from 247 (via Trading Economics)"},
+    {"source": "StoneX", "season": "2026/27", "surplus": -64, "when": "Dec 2026", "note": "deficit; output seen down 9.6% to ~4.7 Mt on El Niño (via Trading Economics)"}
   ],
   "origins": [
     {"country": "Côte d'Ivoire", "role": "~35-40% of world beans; Conseil Café-Cacao (CCC) fixes the farmgate price each October and April and sells forward", "watch": "weekly port arrivals (Abidjan, San-Pédro) vs last season; main-crop farmgate price; forward sales pace"},

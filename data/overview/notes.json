@@ -1,53 +1,53 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
   "markets": {
     "cotton": {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "by": "claude",
-      "time": "07:55 CT",
-      "fundamental": "India is the new demand story: its cotton imports look set for a record this season after El Niño cut the domestic crop, adding a buyer for US and Brazilian old-crop fibre and backing the Dec/Mar/May strength. Friday's push to a near one-week high held; the caution for longs is any growth in high-grade certificated stocks, which would add deliverable supply against Mar.",
+      "time": "07:44 CT",
+      "fundamental": "No fresh cotton-specific news overnight; Mar is holding near 89 (+~1.5% in early electronic trade) with India's record-import outlook still the main demand prop for old-crop. Wednesday's WASDE is the next test; watch high-grade certificated stocks, which would add deliverable supply against Mar and are not a comfort for longs.",
       "events": [
-        "India's cotton imports set for a record as El Niño cuts output (Reuters)",
-        "Mar ~89.7, up about 5.7% on the week (ICE)",
-        "Cotton and hogs rallied while grains closed the week lower (AgroLatam)"
+        "Cotton ~89.1 early, up about 1.5% (ICE)",
+        "India's cotton imports seen at a record as El Niño cuts output (Reuters)",
+        "Grains sell off ahead of WASDE and the Fed decision (AgWeb)"
       ]
     },
     "sugar": {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "by": "claude",
-      "time": "14:45 CT",
-      "fundamental": "The slide extended into the afternoon with Mar near 17.60 (about -2.6%), well under the 17.92 support. The trade narrative is that supply worries are fading as Brazil's Centre-South season closes out with no fresh shortfall, while the real has drifted only slightly weaker (~5.69), so it adds little. A UNICA report showing stronger late-season sugar output would confirm the move; an Indian export or ethanol-diversion surprise is the upside risk.",
+      "time": "07:44 CT",
+      "fundamental": "Mar is trying to steady (~17.67) after Monday's tumble, but the real has slipped about 1% to ~5.76 per dollar, which improves Brazilian mills' returns in local currency and keeps export selling flowing as the Centre-South season ends. The UN index showed world sugar prices easing again; nothing new from UNICA or India overnight.",
       "events": [
-        "Mar ~17.60 (-2.6%), extending the break below 17.92 (ICE)",
-        "Easing supply concerns weigh on sugar (Nasdaq/Barchart)",
-        "Bunge to exit sugar trading after prolonged slump (Bloomberg)"
+        "Mar ~17.67 early, edging back above 17.63 (ICE)",
+        "USD/BRL ~5.76, real about 1% weaker (FX)",
+        "Global food prices ease on cheaper sugar and cereals (WSJ/FAO)"
       ],
-      "fund_score": -0.2
+      "fund_score": -0.25
     },
     "coffee": {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "by": "claude",
-      "time": "11:50 CT",
-      "fundamental": "Nothing new on certified stocks since the morning; the Bloomberg point that Brazil's big crop may not grade into enough exchange-deliverable coffee remains the key support for nearby arabica. Dec traded ~269 (-1.1%) by mid-morning, so the market is not yet pricing a tight Mar delivery; daily ICE grading results are the confirmation to watch.",
+      "time": "07:44 CT",
+      "fundamental": "No new certified-stock print today. The exchange pile has rebuilt to roughly 298k bags from the mid-November low, with about 270k bags still waiting for grading, the largest queue in almost four years; if much of it passes, the nearby squeeze argument weakens. The counterpoint remains that Brazil's big crop may not grade well enough to be deliverable, so grading results decide the Mar spread.",
       "events": [
+        "ICE arabica stocks ~298k bags, ~270k awaiting grading (Trading Economics)",
         "Record Brazil crop may fail to rebuild ICE stocks (Bloomberg)",
-        "Dec ~269, down about 1% (ICE)",
-        "Brazil December export registrations start slowly (Cecafé)"
+        "Mar ~267.8 at Monday's close (ICE)"
       ],
       "fund_score": -0.2
     },
     "cocoa": {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "by": "claude",
-      "time": "14:45 CT",
-      "fundamental": "Midday trade turned firmer on the supply side: drier weather in Ivory Coast and smaller port shipments are lifting prices again (Dec +1.1% to ~5,305). That offsets the lower-than-feared smuggling to Ghana; the season balance still points to a surplus, so the bid relies on arrivals continuing to lag. No new ICCO quarterly bulletin.",
+      "time": "07:44 CT",
+      "fundamental": "Mar closed near 5,567, just under resistance at 5,575, as lagging Ivory Coast arrivals and dry-season worries keep shorts cautious. StoneX now sees a small 2026/27 global deficit (El Niño cutting output by about a tenth), but ICE-certified stocks sitting near a 2.5-year high (~3.96m bags) are the offset. No new ICCO quarterly bulletin.",
       "events": [
-        "Ivory Coast weather and smaller shipments support cocoa (Barchart)",
-        "Ivory Coast smuggling to Ghana lower than expected, sources say (Reuters/The Star)",
-        "Dec ~5,305 (+1.1%) (ICE)"
+        "StoneX sees 2026/27 cocoa swinging to a small deficit (Trading Economics)",
+        "ICE cocoa stocks ~3.96m bags, near a 2.5-year high (Barchart/Trading Economics)",
+        "Ivory Coast arrivals still well behind last season (Barchart)"
       ],
-      "fund_score": 0.0
+      "fund_score": 0.1
     }
   }
 }
