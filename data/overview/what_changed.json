@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07 23:53 UTC",
+ "generated": "2026-12-08 03:26 UTC",
  "asof": "2026-12-07",
  "rule": "A move is flagged when it is larger than the 80th percentile of the same series' absolute changes over the past year (same horizon: one business day or one week).",
  "weather": {
@@ -391,14 +391,14 @@
      "item": "ICE certified arabica",
      "unit": "bags",
      "dp": 0,
-     "now": 335712.0,
-     "d1": 8627.0,
-     "d5": 50443.0,
-     "norm1": 8873.0,
-     "norm5": 49853.0,
-     "flag1": false,
+     "now": 370544.0,
+     "d1": 34832.0,
+     "d5": 76661.0,
+     "norm1": 8932.0,
+     "norm5": 52261.0,
+     "flag1": true,
      "flag5": true,
-     "date": "2026-12-04",
+     "date": "2026-12-07",
      "note": "ICE daily certified-stock report",
      "kind": "daily"
     },
@@ -435,7 +435,8 @@
     }
    ],
    "flags": [
-    "ICE certified arabica +50,443 bags on the week (normal within ±49,853)"
+    "ICE certified arabica +34,832 bags on the day (normal within ±8,932)",
+    "ICE certified arabica +76,661 bags on the week (normal within ±52,261)"
    ],
    "errors": [],
    "weather": [
@@ -500,7 +501,7 @@
      "window": "2026-12-08 to 2026-12-21"
     }
    ],
-   "summary": "ICE certified arabica +50,443 bags on the week (normal within ±49,853)"
+   "summary": "ICE certified arabica +34,832 bags on the day (normal within ±8,932); ICE certified arabica +76,661 bags on the week (normal within ±52,261)"
   },
   {
    "sym": "CC",

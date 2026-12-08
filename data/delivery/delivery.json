@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07 23:54 UTC",
+ "generated": "2026-12-08 03:26 UTC",
  "asof": "2026-12-07",
  "markets": [
   {
@@ -210,11 +210,11 @@
    },
    "oi": null,
    "certs": {
-    "now": 335712,
-    "date": "2026-12-04",
+    "now": 370544,
+    "date": "2026-12-07",
     "unit": "bags",
-    "chg_1w": 50443,
-    "pending": 248173,
+    "chg_1w": 76661,
+    "pending": 207577,
     "src": "ICE daily certified arabica report"
    },
    "oncall": null,
@@ -299,7 +299,7 @@
    "index_roll_past": true,
    "read": [
     "Dec 26 is in its delivery period (first notice was 2026-11-19); last trading day 2026-12-18 (9 business days).",
-    "Dec 26/Mar 27 +1.20¢ (inverted) on 2026-12-07; certified stock 335,712 bags on 2026-12-04, +50,443 on the week.",
+    "Dec 26/Mar 27 +1.20¢ (inverted) on 2026-12-07; certified stock 370,544 bags on 2026-12-07, +76,661 on the week.",
     "Read: front premium with certs not falling: the inversion depends on who holds the certs, not on stock size alone."
    ]
   },

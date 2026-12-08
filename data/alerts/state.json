@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-07 23:54 UTC",
+ "generated": "2026-12-08 03:27 UTC",
  "asof": "2026-12-07",
  "today": "2026-12-07",
  "active": [
   {
    "id": "KC_certs_week",
    "market": "Coffee C",
-   "text": "ICE certified arabica +50,443 bags in a week to 2026-12-04 (threshold ±40,000 bags)",
+   "text": "ICE certified arabica +76,661 bags in a week to 2026-12-07 (threshold ±40,000 bags)",
    "on": true,
    "level": "±40,000 bags",
-   "date": "2026-12-04",
+   "date": "2026-12-07",
    "new": false,
    "since": "2026-12-03"
   },
@@ -264,6 +264,16 @@
    "since": "2026-11-27"
   },
   {
+   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
+   "market": "Data",
+   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
+   "on": true,
+   "level": null,
+   "date": "2026-12-07",
+   "new": true,
+   "since": "2026-12-07"
+  },
+  {
    "id": "data_Options_terminal__cotton__BMR_Com_softs__options__",
    "market": "Data",
    "text": "Options terminal, cotton (BMR-Com/softs--options-): late (latest 2026-11-27, limit 3 business days)",
@@ -295,7 +305,7 @@
   },
   {
    "market": "Coffee C",
-   "text": "Certs weekly change beyond ±40,000 bags (latest +50,443, 2026-12-04)"
+   "text": "Certs weekly change beyond ±40,000 bags (latest +76,661, 2026-12-07)"
   },
   {
    "market": "Cotton",
@@ -614,6 +624,16 @@
    "id": "wx_ci_dl_dry",
    "market": "Cocoa",
    "text": "Daloa, Haut-Sassandra (Côte d'Ivoire): next-15-day ensemble read dry (2026-12-07 to 2026-12-21; ECMWF ENS + AIFS)",
+   "on": true,
+   "level": null,
+   "date": "2026-12-07",
+   "new": true,
+   "since": "2026-12-07"
+  },
+  {
+   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
+   "market": "Data",
+   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
    "on": true,
    "level": null,
    "date": "2026-12-07",
