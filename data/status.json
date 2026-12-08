@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-08 19:46 UTC",
+ "generated": "2026-12-08 20:44 UTC",
  "today": "2026-12-08",
  "sources": [
   {
    "group": "Prices",
    "source": "Futures closes, all softs (Yahoo)",
-   "latest": "2026-12-07",
+   "latest": "2026-12-08",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -77,9 +77,9 @@
   {
    "group": "Cotton",
    "source": "ICE quality grid (AMS daily spot quotes)",
-   "latest": "2026-12-07",
+   "latest": "2026-12-08",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -185,9 +185,9 @@
   {
    "group": "Cotton",
    "source": "Spread vs full carry history",
-   "latest": "2026-12-07",
+   "latest": "2026-12-08",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
