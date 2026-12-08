@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08 13:44 UTC",
+  "updated": "2026-12-08 17:50 UTC",
   "by": "claude",
   "views": {
     "cotton": {
@@ -20,14 +20,12 @@
     "cocoa": {
       "view": "bullish",
       "shade": "bull2",
-      "score": 0.35
+      "score": 0.38
     }
   },
   "alerts": {
     "cotton": [],
-    "sugar": [
-      "Broke above R1 17.63"
-    ],
+    "sugar": [],
     "coffee": [],
     "cocoa": []
   },
@@ -83,6 +81,7 @@
     "2026-12-04 14:45 CT: cotton Mar ~89.44 (+0.9%) through 88.6 R1, toward 89.80; coffee Mar ~267.45 (-1.6%) below 268.2 S2; sugar Mar ~18.04 back below 18.11; cocoa Mar ~5,459 (+1.8%). No view changes.",
     "2026-12-07 07:55 CT: cocoa view to bullish (score 0.23; Mar ~5,511, near three-week high on slipping Ivory Coast arrivals); Bloomberg: record Brazil coffee crop may not rebuild ICE certified stocks (coffee fund_score -0.4 to -0.2); India cotton imports seen at record (Reuters); cotton Mar ~89.7, sugar Mar ~17.95.",
     "2026-12-07 11:50 CT: sugar Mar ~17.66 (-2.3%) breaks below S1 17.92 with BRL steady ~5.65; sugar view to neutral (score 0.07; fund_score -0.15 to -0.2). Coffee Dec ~269 (-1.1%), cotton Mar ~89.7, cocoa unchanged read.",
-    "2026-12-08 07:45 CT: sugar Mar ~17.67 back above R1 17.63 after Monday's slide, view to mildly bullish (score 0.11) even as BRL weakens ~1% to 5.76; cocoa Mar ~5,567 just under R1 5,575, StoneX sees a small 2026/27 deficit (cocoa fund_score 0.0 to 0.1); coffee certified stocks ~298k bags with ~270k awaiting grading; cotton ~89.1."
+    "2026-12-08 07:45 CT: sugar Mar ~17.67 back above R1 17.63 after Monday's slide, view to mildly bullish (score 0.11) even as BRL weakens ~1% to 5.76; cocoa Mar ~5,567 just under R1 5,575, StoneX sees a small 2026/27 deficit (cocoa fund_score 0.0 to 0.1); coffee certified stocks ~298k bags with ~270k awaiting grading; cotton ~89.1.",
+    "2026-12-08 11:50 CT: sugar Mar ~17.50 slips back below R1 17.63 (BRL ~5.75); flooding threatens Ecuador cocoa crop (ADMIS), cocoa fund_score 0.1 to 0.15, Mar lower early after five-week high; coffee certs ~298k with ~269k grading; cotton Mar ~88.5. No view changes."
   ]
 }

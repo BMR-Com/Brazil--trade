@@ -5,49 +5,49 @@
     "cotton": {
       "date": "2026-12-08",
       "by": "claude",
-      "time": "07:44 CT",
-      "fundamental": "No fresh cotton-specific news overnight; Mar is holding near 89 (+~1.5% in early electronic trade) with India's record-import outlook still the main demand prop for old-crop. Wednesday's WASDE is the next test; watch high-grade certificated stocks, which would add deliverable supply against Mar and are not a comfort for longs.",
+      "time": "11:50 CT",
+      "fundamental": "Mar is giving back part of the early gain (~88.5, still up on the day) with no new cotton-specific headline since the morning; India's record-import outlook stays the main old-crop demand prop. Thursday's WASDE is the next test, and any rise in high-grade certificated stocks would add deliverable supply against Mar, which is not a comfort for longs.",
       "events": [
-        "Cotton ~89.1 early, up about 1.5% (ICE)",
+        "Mar ~88.5 late morning, off the early high (ICE)",
         "India's cotton imports seen at a record as El Niño cuts output (Reuters)",
-        "Grains sell off ahead of WASDE and the Fed decision (AgWeb)"
+        "WASDE moved into focus for Thursday (Pro Farmer)"
       ]
     },
     "sugar": {
       "date": "2026-12-08",
       "by": "claude",
-      "time": "07:44 CT",
-      "fundamental": "Mar is trying to steady (~17.67) after Monday's tumble, but the real has slipped about 1% to ~5.76 per dollar, which improves Brazilian mills' returns in local currency and keeps export selling flowing as the Centre-South season ends. The UN index showed world sugar prices easing again; nothing new from UNICA or India overnight.",
+      "time": "11:50 CT",
+      "fundamental": "Mar has slipped back to ~17.50, under the 17.63 level it reclaimed this morning, as the real stays about 1% weaker near 5.75 per dollar and keeps Brazilian mills' export selling attractive into the Centre-South inter-harvest. No new UNICA, India or ethanol-parity news since the morning, so the Brazil-led supply overhang remains the story.",
       "events": [
-        "Mar ~17.67 early, edging back above 17.63 (ICE)",
-        "USD/BRL ~5.76, real about 1% weaker (FX)",
-        "Global food prices ease on cheaper sugar and cereals (WSJ/FAO)"
+        "Mar ~17.50, back below 17.63 (ICE)",
+        "USD/BRL ~5.75, real ~0.8% weaker (FX)",
+        "Global food prices ease on cheaper sugar (WSJ/FAO)"
       ],
       "fund_score": -0.25
     },
     "coffee": {
       "date": "2026-12-08",
       "by": "claude",
-      "time": "07:44 CT",
-      "fundamental": "No new certified-stock print today. The exchange pile has rebuilt to roughly 298k bags from the mid-November low, with about 270k bags still waiting for grading, the largest queue in almost four years; if much of it passes, the nearby squeeze argument weakens. The counterpoint remains that Brazil's big crop may not grade well enough to be deliverable, so grading results decide the Mar spread.",
+      "time": "11:50 CT",
+      "fundamental": "Nothing new on certified stocks since the morning: the exchange pile sits near 298k bags with roughly 269k bags still in the grading queue, the biggest backlog in close to four years, so grading results remain the swing factor for the Mar spread. Brazil weather stays benign for the next crop, but whether that coffee grades as deliverable is the open question.",
       "events": [
-        "ICE arabica stocks ~298k bags, ~270k awaiting grading (Trading Economics)",
+        "ICE arabica stocks ~298k bags, ~269k awaiting grading (Trading Economics)",
         "Record Brazil crop may fail to rebuild ICE stocks (Bloomberg)",
-        "Mar ~267.8 at Monday's close (ICE)"
+        "Arabica near its lowest since June around 270 (Trading Economics)"
       ],
       "fund_score": -0.2
     },
     "cocoa": {
       "date": "2026-12-08",
       "by": "claude",
-      "time": "07:44 CT",
-      "fundamental": "Mar closed near 5,567, just under resistance at 5,575, as lagging Ivory Coast arrivals and dry-season worries keep shorts cautious. StoneX now sees a small 2026/27 global deficit (El Niño cutting output by about a tenth), but ICE-certified stocks sitting near a 2.5-year high (~3.96m bags) are the offset. No new ICCO quarterly bulletin.",
+      "time": "11:50 CT",
+      "fundamental": "New today: flooding in Ecuador threatens part of its crop, adding a third origin worry to slow Ivory Coast arrivals and dry-season risk in West Africa. Mar eased early after Monday's five-week high, with ICE-certified stocks near a 2.5-year high (~3.96m bags) still the main offset; no new ICCO quarterly bulletin.",
       "events": [
+        "Flooding threatens Ecuador's cocoa crop; Mar lower early after a five-week high (ADMIS)",
         "StoneX sees 2026/27 cocoa swinging to a small deficit (Trading Economics)",
-        "ICE cocoa stocks ~3.96m bags, near a 2.5-year high (Barchart/Trading Economics)",
-        "Ivory Coast arrivals still well behind last season (Barchart)"
+        "ICE cocoa stocks ~3.96m bags, near a 2.5-year high (Trading Economics)"
       ],
-      "fund_score": 0.1
+      "fund_score": 0.15
     }
   }
 }
