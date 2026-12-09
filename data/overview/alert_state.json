@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09 13:46 UTC",
+  "updated": "2026-12-09 17:50 UTC",
   "by": "claude",
   "views": {
     "cotton": {
@@ -24,7 +24,9 @@
     }
   },
   "alerts": {
-    "cotton": [],
+    "cotton": [
+      "Broke above the fund buy trigger (55-day breakout high) 90.52"
+    ],
     "sugar": [
       "Broke above R1 17.63"
     ],
@@ -86,6 +88,7 @@
     "2026-12-08 07:45 CT: sugar Mar ~17.67 back above R1 17.63 after Monday's slide, view to mildly bullish (score 0.11) even as BRL weakens ~1% to 5.76; cocoa Mar ~5,567 just under R1 5,575, StoneX sees a small 2026/27 deficit (cocoa fund_score 0.0 to 0.1); coffee certified stocks ~298k bags with ~270k awaiting grading; cotton ~89.1.",
     "2026-12-08 11:50 CT: sugar Mar ~17.50 slips back below R1 17.63 (BRL ~5.75); flooding threatens Ecuador cocoa crop (ADMIS), cocoa fund_score 0.1 to 0.15, Mar lower early after five-week high; coffee certs ~298k with ~269k grading; cotton Mar ~88.5. No view changes.",
     "2026-12-09 Sugar Mar ~17.70 back above 17.63 R1 after real-driven dip",
-    "2026-12-09 Cocoa view to mildly bullish (Mar ~5,415, -2.8% Tue) on dollar and high ICE stocks"
+    "2026-12-09 Cocoa view to mildly bullish (Mar ~5,415, -2.8% Tue) on dollar and high ICE stocks",
+    "2026-12-09 11:45 CT: cotton Mar ~91.5 (+2.2%) breaks above the 90.52 fund buy trigger on exports/India demand; sugar Mar ~17.71 holds above R1 17.63; cocoa Dec ~5,305 (-1.6%); arabica Dec ~279 (+2%). No view changes."
   ]
 }

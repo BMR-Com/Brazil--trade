@@ -1,53 +1,53 @@
 {
- "updated": "2026-12-09",
- "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
- "markets": {
-  "cotton": {
-   "fundamental": "Mar is a touch firmer pre-open (~90.2), comfortably above the 83.40 support; overnight news added nothing to the old-crop balance, so India's import pull remains the demand anchor into Thursday's WASDE. A rise in high-grade certificated stocks would still be deliverable supply against Mar, not a comfort for longs.",
-   "events": [
-    "Mar ~90.2 early, +0.7% (ICE)",
-    "India's import outlook stays the old-crop demand story (Reuters)",
-    "WASDE Thursday is the next old-crop test (DTN)"
-   ],
-   "date": "2026-12-09",
-   "by": "claude",
-   "time": "07:45 CT"
-  },
-  "sugar": {
-   "fund_score": -0.2,
-   "fundamental": "Mar has bounced to ~17.70, back above the 17.63 pivot, after Tuesday's real-driven dip; Brazil's inter-harvest still cushions the downside, but with no new Centre-South data and mills keen to hedge on a weak real, the bounce is technical rather than a supply change.",
-   "events": [
-    "Mar ~17.70 early, back above 17.63 (ICE)",
-    "Weak real and talk of ample supply weighed Tuesday (Barchart/Nasdaq)",
-    "Brazil's farm belt strained by years of weather extremes (Bloomberg)"
-   ],
-   "date": "2026-12-09",
-   "by": "claude",
-   "time": "07:45 CT"
-  },
-  "coffee": {
-   "fund_score": -0.2,
-   "fundamental": "Arabica Mar settled ~270, just above the 268.20 support, still pressed by the weak real; the key is unchanged — the ICE certified pile and coffee awaiting grading decide how much deliverable supply backs Mar. Bloomberg's piece on repeated weather extremes in Brazil's heartland is a longer-run supply risk, not a near-term deliverability change.",
-   "events": [
-    "Mar ~270 at settle, near 268.20 support (ICE)",
-    "Weak real and ample-supply talk pressure prices (Nasdaq)",
-    "Brazil's farm heartland strained by years of extreme weather (Bloomberg)"
-   ],
-   "date": "2026-12-09",
-   "by": "claude",
-   "time": "07:45 CT"
-  },
-  "cocoa": {
-   "fund_score": 0.0,
-   "fundamental": "Mar fell ~2.8% Tuesday to ~5,415, below the 5,517 level, as a firmer dollar and ICE-monitored stocks near a 2.5-year high outweighed West Africa dryness; reports that less Ivorian cocoa is being smuggled to Ghana than feared mean more beans stay in official Ivorian channels. No new ICCO quarterly table.",
-   "events": [
-    "Mar settled ~5,415, down ~2.8% (ICE)",
-    "Dollar strength and high ICE stocks weigh (Barchart/Nasdaq)",
-    "Ivory Coast smuggling to Ghana lower than expected (Reuters/The Star)"
-   ],
-   "date": "2026-12-09",
-   "by": "claude",
-   "time": "07:45 CT"
+  "updated": "2026-12-09",
+  "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
+  "markets": {
+    "cotton": {
+      "fundamental": "Mar has pushed to ~91.5 (+2.2%), clearing the 90.52 level where trend-following funds flip to buying, on export strength and India's import pull; that adds technical fuel ahead of Thursday's WASDE but no new balance data. Watch high-grade certificated stocks into Mar: more certs are deliverable supply, not a comfort for longs.",
+      "events": [
+        "Mar ~91.5, +2.2%, through the 90.52 fund buy trigger (ICE)",
+        "Export demand keeps driving the rally (ADMIS)",
+        "India set for record cotton imports after a short crop (Reuters)"
+      ],
+      "date": "2026-12-09",
+      "by": "claude",
+      "time": "11:45 CT"
+    },
+    "sugar": {
+      "fund_score": -0.2,
+      "fundamental": "Mar holds ~17.71, above the 17.63 pivot, with the real steady near 5.69; the UN food price index dipping on cheaper sugar reflects the ample-supply backdrop, and with Brazil's Centre-South in its off-season there is no fresh cane data to change the picture.",
+      "events": [
+        "Mar ~17.71, +0.7%, above 17.63 (ICE)",
+        "UN food prices ease on cheaper sugar and cereals (WSJ)",
+        "Real steady ~5.69 per dollar (FX)"
+      ],
+      "date": "2026-12-09",
+      "by": "claude",
+      "time": "11:45 CT"
+    },
+    "coffee": {
+      "fund_score": -0.2,
+      "fundamental": "Arabica firmed about 2% in late-morning trade (expiring Dec ~279) as the real held steady; nothing new on ICE certified stocks or the coffee awaiting grading, which remain what decides how much deliverable supply backs Mar.",
+      "events": [
+        "Dec ~279, +2% (ICE, delayed)",
+        "Real steady ~5.69 per dollar (FX)",
+        "Brazil heartland weather extremes a longer-run risk (Bloomberg)"
+      ],
+      "date": "2026-12-09",
+      "by": "claude",
+      "time": "11:45 CT"
+    },
+    "cocoa": {
+      "fund_score": 0.0,
+      "fundamental": "Cocoa extends Tuesday's drop (Dec ~5,305, -1.6%) as ICE-monitored stocks near a 2.5-year high keep outweighing West African dryness and slower Ivorian arrivals; no new ICCO quarterly table and no fresh COCOBOD news.",
+      "events": [
+        "Dec ~5,305, -1.6% (ICE)",
+        "ICE-monitored stocks near 2.5-year high cap rallies (Trading Economics)",
+        "Ivorian smuggling to Ghana lower than feared (Reuters/ThePrint)"
+      ],
+      "date": "2026-12-09",
+      "by": "claude",
+      "time": "11:45 CT"
+    }
   }
- }
 }
