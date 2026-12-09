@@ -149,3 +149,7 @@ date,id,market,event,text
 2026-12-08,data_ICO_group_prices_for_the_certs_physical_comparison,Data,triggered,"ICO group prices for the certs physical comparison: late (latest 2026-10-28, limit 40 days)"
 2026-12-08,wx_br_spw_wet,Sugar No. 11,cleared,"Araçatuba, western São Paulo: next-15-day ensemble read wet (2026-12-07 to 2026-12-21; ECMWF ENS + AIFS)"
 2026-12-08,data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat,Data,cleared,"WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)"
+2026-12-09,data_Crop_projection_input__crop_progress,Data,triggered,"Crop projection input: crop progress: off season (latest 2026-11-29, limit 9 days)"
+2026-12-09,data_Cecafé_daily_registrations,Data,triggered,"Cecafé daily registrations: late (latest 2026-12-04, limit 2 business days)"
+2026-12-09,data_Crop_progress_dashboard__crop_conditions__BMR_Com_cotton_cro,Data,triggered,"Crop progress dashboard: crop conditions (BMR-Com/cotton-crop-progress): off season (latest 2026-11-29, limit 9 days)"
+2026-12-09,wx_br_ba_dry,Cotton,cleared,"LEM, western Bahia: next-15-day ensemble read dry (2026-12-08 to 2026-12-22; ECMWF ENS + AIFS)"
