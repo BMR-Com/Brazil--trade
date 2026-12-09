@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08 23:55 UTC",
+ "generated": "2026-12-09 03:24 UTC",
  "asof": "2026-12-08",
  "today": "2026-12-08",
  "active": [
@@ -210,7 +210,7 @@
    "on": true,
    "level": null,
    "date": "2026-12-08",
-   "new": true,
+   "new": false,
    "since": "2026-12-08"
   },
   {
@@ -287,7 +287,7 @@
  "watch": [
   {
    "market": "Cotton",
-   "text": "Dec 26/Mar 27 80% of full carry at 4.54¢ Mar 27 over Dec 26 (now +1.87¢, 2026-12-08)"
+   "text": "Mar 27/May 27 80% of full carry at 3.30¢ May 27 over Mar 27 (now +0.97¢, 2026-12-08)"
   },
   {
    "market": "Cotton",
