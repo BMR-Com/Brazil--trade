@@ -7,6 +7,57 @@
  "note": "GAIN reports are written by USDA's overseas posts and are not official USDA estimates; the official number is the one in the report's own table (USDA Official). Following the desk's rule, the points show how far Post is from USDA and how Post changed its own numbers, not the levels alone.",
  "entries": [
   {
+   "date": "2026-12-09",
+   "title": "Brazil: Cotton and Products Update",
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Brasilia_Brazil_BR2026-0056.pdf",
+   "kind": "gain",
+   "country": "Brazil",
+   "tag": "FAS attaché",
+   "key_points": [
+    "MY 2026/27, Post vs USDA official: production 18.50m bales vs 19.00m bales (−500k bales); mill use 3.10m bales vs 3.40m bales (−300k bales); ending stocks 3.01m bales vs 3.21m bales (−200k bales).",
+    "Post's own revision since its Cotton and Products Update (Sep 2026), MY 2026/27: production 18.50m bales from 18.40m bales (+0.5%); exports 16.00m bales from 15.50m bales (+3.2%); mill use 3.10m bales from 3.40m bales (−8.8%); ending stocks 3.01m bales from 3.11m bales (−3.2%)."
+   ],
+   "auto": true,
+   "post_vs_usda": [
+    {
+     "my": "2026/27",
+     "rows": [
+      {
+       "line": "Production",
+       "usda": 19000.0,
+       "post": 18500.0,
+       "diff": -500.0
+      },
+      {
+       "line": "Exports",
+       "usda": 16000.0,
+       "post": 16000.0,
+       "diff": 0.0
+      },
+      {
+       "line": "Imports",
+       "usda": 5.0,
+       "post": 5.0,
+       "diff": 0.0
+      },
+      {
+       "line": "Mill use",
+       "usda": 3400.0,
+       "post": 3100.0,
+       "diff": -300.0
+      },
+      {
+       "line": "Ending stocks",
+       "usda": 3209.0,
+       "post": 3009.0,
+       "diff": -200.0
+      }
+     ],
+     "country": "Brazil"
+    }
+   ]
+  },
+  {
    "date": "2026-12-07",
    "title": "Vietnam: Cotton and Products Semi-Annual",
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0052.pdf",
@@ -1602,6 +1653,45 @@
   "unit": "thousand 480-lb bales",
   "rows": [
    {
+    "country": "Brazil",
+    "date": "2026-12-09",
+    "report": "Cotton and Products Update",
+    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Brasilia_Brazil_BR2026-0056.pdf",
+    "my": "2026/27",
+    "rows": [
+     {
+      "line": "Production",
+      "usda": 19000.0,
+      "post": 18500.0,
+      "diff": -500.0
+     },
+     {
+      "line": "Exports",
+      "usda": 16000.0,
+      "post": 16000.0,
+      "diff": 0.0
+     },
+     {
+      "line": "Imports",
+      "usda": 5.0,
+      "post": 5.0,
+      "diff": 0.0
+     },
+     {
+      "line": "Mill use",
+      "usda": 3400.0,
+      "post": 3100.0,
+      "diff": -300.0
+     },
+     {
+      "line": "Ending stocks",
+      "usda": 3209.0,
+      "post": 3009.0,
+      "diff": -200.0
+     }
+    ]
+   },
+   {
     "country": "Vietnam",
     "date": "2026-12-07",
     "report": "Cotton and Products Semi-Annual",
@@ -1992,45 +2082,6 @@
     ]
    },
    {
-    "country": "Brazil",
-    "date": "2026-09-02",
-    "report": "Cotton and Products Update",
-    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Brasilia_Brazil_BR2026-0036.pdf",
-    "my": "2026/27",
-    "rows": [
-     {
-      "line": "Production",
-      "usda": 18250.0,
-      "post": 18400.0,
-      "diff": 150.0
-     },
-     {
-      "line": "Exports",
-      "usda": 15300.0,
-      "post": 15500.0,
-      "diff": 200.0
-     },
-     {
-      "line": "Imports",
-      "usda": 5.0,
-      "post": 5.0,
-      "diff": 0.0
-     },
-     {
-      "line": "Mill use",
-      "usda": 3400.0,
-      "post": 3400.0,
-      "diff": 0.0
-     },
-     {
-      "line": "Ending stocks",
-      "usda": 3159.0,
-      "post": 3109.0,
-      "diff": -50.0
-     }
-    ]
-   },
-   {
     "country": "Indonesia",
     "date": "2026-04-24",
     "report": "Cotton and Products Annual",
@@ -2149,5 +2200,5 @@
    }
   ]
  },
- "built": "2026-12-08 23:27 UTC"
+ "built": "2026-12-09 20:42 UTC"
 }

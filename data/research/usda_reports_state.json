@@ -3782,6 +3782,408 @@
    "text": true,
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Semi-annual_Brasilia_Brazil_BR2026-0050.pdf"
   },
+  "BR2026-0056": {
+   "country": "Brazil",
+   "date": "2026-12-09",
+   "file": "Cotton and Products Update_Brasilia_Brazil_BR2026-0056",
+   "highlights": "Productivity improvements partially offset the contraction in harvested area in MY 2026/27, supporting another strong cotton harvest in Brazil amid tightening global supplies. The sector is expected to maintain strong export performance, potentially setting another record, supported by favorable exchange-rate conditions and robust international demand. Ending stocks are projected to decline, reflecting lower production and increased exports. Meanwhile, domestic cotton consumption is also expected to fall amid sluggish economic growth and the current performance of the textile and apparel industry in Brazil.",
+   "key": "BR2026-0056",
+   "markets": [
+    "cotton"
+   ],
+   "name": "Cotton and Products Update",
+   "post": "Brasilia",
+   "tables": [
+    {
+     "country": "Brazil",
+     "rows": {
+      "Area Harvested (1000 HA)": [
+       [
+        1945.0,
+        1945.0
+       ],
+       [
+        2090.0,
+        2090.0
+       ],
+       [
+        2000.0,
+        2000.0
+       ]
+      ],
+      "Beginning Stocks 1000 480 lb.": [
+       [
+        2973.0,
+        2973.0
+       ],
+       [
+        3697.0,
+        3697.0
+       ],
+       [
+        3604.0,
+        3604.0
+       ]
+      ],
+      "Domestic Use 1000 480 lb. Bales": [
+       [
+        3259.0,
+        3259.0
+       ],
+       [
+        3350.0,
+        3350.0
+       ],
+       [
+        3400.0,
+        3100.0
+       ]
+      ],
+      "Domestic Use and Loss 1000": [
+       [
+        3259.0,
+        3259.0
+       ],
+       [
+        3350.0,
+        3350.0
+       ],
+       [
+        3400.0,
+        3100.0
+       ]
+      ],
+      "Ending Stocks 1000 480 lb.": [
+       [
+        3697.0,
+        3697.0
+       ],
+       [
+        3604.0,
+        3604.0
+       ],
+       [
+        3209.0,
+        3009.0
+       ]
+      ],
+      "Exports 1000 480 lb. Bales": [
+       [
+        13021.0,
+        13021.0
+       ],
+       [
+        15497.0,
+        15497.0
+       ],
+       [
+        16000.0,
+        16000.0
+       ]
+      ],
+      "Imports 1000 480 lb. Bales": [
+       [
+        4.0,
+        4.0
+       ],
+       [
+        4.0,
+        4.0
+       ],
+       [
+        5.0,
+        5.0
+       ]
+      ],
+      "Loss 1000 480 lb. Bales": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "Production 1000 480 lb. Bales": [
+       [
+        17000.0,
+        17000.0
+       ],
+       [
+        18750.0,
+        18750.0
+       ],
+       [
+        19000.0,
+        18500.0
+       ]
+      ],
+      "Stock to Use % (PERCENT)": [
+       [
+        22.71,
+        22.71
+       ],
+       [
+        19.12,
+        19.12
+       ],
+       [
+        16.54,
+        15.75
+       ]
+      ],
+      "Total Distribution 1000 480 lb.": [
+       [
+        19977.0,
+        19977.0
+       ],
+       [
+        22451.0,
+        22451.0
+       ],
+       [
+        22609.0,
+        22109.0
+       ]
+      ],
+      "Total Supply 1000 480 lb. Bales": [
+       [
+        19977.0,
+        19977.0
+       ],
+       [
+        22451.0,
+        22451.0
+       ],
+       [
+        22609.0,
+        22109.0
+       ]
+      ],
+      "Yield (KG/HA)": [
+       [
+        1903.0,
+        1903.0
+       ],
+       [
+        1953.0,
+        1953.0
+       ],
+       [
+        2068.0,
+        2014.0
+       ]
+      ]
+     },
+     "title": "Production, Supply, and Distribution (PSD) in 1000 480 lb. Bales Cotton Aug 2024 Aug 2025 Aug 2026 ",
+     "years": [
+      "2024/25",
+      "2025/26",
+      "2026/27"
+     ]
+    },
+    {
+     "country": "Brazil",
+     "rows": {
+      "Area Harvested (1000 HA)": [
+       [
+        1945.0,
+        1945.0
+       ],
+       [
+        2090.0,
+        2090.0
+       ],
+       [
+        2000.0,
+        2000.0
+       ]
+      ],
+      "Beginning Stocks 1000 MT": [
+       [
+        647.0,
+        647.0
+       ],
+       [
+        805.0,
+        805.0
+       ],
+       [
+        785.0,
+        785.0
+       ]
+      ],
+      "Domestic Use 1000 MT": [
+       [
+        710.0,
+        710.0
+       ],
+       [
+        729.0,
+        729.0
+       ],
+       [
+        740.0,
+        674.0
+       ]
+      ],
+      "Domestic Use and Loss 1000 MT": [
+       [
+        710.0,
+        710.0
+       ],
+       [
+        729.0,
+        729.0
+       ],
+       [
+        740.0,
+        674.0
+       ]
+      ],
+      "Ending Stocks 1000 MT": [
+       [
+        805.0,
+        805.0
+       ],
+       [
+        785.0,
+        785.0
+       ],
+       [
+        698.0,
+        655.0
+       ]
+      ],
+      "Exports 1000 MT": [
+       [
+        2835.0,
+        2835.0
+       ],
+       [
+        3374.0,
+        3374.0
+       ],
+       [
+        3483.0,
+        3483.0
+       ]
+      ],
+      "Imports 1000 MT": [
+       [
+        1.0,
+        1.0
+       ],
+       [
+        1.0,
+        1.0
+       ],
+       [
+        1.0,
+        1.0
+       ]
+      ],
+      "Loss 1000 MT": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "Production 1000 MT": [
+       [
+        3701.0,
+        3701.0
+       ],
+       [
+        4082.0,
+        4082.0
+       ],
+       [
+        4136.0,
+        4027.0
+       ]
+      ],
+      "Stock to Use % (PERCENT)": [
+       [
+        22.71,
+        22.71
+       ],
+       [
+        19.12,
+        19.12
+       ],
+       [
+        16.54,
+        15.75
+       ]
+      ],
+      "Total Distribution 1000 MT": [
+       [
+        4349.0,
+        4349.0
+       ],
+       [
+        4888.0,
+        4888.0
+       ],
+       [
+        4921.0,
+        4812.0
+       ]
+      ],
+      "Total Supply 1000 MT": [
+       [
+        4349.0,
+        4349.0
+       ],
+       [
+        4888.0,
+        4888.0
+       ],
+       [
+        4922.0,
+        4813.0
+       ]
+      ],
+      "Yield (KG/HA)": [
+       [
+        1903.0,
+        1903.0
+       ],
+       [
+        1953.0,
+        1953.0
+       ],
+       [
+        2068.0,
+        2014.0
+       ]
+      ]
+     },
+     "title": "Production, Supply, and Distribution (PSD) in 1000 MT Cotton Aug 2024 Aug 2025 Aug 2026 ",
+     "years": [
+      "2024/25",
+      "2025/26",
+      "2026/27"
+     ]
+    }
+   ],
+   "text": true,
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Brasilia_Brazil_BR2026-0056.pdf"
+  },
   "CH2026-0051": {
    "country": "China",
    "date": "2026-04-20",
@@ -22632,8 +23034,8 @@
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0052.pdf"
   }
  },
- "last_ok": "2026-12-08T23:27Z",
- "updated": "2026-12-08T23:27Z",
+ "last_ok": "2026-12-09T20:42Z",
+ "updated": "2026-12-09T20:42Z",
  "wmt": {
   "wmt-coffee-2026-07": {
    "first_seen": "2026-11-18",
