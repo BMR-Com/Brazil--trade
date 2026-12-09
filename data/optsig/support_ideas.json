@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09 20:44 UTC",
+ "generated": "2026-12-09 21:30 UTC",
  "note": "Support tests in tight markets: a selloff down to the active contract's own 200-day average while the market still looks tight. Research only, not investment advice; option prices are model values from settlement vols, check live prices.",
  "markets": {
   "SB": {
@@ -57,7 +57,7 @@
      "debit": 0.705,
      "max_gain": 1.795,
      "usd_debit_per_lot": 790,
-     "why": "implied vol 30.4% is below 20-day realized 32.5%, so buying options is the cheaper side",
+     "why": "implied vol 30.4% is below 20-day realized 32.6%, so buying options is the cheaper side",
      "vol_date": "2026-11-27",
      "dte": 81
     }
@@ -108,16 +108,16 @@
     "horizon": "4 weeks",
     "rr": 7.5,
     "options": {
-     "structure": "Sell the Mar 27 82/76 put spread",
+     "structure": "Buy the Mar 27 90/99 call spread",
      "option_month": "Mar 27",
      "strikes": [
-      82.0,
-      76.0
+      90.0,
+      99.0
      ],
-     "credit": 0.772,
-     "max_loss": 5.228,
-     "usd_credit_per_lot": 386,
-     "why": "implied vol 23.9% is at or above 20-day realized 23.6%, so selling the downside under support collects the premium",
+     "debit": 2.432,
+     "max_gain": 6.568,
+     "usd_debit_per_lot": 1216,
+     "why": "implied vol 23.9% is below 20-day realized 24.0%, so buying options is the cheaper side",
      "vol_date": "2026-11-27",
      "dte": 70
     }
@@ -174,7 +174,7 @@
      "credit": 7.284,
      "max_loss": 20.216,
      "usd_credit_per_lot": 2732,
-     "why": "implied vol 36.3% is at or above 20-day realized 29.5%, so selling the downside under support collects the premium",
+     "why": "implied vol 36.3% is at or above 20-day realized 30.4%, so selling the downside under support collects the premium",
      "vol_date": "2026-11-27",
      "dte": 75
     }
@@ -223,16 +223,16 @@
     "horizon": "4 weeks",
     "rr": 3.0,
     "options": {
-     "structure": "Buy the Mar 27 5400/6400 call spread",
+     "structure": "Sell the Mar 27 4950/4300 put spread",
      "option_month": "Mar 27",
      "strikes": [
-      5400,
-      6400
+      4950,
+      4300
      ],
-     "debit": 266.7,
-     "max_gain": 733.3,
-     "usd_debit_per_lot": 2667,
-     "why": "implied vol 42.0% is below 20-day realized 44.1%, so buying options is the cheaper side",
+     "credit": 145.5,
+     "max_loss": 504.5,
+     "usd_credit_per_lot": 1455,
+     "why": "implied vol 42.0% is at or above 20-day realized 39.3%, so selling the downside under support collects the premium",
      "vol_date": "2026-11-27",
      "dte": 77
     }
