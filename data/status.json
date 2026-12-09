@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09 20:47 UTC",
+ "generated": "2026-12-09 21:47 UTC",
  "today": "2026-12-09",
  "sources": [
   {
@@ -1025,9 +1025,9 @@
   {
    "group": "Cotton",
    "source": "Reports: USDA attach\u00e9 (GAIN), World Markets and Trade, ERS outlook (last full check)",
-   "latest": "2026-12-08",
+   "latest": "2026-12-09",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 3,
    "state": "ok",
