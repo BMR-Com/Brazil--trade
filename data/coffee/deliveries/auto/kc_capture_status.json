@@ -16,27 +16,10 @@
   "https://blog.pricegroup.com/2026/12/08/softs-report-12-08-2026/",
   "https://blog.pricegroup.com/2026/12/09/softs-report-12-09-2026/"
  ],
- "found": [
-  {
-   "url": "https://blog.pricegroup.com/2026/12/09/softs-report-12-09-2026/",
-   "figs": [
-    [
-     "daily",
-     0.0,
-     null
-    ],
-    [
-     "running",
-     1.0,
-     null
-    ]
-   ],
-   "firms": []
-  }
- ],
+ "found": [],
  "errors": [
   "https://www.stonex.com/en/insights/: HTTP Error 403: Forbidden",
   "https://www.stonex.com/en-us/insights/: HTTP Error 403: Forbidden"
  ],
- "run_utc": "2026-12-09 22:11"
+ "run_utc": "2026-12-10 14:34"
 }
