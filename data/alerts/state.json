@@ -1,25 +1,25 @@
 {
- "generated": "2026-12-10 18:50 UTC",
- "asof": "2026-12-09",
+ "generated": "2026-12-10 23:53 UTC",
+ "asof": "2026-12-10",
  "today": "2026-12-10",
  "active": [
   {
    "id": "KC_certs_week",
    "market": "Coffee C",
-   "text": "ICE certified arabica +72,330 bags in a week to 2026-12-09 (threshold ±40,000 bags)",
+   "text": "ICE certified arabica +76,233 bags in a week to 2026-12-10 (threshold ±40,000 bags)",
    "on": true,
    "level": "±40,000 bags",
-   "date": "2026-12-09",
+   "date": "2026-12-10",
    "new": false,
    "since": "2026-12-03"
   },
   {
    "id": "CT_55hi",
    "market": "Cotton",
-   "text": "Mar 27 settled 91.21 ¢/lb, a new 55-day high (above 89.54)",
+   "text": "Mar 27 settled 91.35 ¢/lb, a new 55-day high (above 91.18)",
    "on": true,
-   "level": "89.54",
-   "date": "2026-12-09",
+   "level": "91.18",
+   "date": "2026-12-10",
    "new": false,
    "since": "2026-12-04"
   },
@@ -254,16 +254,6 @@
    "since": "2026-11-26"
   },
   {
-   "id": "data_Cecafé_daily_registrations",
-   "market": "Data",
-   "text": "Cecafé daily registrations: late (latest 2026-12-04, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-10",
-   "new": false,
-   "since": "2026-12-09"
-  },
-  {
    "id": "data_EC_balance_sheet_and_EU_price__manual_",
    "market": "Data",
    "text": "EC balance sheet and EU price (manual): late (latest 2026-08-27, limit 45 days)",
@@ -347,7 +337,7 @@
  "watch": [
   {
    "market": "Cotton",
-   "text": "Mar 27/May 27 80% of full carry at 3.34¢ May 27 over Mar 27 (now +0.96¢, 2026-12-09)"
+   "text": "Mar 27/May 27 80% of full carry at 3.34¢ May 27 over Mar 27 (now +0.75¢, 2026-12-10)"
   },
   {
    "market": "Cotton",
@@ -355,23 +345,23 @@
   },
   {
    "market": "Coffee C",
-   "text": "Certs weekly change beyond ±40,000 bags (latest +72,330, 2026-12-09)"
+   "text": "Certs weekly change beyond ±40,000 bags (latest +76,233, 2026-12-10)"
   },
   {
    "market": "Cotton",
-   "text": "Mar 27: 55-day high 91.21, 55-day low 78.88 ¢/lb (settle 91.21 on 2026-12-09)"
+   "text": "Mar 27: 55-day high 91.35, 55-day low 78.88 ¢/lb (settle 91.35 on 2026-12-10)"
   },
   {
    "market": "Sugar No. 11",
-   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 17.69 on 2026-12-09)"
+   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 17.46 on 2026-12-10)"
   },
   {
    "market": "Coffee C",
-   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 275.95 on 2026-12-09)"
+   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 275.10 on 2026-12-10)"
   },
   {
    "market": "Cocoa",
-   "text": "Mar 27: 55-day high 5,989, 55-day low 4,871 $/t (settle 5,403 on 2026-12-09)"
+   "text": "Mar 27: 55-day high 5,989, 55-day low 4,871 $/t (settle 5,177 on 2026-12-10)"
   },
   {
    "market": "Cotton",
@@ -395,7 +385,7 @@
   },
   {
    "market": "Sugar No. 11",
-   "text": "Ethanol parity 15.61¢/lb: No. 11 Mar 27 now 17.69¢ (2026-12-09)"
+   "text": "Ethanol parity 15.34¢/lb: No. 11 Mar 27 now 17.46¢ (2026-12-10)"
   }
  ],
  "rules_checked": 179,
@@ -674,16 +664,6 @@
    "id": "data_Crop_projection_input__crop_progress",
    "market": "Data",
    "text": "Crop projection input: crop progress: off season (latest 2026-11-29, limit 9 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-09",
-   "new": true,
-   "since": "2026-12-09"
-  },
-  {
-   "id": "data_Cecafé_daily_registrations",
-   "market": "Data",
-   "text": "Cecafé daily registrations: late (latest 2026-12-04, limit 2 business days)",
    "on": true,
    "level": null,
    "date": "2026-12-09",
