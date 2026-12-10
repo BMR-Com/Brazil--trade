@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-10 03:23 UTC",
+ "generated": "2026-12-10 17:44 UTC",
  "asof": "2026-12-09",
  "rule": "A move is flagged when it is larger than the 80th percentile of the same series' absolute changes over the past year (same horizon: one business day or one week).",
  "weather": {
-  "generated": "2026-12-09 22:22 UTC",
+  "generated": "2026-12-10 10:02 UTC",
   "prev_generated": null
  },
  "markets": [
@@ -131,10 +131,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 2.6,
-     "rain_normal": 9.2,
+     "rain_p50": 7.9,
+     "rain_normal": 9.4,
      "frost": 1.0,
-     "window": "2026-12-09 to 2026-12-23"
+     "window": "2026-12-10 to 2026-12-24"
     },
     {
      "region": "br_mt",
@@ -143,10 +143,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 92.4,
-     "rain_normal": 115.8,
+     "rain_p50": 85.2,
+     "rain_normal": 115.3,
      "frost": 0.0,
-     "window": "2026-12-09 to 2026-12-23"
+     "window": "2026-12-10 to 2026-12-24"
     },
     {
      "region": "br_ba",
@@ -155,10 +155,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 47.2,
-     "rain_normal": 79.6,
+     "rain_p50": 44.6,
+     "rain_normal": 75.8,
      "frost": 0.0,
-     "window": "2026-12-09 to 2026-12-23"
+     "window": "2026-12-10 to 2026-12-24"
     },
     {
      "region": "in_gj",
@@ -170,7 +170,7 @@
      "rain_p50": 0.0,
      "rain_normal": 0.0,
      "frost": 0.0,
-     "window": "2026-12-10 to 2026-12-23"
+     "window": "2026-12-10 to 2026-12-24"
     },
     {
      "region": "au_nsw",
@@ -179,10 +179,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 45.7,
-     "rain_normal": 30.7,
+     "rain_p50": 37.3,
+     "rain_normal": 32.3,
      "frost": 0.0,
-     "window": "2026-12-10 to 2026-12-23"
+     "window": "2026-12-10 to 2026-12-24"
     }
    ],
    "summary": "Flat price (Mar 27) +1.67 ¢/lb on the day (normal within ±1.18); On-call sales, old crop +3,681 lots in the week to 2026-11-27 (normal within ±3,532)"
@@ -278,22 +278,22 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 130.2,
-     "rain_normal": 88.5,
+     "rain_p50": 110.8,
+     "rain_normal": 84.8,
      "frost": 0.0,
-     "window": "2026-12-09 to 2026-12-23"
+     "window": "2026-12-10 to 2026-12-24"
     },
     {
      "region": "br_spw",
      "name": "Araçatuba, western São Paulo",
-     "read": "near normal",
+     "read": "wet",
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 127.8,
-     "rain_normal": 85.7,
+     "rain_p50": 103.1,
+     "rain_normal": 79.1,
      "frost": 0.0,
-     "window": "2026-12-09 to 2026-12-23"
+     "window": "2026-12-10 to 2026-12-24"
     },
     {
      "region": "br_gos",
@@ -302,10 +302,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 93.6,
-     "rain_normal": 84.2,
+     "rain_p50": 90.5,
+     "rain_normal": 82.1,
      "frost": 0.0,
-     "window": "2026-12-09 to 2026-12-23"
+     "window": "2026-12-10 to 2026-12-24"
     },
     {
      "region": "br_mgc",
@@ -314,10 +314,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 139.2,
-     "rain_normal": 114.6,
+     "rain_p50": 127.3,
+     "rain_normal": 112.6,
      "frost": 0.0,
-     "window": "2026-12-09 to 2026-12-23"
+     "window": "2026-12-10 to 2026-12-24"
     },
     {
      "region": "in_sl",
@@ -329,7 +329,7 @@
      "rain_p50": 0.0,
      "rain_normal": 2.6,
      "frost": 0.0,
-     "window": "2026-12-10 to 2026-12-23"
+     "window": "2026-12-10 to 2026-12-24"
     },
     {
      "region": "th_kk",
@@ -338,10 +338,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 13.0,
+     "rain_p50": 14.7,
      "rain_normal": 3.0,
      "frost": 0.0,
-     "window": "2026-12-10 to 2026-12-23"
+     "window": "2026-12-10 to 2026-12-24"
     }
    ],
    "summary": "No notable change."
@@ -439,10 +439,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 127.2,
-     "rain_normal": 89.6,
+     "rain_p50": 111.0,
+     "rain_normal": 87.5,
      "frost": 0.0,
-     "window": "2026-12-09 to 2026-12-23"
+     "window": "2026-12-10 to 2026-12-24"
     },
     {
      "region": "br_cer",
@@ -451,22 +451,22 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 99.1,
-     "rain_normal": 115.0,
+     "rain_p50": 95.8,
+     "rain_normal": 112.5,
      "frost": 0.0,
-     "window": "2026-12-09 to 2026-12-23"
+     "window": "2026-12-10 to 2026-12-24"
     },
     {
      "region": "br_zm",
      "name": "Manhuaçu, Zona da Mata (MG)",
-     "read": "wet",
+     "read": "split",
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 153.8,
-     "rain_normal": 90.4,
+     "rain_p50": 109.3,
+     "rain_normal": 91.2,
      "frost": 0.0,
-     "window": "2026-12-09 to 2026-12-23"
+     "window": "2026-12-10 to 2026-12-24"
     },
     {
      "region": "br_es",
@@ -475,10 +475,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 48.7,
-     "rain_normal": 91.2,
+     "rain_p50": 47.0,
+     "rain_normal": 93.7,
      "frost": 0.0,
-     "window": "2026-12-09 to 2026-12-23"
+     "window": "2026-12-10 to 2026-12-24"
     },
     {
      "region": "vn_dl",
@@ -487,10 +487,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 6.6,
-     "rain_normal": 14.2,
+     "rain_p50": 5.4,
+     "rain_normal": 14.5,
      "frost": 0.0,
-     "window": "2026-12-10 to 2026-12-23"
+     "window": "2026-12-10 to 2026-12-24"
     }
    ],
    "summary": "ICE certified arabica +72,330 bags on the week (normal within ±60,050)"
@@ -586,10 +586,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 3.5,
-     "rain_normal": 17.4,
+     "rain_p50": 3.1,
+     "rain_normal": 15.6,
      "frost": 0.0,
-     "window": "2026-12-09 to 2026-12-23"
+     "window": "2026-12-10 to 2026-12-24"
     },
     {
      "region": "ci_dl",
@@ -599,9 +599,9 @@
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 0.0,
-     "rain_normal": 8.2,
+     "rain_normal": 7.8,
      "frost": 0.0,
-     "window": "2026-12-09 to 2026-12-23"
+     "window": "2026-12-10 to 2026-12-24"
     },
     {
      "region": "gh_ku",
@@ -611,9 +611,9 @@
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 0.4,
-     "rain_normal": 15.0,
+     "rain_normal": 14.5,
      "frost": 0.0,
-     "window": "2026-12-09 to 2026-12-23"
+     "window": "2026-12-10 to 2026-12-24"
     }
    ],
    "summary": "No notable change."

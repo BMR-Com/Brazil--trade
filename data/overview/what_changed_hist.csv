@@ -603,7 +603,7 @@ asof,sym,item,value,d1,d5,flag
 2026-12-09,SB,Managed money net,157366.0,,8526.0,0
 2026-12-09,SB,Front implied vol (JAN27),29.6,,,0
 2026-12-09,SB,wx:br_sp,split,,,0
-2026-12-09,SB,wx:br_spw,near normal,,,0
+2026-12-09,SB,wx:br_spw,wet,,,0
 2026-12-09,SB,wx:br_gos,near normal,,,0
 2026-12-09,SB,wx:br_mgc,split,,,0
 2026-12-09,SB,wx:in_sl,near normal,,,0
@@ -616,7 +616,7 @@ asof,sym,item,value,d1,d5,flag
 2026-12-09,KC,Front implied vol (MAR27),36.3,,,0
 2026-12-09,KC,wx:br_mg,near normal,,,0
 2026-12-09,KC,wx:br_cer,near normal,,,0
-2026-12-09,KC,wx:br_zm,wet,,,0
+2026-12-09,KC,wx:br_zm,split,,,0
 2026-12-09,KC,wx:br_es,near normal,,,0
 2026-12-09,KC,wx:vn_dl,near normal,,,0
 2026-12-09,KC,cot_date,2026-12-01,,,0

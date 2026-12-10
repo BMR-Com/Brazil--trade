@@ -153,3 +153,7 @@ date,id,market,event,text
 2026-12-09,data_Cecafé_daily_registrations,Data,triggered,"Cecafé daily registrations: late (latest 2026-12-04, limit 2 business days)"
 2026-12-09,data_Crop_progress_dashboard__crop_conditions__BMR_Com_cotton_cro,Data,triggered,"Crop progress dashboard: crop conditions (BMR-Com/cotton-crop-progress): off season (latest 2026-11-29, limit 9 days)"
 2026-12-09,wx_br_ba_dry,Cotton,cleared,"LEM, western Bahia: next-15-day ensemble read dry (2026-12-08 to 2026-12-22; ECMWF ENS + AIFS)"
+2026-12-10,data_Cotton_loan__FSA_,Data,triggered,"Cotton loan (FSA): late (latest 2026-11-30, limit 9 days)"
+2026-12-10,data_ICE_end_of_month_certs_by_port_since_1996__upload_,Data,triggered,"ICE end-of-month certs by port since 1996 (upload): late (latest 2026-10-30, limit 40 days)"
+2026-12-10,data_ICE_cocoa_grading_results_with_discounts__upload_,Data,triggered,"ICE cocoa grading results with discounts (upload): late (latest 2026-10-30, limit 40 days)"
+2026-12-10,data_Ethanol_price_used_for_parity__CEPEA__else_B3_futures_,Data,triggered,"Ethanol price used for parity (CEPEA, else B3 futures): late (latest 2026-12-04, limit 3 business days)"
