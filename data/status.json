@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10 17:44 UTC",
+ "generated": "2026-12-10 18:18 UTC",
  "today": "2026-12-10",
  "sources": [
   {
@@ -245,9 +245,9 @@
   {
    "group": "Cotton",
    "source": "Crop projection input: NASS ginnings",
-   "latest": "2026-11-15",
+   "latest": "2026-12-01",
    "cadence": "twice a month Aug-Jan, monthly Feb-Mar (NASS dates)",
-   "age": 25,
+   "age": 9,
    "age_unit": "days",
    "limit": 25,
    "state": "ok",
