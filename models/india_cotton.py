@@ -747,7 +747,9 @@ def brief(page, F):
     chg = 100 * (P["m480"] / P["last_season"]["m480"] - 1)
     out.append({"h": "Crop", "t": f"Desk projection **{P['m480']:.1f} m 480-lb bales** ({P['lakh']:.0f} lakh Indian bales) for {P['season']}, range {P['lo_m480']:.1f}–{P['hi_m480']:.1f}, "
                 f"vs USDA {P['usda_m480']:.1f} and {P['last_season']['m480']:.1f} last season ({chg:+.0f}%). Area is about flat ({P['area_change_pct']:+.1f}%), so the cut is yield: "
-                + ", ".join(f"{r['region']} {r['yield_vs_normal_pct']:+.0f}% (Aug–Sep rain {r['rain_as_pct']:+.0f}%)" for r in worst) + "."})
+                + ", ".join(f"{r['region']} {r['yield_vs_normal_pct']:+.0f}% (Aug–Sep rain {r['rain_as_pct']:+.0f}%)" for r in worst) + "."
+                + (f" The Ministry's {P['official_change']['season']} estimate is {P['official_change']['prod_chg_pct']:+.0f}% on its previous season (area {P['official_change']['area_chg_pct']:+.0f}%), against the desk's {chg:+.0f}%."
+                   if P.get("official_change") else "")})
     ix = R.get("cotton_area_index", {}); ky = str(R.get("kharif_year"))
     if ky in ix:
         order = sorted(ix, key=lambda y: ix[y]); rk = order.index(ky) + 1
@@ -809,10 +811,25 @@ def brief(page, F):
     return out
 
 
+def official_change(cur, prev, sy):
+    """Ministry's current-season estimate as a % change on its own previous-season number (revisions, not levels)."""
+    if not cur or not prev:
+        return None
+    c, p = sum(g["prod"] for g in cur["regions"].values()), sum(g["prod"] for g in prev["regions"].values())
+    ca, pa = sum(g["area"] for g in cur["regions"].values()), sum(g["area"] for g in prev["regions"].values())
+    return {"season": f"{sy - 1}-{sy % 100:02d}", "prod_chg_pct": round(100 * (c / p - 1), 1), "area_chg_pct": round(100 * (ca / pa - 1), 1),
+            "note": "Ministry estimate vs its previous-season number (modelled states); used as a % change only, never as our level"}
+
+
 def main():
     cab = jl("cab_area_production", {})
     rain = jl("rain", {"districts": {}})
     H = region_history(cab)
+    # The Ministry's estimate for the season in progress (first/second advance estimates) is an agency forecast, not
+    # history: keep it out of the model's base area, "last season" and training years. It is used only as a % change
+    # (its current estimate vs its own previous-season number), never as a level for our crop.
+    ky0 = TODAY.year if TODAY.month >= 6 else TODAY.year - 1
+    H_off = {y: H.pop(y) for y in [y for y in H if y >= ky0 + 1]}
     R = rain_tables(rain)
     F, normals = rain_features(R)
     yrs = sorted(y for y in H if y >= FIT_FROM)
@@ -858,7 +875,8 @@ def main():
         "projection": {"season": f"{ky}-{(ky + 1) % 100:02d}", "lakh": round(tot_all, 1), "m480": m480(tot_all), "lo_m480": m480(band[0]), "hi_m480": m480(band[1]),
                        "last_season": {"season": f"{last - 1}-{last % 100:02d}", "lakh": round(H[last]["national"]["prod"], 1), "m480": m480(H[last]["national"]["prod"])},
                        "usda_m480": usda_cur.get("crop"), "area_lakh_ha": round(last_area * scale, 2), "area_change_pct": round(100 * (scale - 1), 1), "area_note": notes.get("area_note"),
-                       "regions": proj, "unmodelled_lakh": round(other, 1), "variables": VARS},
+                       "regions": proj, "unmodelled_lakh": round(other, 1), "variables": VARS,
+                       "official_change": official_change(H_off.get(sy), H.get(sy - 1), sy)},
         "history": {str(y): {"area": round(H[y]["national"]["area"], 2), "prod_lakh": round(H[y]["national"]["prod"], 1), "prod_m480": m480(H[y]["national"]["prod"]),
                              "yield": round(H[y]["national"]["prod"] * 170 / H[y]["national"]["area"]) if H[y]["national"]["area"] else None,
                              "regions": {r: {"area": round(g["area"], 2), "prod_lakh": round(g["prod"], 1), "yield": round(g["yield"] or 0)} for r, g in H[y]["regions"].items()}} for y in sorted(H)},
