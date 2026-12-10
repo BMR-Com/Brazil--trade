@@ -535,12 +535,13 @@ def snapshot_desk(key, label):
         SNAP.mkdir(parents=True, exist_ok=True)
         f.write_text(json.dumps({"report": key, "desk_basis": b.get("report"), "us_prod": round(base["prod"], 2),
                                  "us_exports": round(base["exports"], 2), "us_end": round(base["end"], 2),
-                                 "india_prod": round(float(ind["m480"]), 2)}))
+                                 "india_prod": round(float(ind["m480"]), 2),
+                                 "india_yoy_pct": round(100 * (float(ind["m480"]) / float(ind["last_season"]["m480"]) - 1), 1)}))
     except Exception as e:
         print(f"desk snapshot skipped: {e}")
 
 
-def desk_vs_usda(key, ch):
+def desk_vs_usda(key, ch, df=None, my=None, rd=None, prev=None):
     f = SNAP / f"{key}.json"
     if not f.exists():
         return None
@@ -548,7 +549,7 @@ def desk_vs_usda(key, ch):
     reg = {r["region"]: r for r in ch}
     rows = []
     for name, region, attr, dk in [("US crop", "United States", "Production", "us_prod"), ("US exports", "United States", "Exports", "us_exports"),
-                                   ("US ending stocks", "United States", "Ending Stocks", "us_end"), ("India crop", "India", "Production", "india_prod")]:
+                                   ("US ending stocks", "United States", "Ending Stocks", "us_end")]:
         r = reg.get(region, {}).get(attr) or {}
         if r.get("now") is None or r.get("prev") is None or d.get(dk) is None:
             continue
@@ -562,7 +563,7 @@ def desk_vs_usda(key, ch):
         cl = f", {x['closed']*100:.0f}% of the gap" if x["closed"] is not None and x["closed"] > 0 else ""
         return f"{x['item']} {x['usda_prev']:.2f} → {x['usda_now']:.2f}, {tw} the desk's {x['desk']:.2f}{cl}"
     R = {x["item"]: x for x in rows}
-    t = "USDA moved toward the desk's pre-report numbers. " + "; ".join(one(x) for x in rows) + "."
+    t = "USDA moved toward the desk's pre-report numbers. " + "; ".join(one(x) for x in rows if x["item"] != "India crop, % y/y") + "."
     us_end, us_prod, us_exp = R.get("US ending stocks"), R.get("US crop"), R.get("US exports")
     if us_end and us_prod and us_exp:
         t += (f" The {abs(us_end['chg']):.2f}m cut to US ending stocks came from a smaller crop ({us_prod['chg']:+.2f}m) and higher exports "
@@ -570,12 +571,20 @@ def desk_vs_usda(key, ch):
               + (f", partly offset by lower mill use ({mu:+.2f}m)" if (mu := ((reg.get("United States", {}).get("Domestic Use") or {}).get("chg") or 0)) < -0.005 else "")
               + f"; the desk is still {abs(us_end['left']):.2f}m {'below' if us_end['left'] < 0 else 'above'} USDA on stocks, "
               f"mostly on exports ({us_exp['left']:+.2f}m) with the crop gap now only {us_prod['left']:+.2f}m.")
-    ind = R.get("India crop"); ir = reg.get("India", {})
-    if ind:
-        imp = (ir.get("Imports") or {}).get("chg"); use = (ir.get("Domestic Use") or {}).get("chg")
-        t += (f" India: USDA cut the crop {abs(ind['chg']):.2f}m but remains {ind['left']*-1:.1f}m above the desk"
-              + (f"; it raised India's imports {imp:+.2f}m and mill use {use:+.2f}m, so the smaller crop is met mostly by imports" if imp and use else "")
-              + " — further cuts would add to the import pull on US, Brazilian and Australian cotton.")
+    # India: the desk's crop is on the Indian official basis and USDA's on its own, so compare year-on-year % changes
+    ir = reg.get("India", {}); ip = ir.get("Production") or {}
+    if d.get("india_yoy_pct") is not None and df is not None and ip.get("now") is not None:
+        y0 = int(my[:4]); pmy = f"{y0 - 1}/{str(y0)[-2:]}"
+        ly_now = get(df, "India", "Production", pmy, rd); ly_prev = get(df, "India", "Production", pmy, prev) if prev is not None else None
+        if ly_now:
+            u_now = 100 * (ip["now"] / ly_now - 1); u_prev = 100 * (ip["prev"] / (ly_prev or ly_now) - 1)
+            rows.append({"item": "India crop, % y/y", "desk": d["india_yoy_pct"], "usda_prev": round(u_prev, 1), "usda_now": round(u_now, 1),
+                         "chg": round(u_now - u_prev, 1), "closed": None, "left": round(d["india_yoy_pct"] - u_now, 1)})
+            imp = (ir.get("Imports") or {}).get("chg"); use = (ir.get("Domestic Use") or {}).get("chg")
+            t += (f" India (compared as % change on last season, since the desk and USDA count the crop on different bases): USDA now has the crop "
+                  f"{u_now:+.1f}% (was {u_prev:+.1f}%) vs the desk's {d['india_yoy_pct']:+.1f}%"
+                  + (" — USDA has come to the desk's number" if abs(u_now - d["india_yoy_pct"]) < 1.0 else "")
+                  + (f"; it raised India's imports {imp:+.2f}m and mill use {use:+.2f}m, so the smaller crop is met mostly by imports" if imp and use else "") + ".")
     return {"rows": rows, "text": t}
 
 # ─────────────────────────── main ───────────────────────────
@@ -611,7 +620,7 @@ def main():
         if nxt is None:
             snapshot_desk(key, rd.strftime("%B %Y"))
         txt = cotton_text(cot_df, rd, prev, my, ch, hist, chk, now, F, label, nxt is None)
-        dv = desk_vs_usda(key, ch)
+        dv = desk_vs_usda(key, ch, cot_df, my, rd, prev)
         if dv:
             txt.insert(1, {"h": "USDA vs the desk", "t": dv["text"]})
         cotton = {"my": my, "changes": ch, "history": hist, "checks": chk, "latest": now, "factors": F, "score": score, "outlook": label,
