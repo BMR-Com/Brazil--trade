@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10 23:45 UTC",
+ "generated": "2026-12-10 23:51 UTC",
  "today": "2026-12-10",
  "sources": [
   {
@@ -617,9 +617,9 @@
   {
    "group": "Coffee",
    "source": "Brazil domestic quotes by quality, SAFRAS (2-3 a week)",
-   "latest": "2026-12-04",
+   "latest": "2026-12-09",
    "cadence": "2-3 a week",
-   "age": 4,
+   "age": 1,
    "age_unit": "business days",
    "limit": 7,
    "state": "ok",
