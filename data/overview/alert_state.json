@@ -1,34 +1,32 @@
 {
- "updated": "2026-12-09 20:50 UTC",
+ "updated": "2026-12-10 13:44 UTC",
  "by": "claude",
  "views": {
   "cotton": {
    "view": "strongly bullish",
    "shade": "bull3",
-   "score": 0.79
+   "score": 0.86
   },
   "sugar": {
    "view": "mildly bullish",
    "shade": "bull1",
-   "score": 0.1
+   "score": 0.11
   },
   "coffee": {
-   "view": "bearish",
-   "shade": "bear2",
-   "score": -0.21
+   "view": "mildly bearish",
+   "shade": "bear1",
+   "score": -0.09
   },
   "cocoa": {
    "view": "neutral",
    "shade": "neutral",
-   "score": 0.03
+   "score": 0.06
   }
  },
  "alerts": {
-  "cotton": [
-   "Broke above the fund buy trigger (55-day breakout high) 90.52"
-  ],
+  "cotton": [],
   "sugar": [
-   "Broke above R1 17.63"
+   "Broke above R1 17.75"
   ],
   "coffee": [],
   "cocoa": []
@@ -90,6 +88,7 @@
   "2026-12-09 Sugar Mar ~17.70 back above 17.63 R1 after real-driven dip",
   "2026-12-09 Cocoa view to mildly bullish (Mar ~5,415, -2.8% Tue) on dollar and high ICE stocks",
   "2026-12-09 11:45 CT: cotton Mar ~91.5 (+2.2%) breaks above the 90.52 fund buy trigger on exports/India demand; sugar Mar ~17.71 holds above R1 17.63; cocoa Dec ~5,305 (-1.6%); arabica Dec ~279 (+2%). No view changes.",
-  "2026-12-09 Cocoa view to neutral on ICE stock surge; natgas Jan +2% ~3.68 through 3.65 on record LNG exports; wheat Mar new low ~566.5"
+  "2026-12-09 Cocoa view to neutral on ICE stock surge; natgas Jan +2% ~3.68 through 3.65 on record LNG exports; wheat Mar new low ~566.5",
+  "2026-12-10 07:55 CT: sugar Mar ~17.77 breaks R1 17.75 (India govt sees bigger crop than industry, Reuters); coffee view to mildly bearish (-0.09; Mar ~276), ICE certs ~382k bags, grading queue ~170k; cocoa fund_score -0.1 to 0.1 on Ivory Coast arrival slump/default risk (Reuters); cotton Mar ~91.3 into WASDE."
  ]
 }

@@ -1,45 +1,53 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
   "markets": {
     "cotton": {
-      "fundamental": "Mar is holding most of its gain near 91.7 (+2.4%) and has stayed above the 90.52 fund buy trigger through the afternoon; export pull and India's record import needs remain the drivers into Thursday's WASDE. Old-crop longs should still watch high-grade certificated stocks into Mar, since added certs are deliverable supply.",
+      "fundamental": "Mar is steady near 91.3 and still above the 90.52 fund buy trigger after Wednesday's jump; today's USDA WASDE (11:00 CT) and the weekly export sales are the tests for the export-pull story. For old-crop longs the watch item into Mar remains high-grade certificated stock, which adds deliverable supply.",
       "events": [
-        "Mar ~91.7, +2.4%, holding above 90.52 (ICE)",
-        "Export strength keeps the rally going (ADMIS)",
+        "Mar ~91.3, flat, above 90.52 (ICE)",
+        "WASDE and export sales due today (USDA)",
         "India heads for record cotton imports (Reuters)"
       ],
-      "date": "2026-12-09"
+      "date": "2026-12-10",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "sugar": {
-      "fundamental": "Mar (~17.69) is still above the 17.63 pivot, helped by a softer dollar and a steady real near 5.69; with Brazil's Centre-South between crops there is no new cane or mix data, so supply-side pressure from ample stocks remains the backdrop.",
+      "fundamental": "Mar (~17.77) has edged through the 17.75 resistance, but the India news cuts both ways: government sources expect a bigger crop than the mills' association forecasts, while an industry estimate still shows India's 2026/27 cut widening the deficit before a more balanced 2027/28. Brazil's Centre-South is between crops, so the real (~5.71, steady after the central bank held rates) is the main Brazil input for now.",
       "events": [
-        "Mar ~17.69, +0.6%, above 17.63 (ICE)",
-        "Weaker dollar lifts sugar (Barchart/Nasdaq)",
-        "Real steady ~5.69 per dollar (FX)"
+        "Mar ~17.77, +0.4%, above R1 17.75 (ICE)",
+        "India sees higher sugar output than industry estimate (Reuters)",
+        "India crop cut widens deficit, 2027/28 more balanced (Czapp)"
       ],
       "fund_score": -0.2,
-      "date": "2026-12-09"
+      "date": "2026-12-10",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "coffee": {
-      "fundamental": "Arabica's gain today is flow-driven: funds positioning for the January commodity-index rebalancing is the cited support, not a change in supply. Nothing new on ICE certified stocks, Antwerp or the Brazilian coffee awaiting grading, which still decide how much deliverable supply stands behind Mar.",
+      "fundamental": "ICE certified arabica rose again to about 382k bags on Dec 9 (+6.6k), with roughly 342k of it at Antwerp, and the queue awaiting grading has fallen to about 170k from ~270k at the start of the month, so the Brazilian coffee is steadily passing into deliverable stock. That growing Antwerp pile weighs on Mar (~276) more than the index-rebalancing buying helps.",
       "events": [
-        "Arabica up ~2% (ICE)",
-        "Index rebalancing seen supportive for coffee (Barchart/Nasdaq)",
-        "Real steady ~5.69 per dollar (FX)"
+        "Certified stocks ~382k bags, Antwerp ~342k (ICE)",
+        "Pending grading down to ~170k bags (ICE)",
+        "Index rebalancing seen supportive (Barchart/Nasdaq)"
       ],
-      "fund_score": -0.2,
-      "date": "2026-12-09"
+      "fund_score": -0.25,
+      "date": "2026-12-10",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "cocoa": {
-      "fundamental": "A fresh jump in ICE-monitored warehouse stocks is again the reason cocoa is lower: more certified supply in consuming countries outweighs West African dryness and slower Ivorian port arrivals for now. No new ICCO bulletin and no COCOBOD news today.",
+      "fundamental": "Ivory Coast port arrivals are now falling sharply on El Niño dryness, enough for exporters to warn of possible contract defaults, which is a real tightening signal at origin. Against that, ICE-monitored warehouse stocks keep climbing (about 4.0m bags), so Mar (~5,400) is caught between short West African supply and ample certified cocoa in consuming countries.",
       "events": [
-        "Cocoa slips as ICE inventories surge (Barchart)",
-        "Dec ~5,305, -1.6% (ICE)",
-        "Ivorian smuggling to Ghana lower than feared (Reuters/ThePrint)"
+        "Ivory Coast arrivals slump on drought; default risk (Reuters)",
+        "ICE warehouse stocks ~4.0m bags (ICE)",
+        "Mar ~5,403 (ICE)"
       ],
-      "fund_score": -0.1,
-      "date": "2026-12-09"
+      "fund_score": 0.1,
+      "date": "2026-12-10",
+      "by": "claude",
+      "time": "07:55 CT"
     }
   }
 }
