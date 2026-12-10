@@ -93,8 +93,13 @@ def texas_drought():
 
 
 def export_sales():
-    raw = remote("usd-export-sales-email/main/cotton_history_1404.csv", "bmr-com/usd-export-sales-email/cotton_history_1404.csv")
-    e = pd.read_csv(io.BytesIO(raw), parse_dates=["weekEndingDate"], low_memory=False)
+    """US upland cotton export sales from the desk's own FAS ESR files (data/grains/raw/export_sales/cotton_upland/MY*.csv)."""
+    fr = []
+    for f in sorted((ROOT / "data" / "grains" / "raw" / "export_sales" / "cotton_upland").glob("MY*.csv")):
+        d = pd.read_csv(f, parse_dates=["weekEndingDate"], low_memory=False)
+        d["marketYear"] = int(f.stem[2:])
+        fr.append(d)
+    e = pd.concat(fr, ignore_index=True)
     for c in ["accumulatedExports", "outstandingSales", "nextMYOutstandingSales", "weeklyExports", "currentMYNetSales"]:
         e[c] = pd.to_numeric(e[c], errors="coerce").fillna(0)
     g = e.groupby(["weekEndingDate", "marketYear"])[["accumulatedExports", "outstandingSales", "nextMYOutstandingSales", "currentMYNetSales", "weeklyExports"]].sum().reset_index()
@@ -130,9 +135,9 @@ def oncall():
 
 
 def prices():
-    raw = remote("cftc-cot-full/main/data/prices/daily.csv", "cftc-cot-full/data/prices/daily.csv")
-    p = pd.read_csv(io.BytesIO(raw), parse_dates=["date"])
-    return p[p.ticker == "CT"].set_index("date")["close"].dropna()
+    """ICE cotton front-month settlements from the desk's own OHLC file (data/ohlc/CT.csv, continuous series)."""
+    p = pd.read_csv(ROOT / "data" / "ohlc" / "CT.csv", parse_dates=["date"])
+    return p[p.series == "cont"].set_index("date").sort_index()["close"].dropna()
 
 
 # ─────────────────────────── helpers ───────────────────────────
