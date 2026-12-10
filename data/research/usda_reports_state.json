@@ -6024,6 +6024,408 @@
    "text": true,
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Sugar%20Semi-Annual_Guangzhou%20ATO_China%20-%20People%27s%20Republic%20of_CH2026-0125.pdf"
   },
+  "CH2026-0159": {
+   "country": "China",
+   "date": "2026-12-10",
+   "file": "Cotton and Products Update_Beijing_China - People's Republic of_CH2026-0159",
+   "highlights": "China’s cotton production is forecast to decline 4 percent in marketing year (MY) 2026/27 to 7.2 million metric tons (MMT) (33.2 million bales), reflecting reduced planted area and lower yields. Cotton imports are forecast to decline 11 percent to 1.4 MMT, as state reserve releases and elevated yarn imports constrain import demand. The United States experienced two consecutive years of declining shipments, with imports falling nearly 90 percent from MY 2023/24 due to the additional 10 percent tariff on U.S. commodities and increased competition from Brazil and Australia.",
+   "key": "CH2026-0159",
+   "markets": [
+    "cotton"
+   ],
+   "name": "Cotton and Products Update",
+   "post": "Beijing",
+   "tables": [
+    {
+     "country": "",
+     "rows": {
+      "Area Harvested": [
+       [
+        2900.0,
+        2930.0
+       ],
+       [
+        3050.0,
+        3050.0
+       ],
+       [
+        3000.0,
+        2970.0
+       ]
+      ],
+      "Area Planted": [
+       [
+        2900.0,
+        2930.0
+       ],
+       [
+        3050.0,
+        3050.0
+       ],
+       [
+        3000.0,
+        2970.0
+       ]
+      ],
+      "Beginning Stocks": [
+       [
+        36713.0,
+        36713.0
+       ],
+       [
+        34837.0,
+        35134.0
+       ],
+       [
+        36242.0,
+        37278.0
+       ]
+      ],
+      "Ending Stocks": [
+       [
+        34837.0,
+        35134.0
+       ],
+       [
+        36242.0,
+        37278.0
+       ],
+       [
+        34667.0,
+        36707.0
+       ]
+      ],
+      "Exports": [
+       [
+        61.0,
+        61.0
+       ],
+       [
+        41.0,
+        41.0
+       ],
+       [
+        75.0,
+        46.0
+       ]
+      ],
+      "Imports": [
+       [
+        5185.0,
+        5186.0
+       ],
+       [
+        7246.0,
+        7244.0
+       ],
+       [
+        7000.0,
+        6430.0
+       ]
+      ],
+      "Production": [
+       [
+        32000.0,
+        31270.0
+       ],
+       [
+        35800.0,
+        34632.0
+       ],
+       [
+        33500.0,
+        33205.0
+       ]
+      ],
+      "Stock to Use %": [
+       [
+        89.19,
+        92.37
+       ],
+       [
+        87.03,
+        93.47
+       ],
+       [
+        82.39,
+        91.3
+       ]
+      ],
+      "Total Distribution": [
+       [
+        73898.0,
+        73169.0
+       ],
+       [
+        77883.0,
+        77010.0
+       ],
+       [
+        76762.0,
+        76913.0
+       ]
+      ],
+      "Total Domestic Consumption": [
+       [
+        39000.0,
+        37974.0
+       ],
+       [
+        41600.0,
+        39691.0
+       ],
+       [
+        42000.0,
+        40160.0
+       ]
+      ],
+      "Total Supply": [
+       [
+        73898.0,
+        73169.0
+       ],
+       [
+        77883.0,
+        77010.0
+       ],
+       [
+        76742.0,
+        76913.0
+       ]
+      ],
+      "Use": [
+       [
+        39000.0,
+        37974.0
+       ],
+       [
+        41600.0,
+        39841.0
+       ],
+       [
+        42000.0,
+        40160.0
+       ]
+      ],
+      "Yield": [
+       [
+        2431.0,
+        2324.0
+       ],
+       [
+        2431.0,
+        2472.0
+       ],
+       [
+        2431.0,
+        2434.0
+       ]
+      ]
+     },
+     "title": " Table 7. China: Cotton PSD (in 1,000 Bales and 1,000 Ha) Cotton China Aug 2024 Aug 2025 Aug 2026",
+     "years": [
+      "2024/25",
+      "2025/26",
+      "2026/27"
+     ]
+    },
+    {
+     "country": "",
+     "rows": {
+      "Area Harvested": [
+       [
+        2900.0,
+        2930.0
+       ],
+       [
+        3050.0,
+        3050.0
+       ],
+       [
+        3000.0,
+        2970.0
+       ]
+      ],
+      "Area Planted": [
+       [
+        2900.0,
+        2930.0
+       ],
+       [
+        3050.0,
+        3050.0
+       ],
+       [
+        3000.0,
+        2970.0
+       ]
+      ],
+      "Beginning Stocks": [
+       [
+        7993.0,
+        7993.0
+       ],
+       [
+        7585.0,
+        7649.0
+       ],
+       [
+        7891.0,
+        8116.0
+       ]
+      ],
+      "Ending Stocks": [
+       [
+        7585.0,
+        7649.0
+       ],
+       [
+        7891.0,
+        8116.0
+       ],
+       [
+        7548.0,
+        7992.0
+       ]
+      ],
+      "Exports": [
+       [
+        13.0,
+        13.0
+       ],
+       [
+        9.0,
+        9.0
+       ],
+       [
+        16.0,
+        10.0
+       ]
+      ],
+      "Imports": [
+       [
+        1129.0,
+        1129.0
+       ],
+       [
+        1578.0,
+        1577.0
+       ],
+       [
+        1524.0,
+        1400.0
+       ]
+      ],
+      "Loss": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "Production": [
+       [
+        6967.0,
+        6808.0
+       ],
+       [
+        7794.0,
+        7540.0
+       ],
+       [
+        7294.0,
+        7229.0
+       ]
+      ],
+      "Stock to Use %": [
+       [
+        89.19,
+        92.37
+       ],
+       [
+        87.03,
+        93.82
+       ],
+       [
+        82.39,
+        91.3
+       ]
+      ],
+      "Total Distribution": [
+       [
+        16089.0,
+        15930.0
+       ],
+       [
+        16957.0,
+        16767.0
+       ],
+       [
+        16713.0,
+        16745.0
+       ]
+      ],
+      "Total Supply": [
+       [
+        16089.0,
+        15930.0
+       ],
+       [
+        16957.0,
+        16767.0
+       ],
+       [
+        16708.0,
+        16745.0
+       ]
+      ],
+      "Use": [
+       [
+        8491.0,
+        8268.0
+       ],
+       [
+        9057.0,
+        8674.0
+       ],
+       [
+        9144.0,
+        8744.0
+       ]
+      ],
+      "Yield (KG/Ha)": [
+       [
+        2402.0,
+        2324.0
+       ],
+       [
+        2556.0,
+        2472.0
+       ],
+       [
+        2431.0,
+        2434.0
+       ]
+      ]
+     },
+     "title": " Table 8. China: Cotton PSD (in 1,000 MT and 1,000 Ha) Cotton China Aug 2024 Aug 2025 Aug 2026",
+     "years": [
+      "2024/25",
+      "2025/26",
+      "2026/27"
+     ]
+    }
+   ],
+   "text": true,
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Beijing_China%20-%20People%27s%20Republic%20of_CH2026-0159.pdf"
+  },
   "CO2026-0008": {
    "country": "Colombia",
    "date": "2026-05-20",
@@ -23034,8 +23436,8 @@
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0052.pdf"
   }
  },
- "last_ok": "2026-12-09T23:27Z",
- "updated": "2026-12-09T23:27Z",
+ "last_ok": "2026-12-10T20:43Z",
+ "updated": "2026-12-10T20:43Z",
  "wmt": {
   "wmt-coffee-2026-07": {
    "first_seen": "2026-11-18",
@@ -23053,6 +23455,15 @@
    "market": "cotton",
    "month": "2026-11",
    "sha": "ae4422cabc93",
+   "url": "https://apps.fas.usda.gov/psdonline/circulars/cotton.pdf"
+  },
+  "wmt-cotton-2026-12": {
+   "first_seen": "2026-12-10",
+   "headline": "U.S. Cotton Exports Forecast Higher on Strong",
+   "key": "wmt-cotton-2026-12",
+   "market": "cotton",
+   "month": "2026-12",
+   "sha": "6dad426e03b4",
    "url": "https://apps.fas.usda.gov/psdonline/circulars/cotton.pdf"
   },
   "wmt-sugar-2026-11": {

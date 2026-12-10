@@ -7,6 +7,63 @@
  "note": "GAIN reports are written by USDA's overseas posts and are not official USDA estimates; the official number is the one in the report's own table (USDA Official). Following the desk's rule, the points show how far Post is from USDA and how Post changed its own numbers, not the levels alone.",
  "entries": [
   {
+   "date": "2026-12-10",
+   "title": "FAS Cotton: World Markets and Trade, December 2026 — U.S. Cotton Exports Forecast Higher on Strong",
+   "url": "https://apps.fas.usda.gov/psdonline/circulars/cotton.pdf",
+   "kind": "wmt",
+   "tag": "FAS WMT",
+   "key_points": [
+    "U.S. cotton exports are forecast at 12.5 million bales in marketing year 2026/27 (August 2026 – July 2027), 200,000 bales above 2025/26 despite lower production.",
+    "Total commitments accounted for roughly 60 percent of forecast exports compared to 50 percent a year earlier but remained below the 10-year average of 66 percent.1."
+   ],
+   "auto": true
+  },
+  {
+   "date": "2026-12-10",
+   "title": "China: Cotton and Products Update",
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Beijing_China%20-%20People%27s%20Republic%20of_CH2026-0159.pdf",
+   "kind": "gain",
+   "country": "China",
+   "tag": "FAS attaché",
+   "key_points": [
+    "MY 2026/27, Post vs USDA official: production 33.20m bales vs 33.50m bales (−295k bales); exports 46k bales vs 75k bales (−29k bales); imports 6.43m bales vs 7.00m bales (−570k bales); ending stocks 36.71m bales vs 34.67m bales (+2.04m bales).",
+    "MY 2025/26, Post vs USDA: production 34.63m bales vs 35.80m bales; ending stocks 37.28m bales vs 36.24m bales."
+   ],
+   "auto": true,
+   "post_vs_usda": [
+    {
+     "my": "2026/27",
+     "rows": [
+      {
+       "line": "Production",
+       "usda": 33500.0,
+       "post": 33205.0,
+       "diff": -295.0
+      },
+      {
+       "line": "Exports",
+       "usda": 75.0,
+       "post": 46.0,
+       "diff": -29.0
+      },
+      {
+       "line": "Imports",
+       "usda": 7000.0,
+       "post": 6430.0,
+       "diff": -570.0
+      },
+      {
+       "line": "Ending stocks",
+       "usda": 34667.0,
+       "post": 36707.0,
+       "diff": 2040.0
+      }
+     ],
+     "country": "China"
+    }
+   ]
+  },
+  {
    "date": "2026-12-09",
    "title": "Brazil: Cotton and Products Update",
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Brasilia_Brazil_BR2026-0056.pdf",
@@ -1653,6 +1710,39 @@
   "unit": "thousand 480-lb bales",
   "rows": [
    {
+    "country": "China",
+    "date": "2026-12-10",
+    "report": "Cotton and Products Update",
+    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Beijing_China%20-%20People%27s%20Republic%20of_CH2026-0159.pdf",
+    "my": "2026/27",
+    "rows": [
+     {
+      "line": "Production",
+      "usda": 33500.0,
+      "post": 33205.0,
+      "diff": -295.0
+     },
+     {
+      "line": "Exports",
+      "usda": 75.0,
+      "post": 46.0,
+      "diff": -29.0
+     },
+     {
+      "line": "Imports",
+      "usda": 7000.0,
+      "post": 6430.0,
+      "diff": -570.0
+     },
+     {
+      "line": "Ending stocks",
+      "usda": 34667.0,
+      "post": 36707.0,
+      "diff": 2040.0
+     }
+    ]
+   },
+   {
     "country": "Brazil",
     "date": "2026-12-09",
     "report": "Cotton and Products Update",
@@ -2043,45 +2133,6 @@
     ]
    },
    {
-    "country": "China",
-    "date": "2026-09-03",
-    "report": "Cotton and Products Update",
-    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Beijing_China%20-%20People%27s%20Republic%20of_CH2026-0112.pdf",
-    "my": "2026/27",
-    "rows": [
-     {
-      "line": "Production",
-      "usda": 33500.0,
-      "post": 32702.0,
-      "diff": -798.0
-     },
-     {
-      "line": "Exports",
-      "usda": 75.0,
-      "post": 46.0,
-      "diff": -29.0
-     },
-     {
-      "line": "Imports",
-      "usda": 7000.0,
-      "post": 6890.0,
-      "diff": -110.0
-     },
-     {
-      "line": "Mill use",
-      "usda": 42000.0,
-      "post": 39960.0,
-      "diff": -2040.0
-     },
-     {
-      "line": "Ending stocks",
-      "usda": 34687.0,
-      "post": 38526.0,
-      "diff": 3839.0
-     }
-    ]
-   },
-   {
     "country": "Indonesia",
     "date": "2026-04-24",
     "report": "Cotton and Products Annual",
@@ -2200,5 +2251,5 @@
    }
   ]
  },
- "built": "2026-12-09 23:27 UTC"
+ "built": "2026-12-10 20:43 UTC"
 }
