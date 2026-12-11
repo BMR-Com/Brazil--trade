@@ -3,51 +3,51 @@
   "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
   "markets": {
     "cotton": {
-      "fundamental": "Mar has turned up about 1.3% to near 92.5, back above the 90.52 fund buy trigger, as buyers return after the two-day post-WASDE fade. There is no new supply news behind it: USDA's smaller crop and 3.0m-bale stocks are already priced and in the desk model. Old-crop Mar/May longs should still respect the high-grade certificated stock as a delivery risk.",
+      "fundamental": "Mar settled near 92.2 (+1%), holding back above the 90.52 fund buy trigger after a wide session (low 88.6), so dips are still being bought. Nothing new on supply: USDA's smaller crop and 3.0m-bale stocks are in the desk model. Old-crop Mar/May longs should keep watching the high-grade certificated stock as a delivery risk.",
       "events": [
-        "Mar ~92.5 (+1.3%), back above 90.52 (ICE)",
-        "Cotton fades back after bullish USDA report (Barchart)",
-        "USDA cuts crop guess, lowers ending stocks (Brownfield)"
+        "Mar ~92.2 (+1%), range 88.6-92.9, above 90.52 (ICE)",
+        "Cotton fades back after bullish USDA report, Thu (Barchart)",
+        "India's imports seen at a record as El Niño cuts output (Reuters)"
       ],
       "date": "2026-12-11",
-      "by": "claude",
-      "time": "11:45 CT"
-    },
-    "sugar": {
-      "fundamental": "Mar is holding near 17.6, above the 17.50/17.53 resistance it cleared earlier, with the move still about the dollar rather than Brazil. USDA raised US sugar output, a domestic story with little weight on the world balance; India's official view of a larger crop than industry estimates stays the main bearish thread.",
-      "events": [
-        "USDA boosts US sugar output (ADMIS)",
-        "India govt sees higher output than industry (Reuters)",
-        "Mar ~17.6, above 17.53 (ICE)"
-      ],
-      "date": "2026-12-11",
-      "by": "claude",
-      "time": "11:45 CT",
-      "fund_score": -0.2
-    },
-    "coffee": {
-      "fundamental": "Mar is near 274.5, with the dollar and strong Brazilian export flows outweighing the expected index-rebalance buying. ICE certified arabica keeps climbing on Antwerp gradings (about 382k bags as of Dec 9), so deliverable Brazilian coffee in Europe remains the main weight on the nearby.",
-      "events": [
-        "Coffee slips on dollar and strong Brazil exports (Barchart)",
-        "Index rebalance buying in prospect (Barchart)",
-        "Certified stocks ~382k bags, mostly Antwerp (ICE)"
-      ],
-      "fund_score": -0.3,
-      "date": "2026-12-10",
       "by": "claude",
       "time": "14:50 CT"
     },
-    "cocoa": {
-      "fundamental": "Mar is steady near 5,180, just above 5,160 support, after Wednesday's slide. Reuters' detail on Ivory Coast is stark: November port arrivals were about half of last year's, exporters see the main crop short of target and buyers are paying above the farmgate price, raising default risk for Jan-Feb shipments. For now rising ICE certified stocks offset that, but the 2026/27 supply risk is building.",
+    "sugar": {
+      "fundamental": "Mar closed near 17.53, a small gain that kept it on the 17.50/17.53 resistance despite crude's slide, so the ethanol link to Brazilian mills is not biting yet. The BRL weakened again (USD/BRL ~5.75), which encourages Brazilian selling; India's official view of a larger crop than industry estimates remains the main bearish thread.",
       "events": [
-        "Ivory Coast arrivals slump on El Niño drought; default risk (Reuters)",
-        "Old-crop surplus weighs (ADMIS)",
-        "Mar ~5,180, above 5,160 (ICE)"
+        "Sugar closes higher despite crude plunge (Barchart)",
+        "India govt sees higher output than industry (Reuters)",
+        "Mar ~17.53, on 17.50/17.53 (ICE)"
       ],
       "date": "2026-12-11",
       "by": "claude",
-      "time": "11:45 CT",
-      "fund_score": 0.0
+      "time": "14:50 CT",
+      "fund_score": -0.2
+    },
+    "coffee": {
+      "fundamental": "Mar fell about 2% to near 269.5, giving up early gains above 280, as a report that Brazilian growers are behind on sales points to more coffee still to come to market, and the real weakened. ICE certified arabica jumped about 21k bags to roughly 403k (Dec 10), almost 317k of it Brazilian coffee in Antwerp, with ~136k still pending grading: deliverable supply in Europe keeps building and weighs on the nearby.",
+      "events": [
+        "Coffee pressured by report of lagging Brazil selling (Barchart)",
+        "ICE certified ~403k bags, Brazil/Antwerp ~317k; ~136k pending (ICE)",
+        "Mar ~269.5 (-2.2%) (ICE)"
+      ],
+      "date": "2026-12-11",
+      "by": "claude",
+      "time": "14:50 CT",
+      "fund_score": -0.35
+    },
+    "cocoa": {
+      "fundamental": "Mar slipped about 1% to near 5,151, closing just below 5,160 support, as ICE warehouse stocks kept rising. That near-term supply comfort still outweighs the Ivory Coast story (November arrivals about half of last year, risk of Jan-Feb shipment defaults), which is a 2026/27 risk rather than a nearby one.",
+      "events": [
+        "Cocoa pressured by rising ICE inventories (Barchart)",
+        "Ivory Coast arrivals slump on El Niño; default risk (Reuters)",
+        "Mar ~5,151, below 5,160 (ICE)"
+      ],
+      "date": "2026-12-11",
+      "by": "claude",
+      "time": "14:50 CT",
+      "fund_score": -0.05
     }
   }
 }

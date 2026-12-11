@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11 17:44 UTC",
+  "updated": "2026-12-11 20:50 UTC",
   "by": "claude",
   "views": {
     "cotton": {
@@ -13,22 +13,19 @@
       "score": 0.1
     },
     "coffee": {
-      "view": "neutral",
-      "shade": "neutral",
-      "score": -0.04
+      "view": "mildly bearish",
+      "shade": "bear1",
+      "score": -0.17
     },
     "cocoa": {
       "view": "neutral",
       "shade": "neutral",
-      "score": -0.04
+      "score": -0.07
     }
   },
   "alerts": {
     "cotton": [],
-    "sugar": [
-      "Broke above R1 17.50",
-      "Broke above R2 17.53"
-    ],
+    "sugar": [],
     "coffee": [],
     "cocoa": []
   },
@@ -95,6 +92,7 @@
     "2026-12-10 14:50 CT: cocoa view to mildly bearish (Mar ~5,170, -4%, old-crop surplus and ICE stocks outweigh Ivory Coast arrivals slump)",
     "2026-12-11 07:55 CT: sugar Mar ~17.81 (+2%) back above R1/R2 17.50/17.53 on softer dollar despite BRL -1.1% to 5.74; coffee view to neutral (-0.04); cotton Mar ~90.4 just under 90.52 fund buy trigger; WTI Jan ~77.2 (-5%) on Middle East supply-recovery bets.",
     "2026-12-11 Cocoa view to neutral (Mar ~5,177); Reuters: Ivory Coast Nov arrivals ~half of last year, default risk",
-    "2026-12-11 Cotton Mar +1.3% to ~92.5, back above 90.52 fund trigger"
+    "2026-12-11 Cotton Mar +1.3% to ~92.5, back above 90.52 fund trigger",
+    "2026-12-11 14:50 CT: coffee view to mildly bearish (-0.17; Mar ~269.5, -2.2%); ICE certs ~403k bags (+21k); cocoa Mar ~5,151 below 5,160 on rising ICE stocks; cotton Mar ~92.2 holds above 90.52"
   ]
 }
