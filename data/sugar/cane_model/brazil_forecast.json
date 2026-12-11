@@ -1,11 +1,11 @@
 {
- "built": "2026-12-05 05:04 UTC",
+ "built": "2026-12-11 23:58 UTC",
  "region": "Brazil Centre-South",
  "unica_last_position": "2026-09-01",
  "current_season": {
   "season": "2026/2027",
   "mapa_last": "2026-11-15",
-  "weather_to": "2026-12-03",
+  "weather_to": "2026-12-10",
   "to_date": {
    "cane_mt": 574.67,
    "sugar_mt": 34.93
@@ -19,7 +19,7 @@
    "sugar_mt": 40.31
   },
   "sepoct_crush_lost_to_rain_mt": 18.7,
-  "sugar_premium_30d_c_lb": 1.96,
+  "sugar_premium_30d_c_lb": 1.76,
   "fortnights": [
    {
     "start": "2026-11-16",
@@ -38,24 +38,24 @@
     "end": "2026-12-15",
     "fn": 17,
     "weather": "observed + forecast",
-    "stop_days": 12.7,
-    "cane_mt": 4.9,
+    "stop_days": 12.6,
+    "cane_mt": 4.92,
     "mix": 37.3,
     "kgt": 43.9,
     "atr": 124.6,
-    "sugar_mt": 0.215
+    "sugar_mt": 0.216
    },
    {
     "start": "2026-12-16",
     "end": "2026-12-31",
     "fn": 18,
     "weather": "forecast",
-    "stop_days": 8.6,
-    "cane_mt": 1.04,
+    "stop_days": 11.3,
+    "cane_mt": 0.95,
     "mix": 31.2,
     "kgt": 43.0,
     "atr": 145.5,
-    "sugar_mt": 0.045
+    "sugar_mt": 0.041
    },
    {
     "start": "2027-01-01",
@@ -132,9 +132,9 @@
   ],
   "season_total": {
    "catchup_30": {
-    "cane_mt": 606.1,
+    "cane_mt": 606.0,
     "sugar_mt": 36.33,
-    "cane_yoy_pct": -0.3,
+    "cane_yoy_pct": -0.4,
     "sugar_yoy_pct": -9.9
    },
    "catchup_50": {
@@ -144,7 +144,7 @@
     "sugar_yoy_pct": -9.4
    },
    "catchup_70": {
-    "cane_mt": 613.6,
+    "cane_mt": 613.5,
     "sugar_mt": 36.67,
     "cane_yoy_pct": 0.9,
     "sugar_yoy_pct": -9.0
@@ -154,7 +154,7 @@
  "next_season_signals": {
   "oni_latest": 2.73,
   "el_nino_analogs": 5,
-  "cs_rain_since_1_oct_pct_normal": 109.0
+  "cs_rain_since_1_oct_pct_normal": 117.0
  },
  "variables_used": [
   "MAPA fortnightly cane, sugar and ethanol by state",
