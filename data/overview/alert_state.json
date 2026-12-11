@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10 20:50 UTC",
+  "updated": "2026-12-11 13:55 UTC",
   "by": "claude",
   "views": {
     "cotton": {
@@ -10,12 +10,12 @@
     "sugar": {
       "view": "mildly bullish",
       "shade": "bull1",
-      "score": 0.1
+      "score": 0.09
     },
     "coffee": {
-      "view": "mildly bearish",
-      "shade": "bear1",
-      "score": -0.1
+      "view": "neutral",
+      "shade": "neutral",
+      "score": -0.04
     },
     "cocoa": {
       "view": "mildly bearish",
@@ -25,7 +25,10 @@
   },
   "alerts": {
     "cotton": [],
-    "sugar": [],
+    "sugar": [
+      "Broke above R1 17.50",
+      "Broke above R2 17.53"
+    ],
     "coffee": [],
     "cocoa": []
   },
@@ -89,6 +92,7 @@
     "2026-12-10 07:55 CT: sugar Mar ~17.77 breaks R1 17.75 (India govt sees bigger crop than industry, Reuters); coffee view to mildly bearish (-0.09; Mar ~276), ICE certs ~382k bags, grading queue ~170k; cocoa fund_score -0.1 to 0.1 on Ivory Coast arrival slump/default risk (Reuters); cotton Mar ~91.3 into WASDE.",
     "2026-12-10 WASDE: US cotton crop cut to 12.65m bales, stocks 3.0m (-0.7); world stocks -2.85m; Mar ~91.7",
     "2026-12-10 Sugar Mar ~17.45 (-1.4%), back below 17.75 R1 after morning break",
-    "2026-12-10 14:50 CT: cocoa view to mildly bearish (Mar ~5,170, -4%, old-crop surplus and ICE stocks outweigh Ivory Coast arrivals slump)"
+    "2026-12-10 14:50 CT: cocoa view to mildly bearish (Mar ~5,170, -4%, old-crop surplus and ICE stocks outweigh Ivory Coast arrivals slump)",
+    "2026-12-11 07:55 CT: sugar Mar ~17.81 (+2%) back above R1/R2 17.50/17.53 on softer dollar despite BRL -1.1% to 5.74; coffee view to neutral (-0.04); cotton Mar ~90.4 just under 90.52 fund buy trigger; WTI Jan ~77.2 (-5%) on Middle East supply-recovery bets."
   ]
 }

@@ -1,29 +1,29 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
   "markets": {
     "cotton": {
-      "fundamental": "Mar has given back most of its post-WASDE gain and sits near 91.35, though still above the 90.52 fund buy trigger. Nothing new on supply since the report: the cut to 12.65m bales and 3.0m stocks stands, and the desk's tighter balance is unchanged. For old-crop longs the high-grade certificated stock is still the Mar delivery risk.",
+      "fundamental": "Mar has eased to about 90.4, just under the 90.52 fund buy trigger, as the post-WASDE fade runs into a second day. Nothing new on supply: USDA's 12.65m-bale crop and 3.0m stocks still stand and this week's export sales are already in the desk's model. For old-crop Mar/May longs the high-grade certificated stock remains the delivery risk.",
       "events": [
-        "Cotton fades bullish USDA report at midday (Nasdaq/Barchart)",
+        "Cotton fades back after bullish USDA report (Barchart)",
         "USDA cuts crop guess, lowers ending stocks (Brownfield)",
-        "Mar ~91.35 (ICE)"
+        "Mar ~90.4, just below 90.52 (ICE)"
       ],
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "by": "claude",
-      "time": "14:50 CT"
+      "time": "07:55 CT"
     },
     "sugar": {
-      "fundamental": "Mar is holding the lower ground near 17.46 (-1.4%) as the market leans toward India's government signalling a larger crop rather than the industry estimates of a deficit. Brazil's Centre-South is in its off-season, so the real (USD/BRL ~5.77) stays the key Brazil input until the new crop.",
+      "fundamental": "Mar has bounced about 2% to near 17.8, back through 17.50/17.53, on a softer dollar rather than anything from Brazil: the real actually weakened to about 5.74, which normally encourages Centre-South selling. India remains the swing story, with the government pointing to a bigger crop than the industry estimates of a deficit.",
       "events": [
-        "Sugar falls on India production outlook (Barchart)",
-        "Supply concerns ease (Nasdaq)",
-        "Mar ~17.46, below 17.75 (ICE)"
+        "Sugar slides as supply concerns ease (Nasdaq/Barchart)",
+        "India govt sees higher output than industry (Reuters)",
+        "Mar ~17.8, above 17.53; USD/BRL ~5.74 (ICE)"
       ],
       "fund_score": -0.25,
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "by": "claude",
-      "time": "14:50 CT"
+      "time": "07:55 CT"
     },
     "coffee": {
       "fundamental": "Mar is near 274.5, with the dollar and strong Brazilian export flows outweighing the expected index-rebalance buying. ICE certified arabica keeps climbing on Antwerp gradings (about 382k bags as of Dec 9), so deliverable Brazilian coffee in Europe remains the main weight on the nearby.",
