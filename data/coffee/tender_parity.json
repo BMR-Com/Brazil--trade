@@ -1,5 +1,5 @@
 {
- "built": "2026-12-11 22:41 UTC",
+ "built": "2026-12-11 22:42 UTC",
  "now": {
   "date": "2026-11-11",
   "sw": 236.5,
@@ -874,19 +874,19 @@
   ]
  },
  "reading": [
-  "Live, on CEPEA (2026-12-10, 218.4¢; semi-washed modelled at CEPEA + 17.0¢): a 15-30% semi-washed blend in the Antwerp warehouse costs 242-244¢ against 259¢ from the exchange → tender margin +16 to +17¢ (-6 to +25¢ across cost ranges). The lines below use the last co-op semi-washed quote (2026-11-11).",
+  "Live, on CEPEA (2026-12-11, 217.9¢; semi-washed modelled at CEPEA + 16.9¢): a 15-30% semi-washed blend in the Antwerp warehouse costs 242-243¢ against 259¢ from the exchange → tender margin +16 to +18¢ (-5 to +26¢ across cost ranges). The lines below use the last co-op semi-washed quote (2026-11-11).",
   "Semi-washed trades +19.9¢ over fine/good cup (co-op cereja descascado vs CEPEA tipo 6, 2026-11-11), against a normal of about +10¢ (median since 2018 +11.0¢; 63th percentile of 5 years): wide, so blending a little semi-washed into fine cup and tendering is attractive.",
   "A 15-30% semi-washed blend costs 240-242¢ in the Antwerp warehouse against an exchange value of 257¢ (KCH2027 − 6¢ Brazil − 1.25¢ Antwerp): tender margin +15 to +17¢ (-6 to +25¢ across the cost ranges); tendering pays, so expect more Brazil coffee to be submitted for grading."
  ],
  "live_cepea": {
-  "date": "2026-12-10",
-  "cepea": 218.4,
+  "date": "2026-12-11",
+  "cepea": 217.9,
   "kc2": 266.6,
   "kc2_contract": "KCK2027",
-  "sw_proxy_note": "semi-washed modelled at CEPEA + 17.0¢ (nowcast from B3 good cup vs CEPEA; typical error ±2¢)",
+  "sw_proxy_note": "semi-washed modelled at CEPEA + 16.9¢ (nowcast from B3 good cup vs CEPEA; typical error ±2¢)",
   "sw_model": {
-   "premium_over_cepea": 17.0,
-   "semi_washed": 235.3,
+   "premium_over_cepea": 16.9,
+   "semi_washed": 234.8,
    "beta": 0.318,
    "last_quote_date": "2026-11-11",
    "last_quote_premium": 19.9,
@@ -898,20 +898,20 @@
   },
   "stack": {
    "w15": {
-    "blend": 220.9,
-    "cost_total": 242.0,
+    "blend": 220.4,
+    "cost_total": 241.5,
     "exchange_value": 259.4,
-    "margin": 17.4,
-    "margin_low_cost": 25.2,
-    "margin_high_cost": -5.6
+    "margin": 17.8,
+    "margin_low_cost": 25.7,
+    "margin_high_cost": -5.1
    },
    "w30": {
-    "blend": 223.5,
-    "cost_total": 243.8,
+    "blend": 223.0,
+    "cost_total": 243.3,
     "exchange_value": 259.4,
-    "margin": 15.5,
-    "margin_low_cost": 22.6,
-    "margin_high_cost": -5.5
+    "margin": 16.0,
+    "margin_low_cost": 23.1,
+    "margin_high_cost": -5.0
    }
   }
  },
