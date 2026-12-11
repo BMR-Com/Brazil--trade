@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10 23:29 UTC",
+ "generated": "2026-12-11 11:30 UTC",
  "note": "Support tests in tight markets: a selloff down to the active contract's own 200-day average while the market still looks tight. Research only, not investment advice; option prices are model values from settlement vols, check live prices.",
  "markets": {
   "SB": {
@@ -108,16 +108,16 @@
     "horizon": "4 weeks",
     "rr": 7.5,
     "options": {
-     "structure": "Sell the Mar 27 82/76 put spread",
+     "structure": "Buy the Mar 27 91/101 call spread",
      "option_month": "Mar 27",
      "strikes": [
-      82.0,
-      76.0
+      91.0,
+      101.0
      ],
-     "credit": 0.561,
-     "max_loss": 5.439,
-     "usd_credit_per_lot": 280,
-     "why": "implied vol 23.9% is at or above 20-day realized 23.9%, so selling the downside under support collects the premium",
+     "debit": 2.803,
+     "max_gain": 7.197,
+     "usd_debit_per_lot": 1401,
+     "why": "implied vol 23.9% is below 20-day realized 24.9%, so buying options is the cheaper side",
      "vol_date": "2026-11-27",
      "dte": 70
     }
