@@ -1,11 +1,9 @@
 {
- "run": "2026-12-11 22:42 UTC",
- "from": "2026-12-11",
- "tried": 1,
- "pages_with_prices": 1,
- "http": {
-  "200": 1
- },
+ "run": "2026-12-11 23:00 UTC",
+ "from": "2026-12-12",
+ "tried": 0,
+ "pages_with_prices": 0,
+ "http": {},
  "latest": "2026-12-11",
  "earliest": "2023-02-27",
  "rows": 12529,
