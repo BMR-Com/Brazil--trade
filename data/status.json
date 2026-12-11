@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11 12:14 UTC",
+ "generated": "2026-12-11 13:43 UTC",
  "today": "2026-12-11",
  "sources": [
   {
@@ -353,9 +353,9 @@
   {
    "group": "Cotton",
    "source": "India",
-   "latest": "2026-12-10",
+   "latest": "2026-12-11",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1145,9 +1145,9 @@
   {
    "group": "Macro",
    "source": "Events calendar",
-   "latest": "2026-12-10",
+   "latest": "2026-12-11",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1169,9 +1169,9 @@
   {
    "group": "Macro",
    "source": "News",
-   "latest": "2026-12-10",
+   "latest": "2026-12-11",
    "cadence": "every few hours",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 1,
    "state": "ok",
@@ -1277,7 +1277,7 @@
  ],
  "late": 24,
  "inbox": {
-  "updated": "2026-12-10 23:45 UTC",
+  "updated": "2026-12-11 13:43 UTC",
   "last": [
    {
     "type": "CT_options",
