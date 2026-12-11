@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11 14:20 UTC",
+ "generated": "2026-12-11 16:27 UTC",
  "today": "2026-12-11",
  "sources": [
   {
@@ -209,12 +209,12 @@
   {
    "group": "Cotton",
    "source": "AMS daily classing",
-   "latest": "2026-12-06",
+   "latest": "2026-12-10",
    "cadence": "daily",
-   "age": 4,
+   "age": 1,
    "age_unit": "business days",
    "limit": 3,
-   "state": "late",
+   "state": "ok",
    "manual": false,
    "used_in": "AMS review tab"
   },
@@ -605,9 +605,9 @@
   {
    "group": "Coffee",
    "source": "Honduras export prices and sales by quality, IHCAFE (daily)",
-   "latest": "2026-12-09",
+   "latest": "2026-12-10",
    "cadence": "daily",
-   "age": 2,
+   "age": 1,
    "age_unit": "business days",
    "limit": 4,
    "state": "ok",
@@ -1275,7 +1275,7 @@
    "used_in": "options terminal"
   }
  ],
- "late": 24,
+ "late": 23,
  "inbox": {
   "updated": "2026-12-11 13:43 UTC",
   "last": [
