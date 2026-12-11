@@ -674,3 +674,48 @@ asof,sym,item,value,d1,d5,flag
 2026-12-10,CC,wx:ci_dl,dry,,,0
 2026-12-10,CC,wx:gh_ku,dry,,,0
 2026-12-10,CC,cot_date,2026-12-01,,,0
+2026-12-11,CT,Flat price (Mar 27),92.23,0.94,2.96,0
+2026-12-11,CT,Front spread (Mar 27/May 27),-0.9,-0.17,0.39,1
+2026-12-11,CT,ICE certificated cotton,84978.0,,0.0,0
+2026-12-11,CT,Spot basis (US average),-410.0,4.0,-7.0,1
+2026-12-11,CT,Managed money net,70156.0,,12325.0,1
+2026-12-11,CT,Front implied vol (JAN27),24.3,,,0
+2026-12-11,CT,"On-call sales, old crop",68942.0,,1810.0,0
+2026-12-11,CT,wx:us_tx,near normal,,,0
+2026-12-11,CT,wx:br_mt,near normal,,,0
+2026-12-11,CT,wx:br_ba,near normal,,,0
+2026-12-11,CT,wx:in_gj,near normal,,,0
+2026-12-11,CT,wx:au_nsw,near normal,,,0
+2026-12-11,CT,cot_date,2026-12-08,,,0
+2026-12-11,SB,Flat price (Mar 27),17.53,0.08,-0.55,0
+2026-12-11,SB,Front spread (Mar 27/May 27),0.55,-0.01,-0.01,0
+2026-12-11,SB,Certified stocks,,,,0
+2026-12-11,SB,Managed money net,135984.0,,-21382.0,0
+2026-12-11,SB,Front implied vol (JAN27),29.6,,,0
+2026-12-11,SB,wx:br_sp,near normal,,,0
+2026-12-11,SB,wx:br_spw,near normal,,,0
+2026-12-11,SB,wx:br_gos,near normal,,,0
+2026-12-11,SB,wx:br_mgc,split,,,0
+2026-12-11,SB,wx:in_sl,near normal,,,0
+2026-12-11,SB,wx:th_kk,wet,,,0
+2026-12-11,SB,cot_date,2026-12-08,,,0
+2026-12-11,KC,Flat price (Mar 27),269.5,-6.05,1.55,0
+2026-12-11,KC,Front spread (Mar 27/May 27),8.2,-0.05,2.65,0
+2026-12-11,KC,ICE certified arabica,413877.0,10559.0,78165.0,1
+2026-12-11,KC,Managed money net,1701.0,,-959.0,0
+2026-12-11,KC,Front implied vol (MAR27),36.3,,,0
+2026-12-11,KC,wx:br_mg,split,,,0
+2026-12-11,KC,wx:br_cer,near normal,,,0
+2026-12-11,KC,wx:br_zm,split,,,0
+2026-12-11,KC,wx:br_es,near normal,,,0
+2026-12-11,KC,wx:vn_dl,near normal,,,0
+2026-12-11,KC,cot_date,2026-12-08,,,0
+2026-12-11,CC,Flat price (Mar 27),5151.0,-64.0,-319.0,0
+2026-12-11,CC,Front spread (Mar 27/May 27),-44.0,3.0,8.0,0
+2026-12-11,CC,Certified stocks,,,,0
+2026-12-11,CC,Managed money net,-16228.0,,1413.0,0
+2026-12-11,CC,Front implied vol (FEB27),40.6,,,0
+2026-12-11,CC,wx:ci_sb,dry,,,0
+2026-12-11,CC,wx:ci_dl,dry,,,0
+2026-12-11,CC,wx:gh_ku,dry,,,0
+2026-12-11,CC,cot_date,2026-12-08,,,0
