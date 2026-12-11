@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11 02:48 UTC",
+ "generated": "2026-12-11 02:50 UTC",
  "today": "2026-12-10",
  "sources": [
   {
@@ -293,12 +293,12 @@
   {
    "group": "Cotton",
    "source": "Cotton loan (FSA)",
-   "latest": "2026-11-30",
+   "latest": "2026-12-07",
    "cadence": "weekly",
-   "age": 10,
+   "age": 3,
    "age_unit": "days",
    "limit": 9,
-   "state": "late",
+   "state": "ok",
    "manual": false,
    "used_in": "loan tab"
   },
@@ -377,7 +377,7 @@
   {
    "group": "Coffee",
    "source": "Coffee desk (ICE certs, basis, origins)",
-   "latest": "2026-12-10",
+   "latest": "2026-12-11",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -1085,7 +1085,7 @@
   {
    "group": "Desk watch",
    "source": "Alerts check",
-   "latest": "2026-12-10",
+   "latest": "2026-12-11",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -1275,7 +1275,7 @@
    "used_in": "options terminal"
   }
  ],
- "late": 23,
+ "late": 22,
  "inbox": {
   "updated": "2026-12-10 23:45 UTC",
   "last": [
