@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11 20:53 UTC",
+ "generated": "2026-12-11 21:19 UTC",
  "today": "2026-12-11",
  "sources": [
   {
@@ -53,9 +53,9 @@
   {
    "group": "Positions",
    "source": "COT (full) tab, positions date",
-   "latest": "2026-12-01",
+   "latest": "2026-12-08",
    "cadence": "weekly (Tue, out Fri)",
-   "age": 10,
+   "age": 3,
    "age_unit": "days",
    "limit": 10,
    "state": "ok",
