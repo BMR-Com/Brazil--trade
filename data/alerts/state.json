@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11 02:46 UTC",
+ "generated": "2026-12-11 03:25 UTC",
  "asof": "2026-12-10",
  "today": "2026-12-10",
  "active": [
@@ -182,16 +182,6 @@
    "date": "2026-12-10",
    "new": false,
    "since": "2026-12-09"
-  },
-  {
-   "id": "data_Cotton_loan__FSA_",
-   "market": "Data",
-   "text": "Cotton loan (FSA): late (latest 2026-11-30, limit 9 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-10",
-   "new": false,
-   "since": "2026-12-10"
   },
   {
    "id": "data_ICE_certs_detail__pending__transition__passed_failed__rebagg",
@@ -679,16 +669,6 @@
    "date": "2026-12-09",
    "new": true,
    "since": "2026-12-09"
-  },
-  {
-   "id": "data_Cotton_loan__FSA_",
-   "market": "Data",
-   "text": "Cotton loan (FSA): late (latest 2026-11-30, limit 9 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-10",
-   "new": true,
-   "since": "2026-12-10"
   },
   {
    "id": "data_ICE_end_of_month_certs_by_port_since_1996__upload_",
