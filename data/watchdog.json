@@ -1,49 +1,21 @@
 {
- "checked": "2026-12-11 02:44 UTC",
+ "checked": "2026-12-12 02:45 UTC",
  "repo": "BMR-Com/Brazil--trade",
  "mode": "wait+recheck",
  "late_or_failed_at_start": [
   {
-   "id": "esr_dashboard",
-   "report": "USDA FAS weekly export sales",
-   "tab": "Cotton > Export sales (full dashboard)",
-   "latest": "2026-11-26",
-   "expected": "2026-12-03",
+   "id": "wasde_dashboard",
+   "report": "USDA WASDE",
+   "tab": "Cotton > WASDE (full dashboard)",
+   "latest": null,
+   "expected": "2026-12-10",
    "late": true,
    "failed": false,
-   "reason": "data 2026-11-26; release of 2026-12-10 08:30 ET (data 2026-12-03) should be in since 2026-12-10 16:30 ET; no run of esr_data.yml since the release",
-   "workflow": "BMR-Com/usd-export-sales-email/esr_data.yml",
+   "reason": "data missing; release of 2026-12-10 12:00 ET (data 2026-12-10) should be in since 2026-12-10 22:00 ET",
+   "workflow": "BMR-Com/wasde-analytics/update.yml",
    "manual": false,
-   "owner": "BMR-Com/usd-export-sales-email",
-   "action": "rerun by BMR-Com/usd-export-sales-email's own catch-up job"
-  },
-  {
-   "id": "usdm_drought",
-   "report": "US Drought Monitor (as of Tuesday)",
-   "tab": "Cotton > Crop progress; projection",
-   "latest": "2026-12-01",
-   "expected": "2026-12-08",
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-12-01; release of 2026-12-10 08:30 ET (data 2026-12-08) should be in since 2026-12-10 16:30 ET; no run of agdrought.yml since the release",
-   "workflow": "BMR-Com/cotton-crop-progress/agdrought.yml",
-   "manual": false,
-   "owner": "BMR-Com/cotton-crop-progress",
-   "action": "rerun by BMR-Com/cotton-crop-progress's own catch-up job"
-  },
-  {
-   "id": "fsa_loan",
-   "report": "USDA FSA cotton loan reports (weekly, as of Monday)",
-   "tab": "Cotton > Loan",
-   "latest": "2026-11-30",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-11-30 is older than the 9 days limit",
-   "workflow": "BMR-Com/Brazil--trade/cotton_loan.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
+   "owner": "BMR-Com/wasde-analytics",
+   "action": "rerun by BMR-Com/wasde-analytics's own catch-up job"
   },
   {
    "id": "ice_options",
@@ -295,6 +267,20 @@
    "owner": "Ma (upload / manual entry)"
   },
   {
+   "id": "mapa",
+   "report": "MAPA/SAPCANA fortnightly crush",
+   "tab": "Sugar > Crush",
+   "latest": "2026-11-15",
+   "expected": null,
+   "late": true,
+   "failed": false,
+   "reason": "data 2026-11-15 is older than the 25 days limit",
+   "workflow": "BMR-Com/Brazil--trade/sugar.yml",
+   "manual": false,
+   "owner": "BMR-Com/Brazil--trade",
+   "action": "rerun dispatched"
+  },
+  {
    "id": "ec_sugar",
    "report": "EC balance sheet and EU price",
    "tab": "Sugar > Europe",
@@ -306,20 +292,6 @@
    "workflow": null,
    "manual": true,
    "owner": "Ma (upload / manual entry)"
-  },
-  {
-   "id": "ethanol",
-   "report": "CEPEA hydrous ethanol / B3",
-   "tab": "Sugar > Ethanol parity",
-   "latest": "2026-12-04",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-12-04 is older than the 3 business days limit",
-   "workflow": "BMR-Com/Brazil--trade/desk_watch.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
   },
   {
    "id": "safras_en",
@@ -338,74 +310,50 @@
  ],
  "reruns": [
   {
-   "workflow": "BMR-Com/Brazil--trade/cotton_loan.yml",
-   "file": "cotton_loan.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-11T02:44+00:00",
-   "ok": true,
-   "for": "fsa_loan",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/48700565882"
-  },
-  {
    "workflow": "BMR-Com/Brazil--trade/coffee.yml",
    "file": "coffee.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-11T02:44+00:00",
+   "at": "2026-12-12T02:45+00:00",
    "ok": true,
    "for": "coffee_certs_profile",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/48700569030"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/48921131413"
   },
   {
-   "workflow": "BMR-Com/Brazil--trade/desk_watch.yml",
-   "file": "desk_watch.yml",
+   "workflow": "BMR-Com/Brazil--trade/sugar.yml",
+   "file": "sugar.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-11T02:44+00:00",
+   "at": "2026-12-12T02:45+00:00",
    "ok": true,
-   "for": "ethanol",
+   "for": "mapa",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/48700572575"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/48921133189"
   },
   {
    "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
    "file": "coffee_diffs.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-11T02:44+00:00",
+   "at": "2026-12-12T02:45+00:00",
    "ok": true,
    "for": "safras_en",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/48700575653"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/48921134754"
   }
  ],
  "still_late": [
   {
-   "id": "esr_dashboard",
-   "report": "USDA FAS weekly export sales",
-   "tab": "Cotton > Export sales (full dashboard)",
-   "latest": "2026-11-26",
-   "expected": "2026-12-03",
+   "id": "wasde_dashboard",
+   "report": "USDA WASDE",
+   "tab": "Cotton > WASDE (full dashboard)",
+   "latest": null,
+   "expected": "2026-12-10",
    "late": true,
    "failed": false,
-   "reason": "data 2026-11-26; release of 2026-12-10 08:30 ET (data 2026-12-03) should be in since 2026-12-10 16:30 ET; no run of esr_data.yml since the release",
-   "workflow": "BMR-Com/usd-export-sales-email/esr_data.yml",
+   "reason": "data missing; release of 2026-12-10 12:00 ET (data 2026-12-10) should be in since 2026-12-10 22:00 ET",
+   "workflow": "BMR-Com/wasde-analytics/update.yml",
    "manual": false,
-   "owner": "BMR-Com/usd-export-sales-email",
-   "action": "rerun by BMR-Com/usd-export-sales-email's own catch-up job"
-  },
-  {
-   "id": "usdm_drought",
-   "report": "US Drought Monitor (as of Tuesday)",
-   "tab": "Cotton > Crop progress; projection",
-   "latest": "2026-12-01",
-   "expected": "2026-12-08",
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-12-01; release of 2026-12-10 08:30 ET (data 2026-12-08) should be in since 2026-12-10 16:30 ET; no run of agdrought.yml since the release",
-   "workflow": "BMR-Com/cotton-crop-progress/agdrought.yml",
-   "manual": false,
-   "owner": "BMR-Com/cotton-crop-progress",
-   "action": "rerun by BMR-Com/cotton-crop-progress's own catch-up job"
+   "owner": "BMR-Com/wasde-analytics",
+   "action": "rerun by BMR-Com/wasde-analytics's own catch-up job"
   },
   {
    "id": "coffee_certs_profile",
@@ -436,15 +384,15 @@
    "action": "rerun dispatched"
   },
   {
-   "id": "ethanol",
-   "report": "CEPEA hydrous ethanol / B3",
-   "tab": "Sugar > Ethanol parity",
-   "latest": "2026-12-04",
+   "id": "mapa",
+   "report": "MAPA/SAPCANA fortnightly crush",
+   "tab": "Sugar > Crush",
+   "latest": "2026-11-15",
    "expected": null,
    "late": true,
    "failed": false,
-   "reason": "data 2026-12-04 is older than the 3 business days limit",
-   "workflow": "BMR-Com/Brazil--trade/desk_watch.yml",
+   "reason": "data 2026-11-15 is older than the 25 days limit",
+   "workflow": "BMR-Com/Brazil--trade/sugar.yml",
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
    "action": "rerun dispatched"
@@ -726,40 +674,6 @@
  "result": "red",
  "dispatch_log": [
   {
-   "workflow": "BMR-Com/Brazil--trade/softs_trade.yml",
-   "file": "softs_trade.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-04T03:35+00:00",
-   "ok": false,
-   "for": "usda_esr"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/coffee.yml",
-   "file": "coffee.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-04T03:35+00:00",
-   "ok": false,
-   "for": "coffee_certs_profile"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/desk_watch.yml",
-   "file": "desk_watch.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-04T03:35+00:00",
-   "ok": false,
-   "for": "ethanol"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
-   "file": "coffee_diffs.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-04T03:35+00:00",
-   "ok": true,
-   "for": "safras_en",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/47260416223"
-  },
-  {
    "workflow": "BMR-Com/Brazil--trade/coffee.yml",
    "file": "coffee.yml",
    "repo": "BMR-Com/Brazil--trade",
@@ -927,6 +841,36 @@
    "for": "safras_en",
    "result": "success",
    "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/48700575653"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/coffee.yml",
+   "file": "coffee.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-12T02:45+00:00",
+   "ok": true,
+   "for": "coffee_certs_profile",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/48921131413"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/sugar.yml",
+   "file": "sugar.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-12T02:45+00:00",
+   "ok": true,
+   "for": "mapa",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/48921133189"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
+   "file": "coffee_diffs.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-12T02:45+00:00",
+   "ok": true,
+   "for": "safras_en",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/48921134754"
   }
  ],
  "last_email": null
