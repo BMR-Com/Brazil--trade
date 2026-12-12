@@ -1,5 +1,5 @@
 {
- "last_run_utc": "2026-12-05T20:00:00Z",
+ "last_run_utc": "2026-12-12T19:55:00Z",
  "urls": [
   "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0050.pdf",
   "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Ankara_Turkiye_TU2026-0031.pdf",
@@ -8,8 +8,12 @@
   "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Mexico%20City_Mexico_MX2026-0057.pdf",
   "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_New%20Delhi_India_IN2026-0068.pdf",
   "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Tashkent_Uzbekistan%20-%20Republic%20of_UZ2026-0004.pdf",
-  "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Kenya%20Crop%20Assessment%20-%20%20Field%20Report%20_Nairobi_Kenya_KE2026-0028.pdf"
+  "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Kenya%20Crop%20Assessment%20-%20%20Field%20Report%20_Nairobi_Kenya_KE2026-0028.pdf",
+  "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Brasilia_Brazil_BR2026-0056.pdf",
+  "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Beijing_China%20-%20People%27s%20Republic%20of_CH2026-0159.pdf",
+  "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0052.pdf",
+  "https://apps.fas.usda.gov/psdonline/circulars/cotton.pdf#2026-12"
  ],
  "last_monthly": null,
- "note": "2026-12-05 run: all web sources (Sucden, Sucafina, StoneX, CIC PNG, Rabobank, ED&F Man, Sucden technicals) blocked again - fetch permission prompts unanswered, no built-in browser in the cloud run. Eight pending USDA GAIN notes written from stored PDF text. Monthly sugar items (Dec) still not done. Web search lists a Sucden outlook 'Coffee Crop Update - Weathering the Range' not in data/coffee/reports/sucden.json; check its date next run."
+ "note": "2026-12-12 run: all web sources blocked a third straight week (fetch permission prompts unanswered; no built-in browser in the cloud run). Four pending USDA notes written from stored PDF text (BR2026-0056, CH2026-0159, VM2026-0052, wmt-cotton-2026-12). Monthly sugar items (Dec) still not done; Sucden 'Coffee Crop Update - Weathering the Range' still unread."
 }

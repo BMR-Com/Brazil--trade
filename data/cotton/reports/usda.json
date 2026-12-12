@@ -13,10 +13,12 @@
    "kind": "wmt",
    "tag": "FAS WMT",
    "key_points": [
-    "U.S. cotton exports are forecast at 12.5 million bales in marketing year 2026/27 (August 2026 – July 2027), 200,000 bales above 2025/26 despite lower production.",
-    "Total commitments accounted for roughly 60 percent of forecast exports compared to 50 percent a year earlier but remained below the 10-year average of 66 percent.1."
+    "December world 2026/27 revisions: production −1.6m to 115.9m bales (India −1.0m to 22.5m, US −0.5m to 12.6m, Mali −0.3m; Australia +0.2m); trade +0.6m to 45.4m (Brazil exports +0.5m to 16.5m, US +0.2m to 12.5m; India imports +0.7m to 4.0m); use +0.2m to 122.9m; ending stocks −2.8m to 67.7m, lowest since 2011/12.",
+    "US: commitments 7.2m bales at 26 Nov, ~60% of forecast exports vs a 50% year ago but below the 66% 10-yr average — mills still buying hand-to-mouth. Vietnam sales best in 7 years; Pakistan +60% y/y. Season-average farm price raised 2¢ to 78¢.",
+    "Brazil now dominates world shipments Oct–Jan, with demand shifting to US cotton later in the season — relevant for old-crop Mar/May/Jul.",
+    "ICE futures up ~12¢ to ~91¢ between 5 Nov and 8 Dec; A-Index +8¢ to ~98¢."
    ],
-   "auto": true
+   "auto": false
   },
   {
    "date": "2026-12-10",
@@ -26,10 +28,14 @@
    "country": "China",
    "tag": "FAS attaché",
    "key_points": [
+    "Post's own revisions since September: 2026/27 crop +0.5m to 33.2m bales (7.2 Mt, −4% y/y; harvest finished early Nov); imports −0.46m to 6.4m (1.4 Mt, −11%) as reserve sales and high yarn imports cut import need; mill use +0.2m to 40.2m; ending stocks −1.8m to 36.7m, mostly from lower carry-in.",
+    "Post vs USDA December: crop 0.8m below USDA's 34.0m, imports ~0.6m below USDA's 7.0m, use 1.8m below USDA's 42.0m.",
+    "US cotton still pays an extra 10% tariff; China's imports of US cotton are down ~90% from 2023/24, with Brazil and Australia taking the share.",
+    "Xinjiang target price held at 18,600 yuan/t, but tighter eligibility pushed cotton off marginal land; China Cotton Association's estimate is 7.26 Mt.",
     "MY 2026/27, Post vs USDA official: production 33.20m bales vs 33.50m bales (−295k bales); exports 46k bales vs 75k bales (−29k bales); imports 6.43m bales vs 7.00m bales (−570k bales); ending stocks 36.71m bales vs 34.67m bales (+2.04m bales).",
     "MY 2025/26, Post vs USDA: production 34.63m bales vs 35.80m bales; ending stocks 37.28m bales vs 36.24m bales."
    ],
-   "auto": true,
+   "auto": false,
    "post_vs_usda": [
     {
      "my": "2026/27",
@@ -71,10 +77,14 @@
    "country": "Brazil",
    "tag": "FAS attaché",
    "key_points": [
+    "Post's own revisions since its September update: 2026/27 crop +0.1m to 18.5m bales (harvest done; yield 2,014 kg/ha, area 2.0m ha); exports +0.5m to 16.0m; mill use −0.3m to 3.1m on a weak textile year; ending stocks −0.1m to 3.0m.",
+    "Post vs USDA: crop 0.5m bales below USDA's 19.0m and stocks ~0.2m below. USDA's December WASDE has since lifted Brazil exports to 16.5m, so Post now sits 0.5m under USDA on exports too.",
+    "Aug–Oct shipments 2.9m bales, +16% y/y (Bangladesh, Türkiye, India, Vietnam, China ~75%); Nov–Dec is the usual peak and Post expects another record.",
+    "Next crop (planted now, harvested mid-2027): El Niño is the risk — late soy harvest could squeeze safrinha cotton planting, and western Bahia/southern Piauí face drought risk. Post says weak corn prices are not yet pulling area away from cotton.",
     "MY 2026/27, Post vs USDA official: production 18.50m bales vs 19.00m bales (−500k bales); mill use 3.10m bales vs 3.40m bales (−300k bales); ending stocks 3.01m bales vs 3.21m bales (−200k bales).",
     "Post's own revision since its Cotton and Products Update (Sep 2026), MY 2026/27: production 18.50m bales from 18.40m bales (+0.5%); exports 16.00m bales from 15.50m bales (+3.2%); mill use 3.10m bales from 3.40m bales (−8.8%); ending stocks 3.01m bales from 3.11m bales (−3.2%)."
    ],
-   "auto": true,
+   "auto": false,
    "post_vs_usda": [
     {
      "my": "2026/27",
@@ -122,11 +132,14 @@
    "country": "Vietnam",
    "tag": "FAS attaché",
    "key_points": [
+    "Post's own revisions since the April annual: 2025/26 imports raised ~0.55m to 8.15m bales on a strong Apr–Jul finish; 2026/27 imports held at 8.4m (a record); 2026/27 mill use +0.3m to 8.3m; ending stocks lowered to ~1.1m bales.",
+    "Post vs USDA: imports 0.1m above USDA's 8.3m, use equal at 8.3m, stocks ~0.08m higher.",
+    "Driver is yarn for China: Jan–Sep cotton yarn exports +17% to ~0.9 Mt, 87% to China. US share of Vietnam's imports rose to 54% in 2025/26 — Vietnam is the main buyer of US cotton this season.",
     "MY 2026/27, Post vs USDA official: production 0k bales vs 3k bales (−3k bales); imports 8.40m bales vs 8.30m bales (+100k bales); ending stocks 1.11m bales vs 1.03m bales (+79k bales).",
     "MY 2025/26, Post vs USDA: ending stocks 1.01m bales vs 1.02m bales.",
     "Post's own revision since its Cotton and Products Annual (Apr 2026), MY 2026/27: mill use 8.30m bales from 8.00m bales (+3.8%); ending stocks 1.11m bales from 1.31m bales (−15.8%)."
    ],
-   "auto": true,
+   "auto": false,
    "post_vs_usda": [
     {
      "my": "2026/27",
@@ -2251,5 +2264,5 @@
    }
   ]
  },
- "built": "2026-12-11 23:26 UTC"
+ "built": "2026-12-12 19:45 UTC"
 }
