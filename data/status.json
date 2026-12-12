@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11 23:52 UTC",
+ "generated": "2026-12-12 02:17 UTC",
  "today": "2026-12-11",
  "sources": [
   {
@@ -281,7 +281,7 @@
   {
    "group": "Cotton",
    "source": "WASDE brief, latest-data section",
-   "latest": "2026-12-11",
+   "latest": "2026-12-12",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -845,7 +845,7 @@
   {
    "group": "Sugar",
    "source": "Brazil sugar export line-up (weekly)",
-   "latest": "2026-12-11",
+   "latest": "2026-12-12",
    "cadence": "weekly",
    "age": 0,
    "age_unit": "days",
@@ -1061,9 +1061,9 @@
   {
    "group": "Desk watch",
    "source": "What changed strip (settlement date)",
-   "latest": "2026-12-10",
+   "latest": "2026-12-11",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1073,9 +1073,9 @@
   {
    "group": "Desk watch",
    "source": "Delivery-period dashboard (settlement date)",
-   "latest": "2026-12-10",
+   "latest": "2026-12-11",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1097,9 +1097,9 @@
   {
    "group": "Desk watch",
    "source": "Desk call log / track record",
-   "latest": "2026-12-10",
+   "latest": "2026-12-11",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1109,12 +1109,12 @@
   {
    "group": "Sugar",
    "source": "Ethanol price used for parity (CEPEA, else B3 futures)",
-   "latest": "2026-12-04",
+   "latest": "2026-12-11",
    "cadence": "daily",
-   "age": 5,
+   "age": 0,
    "age_unit": "business days",
    "limit": 3,
-   "state": "late",
+   "state": "ok",
    "manual": false,
    "used_in": "ethanol parity tab"
   },
@@ -1157,7 +1157,7 @@
   {
    "group": "Macro",
    "source": "Contract calendar (notice and roll dates)",
-   "latest": "2026-12-11",
+   "latest": "2026-12-12",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -1275,7 +1275,7 @@
    "used_in": "options terminal"
   }
  ],
- "late": 23,
+ "late": 22,
  "inbox": {
   "updated": "2026-12-11 23:42 UTC",
   "last": [
