@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11 23:54 UTC",
+ "generated": "2026-12-12 03:26 UTC",
  "asof": "2026-12-11",
  "today": "2026-12-11",
  "active": [
@@ -230,7 +230,7 @@
    "on": true,
    "level": null,
    "date": "2026-12-11",
-   "new": true,
+   "new": false,
    "since": "2026-12-11"
   },
   {
@@ -274,16 +274,6 @@
    "since": "2026-11-27"
   },
   {
-   "id": "data_Ethanol_price_used_for_parity__CEPEA__else_B3_futures_",
-   "market": "Data",
-   "text": "Ethanol price used for parity (CEPEA, else B3 futures): late (latest 2026-12-04, limit 3 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-11",
-   "new": false,
-   "since": "2026-12-10"
-  },
-  {
    "id": "data_Crop_progress_dashboard__crop_conditions__BMR_Com_cotton_cro",
    "market": "Data",
    "text": "Crop progress dashboard: crop conditions (BMR-Com/cotton-crop-progress): off season (latest 2026-11-29, limit 9 days)",
@@ -292,6 +282,16 @@
    "date": "2026-12-11",
    "new": false,
    "since": "2026-12-09"
+  },
+  {
+   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
+   "market": "Data",
+   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
+   "on": true,
+   "level": null,
+   "date": "2026-12-11",
+   "new": true,
+   "since": "2026-12-11"
   },
   {
    "id": "data_Options_terminal__cotton__BMR_Com_softs__options__",
@@ -661,19 +661,19 @@
    "since": "2026-12-10"
   },
   {
-   "id": "data_Ethanol_price_used_for_parity__CEPEA__else_B3_futures_",
-   "market": "Data",
-   "text": "Ethanol price used for parity (CEPEA, else B3 futures): late (latest 2026-12-04, limit 3 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-10",
-   "new": true,
-   "since": "2026-12-10"
-  },
-  {
    "id": "data_Centre_South_crush__MAPA_fortnightly_",
    "market": "Data",
    "text": "Centre-South crush (MAPA fortnightly): late (latest 2026-11-15, limit 25 days)",
+   "on": true,
+   "level": null,
+   "date": "2026-12-11",
+   "new": true,
+   "since": "2026-12-11"
+  },
+  {
+   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
+   "market": "Data",
+   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
    "on": true,
    "level": null,
    "date": "2026-12-11",

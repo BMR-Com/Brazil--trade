@@ -162,3 +162,5 @@ date,id,market,event,text
 2026-12-11,data_Centre_South_crush__MAPA_fortnightly_,Data,triggered,"Centre-South crush (MAPA fortnightly): late (latest 2026-11-15, limit 25 days)"
 2026-12-11,SB_mm_hi,Sugar No. 11,cleared,"Managed money net +157,366 lots (2026-12-01) above its 3-year 90th percentile (+143,546)"
 2026-12-11,CC_mm_lo,Cocoa,cleared,"Managed money net -17,641 lots (2026-12-01) below its 3-year 10th percentile (-16,375)"
+2026-12-11,data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat,Data,triggered,"WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)"
+2026-12-11,data_Ethanol_price_used_for_parity__CEPEA__else_B3_futures_,Data,cleared,"Ethanol price used for parity (CEPEA, else B3 futures): late (latest 2026-12-04, limit 3 business days)"
