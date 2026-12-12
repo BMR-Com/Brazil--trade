@@ -1,5 +1,5 @@
 {
- "built": "2026-12-11 23:42 UTC",
+ "built": "2026-12-12 02:50 UTC",
  "now": {
   "date": "2026-11-11",
   "sw": 236.5,
@@ -891,7 +891,7 @@
    "last_quote_date": "2026-11-11",
    "last_quote_premium": 19.9,
    "b3_over_cepea_20d_then": 45.4,
-   "b3_over_cepea_20d_now": 36.1,
+   "b3_over_cepea_20d_now": 35.8,
    "error_median_c": 2.0,
    "error_p90_c": 6.5,
    "method": "last co-op semi-washed premium over CEPEA + beta x change in the 20-day B3 4/5-over-CEPEA spread"
