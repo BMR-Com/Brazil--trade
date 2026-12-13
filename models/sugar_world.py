@@ -462,7 +462,7 @@ def india(fri):
         p = price[0]
         par["domestic"] = {"item": p["item"], "value": float(p["value"]), "date": p["date"], "url": p["url"], "source": p["source"] + " (manual fallback)"}
     par["note"] = ("All parities are ex-freight and ex-port/handling (no public freight series); the raw parity is also before refining cost. "
-                   "Raws under the duty-free TRQ (to 31 Mar 2027) must be refined and sold in India.")
+                   "Duty-free raws (10 lakh t TRQ to 31 Mar 2027; no cap under DGFT Registration Certificates, Bills of Entry to 31 Jul 2027) must be refined in India and sold at home by 31 Oct 2027.")
     crush = None
     try:
         import india_crush

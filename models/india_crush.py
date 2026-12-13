@@ -374,7 +374,8 @@ def balance(proj, parity):
     lo = need(prod["high"], cons["low"], g("closing_norm_months", "low"))
     hi = need(prod["low"], cons["high"], g("closing_norm_months", "high"))
     grid = [{"case": k, "production": prod[k], "need": [rd(need(prod[k], cons["mid"], n), 1) for n in norms]} for k in ("high", "mid", "low")]
-    close_trq = op + prod["mid"] + left - cons["mid"] - ex        # only the unused part of the quota arrives this season
+    com = g("trq_contracted") if "trq_contracted" in B.index else used
+    close_trq = op + prod["mid"] + com - cons["mid"] - ex          # only the cargoes already contracted under the quota arrive
     rows = [{"item": "Opening stock, 1 Oct 2026", "value": rd(op, 1), "note": B.loc["opening_stock", "note"], "source": B.loc["opening_stock", "source"], "url": B.loc["opening_stock", "url"]},
             {"item": "Production 2026/27 (desk projection, mid)", "value": rd(prod["mid"], 1), "note": f"range {prod['low']:.1f} to {prod['high']:.1f}; ISMA {proj['isma']}", "source": "Desk projection from ISMA releases", "url": ""},
             {"item": "Consumption", "value": rd(cons["mid"], 1), "note": B.loc["consumption", "note"], "source": B.loc["consumption", "source"], "url": B.loc["consumption", "url"]},
@@ -393,8 +394,9 @@ def balance(proj, parity):
             "trq_used_date": B.loc["trq_used", "as_of"], "trq_url": B.loc["trq_quota", "url"], "economics": econ,
             "next_season": {"status": "not yet",
                             "text": ("No 2027/28 production view yet: the first public read is ISMA's satellite cane-area assessment (usually July) and the monsoon. "
-                                     f"What is known: if only the unused part of the duty-free quota (about {left:.1f} lakh t) arrives this season, India starts 2027/28 with about {close_trq:.0f} lakh t "
-                                     f"({12 * close_trq / cons['mid']:.1f} months of consumption), so any shortfall in the 2027/28 crop goes straight to imports.")}}
+                                     f"What is known: if only the {com:g} lakh t contracted under the duty-free quota arrives this season, India starts 2027/28 with about {close_trq:.0f} lakh t "
+                                     f"({12 * close_trq / cons['mid']:.1f} months of consumption), so any shortfall in the 2027/28 crop goes straight to imports. "
+                                     "The uncapped duty-free route ends with Bills of Entry on 31 Jul 2027 (refined sugar sold by 31 Oct 2027); a short 2027/28 crop would need it extended.")}}
 
 
 if __name__ == "__main__":

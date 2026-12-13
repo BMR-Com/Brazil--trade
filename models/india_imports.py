@@ -1,4 +1,9 @@
-"""India 2026/27 import scenarios (Sugar > India): history, market-implied read, scenario matrices, TRQ use to 31 Mar 2027.
+"""India 2026/27 import scenarios (Sugar > India): history, market-implied read, scenario matrices, timing and the No. 11 read.
+
+Policy (from 12 Dec 2026): duty-free raws with no quantity cap. Two routes: the 10 lakh t TRQ (to 31 Mar 2027) and DGFT
+Registration Certificates (Bills of Entry to 31 Jul 2027, first come first served, RC valid two months; mills/refineries with
+own refining, ISEC, bulk consumers with a toll-refining agreement); refined sugar from imported raws sold at home by 31 Oct 2027.
+So imports beyond the quota no longer need a policy step: they come in whenever ex-mill covers landed raws plus the hurdle.
 
 Inputs
   data/sugar/manual/india_stock_history.csv   season balances 2000/01 on (opening, production, imports raw/white, consumption,
@@ -24,12 +29,15 @@ MCODE = {"F": 1, "G": 2, "H": 3, "J": 4, "K": 5, "M": 6, "N": 7, "Q": 8, "U": 9,
 HURDLE = {"low": 1150, "mid": 1350, "high": 1550}      # Rs/qtl between landed raws at zero duty and ex-mill
 BAND = 1000                                             # Rs/qtl over which remaining TRQ use goes 0 -> 100%
 ELAST = 0.15
-TRIGGER = 5800                                          # Rs/qtl Maharashtra S/30 at which the quota was opened (Aug 2026)
+PIPE = 3.0                                              # lakh t a month India can land and refine (2009/10: ~34 lakh t raws in ~11 months)
 FLOOR = 1.0                                             # months
 MONSOON = {"good": 1.25, "normal": 1.75, "poor": 2.25}  # end-Sep-2027 months the government accepts
 NY_LEVELS = [14, 17, 20, 23]
-CUTOFF = pd.Timestamp("2027-02-15")                     # last contracting date for raws to land by 31 Mar 2027
-
+CUTOFF = pd.Timestamp("2027-02-15")                     # last contracting date for raws to land by 31 Mar 2027 (TRQ)
+TRQ_END = pd.Timestamp("2027-03-31")
+RC_END = pd.Timestamp("2027-07-31")                     # Bill of Entry deadline, RC route
+RC_CUTOFF = pd.Timestamp("2027-06-15")                  # last contracting date for raws to land by 31 Jul 2027
+SALE_BY = "2027-10-31"                                  # refined sugar from imported raws sold at home by this date
 
 def rd(v, n=1):
     return None if v is None or (isinstance(v, float) and (math.isnan(v) or math.isinf(v))) else round(float(v), n)
@@ -96,28 +104,28 @@ def use_share(gap, h):
 
 
 def cell(P, months, ny, ctx, h=None):
-    """Economic / likely imports for one case: likely tonnage, requirement before any market response, part beyond the
-    duty-free quota, and the domestic price at which that tonnage comes in."""
+    """Likely imports for one case. Duty-free imports have no cap since 12 Dec 2026, so the marginal cargo sets the Indian
+    price: when ex-mill covers landed raws plus the hurdle, competition pulls ex-mill to that level and imports fill the
+    stock target; when it does not, ex-mill must first rise to it (rationing a little demand). Already-contracted TRQ
+    cargoes arrive regardless. Capped by what India can land and refine before 31 Jul 2027 and by the record season."""
     h = h or HURDLE["mid"]
-    O, C, X, inr, D0, left, cap = ctx["O"], ctx["C"], ctx["X"], ctx["inr"], ctx["D0"], ctx["left"], ctx["cap"]
-    par = parity(ny, inr)
-    d_pay = par + h
-    need = lambda d: C * (1 - ELAST * max(0.0, d - D0) / D0)
-    req = C * (1 + months / 12) + X - O - P
-    arb = left * use_share(D0 - par, h) * ctx["tf"]
-    c2 = need(d_pay)
-    req2 = c2 * (1 + months / 12) + X - O - P
-    if req2 <= left:
-        likely, d_at = max(req2, arb), (d_pay if req2 > arb else D0)
-    else:                                   # beyond the quota needs a policy step, which needs prices up first
-        d_at = max(d_pay, TRIGGER)
-        c2 = need(d_at)
-        req3 = c2 * (1 + months / 12) + X - O - P
-        likely = max(left, req3)
-        if req3 <= left:
-            d_at = max(d_pay, D0)
-    likely = float(np.clip(likely, 0, cap))
-    return {"likely": rd(likely), "requirement": rd(req), "beyond_trq": rd(max(0.0, likely - left)), "domestic_needed": rd(max(d_at, D0), 0),
+    O, C, X, D0, com, cap = ctx["O"], ctx["C"], ctx["X"], ctx["D0"], ctx["com"], ctx["cap"]
+    d_pay = parity(ny, ctx["inr"]) + h
+    cons = lambda d: C * (1 - ELAST * max(0.0, d - D0) / D0)
+    req = lambda d: cons(d) * (1 + months / 12) + X - O - P
+    if D0 >= d_pay:                          # pays now: imports flow and ex-mill heads to import parity
+        likely, d_at = max(req(D0), com), d_pay
+    elif req(D0) <= com:                     # contracted cargoes are enough; no price rise needed
+        likely, d_at = com, D0
+    else:                                    # ex-mill must rise to parity before more cargoes are booked
+        likely, d_at = max(req(d_pay), com), d_pay
+    if likely > cap:                         # more than India can land: price rations demand instead
+        tgt = (cap + O + P - X) / (1 + months / 12)
+        d_at = max(d_at, D0 * (1 + (1 - tgt / C) / ELAST))
+        likely = cap
+    likely = max(0.0, likely)
+    c2 = cons(d_at)
+    return {"likely": rd(likely), "requirement": rd(req(D0)), "beyond_trq": rd(max(0.0, likely - ctx["quota"])), "domestic_needed": rd(d_at, 0),
             "pays_now": bool(D0 >= d_pay), "closing_months": rd(12 * (O + P + likely - c2 - X) / c2, 1)}
 
 
@@ -133,10 +141,15 @@ def build(proj):
     dom = domestic()
     D0 = dom["mh"]["value"]
     quota, used = g("trq_quota"), g("trq_used")
+    com = g("trq_contracted") if "trq_contracted" in B.index else used
     left = quota - used
     today = pd.Timestamp(date.today())
     tf = float(np.clip((CUTOFF - today).days / 60, 0, 1))
-    ctx = {"O": g("opening_stock"), "C": g("consumption"), "X": g("exports"), "inr": inr, "D0": D0, "left": left, "cap": st["max_imports"], "tf": tf}
+    m_boe = max(0.0, (RC_END - today).days / 30.4)          # months of arrivals left under the RC route
+    cap_window = used + PIPE * m_boe
+    cap = min(st["max_imports"], max(com, cap_window))
+    ctx = {"O": g("opening_stock"), "C": g("consumption"), "X": g("exports"), "inr": inr, "D0": D0, "left": left, "cap": cap,
+           "tf": tf, "com": com, "quota": quota}
     crops = [("low", "Desk low", proj["low"]), ("mid", "Desk mid", proj["mid"]), ("isma", "ISMA", proj["isma"]), ("high", "Desk high", proj["high"])]
     crops = [c for c in crops if c[2]]
 
@@ -161,8 +174,12 @@ def build(proj):
         pass
     white_full = W5 * inr * (1 + duty / 100) / 10 if W5 else None
 
-    # TRQ use by 31 Mar 2027
-    trq = {k: rd(min(quota, used + left * use_share(gap, HURDLE[h]) * tf)) for k, h in (("low", "high"), ("likely", "mid"), ("high", "low"))}
+    # arrivals by 31 Mar 2027 (TRQ and early RC cargoes) given today's margin; the rest lands Apr-Jul under RC
+    m_mar = max(0.0, (TRQ_END - today).days / 30.4)
+    def by_march(likely, h):
+        return min(likely, max(com, used + PIPE * m_mar * use_share(gap, HURDLE[h])))
+    trq = {"low": rd(min(quota, max(com, used))), "likely": rd(min(quota, max(com, used + left * use_share(gap, HURDLE["mid"]) * tf))),
+           "high": rd(quota)}
 
     # matrices
     cur = round(ny, 2)
@@ -187,45 +204,71 @@ def build(proj):
     rng = [c["likely"] for r in mon if r["crop"] in ("Desk mid", "ISMA") for c in r["cells"].values()]
 
     # market-implied read
-    close_trq = lambda P, C: ctx["O"] + P + (trq["likely"] - used) - C - ctx["X"]
+    close_imp = lambda P, I: ctx["O"] + P + I - ctx["C"] - ctx["X"]
     Pi = proj["isma"] or proj["mid"]
-    c_ok = (ctx["O"] + Pi + (trq["likely"] - used) - ctx["X"]) / (1 + MONSOON["good"] / 12)
+    c_ok = (ctx["O"] + Pi + com - ctx["X"]) / (1 + MONSOON["good"] / 12)
     mh, up = dom["mh"], dom.get("up")
     trend = (mh["value"] - mh["w4"]) if mh.get("w4") else None
+    d_pay_now = par + HURDLE["mid"]
     implied = {
         "domestic": mh, "domestic_up": up, "trend_4w": rd(trend, 0), "trend_4w_pct": rd(100 * trend / mh["w4"], 1) if trend is not None else None,
         "vs_12w_pct": rd(100 * (mh["value"] / mh["w12"] - 1), 1) if mh.get("w12") else None,
         "ny": cur, "ny_contract": sym, "ny_date": ny_date, "inr": rd(inr, 2), "inr_date": inr_date,
         "raw_trq": rd(par, 0), "gap": rd(gap, 0), "raw_full_duty": rd(full_duty, 0), "duty_pct": duty, "white_full_duty": rd(white_full, 0) if white_full else None,
-        "breakeven_ny": rd(be, 1), "breakeven_ny_range": [rd(be_lo, 1), rd(be_hi, 1)],
-        "trq_used": used, "trq_used_date": B.loc["trq_used", "as_of"], "trq_quota": quota,
-        "closing_trq_only_isma": rd(close_trq(Pi, ctx["C"])), "closing_trq_only_isma_months": rd(12 * close_trq(Pi, ctx["C"]) / ctx["C"], 1),
-        "closing_trq_only_mid": rd(close_trq(proj["mid"], ctx["C"])), "closing_trq_only_mid_months": rd(12 * close_trq(proj["mid"], ctx["C"]) / ctx["C"], 1),
+        "breakeven_ny": rd(be, 1), "breakeven_ny_range": [rd(be_lo, 1), rd(be_hi, 1)], "import_ceiling_rs": rd(d_pay_now, 0),
+        "c_per_rs100": rd(100 * 10 / inr / LB_T, 2), "c_per_inr": rd(be / inr, 2),
+        "trq_used": used, "trq_used_date": B.loc["trq_used", "as_of"], "trq_quota": quota, "trq_contracted": com,
+        "trq_contracted_date": B.loc["trq_contracted", "as_of"] if "trq_contracted" in B.index else None,
+        "rc_end": str(RC_END.date()), "rc_cutoff": str(RC_CUTOFF.date()), "sale_by": SALE_BY, "cap": rd(cap), "pipe": PIPE,
+        "closing_trq_only_isma": rd(close_imp(Pi, com)), "closing_trq_only_isma_months": rd(12 * close_imp(Pi, com) / ctx["C"], 1),
+        "closing_trq_only_mid": rd(close_imp(proj["mid"], com)), "closing_trq_only_mid_months": rd(12 * close_imp(proj["mid"], com) / ctx["C"], 1),
         "consumption_ceiling_good_monsoon": rd(c_ok), "consumption": ctx["C"], "consumption_range": [g("consumption", "low"), g("consumption", "high")],
         "opening": ctx["O"]}
     pays = gap >= HURDLE["mid"]
     sig = "rising" if trend and trend > 0.02 * mh["w4"] else "easing" if trend and trend < -0.02 * mh["w4"] else "flat"
     implied["read"] = (
-        f"Domestic ex-mill ({mh['label']}) is Rs {mh['value']:,.0f}/qtl, {sig} over four weeks ({implied['trend_4w_pct']:+.1f}%) and Rs {mh['peak'] - mh['value']:,.0f} below the {mh['peak_date'][:7]} peak; "
-        f"it sits Rs {gap:,.0f}/qtl over landed raws at zero duty, {'just enough' if pays else 'not enough'} to cover freight, refining and margin, so TRQ imports pay only with No. 11 below about {be:.1f}¢ (current {cur:.2f}¢). "
-        f"With {used:g} of {quota:g} lakh t of the quota used by {B.loc['trq_used', 'as_of']} and part of it re-offered, the market is pricing a gap that the quota and a stock run-down can cover, not a 50 lakh t shortage. "
-        f"If only the likely TRQ tonnage arrives, ISMA's crop and {ctx['C']:g} lakh t of consumption end September 2027 at about {implied['closing_trq_only_isma']:.0f} lakh t ({implied['closing_trq_only_isma_months']:.1f} months): "
-        f"tight, so the test comes in June–September, when the crush is over and prices, not the balance, decide whether the quota is widened.")
+        f"Domestic ex-mill ({mh['label']}) is Rs {mh['value']:,.0f}/qtl, {sig} over four weeks ({implied['trend_4w_pct']:+.1f}%) and Rs {mh['peak'] - mh['value']:,.0f} below the {mh['peak_date'][:7]} peak. "
+        f"Landed raws at zero duty are Rs {par:,.0f}/qtl before freight and refining, a gap of Rs {gap:,.0f}: {'enough' if pays else 'not enough'} for freight, refining and margin, so imports pay with No. 11 below about {be:.1f}¢ (current {cur:.2f}¢). "
+        f"With no quantity cap since 12 December, that level is now a ceiling for Indian prices rather than a trigger for a policy step: ex-mill much above about Rs {d_pay_now:,.0f}/qtl draws cargoes until it falls back. "
+        f"About {com:g} lakh t has been contracted under the quota ({used:g} shipped by {B.loc['trq_used', 'as_of']}); if only that arrives, ISMA's crop and {ctx['C']:g} lakh t of consumption end September 2027 at about {implied['closing_trq_only_isma']:.0f} lakh t ({implied['closing_trq_only_isma_months']:.1f} months), "
+        f"so more cargoes are needed and the Apr–Jul window, when the crush is over, is where they land.")
 
-    by_mar = max(0.0, trq["likely"] - used)
-    ext = max(0.0, min(lk["likely"], left) - by_mar)
-    beyond = max(0.0, lk["likely"] - left)
-    most = (f"Most likely: about {lk['likely']:.0f} lakh t of imports in 2026/27 (ISMA crop, normal 2027 monsoon, No. 11 at {cur:.2f}¢): about {by_mar:.0f} lakh t more under the duty-free quota by 31 March"
-            + (f", about {ext:.0f} more if the quota is extended again (it has been twice)" if ext >= 0.5 else "")
-            + (f" and about {beyond:.0f} beyond the 10 lakh t only if summer prices rise to the level that opened the quota (about Rs {TRIGGER:,}/qtl)" if beyond >= 0.5 else "")
-            + f". On the desk's lower mid crop, about {lk_mid['likely']:.0f} lakh t. Range across monsoon cases for the ISMA and desk-mid crops: {min(rng):.0f} to {max(rng):.0f} lakh t. "
-            f"Reaching the 2.5-month norm would need {max(norm_req, 0):.0f} lakh t ({max(norm_req_mid, 0):.0f} on the desk mid crop), which the market is not paying for.")
-    parts = {"by_march": rd(by_mar), "extension": rd(ext), "beyond_quota": rd(beyond)}
+    base_c = lk
+    bm = by_march(lk["likely"], "mid")
+    parts = {"by_march": rd(bm), "apr_jul": rd(max(0.0, lk["likely"] - bm)), "beyond_quota": rd(max(0.0, lk["likely"] - quota)),
+             "contracted": rd(com)}
+    most = (f"Most likely: about {lk['likely']:.0f} lakh t of imports in 2026/27 (ISMA crop, normal 2027 monsoon, No. 11 at {cur:.2f}¢): "
+            f"about {bm:.0f} lakh t landed by 31 March (mostly the {com:g} lakh t already contracted under the quota) and about {parts['apr_jul']:.0f} lakh t in April–July under registration certificates, "
+            f"with Indian ex-mill held near import parity (about Rs {lk['domestic_needed']:,.0f}/qtl at today's No. 11). "
+            f"On the desk's mid crop, about {lk_mid['likely']:.0f} lakh t. Range across monsoon cases for the ISMA and desk-mid crops: {min(rng):.0f} to {max(rng):.0f} lakh t. "
+            f"Reaching the 2.5-month norm would need {max(norm_req, 0):.0f} lakh t ({max(norm_req_mid, 0):.0f} on the desk mid crop); India can land at most about {cap:.0f} lakh t by 31 July.")
+
+    # what it means for No. 11
+    try:
+        p = pd.read_csv(ROOT / "sugar/data/psd_sugar.csv")
+        e = p[p.Attribute_Description == "Exports"].groupby("Market_Year").Value.sum()
+        wy = int(e.index.max()); wexp = float(e.loc[wy]) / 100      # thousand t -> lakh t
+    except Exception:
+        wy, wexp = None, None
+    ex_last = float(H.exports.iloc[-1]); ex_max = float(H.exports.max()); ex_max_s = H.loc[H.exports.idxmax(), "season"]
+    isma_ny = next((r for r in nyt if r["crop"] == "ISMA"), nyt[0])
+    curve = [{"ny": c["ny"], "likely": c["likely"], "domestic": c["domestic_needed"]} for c in isma_ny["cells"]]
+    no11 = {"swing_vs_last": rd(lk["likely"] + ex_last), "exports_last": rd(ex_last), "last_season": H.season.iloc[-1],
+            "exports_peak": rd(ex_max), "exports_peak_season": ex_max_s, "swing_vs_peak": rd(lk["likely"] + ex_max),
+            "world_exports": rd(wexp, 0) if wexp else None, "world_year": wy, "share_world": rd(100 * lk["likely"] / wexp, 1) if wexp else None,
+            "curve": curve,
+            "read": (f"India's imports respond to the No. 11 price instead of a fixed quota: at today's ex-mill they pay below about {be:.1f}¢, so Indian buying firms when New York trades under that level and thins above it, "
+                     f"a soft floor rather than a ceiling. The level moves with Indian prices (each Rs 100/qtl on ex-mill shifts it about {implied['c_per_rs100']:.2f}¢) and the rupee (each 1 rupee weaker lowers it about {implied['c_per_inr']:.2f}¢); "
+                     f"ex-mill has fallen through the crush, which has already pulled the level down. "
+                     f"Against last season India's net trade swings by about {lk['likely'] + ex_last:.0f} lakh t ({lk['likely']:.0f} imported, {ex_last:.0f} no longer exported)"
+                     + (f", about {100 * lk['likely'] / wexp:.1f}% of world exports ({wy} USDA)" if wexp else "")
+                     + f"; against the {ex_max_s} export peak the swing is {lk['likely'] + ex_max:.0f} lakh t. "
+                     f"Timing matters for spreads: April–July cargoes are Brazil's early new-crop raws, priced off May and July, so the RC window puts the demand on those months; it ends with Bills of Entry on 31 July and sale by {SALE_BY[:7]}, so it does not support October unless it is extended for 2027/28.")}
 
     hist_show = [r for r in hist_rows if r["months"] < 2.5 or r["imports"] and r["imports"] >= 4 or r["season"] >= "2021/22"]
     return {"as_of": str(today.date()), "most_likely": most, "likely": lk["likely"], "likely_mid_crop": lk_mid["likely"], "range": [rd(min(rng)), rd(max(rng))],
             "parts": parts, "norm_requirement": rd(max(norm_req, 0)), "norm_requirement_mid": rd(max(norm_req_mid, 0)),
-            "trq": dict(trq, used=used, quota=quota, deadline="2027-03-31"), "implied": implied,
+            "trq": dict(trq, used=used, quota=quota, deadline="2027-03-31", contracted=com), "implied": implied, "no11": no11,
             "history": {"rows": hist_show, "stats": st, "source": "ChiniMandi statistics (ISMA, reconciled with government data); Lok Sabha answers for the raw/white split; ISMA for 2025/26",
                         "url": "https://www.chinimandi.com/statistics/statement-showing-sugar-stocks-production-consumption-export-of-sugar/"},
             "monsoon": {"targets": MONSOON, "rows": mon}, "ny": {"rows": nyt, "levels": ny_rows, "monsoon": "normal"},
@@ -234,8 +277,9 @@ def build(proj):
                           "2026/27 production: desk projection low / mid / high and ISMA's first estimate",
                           "End-September 2027 stock by 2027 monsoon outcome, and the stock history 2000/01 on",
                           f"ICE No. 11 front contract ({sym}, latest settlement), USD/INR (Yahoo), Maharashtra S/30 ex-mill (ChiniMandi)",
-                          "Duty-free raw TRQ size, use to date and deadline (DGFT); basic duty outside the quota",
-                          "Highest imports in any season since 2000/01 as the ceiling"]}
+                          "Duty-free raw TRQ size, contracted and shipped tonnage, deadline (DGFT); Registration Certificate route to 31 Jul 2027 (DGFT, 12 Dec 2026); basic duty outside both",
+                          "India's monthly capacity to land and refine raws, and the highest imports in any season since 2000/01, as ceilings",
+                          "World sugar exports (USDA PSD) for scale"]}
 
 
 if __name__ == "__main__":

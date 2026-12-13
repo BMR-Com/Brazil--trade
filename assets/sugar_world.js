@@ -78,7 +78,7 @@ const SugarWorld = (() => {
     const dom = P.domestic, sm = prod.find(r => /^all-india/i.test(r.item) && /to date/i.test(r.item));
     el.innerHTML = `<div class="grid g4">
         ${sm ? kpi(`Sugar made to ${sm.date}`, f2(+sm.value) + ' lakh t', `${f2(+sm.prev_value)} lakh t a year ago; ${esc(sm.note)}`) : ''}
-        ${kpi('Raw import parity (TRQ, zero duty)', 'Rs ' + f0(P.raw_trq_rs_qtl) + '/qtl', `No. 11 Mar ${f2(inp.sb_mar27_c_lb)}¢ = $${f1(P.raw_usd_t)}/t × ${f2(inp.usd_inr)} INR; ex-freight, before refining`)}
+        ${kpi('Raw import parity (zero duty)', 'Rs ' + f0(P.raw_trq_rs_qtl) + '/qtl', `No. 11 Mar ${f2(inp.sb_mar27_c_lb)}¢ = $${f1(P.raw_usd_t)}/t × ${f2(inp.usd_inr)} INR; ex-freight, before refining`)}
         ${kpi('White import parity, full duty', 'Rs ' + f0(P.white_full_duty_rs_qtl) + '/qtl', `No. 5 Mar $${f1(inp.w_mar27_usd_t)}/t × INR × (1 + ${f0(inp.duty_full_pct)}% duty); at zero duty Rs ${f0(P.white_zero_duty_rs_qtl)}`)}
         ${dom ? kpi('Domestic ex-mill (latest public quote)', 'Rs ' + f0(dom.value) + '/qtl', `${esc(dom.item)}, ${dom.date}${age(dom.date)}`) : ''}</div>
       ${crushCards(I.crush, P)}
@@ -92,10 +92,11 @@ const SugarWorld = (() => {
           <tr><td class="l">ICE No. 11 Mar 27</td><td class="n">${f2(inp.sb_mar27_c_lb)}¢/lb</td><td class="l">${inp.sb_date}</td></tr>
           <tr><td class="l">ICE No. 5 Mar 27</td><td class="n">$${f1(inp.w_mar27_usd_t)}/t</td><td class="l">${inp.w_date}</td></tr>
           <tr><td class="l">USD/INR (Yahoo)</td><td class="n">${f2(inp.usd_inr)}</td><td class="l">${inp.inr_date}</td></tr>
-          <tr><td class="l">Duty on raws inside the TRQ</td><td class="n">0%</td><td class="l">to 31 Mar 2027</td></tr>
-          <tr><td class="l">Basic duty outside the TRQ</td><td class="n">${f0(inp.duty_full_pct)}%</td><td class="l">see policy table</td></tr>
+          <tr><td class="l">Duty on raws, TRQ (10 lakh t)</td><td class="n">0%</td><td class="l">to 31 Mar 2027</td></tr>
+          <tr><td class="l">Duty on raws, Registration Certificate route (no cap)</td><td class="n">0%</td><td class="l">Bills of Entry to 31 Jul 2027</td></tr>
+          <tr><td class="l">Basic duty otherwise (incl. whites)</td><td class="n">${f0(inp.duty_full_pct)}%</td><td class="l">see policy table</td></tr>
           <tr><td class="l">Freight, port, refining</td><td class="n">not included</td><td class="l">no public series</td></tr></table></div>
-          ${dom ? `<p>Raw sugar landed under the TRQ before freight and refining is Rs ${f0(P.raw_trq_rs_qtl)}/qtl against a domestic ex-mill quote of Rs ${f0(dom.value)}/qtl (${dom.date}). The gap, Rs ${f0(dom.value - P.raw_trq_rs_qtl)}/qtl, is what freight, refining and the mill margin must fit inside. Outside the TRQ, the 100% duty keeps white imports far above domestic prices.</p>` : ''}
+          ${dom ? `<p>Raw sugar landed duty-free before freight and refining is Rs ${f0(P.raw_trq_rs_qtl)}/qtl against a domestic ex-mill quote of Rs ${f0(dom.value)}/qtl (${dom.date}). The gap, Rs ${f0(dom.value - P.raw_trq_rs_qtl)}/qtl, is what freight, refining and the mill margin must fit inside. Raws come in duty-free with no cap until 31 July 2027; whites still pay the 100% duty, which keeps them far above domestic prices.</p>` : ''}
           <p class="note">${esc(P.note)}</p></div></div>
       ${I.prices ? `<div class="card" style="margin-top:12px"><h2>Ex-mill prices by state, ${I.prices.date} (Rs per quintal, excluding GST)</h2><div class="tbl"><table><tr><th class="l">State</th><th class="l">Grade</th><th>Low</th><th>High</th></tr>
         ${I.prices.latest.map(r => `<tr><td class="l">${esc(r.state)}</td><td class="l">${r.grade}</td><td class="n">${f0(r.lo)}</td><td class="n">${f0(r.hi)}</td></tr>`).join('')}</table></div>
@@ -157,21 +158,21 @@ const SugarWorld = (() => {
       ${importCards(C.imports, B)}`;
   }
 
-  // ---------- India 2026/27 imports: history, market-implied read, scenario matrices, TRQ use ----------
+  // ---------- India 2026/27 imports: history, market-implied read, scenario matrices, timing, No. 11 read ----------
   function importCards(M, B) {
     if (!M) return '';
     const I = M.implied, T = M.trq, Hs = M.history, st = Hs.stats, d = I.domestic;
     const lt = v => v == null ? '–' : f1(v);
-    const cellTd = (c, bold) => `<td class="n">${bold ? '<b>' : ''}${f0(c.likely)}${bold ? '</b>' : ''}<div class="note">${c.requirement > 0 ? 'need ' + f0(c.requirement) : 'need 0'}${c.beyond_trq >= 0.5 ? ' · ' + f0(c.beyond_trq) + ' beyond quota' : ''}</div></td>`;
+    const cellTd = (c, bold) => `<td class="n">${bold ? '<b>' : ''}${f0(c.likely)}${bold ? '</b>' : ''}<div class="note">${c.requirement > 0 ? 'need ' + f0(c.requirement) : 'need 0'}${c.beyond_trq >= 0.5 ? ' · ' + f0(c.beyond_trq) + ' via RC route' : ''}</div></td>`;
     const crops = r => `<td class="l">${r.crop === 'ISMA' ? '<b>ISMA</b>' : r.crop}</td><td class="n">${f1(r.production)}</td>`;
     const monT = `<div class="tbl"><table><tr><th class="l">2026/27 crop</th><th>Production</th>${Object.entries(M.monsoon.targets).map(([k, v]) => `<th>${k[0].toUpperCase() + k.slice(1)} monsoon<div class="note">end-Sep stock ${f2(v)} months</div></th>`).join('')}</tr>
       ${M.monsoon.rows.map(r => `<tr>${crops(r)}${Object.keys(M.monsoon.targets).map(k => cellTd(r.cells[k], r.crop === 'ISMA' && k === 'normal')).join('')}</tr>`).join('')}</table></div>`;
     const lv = M.ny.levels;
     const nyT = `<div class="tbl"><table><tr><th class="l">No. 11, ¢/lb</th>${lv.map(x => `<th>${x.current ? '<b>' + f2(x.ny) + ' now</b>' : f0(x.ny)}</th>`).join('')}</tr>
-      <tr><td class="l">Raws landed, zero duty (TRQ), Rs/qtl</td>${lv.map(x => `<td class="n">${f0(x.raw_trq)}</td>`).join('')}</tr>
+      <tr><td class="l">Raws landed, zero duty, Rs/qtl</td>${lv.map(x => `<td class="n">${f0(x.raw_trq)}</td>`).join('')}</tr>
       <tr><td class="l">Raws landed, full duty, Rs/qtl</td>${lv.map(x => `<td class="n">${f0(x.raw_full_duty)}</td>`).join('')}</tr>
-      <tr><td class="l">Ex-mill ${esc(d.label)} less TRQ raws, Rs/qtl</td>${lv.map(x => `<td class="n">${f0(x.gap)}</td>`).join('')}</tr>
-      <tr><td class="l">TRQ imports pay at today's ex-mill?</td>${lv.map(x => `<td class="n">${x.pays ? '<b class="up">yes</b>' : '<b class="dn">no</b>'}</td>`).join('')}</tr>
+      <tr><td class="l">Ex-mill ${esc(d.label)} less duty-free raws, Rs/qtl</td>${lv.map(x => `<td class="n">${f0(x.gap)}</td>`).join('')}</tr>
+      <tr><td class="l">Duty-free imports pay at today's ex-mill?</td>${lv.map(x => `<td class="n">${x.pays ? '<b class="up">yes</b>' : '<b class="dn">no</b>'}</td>`).join('')}</tr>
       <tr><th class="l">Likely imports, lakh t (normal monsoon)</th>${lv.map(() => '<th></th>').join('')}</tr>
       ${M.ny.rows.map(r => `<tr><td class="l">${r.crop === 'ISMA' ? '<b>ISMA</b>' : r.crop} (${f1(r.production)})</td>${r.cells.map(c => `<td class="n">${r.crop === 'ISMA' && lv.find(x => x.ny === c.ny).current ? '<b>' + f0(c.likely) + '</b>' : f0(c.likely)}<div class="note">at Rs ${f0(c.domestic_needed)}</div></td>`).join('')}</tr>`).join('')}</table></div>`;
     const sc = M.stock.cols;
@@ -184,34 +185,45 @@ const SugarWorld = (() => {
         <p><b>${esc(M.most_likely)}</b></p>
         <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
           ${kpi('Likely imports 2026/27', f0(M.likely) + ' lakh t', `ISMA crop, normal monsoon; ${f0(M.likely_mid_crop)} on the desk mid crop`)}
-          ${kpi('Duty-free quota used by 31 Mar 2027', f1(T.likely) + ' lakh t', `of ${f0(T.quota)}; low ${f1(T.low)}, high ${f1(T.high)}; ${f1(T.used)} used by ${I.trq_used_date}`)}
-          ${kpi('TRQ imports pay below', f1(I.breakeven_ny) + '¢/lb', `No. 11 ${esc(I.ny_contract)} ${f2(I.ny)}¢ (${I.ny_date}), INR ${f2(I.inr)}`)}
+          ${kpi('Timing', f0(M.parts.by_march) + ' + ' + f0(M.parts.apr_jul) + ' lakh t', `by 31 Mar (TRQ: ${f2(T.contracted)} contracted, ${f1(T.used)} shipped by ${I.trq_used_date}) + Apr–Jul (RC route, Bills of Entry to ${I.rc_end})`)}
+          ${kpi('Duty-free imports pay below', f1(I.breakeven_ny) + '¢/lb', `No. 11 ${esc(I.ny_contract)} ${f2(I.ny)}¢ (${I.ny_date}), INR ${f2(I.inr)}; Indian ceiling about Rs ${f0(I.import_ceiling_rs)}/qtl`)}
           ${kpi('Requirement to reach the 2.5-month norm', f0(M.norm_requirement) + ' lakh t', `secondary: balance arithmetic, before prices and policy; ${f0(M.norm_requirement_mid)} on the desk mid crop`)}</div></div>
       <div class="grid g2" style="margin-top:12px">
         <div class="card"><h2>What the market is implying</h2>
           <div class="tbl"><table><tr><th class="l">Signal</th><th>Now</th><th class="l">Reading</th></tr>
             <tr><td class="l">Ex-mill ${esc(d.label)}, Rs/qtl (${d.date})</td><td class="n"><b>${f0(d.value)}</b></td><td class="l">${sgn(I.trend_4w_pct, 1, '%')} in 4 weeks, ${sgn(I.vs_12w_pct, 1, '%')} in 12; peak ${f0(d.peak)} (${d.peak_date}), low ${f0(d.low)} (${d.low_date})</td></tr>
             ${I.domestic_up ? `<tr><td class="l">Ex-mill ${esc(I.domestic_up.label)}, Rs/qtl</td><td class="n">${f0(I.domestic_up.value)}</td><td class="l">4 weeks ago ${f0(I.domestic_up.w4)}</td></tr>` : ''}
-            <tr><td class="l">Raws landed at zero duty (TRQ), Rs/qtl</td><td class="n">${f0(I.raw_trq)}</td><td class="l">before ocean freight, port and refining</td></tr>
+            <tr><td class="l">Raws landed at zero duty, Rs/qtl</td><td class="n">${f0(I.raw_trq)}</td><td class="l">before ocean freight, port and refining</td></tr>
             <tr><td class="l"><b>Ex-mill less landed raws</b></td><td class="n"><b>${f0(I.gap)}</b></td><td class="l">room for freight, refining and margin; imports pay below about ${f1(I.breakeven_ny)}¢ (range ${f1(I.breakeven_ny_range[0])}–${f1(I.breakeven_ny_range[1])}¢)</td></tr>
-            <tr><td class="l">Whites at full duty (${f0(I.duty_pct)}%), Rs/qtl</td><td class="n">${f0(I.white_full_duty)}</td><td class="l">far above ex-mill: nothing comes in outside the quota</td></tr>
-            <tr><td class="l">Duty-free quota used</td><td class="n">${f1(I.trq_used)} of ${f0(I.trq_quota)}</td><td class="l">by ${I.trq_used_date}; unallotted and surrendered tonnage re-offered in November; deadline moved to 31 Mar 2027</td></tr>
-            <tr><td class="l">End-Sep 2027 stock if only likely TRQ tonnage arrives</td><td class="n">${f0(I.closing_trq_only_isma)}</td><td class="l">${f1(I.closing_trq_only_isma_months)} months on ISMA's crop; ${f0(I.closing_trq_only_mid)} (${f1(I.closing_trq_only_mid_months)} months) on the desk mid</td></tr>
+            <tr><td class="l">Whites at full duty (${f0(I.duty_pct)}%), Rs/qtl</td><td class="n">${f0(I.white_full_duty)}</td><td class="l">far above ex-mill: whites stay out; only raws come in</td></tr>
+            <tr><td class="l">Duty-free quota (TRQ)</td><td class="n">${f2(I.trq_contracted)} of ${f0(I.trq_quota)}</td><td class="l">contracted (${I.trq_contracted_date}); ${f1(I.trq_used)} shipped by ${I.trq_used_date}; deadline 31 Mar 2027</td></tr>
+            <tr><td class="l">Registration Certificate route</td><td class="n">no cap</td><td class="l">Bills of Entry to ${I.rc_end} (contract by about ${I.rc_cutoff.slice(5)}); refined sugar sold at home by ${I.sale_by}; landing capacity about ${f1(I.pipe)} lakh t a month, ${f0(I.cap)} lakh t at most by 31 Jul</td></tr>
+            <tr><td class="l">End-Sep 2027 stock if only contracted TRQ cargoes arrive</td><td class="n">${f0(I.closing_trq_only_isma)}</td><td class="l">${f1(I.closing_trq_only_isma_months)} months on ISMA's crop; ${f0(I.closing_trq_only_mid)} (${f1(I.closing_trq_only_mid_months)} months) on the desk mid</td></tr>
             <tr><td class="l">Consumption that needs nothing beyond that (good-monsoon stock)</td><td class="n">${f0(I.consumption_ceiling_good_monsoon)}</td><td class="l">against ${f0(I.consumption)} assumed (range ${f0(I.consumption_range[0])}–${f0(I.consumption_range[1])})</td></tr></table></div>
           <p>${esc(I.read)}</p></div>
         <div class="card"><h2>Likely imports by crop and No. 11 price <span class="note">normal monsoon</span></h2>${nyT}
-          <p class="note">Import parity = No. 11 × 22.0462 × USD/INR ÷ 10, before freight and refining; full duty at ${f0(I.duty_pct)}%. "At Rs" is the ex-mill price at which that tonnage comes in: a higher No. 11 changes how high Indian prices must go more than how much India imports, because beyond the quota imports need a policy step.</p></div></div>
+          <p class="note">Import parity = No. 11 × 22.0462 × USD/INR ÷ 10, before freight and refining; full duty at ${f0(I.duty_pct)}%. "At Rs" is the ex-mill price at which that tonnage comes in. With no cap since 12 Dec 2026, the marginal cargo sets the Indian price, so a higher No. 11 lifts Indian prices and rations some demand rather than needing a policy step.</p></div></div>
+      ${M.no11 ? `<div class="card" style="margin-top:12px"><h2>What India's uncapped imports mean for No. 11</h2>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+          ${kpi('India buys below', f1(I.breakeven_ny) + '¢/lb', `range ${f1(I.breakeven_ny_range[0])}–${f1(I.breakeven_ny_range[1])}¢ by hurdle; ±${f2(I.c_per_rs100)}¢ per Rs 100/qtl ex-mill`)}
+          ${kpi('Net trade swing vs ' + M.no11.last_season, f0(M.no11.swing_vs_last) + ' lakh t', `${f0(M.likely)} imported, ${f0(M.no11.exports_last)} no longer exported`)}
+          ${M.no11.share_world != null ? kpi('Share of world exports', f1(M.no11.share_world) + '%', `of ${f0(M.no11.world_exports)} lakh t (USDA, ${M.no11.world_year})`) : ''}
+          ${kpi('Swing vs export peak', f0(M.no11.swing_vs_peak) + ' lakh t', `${M.no11.exports_peak_season}: ${f0(M.no11.exports_peak)} lakh t exported`)}</div>
+        <div class="tbl" style="margin-top:8px"><table><tr><th class="l">No. 11, ¢/lb</th>${M.no11.curve.map(c => `<th>${f2(c.ny)}</th>`).join('')}</tr>
+          <tr><td class="l">Likely Indian imports, lakh t (ISMA crop)</td>${M.no11.curve.map(c => `<td class="n"><b>${f0(c.likely)}</b></td>`).join('')}</tr>
+          <tr><td class="l">Ex-mill at which they come in, Rs/qtl</td>${M.no11.curve.map(c => `<td class="n">${f0(c.domestic)}</td>`).join('')}</tr></table></div>
+        <p>${esc(M.no11.read)}</p></div>` : ''}
       <div class="card" style="margin-top:12px"><h2>Likely imports by crop and 2027 monsoon <span class="note">lakh t, No. 11 at ${f2(I.ny)}¢</span></h2>${monT}
-        <p class="note">Bold figure: likely imports; under it, the balance requirement to reach that stock before prices and policy respond, and the part that would need a quota beyond 10 lakh t. A good 2027 monsoon lets the government accept a lower end-September stock because the 2027/28 crop follows; a poor one needs a bigger carry-out. Capped at the record ${f1(st.max_imports)} lakh t.</p></div>
+        <p class="note">Bold figure: likely imports; under it, the balance requirement at today's ex-mill, and the part above the 10 lakh t quota that comes in under Registration Certificates. A good 2027 monsoon lets the government accept a lower end-September stock because the 2027/28 crop follows; a poor one needs a bigger carry-out. Capped at what India can land and refine by 31 Jul 2027 (${f0(I.cap)} lakh t; record season ${f1(st.max_imports)}).</p></div>
       <div class="card" style="margin-top:12px"><h2>Likely imports by end-September 2027 stock and crop <span class="note">No. 11 at ${f2(I.ny)}¢</span></h2>${stT}
           <p class="note">How far India is willing to run stocks down drives the answer: each column is an end-September 2027 stock anchored on the history (lakh t at ${f0(I.consumption)} lakh t of consumption). The long-run low quartile and median come from surplus years and are shown for scale, not as targets.</p></div>
       <div class="card" style="margin-top:12px"><h2>History: imports and how low stocks have gone</h2>
           <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
-            ${kpi('Record imports', f1(st.max_imports) + ' lakh t', `${st.max_imports_season}: the ceiling used in every scenario`)}
+            ${kpi('Record imports', f1(st.max_imports) + ' lakh t', `${st.max_imports_season}; this season\'s ceiling is landing capacity to 31 Jul (${f0(I.cap)})`)}
             ${kpi('Lowest closing stock', f1(st.min_closing) + ' lakh t', `30 Sep ${st.min_closing_season.slice(0, 2)}${st.min_closing_season.slice(5)}`)}
             ${kpi('Lowest in months of use', f2(st.min_months) + ' months', `${st.min_months_season}; low quartile ${f1(st.q1_months)}, median ${f1(st.median_months)} (${st.first}–${st.last})`)}</div>
           ${hT}
-          <p class="note">Lakh tonnes, October–September seasons; low-stock seasons (under 2.5 months) in bold. Imports for domestic use (open general licence and quotas), not raws imported for re-export. Source: ${link(Hs.source, Hs.url)}. Duty-free episodes: 2009/10 (raws and whites, record), 2016/17 (5 lakh t raw TRQ), 2026 (10 lakh t raw TRQ, to 31 Mar 2027).</p></div>
+          <p class="note">Lakh tonnes, October–September seasons; low-stock seasons (under 2.5 months) in bold. Imports for domestic use (open general licence and quotas), not raws imported for re-export. Source: ${link(Hs.source, Hs.url)}. Duty-free episodes: 2009/10 (raws and whites, record), 2016/17 (5 lakh t raw TRQ), 2026/27 (10 lakh t raw TRQ to 31 Mar 2027, then no cap under Registration Certificates to 31 Jul 2027).</p></div>
       ${B ? `<details style="margin-top:8px"><summary>Balance arithmetic (secondary)</summary><div class="tbl"><table><tr><th class="l">Item</th><th>Lakh t</th><th class="l">Note</th><th class="l">Source</th></tr>
           ${B.rows.map(r => `<tr><td class="l">${esc(r.item)}</td><td class="n">${f1(r.value)}</td><td class="l">${esc(r.note)}</td><td class="l">${r.url ? link(r.source, r.url) : esc(r.source)}</td></tr>`).join('')}</table></div>
           <p class="note">"Imports needed to reach the norm" is balance arithmetic on the desk mid crop; the tables above show what is likely once prices and policy respond.</p></details>` : ''}
