@@ -1,10 +1,9 @@
 {
- "run": "2026-12-13 02:23 UTC",
- "from": "2026-12-12",
- "tried": 2,
- "pages_with_prices": 1,
+ "run": "2026-12-13 04:24 UTC",
+ "from": "2026-12-13",
+ "tried": 1,
+ "pages_with_prices": 0,
  "http": {
-  "200": 1,
   "404": 1
  },
  "latest": "2026-12-12",
