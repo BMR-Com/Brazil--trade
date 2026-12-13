@@ -171,7 +171,7 @@ const SugarWorld = (() => {
     const nyT = `<div class="tbl"><table><tr><th class="l">No. 11, ¢/lb</th>${lv.map(x => `<th>${x.current ? '<b>' + f2(x.ny) + ' now</b>' : f0(x.ny)}</th>`).join('')}</tr>
       <tr><td class="l">Raws landed, zero duty, Rs/qtl</td>${lv.map(x => `<td class="n">${f0(x.raw_trq)}</td>`).join('')}</tr>
       <tr><td class="l">Raws landed, full duty, Rs/qtl</td>${lv.map(x => `<td class="n">${f0(x.raw_full_duty)}</td>`).join('')}</tr>
-      <tr><td class="l">Ex-mill ${esc(d.label)} less duty-free raws, Rs/qtl</td>${lv.map(x => `<td class="n">${f0(x.gap)}</td>`).join('')}</tr>
+      <tr><td class="l">Ex-mill ${esc(d.label)} less duty-free raws (raw basis), Rs/qtl</td>${lv.map(x => `<td class="n">${f0(x.gap)}</td>`).join('')}</tr>
       <tr><td class="l">Duty-free imports pay at today's ex-mill?</td>${lv.map(x => `<td class="n">${x.pays ? '<b class="up">yes</b>' : '<b class="dn">no</b>'}</td>`).join('')}</tr>
       <tr><th class="l">Likely imports, lakh t (normal monsoon)</th>${lv.map(() => '<th></th>').join('')}</tr>
       ${M.ny.rows.map(r => `<tr><td class="l">${r.crop === 'ISMA' ? '<b>ISMA</b>' : r.crop} (${f1(r.production)})</td>${r.cells.map(c => `<td class="n">${r.crop === 'ISMA' && lv.find(x => x.ny === c.ny).current ? '<b>' + f0(c.likely) + '</b>' : f0(c.likely)}<div class="note">at Rs ${f0(c.domestic_needed)}</div></td>`).join('')}</tr>`).join('')}</table></div>`;
@@ -193,7 +193,14 @@ const SugarWorld = (() => {
           <div class="tbl"><table><tr><th class="l">Signal</th><th>Now</th><th class="l">Reading</th></tr>
             <tr><td class="l">Ex-mill ${esc(d.label)}, Rs/qtl (${d.date})</td><td class="n"><b>${f0(d.value)}</b></td><td class="l">${sgn(I.trend_4w_pct, 1, '%')} in 4 weeks, ${sgn(I.vs_12w_pct, 1, '%')} in 12; peak ${f0(d.peak)} (${d.peak_date}), low ${f0(d.low)} (${d.low_date})</td></tr>
             ${I.domestic_up ? `<tr><td class="l">Ex-mill ${esc(I.domestic_up.label)}, Rs/qtl</td><td class="n">${f0(I.domestic_up.value)}</td><td class="l">4 weeks ago ${f0(I.domestic_up.w4)}</td></tr>` : ''}
-            <tr><td class="l">Raws landed at zero duty, Rs/qtl</td><td class="n">${f0(I.raw_trq)}</td><td class="l">before ocean freight, port and refining</td></tr>
+            ${I.white_basis && I.white_basis.white_premium_usd != null ? `<tr><td class="l" colspan="3"><b>Like for like (white basis), $/t</b></td></tr>
+            <tr><td class="l">Ex-mill ${esc(I.domestic.label)} (white)</td><td class="n">${f0(I.white_basis.exmill_usd)}</td><td class="l">Rs ${f0(I.domestic.value)}/qtl at INR ${f2(I.inr)}</td></tr>
+            <tr><td class="l">No. 11 raws</td><td class="n">${f0(I.white_basis.raw_usd)}</td><td class="l">${esc(I.ny_contract)} ${f2(I.ny)}¢</td></tr>
+            <tr><td class="l">+ refining: London white premium</td><td class="n">${f0(I.white_basis.white_premium_usd)}</td><td class="l">No. 5 ${f0(I.white_basis.london_white_usd)} less No. 11, same month</td></tr>
+            <tr><td class="l">+ ocean freight and port</td><td class="n">${f0(I.white_basis.freight_usd.mid)}</td><td class="l">range ${f0(I.white_basis.freight_usd.low)}–${f0(I.white_basis.freight_usd.high)}; desk assumption</td></tr>
+            <tr><td class="l">= white from duty-free raws, landed</td><td class="n">${f0(I.white_basis.raw_white_equiv_usd)}</td><td class="l">Rs ${f0(I.white_basis.raw_white_equiv_rs)}/qtl</td></tr>
+            <tr><td class="l">Margin over ex-mill</td><td class="n"><b>${f0(I.white_basis.margin_usd)}</b></td><td class="l">${f0(I.white_basis.margin_range_usd[0])} to ${f0(I.white_basis.margin_range_usd[1])} on freight; India pays ${f0(I.white_basis.india_premium_usd)} over raws vs the world's ${f0(I.white_basis.white_premium_usd)} white premium</td></tr>` : ''}
+            <tr><td class="l">Raws landed at zero duty, Rs/qtl</td><td class="n">${f0(I.raw_trq)}</td><td class="l">raw basis: before ocean freight, port and refining</td></tr>
             <tr><td class="l"><b>Ex-mill less landed raws</b></td><td class="n"><b>${f0(I.gap)}</b></td><td class="l">room for freight, refining and margin; imports pay below about ${f1(I.breakeven_ny)}¢ (range ${f1(I.breakeven_ny_range[0])}–${f1(I.breakeven_ny_range[1])}¢)</td></tr>
             <tr><td class="l">Whites at full duty (${f0(I.duty_pct)}%), Rs/qtl</td><td class="n">${f0(I.white_full_duty)}</td><td class="l">far above ex-mill: whites stay out; only raws come in</td></tr>
             <tr><td class="l">Duty-free quota (TRQ)</td><td class="n">${f2(I.trq_contracted)} of ${f0(I.trq_quota)}</td><td class="l">contracted (${I.trq_contracted_date}); ${f1(I.trq_used)} shipped by ${I.trq_used_date}; deadline 31 Mar 2027</td></tr>
@@ -202,7 +209,7 @@ const SugarWorld = (() => {
             <tr><td class="l">Consumption that needs nothing beyond that (good-monsoon stock)</td><td class="n">${f0(I.consumption_ceiling_good_monsoon)}</td><td class="l">against ${f0(I.consumption)} assumed (range ${f0(I.consumption_range[0])}–${f0(I.consumption_range[1])})</td></tr></table></div>
           <p>${esc(I.read)}</p></div>
         <div class="card"><h2>Likely imports by crop and No. 11 price <span class="note">normal monsoon</span></h2>${nyT}
-          <p class="note">Import parity = No. 11 × 22.0462 × USD/INR ÷ 10, before freight and refining; full duty at ${f0(I.duty_pct)}%. "At Rs" is the ex-mill price at which that tonnage comes in. With no cap since 12 Dec 2026, the marginal cargo sets the Indian price, so a higher No. 11 lifts Indian prices and rations some demand rather than needing a policy step.</p></div></div>
+          <p class="note">Import parity = No. 11 × 22.0462 × USD/INR ÷ 10, raw basis; imports pay when ex-mill (white) covers it plus the London white premium and freight; full duty at ${f0(I.duty_pct)}%. "At Rs" is the ex-mill price at which that tonnage comes in. With no cap since 12 Dec 2026, the marginal cargo sets the Indian price, so a higher No. 11 lifts Indian prices and rations some demand rather than needing a policy step.</p></div></div>
       ${M.no11 ? `<div class="card" style="margin-top:12px"><h2>What India's uncapped imports mean for No. 11</h2>
         <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
           ${kpi('India buys below', f1(I.breakeven_ny) + '¢/lb', `range ${f1(I.breakeven_ny_range[0])}–${f1(I.breakeven_ny_range[1])}¢ by hurdle; ±${f2(I.c_per_rs100)}¢ per Rs 100/qtl ex-mill`)}

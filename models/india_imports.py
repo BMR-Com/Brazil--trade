@@ -26,7 +26,9 @@ LB_T = 22.0462
 MCODE = {"F": 1, "G": 2, "H": 3, "J": 4, "K": 5, "M": 6, "N": 7, "Q": 8, "U": 9, "V": 10, "X": 11, "Z": 12}
 
 # desk settings (not shown on the page)
-HURDLE = {"low": 1150, "mid": 1350, "high": 1550}      # Rs/qtl between landed raws at zero duty and ex-mill
+HURDLE = {"low": 1150, "mid": 1350, "high": 1550}      # Rs/qtl raws -> white ex-mill; fallback only. build() replaces it with the
+                                                        # market-implied cost: London white premium (No. 5 less No. 11, same month)
+                                                        # + ocean freight and port on raws, so ex-mill white is compared like for like
 BAND = 1000                                             # Rs/qtl over which remaining TRQ use goes 0 -> 100%
 ELAST = 0.15
 PIPE = 3.0                                              # lakh t a month India can land and refine (2009/10: ~34 lakh t raws in ~11 months)
@@ -173,6 +175,23 @@ def build(proj):
     except Exception:
         pass
     white_full = W5 * inr * (1 + duty / 100) / 10 if W5 else None
+    # like for like: ex-mill is white sugar, so raws are put on a white basis with the world's own refining price
+    fr = {k: g("raw_freight_usd", k) for k in ("low", "mid", "high")} if "raw_freight_usd" in B.index else {"low": 30.0, "mid": 40.0, "high": 50.0}
+    ny_t = ny * LB_T                                        # $/t raws (¢/lb x 22.0462)
+    wp = (W5 - ny_t) if W5 else None                        # London white premium, $/t
+    if wp is not None:
+        HURDLE.update({"low": (wp + fr["low"]) * inr / 10, "mid": (wp + fr["mid"]) * inr / 10, "high": (wp + fr["high"]) * inr / 10})
+    exmill_usd = D0 * 10 / inr
+    white_basis = {"exmill_usd": rd(exmill_usd, 0), "raw_usd": rd(ny_t, 0), "white_premium_usd": rd(wp, 0) if wp is not None else None,
+                   "freight_usd": fr, "london_white_usd": rd(W5, 0) if W5 else None,
+                   "raw_white_equiv_usd": rd(ny_t + (wp or 0) + fr["mid"], 0), "raw_white_equiv_rs": rd(par_ := parity(ny, inr) + HURDLE["mid"], 0),
+                   "margin_usd": rd(exmill_usd - ny_t - (wp or 0) - fr["mid"], 0) + 0.0, "margin_rs": rd(D0 - par_, 0) + 0.0,
+                   "margin_range_usd": [rd(exmill_usd - ny_t - (wp or 0) - fr["high"], 0), rd(exmill_usd - ny_t - (wp or 0) - fr["low"], 0)],
+                   "london_landed_rs": rd((W5 + fr["mid"]) * inr / 10, 0) if W5 else None,
+                   "white_vs_white_usd": rd(exmill_usd - W5 - fr["mid"], 0) + 0.0 if W5 else None,
+                   "india_premium_usd": rd(exmill_usd - ny_t, 0)}
+    be = (D0 - HURDLE["mid"]) * 10 / inr / LB_T
+    be_lo, be_hi = (D0 - HURDLE["high"]) * 10 / inr / LB_T, (D0 - HURDLE["low"]) * 10 / inr / LB_T
 
     # arrivals by 31 Mar 2027 (TRQ and early RC cargoes) given today's margin; the rest lands Apr-Jul under RC
     m_mar = max(0.0, (TRQ_END - today).days / 30.4)
@@ -210,11 +229,12 @@ def build(proj):
     mh, up = dom["mh"], dom.get("up")
     trend = (mh["value"] - mh["w4"]) if mh.get("w4") else None
     d_pay_now = par + HURDLE["mid"]
+    gap = D0 - par
     implied = {
         "domestic": mh, "domestic_up": up, "trend_4w": rd(trend, 0), "trend_4w_pct": rd(100 * trend / mh["w4"], 1) if trend is not None else None,
         "vs_12w_pct": rd(100 * (mh["value"] / mh["w12"] - 1), 1) if mh.get("w12") else None,
         "ny": cur, "ny_contract": sym, "ny_date": ny_date, "inr": rd(inr, 2), "inr_date": inr_date,
-        "raw_trq": rd(par, 0), "gap": rd(gap, 0), "raw_full_duty": rd(full_duty, 0), "duty_pct": duty, "white_full_duty": rd(white_full, 0) if white_full else None,
+        "raw_trq": rd(par, 0), "gap": rd(gap, 0), "white_basis": white_basis, "raw_full_duty": rd(full_duty, 0), "duty_pct": duty, "white_full_duty": rd(white_full, 0) if white_full else None,
         "breakeven_ny": rd(be, 1), "breakeven_ny_range": [rd(be_lo, 1), rd(be_hi, 1)], "import_ceiling_rs": rd(d_pay_now, 0),
         "c_per_rs100": rd(100 * 10 / inr / LB_T, 2), "c_per_inr": rd(be / inr, 2),
         "trq_used": used, "trq_used_date": B.loc["trq_used", "as_of"], "trq_quota": quota, "trq_contracted": com,
@@ -228,7 +248,10 @@ def build(proj):
     sig = "rising" if trend and trend > 0.02 * mh["w4"] else "easing" if trend and trend < -0.02 * mh["w4"] else "flat"
     implied["read"] = (
         f"Domestic ex-mill ({mh['label']}) is Rs {mh['value']:,.0f}/qtl, {sig} over four weeks ({implied['trend_4w_pct']:+.1f}%) and Rs {mh['peak'] - mh['value']:,.0f} below the {mh['peak_date'][:7]} peak. "
-        f"Landed raws at zero duty are Rs {par:,.0f}/qtl before freight and refining, a gap of Rs {gap:,.0f}: {'enough' if pays else 'not enough'} for freight, refining and margin, so imports pay with No. 11 below about {be:.1f}¢ (current {cur:.2f}¢). "
+        f"On a like-for-like white basis, ex-mill is ${white_basis['exmill_usd']:,.0f}/t against No. 11 raws at ${white_basis['raw_usd']:,.0f}/t: India pays ${white_basis['india_premium_usd']:,.0f}/t over raws for white sugar. "
+        f"Turning imported raws into white costs the world's refining price, the London white premium (${white_basis['white_premium_usd']:,.0f}/t), plus ocean freight and port (about ${fr['mid']:.0f}/t), "
+        f"so refined sugar from duty-free raws costs about Rs {white_basis['raw_white_equiv_rs']:,.0f}/qtl and the margin over ex-mill is about ${white_basis['margin_usd']:,.0f}/t (${white_basis['margin_range_usd'][0]:,.0f} to ${white_basis['margin_range_usd'][1]:,.0f} on freight): "
+        f"imports {'pay, thinly,' if white_basis['margin_usd'] >= 0 else 'do not pay'} below about {be:.1f}¢ No. 11 (current {cur:.2f}¢). "
         f"With no quantity cap since 12 December, that level is now a ceiling for Indian prices rather than a trigger for a policy step: ex-mill much above about Rs {d_pay_now:,.0f}/qtl draws cargoes until it falls back. "
         f"About {com:g} lakh t has been contracted under the quota ({used:g} shipped by {B.loc['trq_used', 'as_of']}); if only that arrives, ISMA's crop and {ctx['C']:g} lakh t of consumption end September 2027 at about {implied['closing_trq_only_isma']:.0f} lakh t ({implied['closing_trq_only_isma_months']:.1f} months), "
         f"so more cargoes are needed and the Apr–Jul window, when the crush is over, is where they land.")
@@ -277,6 +300,7 @@ def build(proj):
                           "2026/27 production: desk projection low / mid / high and ISMA's first estimate",
                           "End-September 2027 stock by 2027 monsoon outcome, and the stock history 2000/01 on",
                           f"ICE No. 11 front contract ({sym}, latest settlement), USD/INR (Yahoo), Maharashtra S/30 ex-mill (ChiniMandi)",
+                          "London No. 5 white premium over No. 11 (same month) as the market price of refining; ocean freight and port on raws (desk assumption until a quoted series is added)",
                           "Duty-free raw TRQ size, contracted and shipped tonnage, deadline (DGFT); Registration Certificate route to 31 Jul 2027 (DGFT, 12 Dec 2026); basic duty outside both",
                           "India's monthly capacity to land and refine raws, and the highest imports in any season since 2000/01, as ceilings",
                           "World sugar exports (USDA PSD) for scale"]}
