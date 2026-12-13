@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-12 03:25 UTC",
+ "generated": "2026-12-13 02:26 UTC",
  "asof": "2026-12-11",
  "rule": "A move is flagged when it is larger than the 80th percentile of the same series' absolute changes over the past year (same horizon: one business day or one week).",
  "weather": {
-  "generated": "2026-12-11 22:22 UTC",
-  "prev_generated": null
+  "generated": "2026-12-12 22:01 UTC",
+  "prev_generated": "2026-12-11 22:22 UTC"
  },
  "markets": [
   {
@@ -122,7 +122,8 @@
     "Front spread (Mar 27/May 27) −0.17 ¢/lb on the day (normal within ±0.16)",
     "Front spread (Mar 27/May 27) +0.39 ¢/lb on the week (normal within ±0.36)",
     "Spot basis (US average) +4 pts on the day (normal within ±3)",
-    "Managed money net +12,325 lots in the week to 2026-12-08 (normal within ±11,914)"
+    "Managed money net +12,325 lots in the week to 2026-12-08 (normal within ±11,914)",
+    "Weather Moree, New South Wales: next-15-day read turned wet (was near normal)"
    ],
    "errors": [],
    "weather": [
@@ -130,64 +131,64 @@
      "region": "us_tx",
      "name": "Lubbock, West Texas",
      "read": "near normal",
-     "prev": null,
+     "prev": "near normal",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 13.6,
-     "rain_normal": 9.5,
+     "src": "ECMWF ENS only",
+     "rain_p50": 6.1,
+     "rain_normal": 10.6,
      "frost": 1.0,
-     "window": "2026-12-11 to 2026-12-25"
+     "window": "2026-12-12 to 2026-12-26"
     },
     {
      "region": "br_mt",
      "name": "Sorriso, Mato Grosso",
      "read": "near normal",
-     "prev": null,
+     "prev": "near normal",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 96.0,
-     "rain_normal": 113.4,
+     "src": "ECMWF ENS only",
+     "rain_p50": 90.6,
+     "rain_normal": 113.7,
      "frost": 0.0,
-     "window": "2026-12-11 to 2026-12-25"
+     "window": "2026-12-12 to 2026-12-26"
     },
     {
      "region": "br_ba",
      "name": "LEM, western Bahia",
      "read": "near normal",
-     "prev": null,
+     "prev": "near normal",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 51.6,
-     "rain_normal": 75.6,
+     "src": "ECMWF ENS only",
+     "rain_p50": 42.3,
+     "rain_normal": 74.4,
      "frost": 0.0,
-     "window": "2026-12-11 to 2026-12-25"
+     "window": "2026-12-12 to 2026-12-26"
     },
     {
      "region": "in_gj",
      "name": "Rajkot, Gujarat",
      "read": "near normal",
-     "prev": null,
+     "prev": "near normal",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
+     "src": "ECMWF ENS only",
      "rain_p50": 0.0,
      "rain_normal": 0.0,
      "frost": 0.0,
-     "window": "2026-12-12 to 2026-12-25"
+     "window": "2026-12-13 to 2026-12-26"
     },
     {
      "region": "au_nsw",
      "name": "Moree, New South Wales",
-     "read": "near normal",
-     "prev": null,
-     "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 47.6,
-     "rain_normal": 28.5,
+     "read": "wet",
+     "prev": "near normal",
+     "flip": true,
+     "src": "ECMWF ENS only",
+     "rain_p50": 40.9,
+     "rain_normal": 27.0,
      "frost": 0.0,
-     "window": "2026-12-12 to 2026-12-25"
+     "window": "2026-12-13 to 2026-12-26"
     }
    ],
-   "summary": "Front spread (Mar 27/May 27) −0.17 ¢/lb on the day (normal within ±0.16); Front spread (Mar 27/May 27) +0.39 ¢/lb on the week (normal within ±0.36); Spot basis (US average) +4 pts on the day (normal within ±3); Managed money net +12,325 lots in the week to 2026-12-08 (normal within ±11,914)"
+   "summary": "Front spread (Mar 27/May 27) −0.17 ¢/lb on the day (normal within ±0.16); Front spread (Mar 27/May 27) +0.39 ¢/lb on the week (normal within ±0.36); Spot basis (US average) +4 pts on the day (normal within ±3); Managed money net +12,325 lots in the week to 2026-12-08 (normal within ±11,914); Weather Moree, New South Wales: next-15-day read turned wet (was near normal)"
   },
   {
    "sym": "SB",
@@ -270,83 +271,88 @@
      "kind": "daily"
     }
    ],
-   "flags": [],
+   "flags": [
+    "Weather Ribeirão Preto, São Paulo: next-15-day read turned wet (was near normal)",
+    "Weather Araçatuba, western São Paulo: next-15-day read turned wet (was near normal)",
+    "Weather Rio Verde, Goiás (cane): next-15-day read turned wet (was near normal)",
+    "Weather Uberaba, Triângulo Mineiro: next-15-day read turned wet (was split)"
+   ],
    "errors": [],
    "weather": [
     {
      "region": "br_sp",
      "name": "Ribeirão Preto, São Paulo",
-     "read": "near normal",
-     "prev": null,
-     "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 125.4,
-     "rain_normal": 81.0,
+     "read": "wet",
+     "prev": "near normal",
+     "flip": true,
+     "src": "ECMWF ENS only",
+     "rain_p50": 119.4,
+     "rain_normal": 80.2,
      "frost": 0.0,
-     "window": "2026-12-11 to 2026-12-25"
+     "window": "2026-12-12 to 2026-12-26"
     },
     {
      "region": "br_spw",
      "name": "Araçatuba, western São Paulo",
-     "read": "near normal",
-     "prev": null,
-     "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 117.6,
-     "rain_normal": 73.6,
+     "read": "wet",
+     "prev": "near normal",
+     "flip": true,
+     "src": "ECMWF ENS only",
+     "rain_p50": 96.9,
+     "rain_normal": 70.6,
      "frost": 0.0,
-     "window": "2026-12-11 to 2026-12-25"
+     "window": "2026-12-12 to 2026-12-26"
     },
     {
      "region": "br_gos",
      "name": "Rio Verde, Goiás (cane)",
-     "read": "near normal",
-     "prev": null,
-     "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 103.0,
-     "rain_normal": 78.3,
+     "read": "wet",
+     "prev": "near normal",
+     "flip": true,
+     "src": "ECMWF ENS only",
+     "rain_p50": 98.2,
+     "rain_normal": 79.4,
      "frost": 0.0,
-     "window": "2026-12-11 to 2026-12-25"
+     "window": "2026-12-12 to 2026-12-26"
     },
     {
      "region": "br_mgc",
      "name": "Uberaba, Triângulo Mineiro",
-     "read": "split",
-     "prev": null,
-     "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 160.9,
-     "rain_normal": 107.0,
+     "read": "wet",
+     "prev": "split",
+     "flip": true,
+     "src": "ECMWF ENS only",
+     "rain_p50": 140.9,
+     "rain_normal": 104.1,
      "frost": 0.0,
-     "window": "2026-12-11 to 2026-12-25"
+     "window": "2026-12-12 to 2026-12-26"
     },
     {
      "region": "in_sl",
      "name": "Solapur, Maharashtra",
      "read": "near normal",
-     "prev": null,
+     "prev": "near normal",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
+     "src": "ECMWF ENS only",
      "rain_p50": 0.0,
-     "rain_normal": 2.0,
+     "rain_normal": 0.4,
      "frost": 0.0,
-     "window": "2026-12-12 to 2026-12-25"
+     "window": "2026-12-13 to 2026-12-26"
     },
     {
      "region": "th_kk",
      "name": "Khon Kaen, upper Northeast Thailand",
-     "read": "wet",
-     "prev": null,
+     "read": "near normal",
+     "prev": "wet",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 7.7,
-     "rain_normal": 2.8,
+     "src": "ECMWF ENS only",
+     "rain_p50": 1.8,
+     "rain_normal": 2.0,
      "frost": 0.0,
-     "window": "2026-12-12 to 2026-12-25"
+     "window": "2026-12-13 to 2026-12-26"
     }
    ],
-   "summary": "No notable change."
+   "summary": "Weather Ribeirão Preto, São Paulo: next-15-day read turned wet (was near normal); Weather Araçatuba, western São Paulo: next-15-day read turned wet (was near normal); Weather Rio Verde, Goiás (cane): next-15-day read turned wet (was near normal); Weather Uberaba, Triângulo Mineiro: next-15-day read turned wet (was split)"
   },
   {
    "sym": "KC",
@@ -431,72 +437,73 @@
    ],
    "flags": [
     "ICE certified arabica +10,559 bags on the day (normal within ±10,168)",
-    "ICE certified arabica +78,165 bags on the week (normal within ±74,672)"
+    "ICE certified arabica +78,165 bags on the week (normal within ±74,672)",
+    "Weather Varginha, Sul de Minas: next-15-day read turned wet (was split)"
    ],
    "errors": [],
    "weather": [
     {
      "region": "br_mg",
      "name": "Varginha, Sul de Minas",
-     "read": "split",
-     "prev": null,
-     "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 126.0,
-     "rain_normal": 84.7,
+     "read": "wet",
+     "prev": "split",
+     "flip": true,
+     "src": "ECMWF ENS only",
+     "rain_p50": 120.4,
+     "rain_normal": 85.9,
      "frost": 0.0,
-     "window": "2026-12-11 to 2026-12-25"
+     "window": "2026-12-12 to 2026-12-26"
     },
     {
      "region": "br_cer",
      "name": "Patrocínio, Cerrado Mineiro",
      "read": "near normal",
-     "prev": null,
+     "prev": "near normal",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 103.8,
-     "rain_normal": 109.4,
+     "src": "ECMWF ENS only",
+     "rain_p50": 99.4,
+     "rain_normal": 106.5,
      "frost": 0.0,
-     "window": "2026-12-11 to 2026-12-25"
+     "window": "2026-12-12 to 2026-12-26"
     },
     {
      "region": "br_zm",
      "name": "Manhuaçu, Zona da Mata (MG)",
-     "read": "split",
-     "prev": null,
+     "read": "near normal",
+     "prev": "split",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 117.7,
-     "rain_normal": 90.4,
+     "src": "ECMWF ENS only",
+     "rain_p50": 99.2,
+     "rain_normal": 85.6,
      "frost": 0.0,
-     "window": "2026-12-11 to 2026-12-25"
+     "window": "2026-12-12 to 2026-12-26"
     },
     {
      "region": "br_es",
      "name": "Linhares, Espírito Santo",
      "read": "near normal",
-     "prev": null,
+     "prev": "near normal",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 46.1,
-     "rain_normal": 96.0,
+     "src": "ECMWF ENS only",
+     "rain_p50": 40.4,
+     "rain_normal": 96.3,
      "frost": 0.0,
-     "window": "2026-12-11 to 2026-12-25"
+     "window": "2026-12-12 to 2026-12-26"
     },
     {
      "region": "vn_dl",
      "name": "Buon Ma Thuot, Dak Lak",
      "read": "near normal",
-     "prev": null,
+     "prev": "near normal",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 6.4,
-     "rain_normal": 12.7,
+     "src": "ECMWF ENS only",
+     "rain_p50": 4.6,
+     "rain_normal": 10.3,
      "frost": 0.0,
-     "window": "2026-12-12 to 2026-12-25"
+     "window": "2026-12-13 to 2026-12-26"
     }
    ],
-   "summary": "ICE certified arabica +10,559 bags on the day (normal within ±10,168); ICE certified arabica +78,165 bags on the week (normal within ±74,672)"
+   "summary": "ICE certified arabica +10,559 bags on the day (normal within ±10,168); ICE certified arabica +78,165 bags on the week (normal within ±74,672); Weather Varginha, Sul de Minas: next-15-day read turned wet (was split)"
   },
   {
    "sym": "CC",
@@ -585,38 +592,38 @@
     {
      "region": "ci_sb",
      "name": "Soubré, Nawa (Côte d'Ivoire)",
-     "read": "dry",
-     "prev": null,
+     "read": null,
+     "prev": "dry",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 2.3,
-     "rain_normal": 14.6,
-     "frost": 0.0,
-     "window": "2026-12-11 to 2026-12-25"
+     "src": null,
+     "rain_p50": null,
+     "rain_normal": null,
+     "frost": null,
+     "window": null
     },
     {
      "region": "ci_dl",
      "name": "Daloa, Haut-Sassandra (Côte d'Ivoire)",
-     "read": "dry",
-     "prev": null,
+     "read": null,
+     "prev": "dry",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 0.0,
-     "rain_normal": 7.8,
-     "frost": 0.0,
-     "window": "2026-12-11 to 2026-12-25"
+     "src": null,
+     "rain_p50": null,
+     "rain_normal": null,
+     "frost": null,
+     "window": null
     },
     {
      "region": "gh_ku",
      "name": "Kumasi, Ashanti (Ghana)",
-     "read": "dry",
-     "prev": null,
+     "read": null,
+     "prev": "dry",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 0.6,
-     "rain_normal": 13.7,
-     "frost": 0.0,
-     "window": "2026-12-11 to 2026-12-25"
+     "src": null,
+     "rain_p50": null,
+     "rain_normal": null,
+     "frost": null,
+     "window": null
     }
    ],
    "summary": "No notable change."

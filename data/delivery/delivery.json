@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12 03:25 UTC",
+ "generated": "2026-12-13 02:27 UTC",
  "asof": "2026-12-11",
  "markets": [
   {
@@ -47,16 +47,16 @@
     "sign": "front minus next; negative = carry",
     "carry": {
      "date": "2026-12-11",
-     "next_over_front": 0.9,
-     "full_carry": 4.19,
-     "pct_of_full_carry": 21.5,
+     "next_over_front": 0.89,
+     "full_carry": 4.2,
+     "pct_of_full_carry": 21.2,
      "pct_1w_ago": null,
      "storage": 2.01,
      "financing": 0.81,
      "penalties": 1.38,
      "cert_premium_pts": 501.0,
      "basis": "certs on board",
-     "shortfall": 3.29,
+     "shortfall": 3.31,
      "src": "data/cotton/carry_history.csv (certs tab)"
     }
    },
@@ -159,7 +159,7 @@
    },
    "index_roll_past": false,
    "read": [
-    "Mar 27/May 27 pays +0.90¢, 21.5% of full carry (4.19¢) on 2026-12-11. Taking certs and redelivering does not cover storage, financing and penalties (3.29¢ short), and the certs on board carry an average ICE premium of +501 pts that a taker pays.",
+    "Mar 27/May 27 pays +0.89¢, 21.2% of full carry (4.20¢) on 2026-12-11. Taking certs and redelivering does not cover storage, financing and penalties (3.31¢ short), and the certs on board carry an average ICE premium of +501 pts that a taker pays.",
     "On-call against March 2027 (2026-12-04): 35,769 lots unfixed sales (mills still to buy futures to fix) and 18,486 lots unfixed purchases (sellers still to fix by selling); net +17,283 lots."
    ]
   },
