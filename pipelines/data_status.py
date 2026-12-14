@@ -4,7 +4,7 @@ BMR-Com source repos whose dashboards the desk embeds.
 
 Ages are counted in business days for daily sources and calendar days for the rest. A source is "late" when its age is
 over the limit for its cadence (daily > 2 business days, weekly > 9 days, fortnightly > 20, monthly > 40 days; some
-weekly reports carry an older reference date, e.g. COT positions are Tuesday's, so their limit is set per source).
+weekly reports carry an older reference date, e.g. COT positions are Monday's or Wednesday's, so their limit is set per source).
 """
 import csv, io, json, re
 from datetime import date, datetime, timezone
@@ -122,8 +122,8 @@ SOURCES = [
     ("Prices", "Futures closes, all softs (Yahoo)", "daily", 2, B, False, lambda: tech_last("CT"), "technicals, overview, certs tab prices"),
     ("Prices", "Per-contract settlements (TradingView)", "daily", 2, B, False, lambda: max_csv_date("data/contracts/CT.csv"), "spreads, seasonality, carry history"),
     ("Prices", "ICE options settlements (uploaded ICE files)", "daily", 2, B, True, lambda: J("data/options/CT.json")["date"], "options pricer, vol, trade ideas"),
-    ("Positions", "CFTC COT, positions date", "weekly (Tue, out Fri)", 10, C, False, lambda: J("data/cot_desk/CT.json")["date"], "COT sections, overview"),
-    ("Positions", "COT (full) tab, positions date", "weekly (Tue, out Fri)", 10, C, False, lambda: J("cot/data/latest_summary.json")["report_date"], "COT (full) tab"),
+    ("Positions", "CFTC COT, positions date", "twice weekly (Mon out Wed, Wed out Fri)", 9, C, False, lambda: J("data/cot_desk/CT.json")["date"], "COT sections, overview"),
+    ("Positions", "COT (full) tab, positions date", "twice weekly (Mon out Wed, Wed out Fri)", 9, C, False, lambda: J("cot/data/latest_summary.json")["report_date"], "COT (full) tab"),
     ("Positions", "CFTC cotton on-call (as of Fri, out next Thu)", "weekly", 13, C, False, oncall, "on-call tab, WASDE brief"),
     ("Cotton", "ICE quality grid (AMS daily spot quotes)", "daily", 2, B, False, lambda: J("data/cotton/ice_diffs.json")["date"], "certs tab"),
     ("Cotton", "ICE certs: stock by warehouse (upload)", "weekly (Mon)", 9, C, True, lambda: J("data/cotton/ice/latest.json").get("warehouse_date"), "certs tab"),
@@ -217,7 +217,7 @@ SOURCES = [
     ("Macro", "Events calendar", "daily", 2, B, False, lambda: d10(J("data/calendar/calendar.json")["generated"]), "calendars on each tab"),
     ("Macro", "Contract calendar (notice and roll dates)", "daily", 2, B, False, lambda: J("data/specs/calendar.json")["generated"], "primers, certs delivery pair"),
     ("Macro", "News", "every few hours", 1, B, False, lambda: d10(J("data/news/news.json")["generated"]), "news sections"),
-    ("Embedded dashboards", "COT positioning dashboard (BMR-Com/cftc-cot-full), positions date", "weekly (Tue, out Fri)", 10, C, False, lambda: RJ("cftc-cot-full/main/data/latest_summary.json")["report_date"], "Cotton: Futures, options & COT (COT desk link)"),
+    ("Embedded dashboards", "COT positioning dashboard (BMR-Com/cftc-cot-full), positions date", "twice weekly (Mon out Wed, Wed out Fri)", 9, C, False, lambda: RJ("cftc-cot-full/main/data/latest_summary.json")["report_date"], "Cotton: Futures, options & COT (COT desk link)"),
     ("Embedded dashboards", "Export sales dashboard (BMR-Com/usd-export-sales-email), week ending", "weekly (Thu)", 15, C, False, lambda: RJ("usd-export-sales-email/main/data/brief.json")["commodities"][0]["week"], "Cotton: Export sales tab"),
     ("Embedded dashboards", "Crop progress dashboard: crop conditions (BMR-Com/cotton-crop-progress)", "weekly (Mon, Apr-Nov)", 9, C, False, lambda: RJ("cotton-crop-progress/main/docs/data/crop.json")["asof"]["conditions"], "Cotton: Crop progress tab"),
     ("Embedded dashboards", "US Drought Monitor, cotton area (BMR-Com/cotton-crop-progress)", "weekly (Thu, as of Tue)", 10, C, False, lambda: RJ("cotton-crop-progress/main/docs/data/crop.json")["asof"]["drought"], "Cotton: Crop progress tab"),

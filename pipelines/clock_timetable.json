@@ -99,25 +99,25 @@
   },
   {
    "wf": "cot_full.yml",
-   "cron": "45 19 * * 5",
+   "cron": "45 19 * * 3,5",
    "tz": "UTC",
    "input": true
   },
   {
    "wf": "cot_full.yml",
-   "cron": "45 20 * * 5",
+   "cron": "45 20 * * 3,5",
    "tz": "UTC",
    "input": true
   },
   {
    "wf": "cot_full.yml",
-   "cron": "30 23 * * 5",
+   "cron": "30 23 * * 3,5",
    "tz": "UTC",
    "input": true
   },
   {
    "wf": "cot_full.yml",
-   "cron": "0 14 * * 6",
+   "cron": "0 14 * * 4,6",
    "tz": "UTC",
    "input": true
   },
@@ -441,19 +441,19 @@
   },
   {
    "wf": "softs_data.yml",
-   "cron": "47 20 * * 5",
+   "cron": "47 20 * * 3,5",
    "tz": "UTC",
    "input": true
   },
   {
    "wf": "softs_data.yml",
-   "cron": "13 21 * * 5",
+   "cron": "13 21 * * 3,5",
    "tz": "UTC",
    "input": true
   },
   {
    "wf": "softs_data.yml",
-   "cron": "29 19 * * 5",
+   "cron": "29 19 * * 3,5",
    "tz": "UTC",
    "input": true
   },

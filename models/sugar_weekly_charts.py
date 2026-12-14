@@ -148,5 +148,5 @@ ax.annotate(f"{cot.mm.iloc[-1] / 1000:.0f}k, {cot.index[-1]:%d %b}", (cot.index[
 ax.set_ylabel("thousand contracts (net)")
 ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %y"))
 finish(fig, ax, "Managed money in sugar No. 11", "CFTC managed money net position in sugar No. 11, futures and options combined, weekly",
-       "Source: CFTC disaggregated Commitments of Traders (positions as of Tuesday); BMR-Com softs desk.", "c6_cot.png")
+       "Source: CFTC disaggregated Commitments of Traders (positions as of the latest report date); BMR-Com softs desk.", "c6_cot.png")
 print("ok", sorted(p.name for p in OUT.glob("*.png")))

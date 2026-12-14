@@ -29,7 +29,7 @@ def main():
     brl_t = (sb * fx * 22.0462).dropna().resample("W-TUE").last()
     P = json.loads((ROOT / "sugar/data/sugar.json").read_text())["parity"]
     prem = (pd.Series(P["sb"], index=pd.to_datetime(P["dates"])) - pd.Series(P["par"], index=pd.to_datetime(P["dates"]))).resample("W-TUE").last()
-    px_w = sb.resample("W-TUE").last().reindex(cot.index, method="ffill")
+    px_w = sb.reindex(sb.index.union(cot.index)).ffill().reindex(cot.index)   # close on/before each COT positions date (Tue; Mon/Wed from Dec 2026)
     dpx = px_w.diff() * 100
     lpp = (net.diff() / dpx).where(dpx.abs() > 10).abs()
     H = pd.DataFrame({"mm_pct_oi": mm, "mm_pctile_3y": pctile(mm, 156), "pm_short_pct_oi": pm}).join(

@@ -127,7 +127,7 @@ Written every Friday after the ICE close for the week Friday to Friday; publishe
 **Where the numbers are** (`data/sugar/weekly_inputs.json` → `inputs`)
 - `prices`, `spreads` (incl. white premiums), `macro` (USD/BRL, USD/INR, EUR/USD, Brent, DXY, RBOB): Friday vs previous Friday.
 - `parity` (Friday hydrous parity and sugar minus parity), `pump` (ANP São Paulo), `white_curve`.
-- `cot` (managed money, producers; Tuesday positions).
+- `cot` (managed money, producers; latest positions date — Monday or Wednesday from 16 Dec 2026, Tuesday before).
 - `crush_scorecard` (MAPA fortnight and season to date vs last year and 5-yr avg; corn-adjusted mix; UNICA last published), `crush_states`.
 - `cane_weather` (rain and estimated stoppage days by state and CS, month to date and since 1 April vs normal; ensemble forecast with previous run), `season_range` (wet / normal / dry cases, kg/t grid, cross-checks vs the desk pace projection and Conab).
 - `exports` (SECEX weekly pace, desk forecast), `india` (ISMA, policy, quota, ex-mill prices, import parity), `europe` (EC revisions, EU price vs No. 5, beet-region weather), `deliveries`, `revisions`, `fuel_policy` (+ sugar-equivalent value of the hydrous subsidy), `psd`, `industry_reading` (Czapp digest date).

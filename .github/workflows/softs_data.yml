@@ -1,5 +1,5 @@
 name: softs-data
-# Daily after the ICE softs close: CFTC COT (Fridays), contract closes, technicals, vol, COT desk, balance sheets,
+# Daily after the ICE softs close: CFTC COT (Wednesdays and Fridays from 16 Dec 2026), contract closes, technicals, vol, COT desk, balance sheets,
 # price outlook, briefs. The AMS/USDA dairy, livestock and CME steps of the US desk are not part of the softs desk.
 on:
   workflow_dispatch:

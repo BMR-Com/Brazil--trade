@@ -49,7 +49,7 @@ const Energy = (() => {
     ['API weekly inventories', 'Tue 4:30 pm ET', 'Industry estimate a day before EIA'], ['Baker Hughes rig count', 'Fri 1:00 pm ET', 'Oil and gas rigs: drilling activity'],
     ['EIA Short-Term Energy Outlook', 'Monthly (early in the month)', 'EIA forecasts of production, demand, prices, storage'],
     ['OPEC Monthly Oil Market Report / IEA Oil Market Report', 'Monthly, mid-month', 'Global supply-demand balances and OPEC output'],
-    ['CFTC Commitments of Traders', 'Fri 3:30 pm ET', 'Fund positioning as of Tuesday']];
+    ['CFTC Commitments of Traders', 'Wed and Fri 3:30 pm ET', 'Fund positioning as of Monday (Wed release) and Wednesday (Fri release)']];
   function shell() {
     const el = document.getElementById('energy');
     el.innerHTML = `<nav class="tabs" id="eTabs"><button data-t="e-term" class="on">Energy terminal</button><button data-t="e-primer">Primer</button>
