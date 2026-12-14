@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14 15:10 UTC",
+ "generated": "2026-12-14 17:11 UTC",
  "view": "headwind",
  "score": -7,
  "components": {
@@ -12,7 +12,7 @@
   "china": -1,
   "breadth": -1
  },
- "summary": "Macro backdrop for ags: headwind (score -7 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar \u2212; brl \u2212; mxn \u2212; risk \u2212; energy \u2212; china \u2212; breadth \u2212. Strongest ag/soft over the month: Cotton +11.2%; weakest: Soybean oil -12.0%. Key releases ahead: US Core PPI m/m (12-15 8:30 AM ET); US PPI m/m (12-15 8:30 AM ET); US Core Retail Sales m/m (12-16 8:30 AM ET); US Retail Sales m/m (12-16 8:30 AM ET).",
+ "summary": "Macro backdrop for ags: headwind (score -7 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar \u2212; brl \u2212; mxn \u2212; risk \u2212; energy \u2212; china \u2212; breadth \u2212. Strongest ag/soft over the month: Cotton +10.3%; weakest: Soybean oil -12.7%. Key releases ahead: US Core PPI m/m (12-15 8:30 AM ET); US PPI m/m (12-15 8:30 AM ET); US Core Retail Sales m/m (12-16 8:30 AM ET); US Retail Sales m/m (12-16 8:30 AM ET).",
  "sections": [
   {
    "title": "Rates",
@@ -22,27 +22,27 @@
   {
    "title": "Dollar & farm currencies",
    "score": -2,
-   "text": "Dollar index 105.84 (+2.3% in a month, +7.7% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.770 (+2.3% in a month): a weaker real encourages Brazilian farmer selling of soybeans, corn, sugar, coffee and cotton, pressuring world prices. USD/CNY 6.694 (+0.4%); USD/MXN 19.87 (+6.9%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four)."
+   "text": "Dollar index 105.92 (+2.4% in a month, +7.8% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.781 (+2.5% in a month): a weaker real encourages Brazilian farmer selling of soybeans, corn, sugar, coffee and cotton, pressuring world prices. USD/CNY 6.683 (+0.2%); USD/MXN 19.90 (+7.0%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four)."
   },
   {
    "title": "Risk appetite",
    "score": -1,
-   "text": "S&P 500 -5.9% in a month (+3.9% YTD); VIX 22.5. Risk-off: funds tend to cut commodity length along with equities. "
+   "text": "S&P 500 -6.9% in a month (+2.8% YTD); VIX 23.8. Risk-off: funds tend to cut commodity length along with equities. "
   },
   {
    "title": "Energy",
    "score": -1,
-   "text": "WTI 78.12 $/bbl (-10.5% in a month), Brent 85.50, ULSD 3.196 $/gal (-23.3%), natural gas 3.88 (+7.5%). Lower crude weighs on soybean oil and corn through biofuel margins and on cotton via cheaper polyester. "
+   "text": "WTI 77.63 $/bbl (-11.1% in a month), Brent 84.96, ULSD 3.181 $/gal (-23.7%), natural gas 3.86 (+7.1%). Lower crude weighs on soybean oil and corn through biofuel margins and on cotton via cheaper polyester. "
   },
   {
    "title": "China & industrial demand",
    "score": -1,
-   "text": "Copper -13.2% in a month, Shanghai Composite -0.0%, Hang Seng -5.5%, yuan -0.4% vs USD. Soft China/industrial signals point to weaker import demand. "
+   "text": "Copper -13.9% in a month, Shanghai Composite -0.0%, Hang Seng -5.5%, yuan -0.2% vs USD. Soft China/industrial signals point to weaker import demand. "
   },
   {
    "title": "Commodity breadth",
    "score": -1,
-   "text": "6 of 33 commodities trade above their 50-day average (18%); S&P GSCI -9.6% in a month; gold -5.4%. "
+   "text": "7 of 33 commodities trade above their 50-day average (21%); S&P GSCI -10.1% in a month; gold -5.9%. "
   }
  ],
  "caveat": "Directional channels from macro to ag prices are standard relationships, not signals tested on this desk; use as context.",
