@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14 16:30 UTC",
+ "generated": "2026-12-14 16:32 UTC",
  "today": "2026-12-14",
  "sources": [
   {
@@ -42,10 +42,10 @@
    "group": "Positions",
    "source": "CFTC COT, positions date",
    "latest": "2026-12-08",
-   "cadence": "weekly (Tue, out Fri)",
+   "cadence": "twice weekly (Mon out Wed, Wed out Fri)",
    "age": 6,
    "age_unit": "days",
-   "limit": 10,
+   "limit": 9,
    "state": "ok",
    "manual": false,
    "used_in": "COT sections, overview"
@@ -54,10 +54,10 @@
    "group": "Positions",
    "source": "COT (full) tab, positions date",
    "latest": "2026-12-08",
-   "cadence": "weekly (Tue, out Fri)",
+   "cadence": "twice weekly (Mon out Wed, Wed out Fri)",
    "age": 6,
    "age_unit": "days",
-   "limit": 10,
+   "limit": 9,
    "state": "ok",
    "manual": false,
    "used_in": "COT (full) tab"
@@ -1182,10 +1182,10 @@
    "group": "Embedded dashboards",
    "source": "COT positioning dashboard (BMR-Com/cftc-cot-full), positions date",
    "latest": "2026-12-08",
-   "cadence": "weekly (Tue, out Fri)",
+   "cadence": "twice weekly (Mon out Wed, Wed out Fri)",
    "age": 6,
    "age_unit": "days",
-   "limit": 10,
+   "limit": 9,
    "state": "ok",
    "manual": false,
    "used_in": "Cotton: Futures, options & COT (COT desk link)"
