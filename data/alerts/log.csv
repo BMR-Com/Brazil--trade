@@ -174,3 +174,8 @@ date,id,market,event,text
 2026-12-12,wx_ci_dl_dry,Cocoa,cleared,"Daloa, Haut-Sassandra (Côte d'Ivoire): next-15-day ensemble read dry (2026-12-11 to 2026-12-25; ECMWF ENS + AIFS)"
 2026-12-12,wx_gh_ku_dry,Cocoa,cleared,"Kumasi, Ashanti (Ghana): next-15-day ensemble read dry (2026-12-11 to 2026-12-25; ECMWF ENS + AIFS)"
 2026-12-12,data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat,Data,cleared,"WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)"
+2026-12-14,wx_br_zm_dry,Coffee C,triggered,"Manhuaçu, Zona da Mata (MG): next-15-day ensemble read dry (2026-12-14 to 2026-12-28; ECMWF ENS only)"
+2026-12-14,wx_br_es_dry,Coffee C,triggered,"Linhares, Espírito Santo: next-15-day ensemble read dry (2026-12-14 to 2026-12-28; ECMWF ENS only)"
+2026-12-14,wx_vn_dl_dry,Coffee C,triggered,"Buon Ma Thuot, Dak Lak: next-15-day ensemble read dry (2026-12-14 to 2026-12-28; ECMWF ENS only)"
+2026-12-14,data_US_clothing_stores_sales_and_inventories__Census_MRTS_,Data,triggered,"US clothing stores sales and inventories (Census MRTS): late (latest 2026-09-28, limit 75 days)"
+2026-12-14,wx_br_mgc_wet,Sugar No. 11,cleared,"Uberaba, Triângulo Mineiro: next-15-day ensemble read wet (2026-12-12 to 2026-12-26; ECMWF ENS only)"
