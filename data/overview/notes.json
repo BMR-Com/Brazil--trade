@@ -3,51 +3,51 @@
  "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
  "markets": {
   "cotton": {
-   "fundamental": "Mar is easing about 0.5% to near 91.9 early Monday after Friday's wide-range gain, still well above the 90.52 fund buy trigger and below the 95.59 high. No new supply news over the weekend; the desk model already carries the smaller crop. Old-crop Mar/May longs keep the high-grade certificated stock on the watch list as delivery supply.",
+   "fundamental": "Mar has slipped about 1.4% to near 91.1 by late morning, giving back part of Friday's gain but still above the 90.52 fund buy trigger. No new supply or demand news today; the desk model already holds the smaller crop. For old-crop Mar/May longs the high-grade certificated stock is still potential delivery supply, so the pullback is not a reason to relax.",
    "events": [
-    "Mar ~91.9 (-0.5%) early, above 90.52 (ICE)",
-    "Corn and wheat slide on crude, cotton holds up Fri (AgroLatam, Pro Farmer)",
-    "No fresh crop or policy news over the weekend (news feed)"
+    "Mar ~91.1 (-1.4%), above 90.52 trigger (ICE)",
+    "Grains slide after USDA raised corn stocks; cotton follows lower (Farms.com)",
+    "No new crop or policy headlines today (news feed)"
    ],
    "date": "2026-12-14",
    "by": "claude",
-   "time": "07:55 CT"
+   "time": "11:45 CT"
   },
   "sugar": {
-   "fundamental": "Mar jumped about 2.5% to near 18.0 early Monday, clearing 17.63 and 17.75 resistance, after India scrapped the quantity cap on duty-free raw imports and opened the window to July 2027. That turns India into an open buyer of world raws after a drought-hit crop (industry estimates put output below domestic use), a demand plus that outweighs a weaker real for now; Brazil's mills still sit only modestly above ethanol parity, so the Centre-South mix remains the swing.",
+   "fundamental": "Mar has faded from the early high near 18.0 to about 17.72 (+0.9%), slipping back under 17.75 but holding above 17.63. India's open-ended duty-free raw import window to July 2027 is still the main support, as it makes India a buyer of world raws; the stable real (~5.78) keeps Brazilian mill hedging from adding pressure today, so Centre-South mix decisions remain the swing factor.",
    "events": [
-    "India allows uncapped duty-free raw sugar imports to Jul 2027 (Reuters, CMB News)",
-    "India earlier extended its 1 Mt TRQ as dry weather hit cane (Bloomberg)",
-    "Mar ~18.0 (+2.5%), above 17.75 (ICE)"
+    "Mar ~17.72 (+0.9%), back under 17.75 after early 18.0 (ICE)",
+    "India uncapped duty-free raw imports to Jul 2027 (Reuters, CMB News)",
+    "USD/BRL steady near 5.78 (Yahoo Finance)"
    ],
-   "fund_score": 0.1,
    "date": "2026-12-14",
    "by": "claude",
-   "time": "07:55 CT"
+   "time": "11:45 CT",
+   "fund_score": 0.1
   },
   "coffee": {
-   "fundamental": "Steady early Monday (Dec ~278, Mar near 273). ICE certified arabica kept building to about 414k bags, roughly two-thirds above a month ago and mostly Brazilian coffee in Antwerp, so deliverable supply in Europe is still the main weight on the nearby. Cecafé December registrations of 1.55m bags to Dec 10 show Brazil still shipping steadily.",
+   "fundamental": "Quiet session: Dec is near 278 and Mar stays in the low 270s. No new certified-stock or Brazil shipment data since this morning, so the ~414k-bag ICE arabica stock, much of it Brazilian coffee in Antwerp, is still the main weight on the nearby. A climate study on quality premiums is a long-run story, not a supply change.",
    "events": [
-    "ICE arabica certs ~414k bags, still rising (ICE)",
-    "Brazil Dec exports 1.55m bags to Dec 10 (Cecafé)",
-    "Brazilian growers behind on sales (Barchart)"
+    "Dec ~278 (+0.3%), little changed (ICE)",
+    "ICE arabica certs ~414k bags, mostly Antwerp (ICE)",
+    "Study says climate change may erode quality premiums (Daily Coffee News)"
    ],
-   "fund_score": -0.4,
    "date": "2026-12-14",
    "by": "claude",
-   "time": "07:55 CT"
+   "time": "11:45 CT",
+   "fund_score": -0.4
   },
   "cocoa": {
-   "fundamental": "No new data over the weekend. ICE warehouse stocks at a 2.5-year high keep nearby supply comfortable, while the Ivory Coast arrivals slump and talk of 2026/27 turning to deficit (StoneX) remain the forward risk. Mar sits near 5,160 support.",
+   "fundamental": "Cocoa has turned up about 3% to near 5,300 (Dec), with Mar back above 5,160 support, as slow Ivory Coast port arrivals get more attention. Nearby supply still looks ample with ICE stocks at a 2.5-year high, so this reads as short covering on West African crop worry rather than a change in the old-crop balance; StoneX's call for a 2026/27 deficit is the forward risk.",
    "events": [
-    "ICE cocoa stocks at 2.5-year high (Trading Economics)",
-    "StoneX sees 2026/27 deficit on Ivory Coast drought (Trading Economics)",
-    "Ivory Coast arrivals slump; shipment default risk (Reuters)"
+    "Dec ~5,305 (+3.1%); Mar firmer early (ICE, ADMIS)",
+    "Ivory Coast arrivals lagging last year (ADMIS)",
+    "ICE stocks ~3.99m bags, 2.5-year high (Trading Economics)"
    ],
-   "fund_score": -0.05,
    "date": "2026-12-14",
    "by": "claude",
-   "time": "07:55 CT"
+   "time": "11:45 CT",
+   "fund_score": 0.0
   }
  }
 }
