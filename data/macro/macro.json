@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14 21:11 UTC",
+ "generated": "2026-12-14 23:09 UTC",
  "view": "headwind",
  "score": -6,
  "components": {
@@ -22,17 +22,17 @@
   {
    "title": "Dollar & farm currencies",
    "score": -2,
-   "text": "Dollar index 105.93 (+2.4% in a month, +7.8% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.771 (+2.3% in a month): a weaker real encourages Brazilian farmer selling of soybeans, corn, sugar, coffee and cotton, pressuring world prices. USD/CNY 6.694 (+0.4%); USD/MXN 19.82 (+6.6%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four)."
+   "text": "Dollar index 105.92 (+2.4% in a month, +7.8% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.771 (+2.3% in a month): a weaker real encourages Brazilian farmer selling of soybeans, corn, sugar, coffee and cotton, pressuring world prices. USD/CNY 6.694 (+0.4%); USD/MXN 19.81 (+6.5%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four)."
   },
   {
    "title": "Risk appetite",
    "score": -1,
-   "text": "S&P 500 -7.6% in a month (+2.0% YTD); VIX 24.5. Risk-off: funds tend to cut commodity length along with equities. "
+   "text": "S&P 500 -7.6% in a month (+2.0% YTD); VIX 24.6. Risk-off: funds tend to cut commodity length along with equities. "
   },
   {
    "title": "Energy",
    "score": -1,
-   "text": "WTI 77.42 $/bbl (-11.3% in a month), Brent 84.72, ULSD 3.163 $/gal (-24.1%), natural gas 3.91 (+8.5%). Lower crude weighs on soybean oil and corn through biofuel margins and on cotton via cheaper polyester. "
+   "text": "WTI 77.31 $/bbl (-11.4% in a month), Brent 84.52, ULSD 3.161 $/gal (-24.1%), natural gas 3.89 (+8.0%). Lower crude weighs on soybean oil and corn through biofuel margins and on cotton via cheaper polyester. "
   },
   {
    "title": "China & industrial demand",
@@ -42,7 +42,7 @@
   {
    "title": "Commodity breadth",
    "score": -1,
-   "text": "8 of 33 commodities trade above their 50-day average (24%); S&P GSCI -10.2% in a month; gold -6.0%. "
+   "text": "8 of 33 commodities trade above their 50-day average (24%); S&P GSCI -10.2% in a month; gold -5.9%. "
   }
  ],
  "caveat": "Directional channels from macro to ag prices are standard relationships, not signals tested on this desk; use as context.",
@@ -63,7 +63,7 @@
    "country": "US",
    "title": "PPI m/m",
    "impact": "High",
-   "forecast": "-0.2%",
+   "forecast": "-0.1%",
    "previous": "0.3%",
    "why": "Inflation sets rates and real yields; commodities as an inflation hedge"
   },
