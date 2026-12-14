@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-14 16:32 UTC",
+ "fetched_at": "2026-12-14 16:38 UTC",
  "source": "Yahoo Finance via yfinance (front-month continuous)",
  "markets": {
   "CO": {
@@ -134,41 +134,41 @@
   "CO": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 85.32,
+   "p_front": 85.26,
    "p_deferred": 73.16,
-   "carry_ann": 0.1538,
+   "carry_ann": 0.1531,
    "date": "2026-12-14"
   },
   "NG": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 3.312,
-   "p_deferred": 4.074,
-   "carry_ann": -0.2071,
+   "p_front": 3.304,
+   "p_deferred": 4.076,
+   "carry_ann": -0.21,
    "date": "2026-12-14"
   },
   "CL": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 77.17,
+   "p_front": 77.09,
    "p_deferred": 68.44,
-   "carry_ann": 0.1201,
+   "carry_ann": 0.119,
    "date": "2026-12-14"
   },
   "HO": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 3.1746,
+   "p_front": 3.1654,
    "p_deferred": 2.806,
-   "carry_ann": 0.1234,
+   "carry_ann": 0.1205,
    "date": "2026-12-14"
   },
   "XB": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 2.3666,
+   "p_front": 2.3635,
    "p_deferred": 2.064,
-   "carry_ann": 0.1368,
+   "carry_ann": 0.1355,
    "date": "2026-12-14"
   },
   "C": {
@@ -182,9 +182,9 @@
   "S": {
    "front": "F27",
    "deferred": "F28",
-   "p_front": 1255.25,
+   "p_front": 1254.25,
    "p_deferred": 1204.0,
-   "carry_ann": 0.0417,
+   "carry_ann": 0.0409,
    "date": "2026-12-14"
   },
   "SM": {
@@ -198,17 +198,17 @@
   "BO": {
    "front": "F27",
    "deferred": "F28",
-   "p_front": 55.89,
-   "p_deferred": 57.34,
-   "carry_ann": -0.0256,
+   "p_front": 55.82,
+   "p_deferred": 56.7,
+   "carry_ann": -0.0156,
    "date": "2026-12-14"
   },
   "W": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 555.0,
+   "p_front": 555.25,
    "p_deferred": 623.75,
-   "carry_ann": -0.1168,
+   "carry_ann": -0.1163,
    "date": "2026-12-14"
   },
   "KW": {
@@ -222,9 +222,9 @@
   "HG": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 5.3525,
+   "p_front": 5.3445,
    "p_deferred": 5.799,
-   "carry_ann": -0.0801,
+   "carry_ann": -0.0816,
    "date": "2026-12-14"
   },
   "ALI": {
@@ -236,73 +236,73 @@
   "GC": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 3694.6001,
+   "p_front": 3692.5,
    "p_deferred": 3941.7,
-   "carry_ann": -0.0647,
+   "carry_ann": -0.0653,
    "date": "2026-12-14"
   },
   "SI": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 42.365,
+   "p_front": 42.315,
    "p_deferred": 45.5,
-   "carry_ann": -0.0714,
+   "carry_ann": -0.0726,
    "date": "2026-12-14"
   },
   "SB": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 17.75,
-   "p_deferred": 17.36,
-   "carry_ann": 0.0222,
+   "p_front": 17.73,
+   "p_deferred": 17.33,
+   "carry_ann": 0.0228,
    "date": "2026-12-14"
   },
   "KC": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 271.95,
+   "p_front": 271.65,
    "p_deferred": 243.15,
-   "carry_ann": 0.1119,
+   "carry_ann": 0.1108,
    "date": "2026-12-14"
   },
   "CC": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 5310.0,
-   "p_deferred": 5305.0,
-   "carry_ann": 0.0009,
+   "p_front": 5292.0,
+   "p_deferred": 5297.0,
+   "carry_ann": -0.0009,
    "date": "2026-12-14"
   },
   "CT": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 91.43,
+   "p_front": 91.47,
    "p_deferred": 80.28,
-   "carry_ann": 0.1301,
+   "carry_ann": 0.1305,
    "date": "2026-12-14"
   },
   "LC": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 221.925,
+   "p_front": 221.8,
    "p_deferred": 212.2,
-   "carry_ann": 0.0448,
+   "carry_ann": 0.0442,
    "date": "2026-12-14"
   },
   "LH": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 60.8,
+   "p_front": 60.825,
    "p_deferred": 75.25,
-   "carry_ann": -0.2132,
+   "carry_ann": -0.2128,
    "date": "2026-12-14"
   }
  },
  "regime": {
-  "spx": 7078.92,
-  "spx_200d": 7375.05,
+  "spx": 7072.17,
+  "spx_200d": 7375.02,
   "spx_above_200d": false,
-  "vix": 22.08,
+  "vix": 22.07,
   "date": "2026-12-14",
   "risk_off": false
  },
