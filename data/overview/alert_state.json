@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14 17:43 UTC",
+ "updated": "2026-12-14 20:50 UTC",
  "by": "claude",
  "views": {
   "cotton": {
@@ -10,22 +10,24 @@
   "sugar": {
    "view": "bullish",
    "shade": "bull2",
-   "score": 0.2
+   "score": 0.21
   },
   "coffee": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.35
+   "score": -0.36
   },
   "cocoa": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.16
+   "score": -0.14
   }
  },
  "alerts": {
   "cotton": [],
-  "sugar": [],
+  "sugar": [
+   "Broke above R1 17.75"
+  ],
   "coffee": [],
   "cocoa": []
  },
@@ -90,6 +92,7 @@
   "2026-12-11 14:50 CT: coffee view to mildly bearish (-0.17; Mar ~269.5, -2.2%); ICE certs ~403k bags (+21k); cocoa Mar ~5,151 below 5,160 on rising ICE stocks; cotton Mar ~92.2 holds above 90.52",
   "2026-12-14 Sugar Mar +2.5% to ~18.01, above 17.63/17.75; India uncapped duty-free raw imports to Jul 2027; sugar view to bullish",
   "2026-12-14 Coffee view to bearish (certs ~414k); cocoa view to mildly bearish",
-  "2026-12-14 11:45 CT: sugar Mar fades to ~17.72, back below R2 17.75 (holds 17.63); cocoa Dec +3% to ~5,305 on lagging Ivory Coast arrivals"
+  "2026-12-14 11:45 CT: sugar Mar fades to ~17.72, back below R2 17.75 (holds 17.63); cocoa Dec +3% to ~5,305 on lagging Ivory Coast arrivals",
+  "2026-12-14 14:45 CT: sugar Mar ~17.76 back above R1 17.75 (India quota removal); coffee Mar ~270.7 on 270 support (adequate Brazil rain); cocoa Mar ~5,297 (+2.6%) on weak Ivory Coast arrivals; cotton Mar ~91.0 holds 90.52"
  ]
 }
