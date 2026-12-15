@@ -1,6 +1,6 @@
 {
  "history": {
-  "built": "2026-12-14 22:40 UTC",
+  "built": "2026-12-15 02:48 UTC",
   "rows": 7541,
   "last": "2026-12-14",
   "first": {
@@ -2653,13 +2653,13 @@
     -283.0,
     -345.0,
     -299.0,
-    -379.0
+    -243.0
    ],
-   "now": -379.0,
+   "now": -243.0,
    "now_date": "2026-12-14",
-   "pct5y": 20.0,
+   "pct5y": 51.0,
    "median_all": -53.0,
-   "median5y": -248.0
+   "median5y": -245.0
   },
   "cepea_basis_2nd3rd": {
    "dates": [
@@ -5825,12 +5825,12 @@
     -53.4,
     -40.8,
     -40.0,
-    -43.7,
-    -41.7
+    -44.3,
+    -42.4
    ],
-   "now": -41.7,
+   "now": -42.4,
    "now_date": "2026-12-14",
-   "pct5y": 24.0,
+   "pct5y": 23.0,
    "median_all": -28.0,
    "median5y": -32.5
   },
@@ -6565,7 +6565,7 @@
     -42.7,
     -51.3,
     -46.9,
-    -42.5
+    -42.8
    ],
    "bfront": [
     -21.0,
@@ -6931,7 +6931,7 @@
     -52.7,
     -63.7,
     -55.8,
-    -51.6
+    -52.1
    ],
    "markers": [
     {
@@ -6982,7 +6982,7 @@
  "manual_inputs": "CEPEA/ESALQ arabica and robusta indices: manual weekly download by Ma from cepea.org.br, dropped into inbox/ (cepea.org.br disallows automated access)",
  "cepea_download": "not fetched automatically (cepea.org.br disallows automated access); CEPEA files come only from Ma's downloads dropped into inbox/",
  "ptax": {
-  "2026-11-04": "HTTP 200, 28 days",
+  "2026-11-05": "HTTP 200, 27 days",
   "first": "1996-09-02",
   "last": "2026-12-14",
   "n": 7603
@@ -7018,7 +7018,7 @@
   }
  },
  "log": [
-  "PTAX {'2026-11-04': 'HTTP 200, 28 days', 'first': '1996-09-02', 'last': '2026-12-14', 'n': 7603}"
+  "PTAX {'2026-11-05': 'HTTP 200, 27 days', 'first': '1996-09-02', 'last': '2026-12-14', 'n': 7603}"
  ],
  "backfill": {
   "ran": "2026-12-12"
