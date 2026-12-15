@@ -185,3 +185,5 @@ date,id,market,event,text
 2026-12-14,wx_br_spw_wet,Sugar No. 11,cleared,"Araçatuba, western São Paulo: next-15-day ensemble read wet (2026-12-14 to 2026-12-28; ECMWF ENS only)"
 2026-12-14,wx_br_gos_wet,Sugar No. 11,cleared,"Rio Verde, Goiás (cane): next-15-day ensemble read wet (2026-12-14 to 2026-12-28; ECMWF ENS only)"
 2026-12-14,wx_br_mg_wet,Coffee C,cleared,"Varginha, Sul de Minas: next-15-day ensemble read wet (2026-12-14 to 2026-12-28; ECMWF ENS only)"
+2026-12-15,wx_vn_dl_dry,Coffee C,cleared,"Buon Ma Thuot, Dak Lak: next-15-day ensemble read dry (2026-12-15 to 2026-12-28; ECMWF ENS + AIFS)"
+2026-12-15,data_Centre_South_crush__MAPA_fortnightly_,Data,cleared,"Centre-South crush (MAPA fortnightly): late (latest 2026-11-15, limit 25 days)"
