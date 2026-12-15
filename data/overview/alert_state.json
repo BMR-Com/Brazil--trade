@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15 17:50 UTC",
+ "updated": "2026-12-15 20:45 UTC",
  "by": "claude",
  "views": {
   "cotton": {
@@ -10,7 +10,7 @@
   "sugar": {
    "view": "mildly bullish",
    "shade": "bull1",
-   "score": 0.18
+   "score": 0.16
   },
   "coffee": {
    "view": "bearish",
@@ -20,7 +20,7 @@
   "cocoa": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.1
+   "score": -0.15
   }
  },
  "alerts": {
@@ -89,6 +89,8 @@
   "2026-12-14 11:45 CT: sugar Mar fades to ~17.72, back below R2 17.75 (holds 17.63); cocoa Dec +3% to ~5,305 on lagging Ivory Coast arrivals",
   "2026-12-14 14:45 CT: sugar Mar ~17.76 back above R1 17.75 (India quota removal); coffee Mar ~270.7 on 270 support (adequate Brazil rain); cocoa Mar ~5,297 (+2.6%) on weak Ivory Coast arrivals; cotton Mar ~91.0 holds 90.52",
   "2026-12-15 07:50 CT: sugar Mar ~17.59 (-1%) back below R1 17.75 as BRL weakens to 5.78; view bullish -> mildly bullish (0.20); cotton Mar ~91.0 holds 90.52; dollar at 20-month high",
-  "2026-12-15 11:50 CT: cocoa Mar ~5,158 (-2.5%) back below 5,236/5,226 support; sugar Mar ~17.39 (-2.1%) below 17.63 as India rally fades, BRL 5.79; cotton Mar ~90.1 at 90.52 trigger; coffee Mar ~272 holds 270"
+  "2026-12-15 11:50 CT: cocoa Mar ~5,158 (-2.5%) back below 5,236/5,226 support; sugar Mar ~17.39 (-2.1%) below 17.63 as India rally fades, BRL 5.79; cotton Mar ~90.1 at 90.52 trigger; coffee Mar ~272 holds 270",
+  "2026-12-15 Late: sugar Mar ~17.44 (-1.8%) on Brazil output ramp; cocoa slips as ICE stocks build; coffee steady on short covering",
+  "2026-12-15 Crude at 4-month low on demand worries (Reuters)"
  ]
 }
