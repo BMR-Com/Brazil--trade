@@ -1,28 +1,28 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
  "markets": {
   "cotton": {
-   "fundamental": "Mar settles in around 91.0 (-1.5%), still above the 90.52 fund buy trigger after a two-day give-back. There is no fresh crop, export or policy news this afternoon; weekly reviews still single cotton out as the firm market in ags, and for old-crop Mar/May longs the high-grade certificated stock remains delivery supply to respect.",
+   "fundamental": "Mar is flat near 91.0 early, still holding the 90.52 fund buy trigger. Nothing new overnight on the crop, exports or policy, so the move rests on positioning; a dollar at a 20-month high is the main headwind, and for old-crop Mar/May longs the high-grade certificated stock still counts as delivery supply.",
    "events": [
-    "Mar ~91.0 (-1.5%), holds 90.52 trigger (ICE)",
-    "Cotton the standout ag rally of recent weeks (Barchart)",
-    "No new crop or policy headlines this afternoon (news feed)"
+    "Mar ~91.0 (flat), above 90.52 trigger (ICE)",
+    "Dollar at 20-month high (Kitco)",
+    "No new crop or export headlines overnight (news feed)"
    ],
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "by": "claude",
-   "time": "14:45 CT"
+   "time": "07:50 CT"
   },
   "sugar": {
-   "fundamental": "Mar is back at about 17.76 (+1.1%), sitting just over 17.75 resistance after trading either side of it all day. The afternoon news is the same India story: with the raw import quota limit gone until July 2027, India becomes an open-ended buyer of world raws, which supports the Brazil-led export market. Centre-South is in the off-season, so the real and the ethanol parity floor remain the swing.",
+   "fundamental": "Mar has eased about 1% to near 17.59, back under the 17.75/17.79 resistance it reclaimed on Monday. The India import opening is still the supportive story, but the real has weakened toward 5.78 and the dollar is firm, which makes Brazilian export selling more attractive in the off-season; the US side is a separate story of tight domestic spot supply on tariff worries.",
    "events": [
-    "Mar ~17.76 (+1.1%), back above 17.75 (ICE)",
-    "Raws rally as India drops raw import quota (Barchart, Reuters)",
-    "Real steady near 5.78 (Yahoo Finance)"
+    "Mar ~17.59 (-1.0%), back below 17.75 (ICE)",
+    "Real weaker near 5.78 per dollar (Yahoo Finance)",
+    "US spot sugar tightens on proposed tariffs (Czapp)"
    ],
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "by": "claude",
-   "time": "14:45 CT",
+   "time": "07:50 CT",
    "fund_score": 0.15
   },
   "coffee": {
