@@ -1,65 +1,29 @@
 {
-  "week_ending": "2026-12-03",
+  "week_ending": "2026-12-15",
   "themes": [
-    "The late-November rebound in raws has unwound. Three straight lower sessions on thin volume filled the chart gap, and the fund long, already cut before the holiday, is the main thing that could still be sold.",
-    "Whites are holding up better than raws. The white premium keeps creeping higher and the March/May raws inversion has held, so nearby demand for refined sugar and Brazilian raws is still being paid for.",
-    "Policy is the new story: a proposed US specific duty on high-tier imports would lift the US domestic market but slightly narrow an outlet for Brazilian sugar. On the long horizon, pill-form GLP-1 approvals in China and Brazil are a gradual demand drag.",
-    "Asian supply is still debated. Czapp's view that India is now more an occasional importer than an exporter sits awkwardly with the fast early-season Indian crush other sources are reporting."
+    "India is the swing story again: Czapp's latest view has a smaller Indian crop deepening the current-season deficit, but sees the world balance loosening in 2027/28, so the tightness looks front-loaded rather than structural.",
+    "Raws have not followed the India headlines higher; nearby March slipped through mid-December, suggesting the market already discounts Indian downside and is watching Brazil's next crush and mix instead.",
+    "The US tariff thread keeps building: the proposed specific duty on high-tier imports is tightening spot US supply and lifting domestic premiums, while for Brazil it only narrows a marginal outlet.",
+    "Caveat: Czapp pages could not be opened this run (fetch permission not granted while unattended), so these themes rest on headlines plus other sources; full reads are pending."
   ],
   "items": [
     {
-      "date": "2026-12-03",
-      "title": "Oral GLP-1s Reach New Markets",
-      "url": "https://www.czapp.com/analyst-insights/oral-glp-1s-reach-new-markets/",
-      "takeaway": "China and Brazil have each cleared their first pill-form weight-loss drug. Uptake will depend on price, and launches are not expected before 2027. A pill avoids needles and refrigeration, so in the long run it is a slow structural drag on sugar use in two big consuming markets, not a factor for this season's balance."
+      "date": "2026-12-14",
+      "title": "US Spot Sugar Supplies Tighten as Proposed Tariffs Raise Market Concerns",
+      "url": "https://www.czapp.com/analyst-insights/us-spot-sugar-supplies-tighten-as-proposed-tariffs-raise-market-concerns/",
+      "takeaway": "Headline only (not read in full): US nearby supply is getting tighter as buyers weigh the proposed high-tier duty, which supports US domestic premiums; little direct read-through to No. 11 beyond a slightly smaller US outlet for Brazilian raws."
     },
     {
-      "date": "2026-12-02",
-      "title": "Daily Market Price Updates and Commentary 2nd December 2026",
-      "url": "https://www.czapp.com/analyst-insights/daily-market-price-updates-and-commentary-2nd-december-2026/",
-      "takeaway": "Raws and whites both fell for a third session on light volume. Early bounces were sold and the open chart gap below March was effectively filled. Raws spreads softened slightly while the white premium kept edging up, so whites are holding better than raws."
+      "date": "2026-12-10",
+      "title": "India's Crop Cut Widens Deficit, but Sugar More Balanced in 2027/28",
+      "url": "https://www.czapp.com/analyst-insights/indias-crop-cut-widens-deficit-but-sugar-more-balanced-in-2027-28/",
+      "takeaway": "Headline only (not read in full): a lower Indian estimate deepens this season's deficit, but next season is seen closer to balance. Consistent with Czapp's earlier call that India is no longer a reliable Q1 exporter; the bullish part is near-dated, which argues for spreads over flat price."
     },
     {
-      "date": "2026-12-01",
-      "title": "Daily Market Price Updates and Commentary 1st December 2026",
-      "url": "https://www.czapp.com/analyst-insights/daily-market-price-updates-and-commentary-1st-december-2026/",
-      "takeaway": "The late-November recovery in raws stalled and day-trader selling pushed March back toward its lows. COT data showed funds had cut their net long sharply in the week before the holiday rally, so part of that length was probably rebuilt and is now at risk again."
-    },
-    {
-      "date": "2026-12-01",
-      "title": "US Sugar Trade Slows at Thanksgiving; New Section 301 Measures Announced",
-      "url": "https://www.czapp.com/analyst-insights/us-sugar-trade-slows-at-thanksgiving-new-section-301-measures-announced/",
-      "takeaway": "USTR proposes to replace the ad valorem tariff on certain Brazilian sugar with a specific duty on all high-tier US imports, raws and refined, which also blocks transhipment through third countries. US domestic futures jumped. Comments are due by 30 Dec and the hearing is on 14 Jan. For Brazil, this narrows an outlet that only matters at the margin."
-    },
-    {
-      "date": "2026-11-30",
-      "title": "Daily Market Price Updates and Commentary 30th November 2026",
-      "url": "https://www.czapp.com/analyst-insights/daily-market-price-updates-and-commentary-30th-november-2026/",
-      "takeaway": "A push toward 19c in March raws failed as spec buying dried up, and both raws and whites closed lower into month end with the chart gap still open. Spreads and the white premium were little changed."
-    },
-    {
-      "date": "2026-11-27",
-      "title": "Daily Market Price Updates and Commentary 27th November 2026",
-      "url": "https://www.czapp.com/analyst-insights/daily-market-price-updates-and-commentary-27th-november-2026/",
-      "takeaway": "Raws gapped higher on the back of firmer whites in the shortened post-holiday session and then went sideways, leaving the chart gap open; March/May held its inversion and the whites premium moved roughly with raws. The week closed with most of the earlier break recovered."
-    },
-    {
-      "date": "2026-11-27",
-      "title": "New US Tariff Proposals Add to Post-Summit Uncertainty",
-      "url": "https://www.czapp.com/analyst-insights/new-us-tariff-proposals-add-to-post-summit-uncertainty/",
-      "takeaway": "Macro note: the leaders' summit gave little trade relief and new US tariff proposals add 2027 risk; for sugar the relevant pieces are FAO seeing 2026/27 output below consumption, a strong El Niño peaking around the turn of the year (Asian cane risk) and EUDR coming into force for large operators on 30 Dec."
-    },
-    {
-      "date": "2026-11-26",
-      "title": "The Sugar Industry in India (explainer)",
-      "url": "https://www.czapp.com/explainers/the-sugar-industry-in-india/",
-      "takeaway": "India's export role has collapsed as ethanol diversion grew; Czapp now sees India as an occasional importer over the next two seasons rather than a Q1 exporter, which removes a traditional source of first-quarter pressure on March raws."
-    },
-    {
-      "date": "2026-11-26",
-      "title": "The Indonesian Sugar Industry (explainer)",
-      "url": "https://www.czapp.com/explainers/the-indonesian-sugar-industry/",
-      "takeaway": "Indonesian raw demand is rationed by import permits to licensed refiners; permits were tight in 2026, so imports ran well below normal, and tariff preferences favour Thai and Australian raws over Brazil."
+      "date": "2026-12-07",
+      "title": "US Sugar Market Remains Quiet as Proposed Tariffs Threaten High-Tier Imports",
+      "url": "https://www.czapp.com/analyst-insights/us-sugar-market-remains-quiet-as-proposed-tariffs-threaten-high-tier-imports/",
+      "takeaway": "Headline only (not read in full): US trade stayed thin while the market waits on the Section 301 comment period (due 30 Dec) and the 14 Jan hearing; the risk is to high-tier imports, including Brazilian sugar."
     }
   ]
 }
