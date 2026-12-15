@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15 14:19 UTC",
+ "generated": "2026-12-15 16:31 UTC",
  "today": "2026-12-15",
  "sources": [
   {
@@ -209,9 +209,9 @@
   {
    "group": "Cotton",
    "source": "AMS daily classing",
-   "latest": "2026-12-10",
+   "latest": "2026-12-14",
    "cadence": "daily",
-   "age": 3,
+   "age": 1,
    "age_unit": "business days",
    "limit": 3,
    "state": "ok",
