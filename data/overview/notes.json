@@ -3,51 +3,51 @@
  "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
  "markets": {
   "cotton": {
-   "fundamental": "Mar is flat near 91.0 early, still holding the 90.52 fund buy trigger. Nothing new overnight on the crop, exports or policy, so the move rests on positioning; a dollar at a 20-month high is the main headwind, and for old-crop Mar/May longs the high-grade certificated stock still counts as delivery supply.",
+   "fundamental": "Mar has slipped about 1% to near 90.1, testing the 90.52 fund buy trigger from above after the run toward 95. Trade is described as steady with no fresh crop or export shock; USDA's higher price outlook reflects tighter supplies, but a dollar at 20-month highs weighs, and for old-crop Mar/May longs the high-grade certificated stock remains deliverable supply rather than a comfort.",
    "events": [
-    "Mar ~91.0 (flat), above 90.52 trigger (ICE)",
-    "Dollar at 20-month high (Kitco)",
-    "No new crop or export headlines overnight (news feed)"
+    "Mar ~90.1 (-1.0%), at the 90.52 trigger (ICE)",
+    "Steady trade into Tuesday (Nasdaq)",
+    "USDA lifts season price outlook as supplies tighten (RFD-TV)"
    ],
    "date": "2026-12-15",
    "by": "claude",
-   "time": "07:50 CT"
+   "time": "11:50 CT"
   },
   "sugar": {
-   "fundamental": "Mar has eased about 1% to near 17.59, back under the 17.75/17.79 resistance it reclaimed on Monday. The India import opening is still the supportive story, but the real has weakened toward 5.78 and the dollar is firm, which makes Brazilian export selling more attractive in the off-season; the US side is a separate story of tight domestic spot supply on tariff worries.",
+   "fundamental": "Mar has given back the India rally, down about 2% to near 17.39 and below the 17.63 pivot. Uncapped Indian raw imports have not translated into fresh buying, while the real weakening to about 5.79 per dollar makes Brazilian off-season export selling more attractive; Brazil's flow, not India's door, is setting the tone today.",
    "events": [
-    "Mar ~17.59 (-1.0%), back below 17.75 (ICE)",
-    "Real weaker near 5.78 per dollar (Yahoo Finance)",
-    "US spot sugar tightens on proposed tariffs (Czapp)"
+    "Mar ~17.39 (-2.1%), below 17.63 (ICE)",
+    "India import opening fails to lift prices (ADMIS)",
+    "Real weaker near 5.79 per dollar (Yahoo Finance)"
    ],
    "date": "2026-12-15",
    "by": "claude",
-   "time": "07:50 CT",
-   "fund_score": 0.15
+   "time": "11:50 CT",
+   "fund_score": 0.05
   },
   "coffee": {
-   "fundamental": "Mar is down about 0.9% to near 270.7, pressing the 270 support. Afternoon coverage points to adequate Brazilian rain last week, which helps next year's flowering, and nothing has eased the nearby weight: ICE certified arabica near 414k bags, much of it Brazilian coffee in Antwerp, keeps deliverable supply ample.",
+   "fundamental": "Mar is up about 0.6% to near 272, holding the 270 support and sitting under 272.65 resistance. Nothing new on deliverability: ICE certified arabica near 414k bags, heavy in Antwerp-held Brazilian coffee, keeps nearby supply ample, and adequate Brazilian rain last week still favours next year's flowering.",
    "events": [
-    "Mar ~270.7 (-0.9%), on 270 support (ICE)",
-    "Adequate Brazil rain last week weighs (Barchart)",
+    "Mar ~272 (+0.6%), above 270 support (ICE)",
+    "Adequate Brazil rain last week (Barchart)",
     "ICE arabica certs ~414k bags, Antwerp-heavy (ICE)"
    ],
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "by": "claude",
-   "time": "14:45 CT",
+   "time": "11:50 CT",
    "fund_score": -0.45
   },
   "cocoa": {
-   "fundamental": "Mar holds a gain of about 2.6% near 5,300, back above 5,236 support, as the weekly Ivory Coast port arrivals again trail last season. Slow arrivals and default-risk talk are the supply worry; ICE stocks near a 2.5-year high still cushion the old crop, so the bounce is mainly short covering for now.",
+   "fundamental": "Mar has dropped about 2.5% to near 5,158, giving back Monday's short-covering bounce and slipping back under 5,236/5,226 support. Ivory Coast arrivals still trail last season (the latest weekly figure was down about a fifth year on year), but ICE stocks near a 2.5-year high cushion the old crop, so the arrivals story has not yet turned the balance.",
    "events": [
-    "Mar ~5,297 (+2.6%) (ICE)",
-    "Weak Ivory Coast deliveries support prices (Barchart, ADMIS)",
+    "Mar ~5,158 (-2.5%), below 5,226 support (ICE)",
+    "Weekly Ivory Coast arrivals ~21% below last year (Finimize)",
     "ICE stocks ~3.99m bags, 2.5-year high (Trading Economics)"
    ],
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "by": "claude",
-   "time": "14:45 CT",
-   "fund_score": 0.05
+   "time": "11:50 CT",
+   "fund_score": 0.0
   }
  }
 }
