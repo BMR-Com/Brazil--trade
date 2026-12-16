@@ -7,6 +7,18 @@
  "note": "GAIN reports are written by USDA's overseas posts and are not official USDA estimates; the official number is the one in the report's own table (USDA Official). Following the desk's rule, the points show how far Post is from USDA and how Post changed its own numbers, not the levels alone.",
  "entries": [
   {
+   "date": "2026-12-10",
+   "title": "FAS Coffee: World Markets and Trade, December 2026 — Vietnam: World’s Top Robusta Producer",
+   "url": "https://apps.fas.usda.gov/psdonline/circulars/coffee.pdf",
+   "kind": "wmt",
+   "tag": "FAS WMT",
+   "key_points": [
+    "In 2026/27, Vietnam coffee production is forecast to increase by 1.5 million bags (60 kilograms) to 33.2 million on new area coming into production and higher yields, primarily for Robusta.",
+    "In 1999/2000, total production eclipsed for the ﬁrst time that of Colombia, up until then the second-largest producer, and has continued to push higher."
+   ],
+   "auto": true
+  },
+  {
    "date": "2026-12-04",
    "title": "Kenya: Kenya Crop Assessment -  Field Report",
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Kenya%20Crop%20Assessment%20-%20%20Field%20Report%20_Nairobi_Kenya_KE2026-0028.pdf",
@@ -1911,5 +1923,5 @@
    }
   ]
  },
- "built": "2026-12-15 23:29 UTC"
+ "built": "2026-12-16 20:41 UTC"
 }

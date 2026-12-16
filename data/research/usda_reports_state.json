@@ -23436,8 +23436,8 @@
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0052.pdf"
   }
  },
- "last_ok": "2026-12-15T23:29Z",
- "updated": "2026-12-15T23:29Z",
+ "last_ok": "2026-12-16T20:41Z",
+ "updated": "2026-12-16T20:41Z",
  "wmt": {
   "wmt-coffee-2026-07": {
    "first_seen": "2026-11-18",
@@ -23446,6 +23446,15 @@
    "market": "coffee",
    "month": "2026-07",
    "sha": "45a578211a85",
+   "url": "https://apps.fas.usda.gov/psdonline/circulars/coffee.pdf"
+  },
+  "wmt-coffee-2026-12": {
+   "first_seen": "2026-12-16",
+   "headline": "Vietnam: World’s Top Robusta Producer",
+   "key": "wmt-coffee-2026-12",
+   "market": "coffee",
+   "month": "2026-12",
+   "sha": "02ea14c010b4",
    "url": "https://apps.fas.usda.gov/psdonline/circulars/coffee.pdf"
   },
   "wmt-cotton-2026-11": {
