@@ -60,11 +60,26 @@ const IndiaCotton = (() => {
         <div class="grid g2" style="margin-top:8px"><div class="tbl" id="inOrgCost"></div><div class="tbl" id="inOrgSup"></div></div>
         <p class="note">Origins: India-reported imports of raw cotton (HS 5201) from UN Comtrade, by month. Africa = all African origins except Egypt (shown apart: extra-long staple). Least-developed African countries ship duty-free under India's DFTP scheme; Australia ships duty-free within the 51,000 t ECTA quota.
         Variables used for the 2026/27 split: India's origin mix by calendar month and duty status since 2022, each origin's exportable supply (USDA; the US on the desk crop), and the import scenarios above. Landed cost = ICE nearby + basis (desk trade levels), before freight.</p></div>` : ''}
+      ${D.ici && D.notes?.ici ? iciCard(D.ici, D.notes.ici, D.prices?.latest) : ''}
       <div class="card" style="margin-top:12px"><h2>Shankar-6 vs ICE (¢/lb, weekly)</h2><div class="chart"><canvas id="cInPx"></canvas></div><p class="note" id="inPxNote"></p></div>
       ${(D.notes?.policy || []).length ? `<div class="card" style="margin-top:12px"><h2>Policy</h2>${D.notes.policy.map(p => `<p>${md(p.t)}</p>`).join('')}</div>` : ''}`;
     if (D.outlook) outlookGrid();
     proj(); prodChart(); rainTable(); idxChart(); rainSel(); balance(); deskNote(); impScen(); origins(); revChart(); tradeSel(); pxChart();
     if (D.gujcot) gjChart(D.gujcot);
+  }
+
+
+  // ---------- CAI India Cotton Index ----------
+  function iciCard(I, N, X) {
+    const L = I.latest, Px = I.proxy;
+    const lvl = L ? kpi(`India Cotton Index · ${L.date}`, `₹${fmt(L.rs_candy, 0)}`, `per candy${L.chg_rs != null ? ` · ${L.chg_rs > 0 ? '+' : ''}${fmt(L.chg_rs, 0)} d/d` : ''}${L.clb != null ? ` · ${f(L.clb, 1)}¢/lb` : ''}${X?.ice ? ` · ICE ${f(X.ice, 2)}` : ''}`)
+      : kpi('India Cotton Index', 'first prints due', 'CAI publishes daily ~5 pm IST; the desk stores each print from the first day it appears');
+    const px = Px ? kpi(`ICS-105 29 mm, all growths · ${Px.date}`, `₹${fmt(Px.rs_candy, 0)}`, `simple average of ${Px.growths.length} growths (₹${fmt(Px.min, 0)}–${fmt(Px.max, 0)})${Px.clb ? ` · ${f(Px.clb, 1)}¢/lb` : ''}${X?.ice && Px.clb ? ` · ${Px.clb - X.ice > 0 ? '+' : ''}${f(Px.clb - X.ice, 1)}¢ vs ICE` : ''}`) : '';
+    const sh = X?.rs_candy ? kpi(`Shankar-6 · ${X.date}`, `₹${fmt(X.rs_candy, 0)}`, `Gujarat ICS-105 29 mm · ${f(X.clb, 1)}¢/lb`) : '';
+    return `<div class="card" style="margin-top:12px"><h2>India Cotton Index (Cotton Association of India)</h2>
+      <div class="grid g3">${lvl}${px}${sh}</div>
+      ${N.t.map(t => `<p>${md(t)}</p>`).join('')}
+      <p class="note">The all-growth average is the desk's simple stand-in from CAI's daily spot sheet; the official index uses CAI's own crop weights, so the two will differ. Source: ${a('https://www.caionline.in/', 'caionline.in')}.</p></div>`;
   }
 
   // ---------- GUJCOT: COCPC history, state crop, MSP, CCI, trade, Gujarat spot and pressing ----------

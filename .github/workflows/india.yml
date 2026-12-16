@@ -40,6 +40,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         run: sudo apt-get -qq install -y poppler-utils >/dev/null && python pipelines/india_cai_reports.py
+      - name: CAI India Cotton Index (stored once CAI publishes it)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python pipelines/india_cai_index.py
       - name: CAI news (arrivals text)
         continue-on-error: true
         timeout-minutes: 45

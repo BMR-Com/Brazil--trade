@@ -821,6 +821,36 @@ def official_change(cur, prev, sy):
             "note": "Ministry estimate vs its previous-season number (modelled states); used as a % change only, never as our level"}
 
 
+
+def ici(prices):
+    """CAI India Cotton Index (from data/india/cai_index.csv once CAI publishes it) and, until then or beside it, a simple
+    stand-in: the average of CAI's ICS-105 29 mm spot rates across all growths on the latest date (the index covers growths
+    making up about 86% of the crop, with CAI's own weights, so the two will not match exactly)."""
+    import pandas as pd
+    out = {}
+    f = D / "cai_index.csv"
+    if f.exists():
+        x = pd.read_csv(f)
+        if len(x):
+            x = x.sort_values("date")
+            out["latest"] = {k: (None if pd.isna(v) else (v if isinstance(v, str) else float(v))) for k, v in x.iloc[-1].items()}
+            out["history"] = {"date": x.date.tolist(), "rs": [float(v) for v in x.rs_candy]}
+    sf = D / "cai_spot.csv"
+    inr = (prices or {}).get("latest", {}).get("inr")
+    if sf.exists():
+        d = pd.read_csv(sf)
+        d = d[(d.grade_standard == "ICS-105") & d.staple.astype(str).str.startswith("29") & (d.season == "current")]
+        if len(d):
+            L = d.date.max(); t = d[d.date == L]
+            rs = float(t.per_candy.mean())
+            out["proxy"] = {"date": L, "rs_candy": round(rs), "growths": sorted(t.growth.astype(str).unique().tolist()),
+                            "clb": round(rs / inr / CANDY_LB * 100, 1) if inr else None,
+                            "min": round(float(t.per_candy.min())), "max": round(float(t.per_candy.max()))}
+    st = D / "raw" / "cai_index_status.json"
+    if st.exists():
+        out["status"] = json.loads(st.read_text())
+    return out
+
 def main():
     cab = jl("cab_area_production", {})
     rain = jl("rain", {"districts": {}})
@@ -883,6 +913,7 @@ def main():
         "rain": rain_page(R, F, normals, H, ky),
         "balance": bal, "trade": trade_section(jl("trade")), "prices": spot(), "notes": notes,
     }
+    page["ici"] = ici(page["prices"])
     page["desk_balance"] = desk_balance(page)
     page["origins"] = origin_section(page)
     page["arrivals"] = arrivals_section(page)
