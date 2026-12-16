@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-16 02:51 UTC",
+ "generated": "2026-12-16 04:21 UTC",
  "today": "2026-12-15",
  "sources": [
   {
    "group": "Prices",
    "source": "Futures closes, all softs (Yahoo)",
-   "latest": "2026-12-15",
+   "latest": "2026-12-16",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -185,7 +185,7 @@
   {
    "group": "Cotton",
    "source": "Spread vs full carry history",
-   "latest": "2026-12-15",
+   "latest": "2026-12-16",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -1085,7 +1085,7 @@
   {
    "group": "Desk watch",
    "source": "Alerts check",
-   "latest": "2026-12-15",
+   "latest": "2026-12-16",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
