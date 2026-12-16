@@ -187,3 +187,7 @@ date,id,market,event,text
 2026-12-14,wx_br_mg_wet,Coffee C,cleared,"Varginha, Sul de Minas: next-15-day ensemble read wet (2026-12-14 to 2026-12-28; ECMWF ENS only)"
 2026-12-15,wx_vn_dl_dry,Coffee C,cleared,"Buon Ma Thuot, Dak Lak: next-15-day ensemble read dry (2026-12-15 to 2026-12-28; ECMWF ENS + AIFS)"
 2026-12-15,data_Centre_South_crush__MAPA_fortnightly_,Data,cleared,"Centre-South crush (MAPA fortnightly): late (latest 2026-11-15, limit 25 days)"
+2026-12-16,CT_mm_hi,Cotton,triggered,"Managed money net +83,718 lots (2026-12-14) above its 3-year 90th percentile (+72,083)"
+2026-12-16,CC_mm_lo,Cocoa,triggered,"Managed money net -16,765 lots (2026-12-14) below its 3-year 10th percentile (-16,510)"
+2026-12-16,wx_br_zm_dry,Coffee C,cleared,"Manhuaçu, Zona da Mata (MG): next-15-day ensemble read dry (2026-12-15 to 2026-12-29; ECMWF ENS only)"
+2026-12-16,data_ICO_group_prices_for_the_certs_physical_comparison,Data,cleared,"ICO group prices for the certs physical comparison: late (latest 2026-10-28, limit 40 days)"
