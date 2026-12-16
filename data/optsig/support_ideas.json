@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16 20:44 UTC",
+ "generated": "2026-12-16 21:29 UTC",
  "note": "Support tests in tight markets: a selloff down to the active contract's own 200-day average while the market still looks tight. Research only, not investment advice; option prices are model values from settlement vols, check live prices.",
  "markets": {
   "SB": {
@@ -117,7 +117,7 @@
      "debit": 2.594,
      "max_gain": 6.406,
      "usd_debit_per_lot": 1297,
-     "why": "implied vol 23.9% is below 20-day realized 24.4%, so buying options is the cheaper side",
+     "why": "implied vol 23.9% is below 20-day realized 24.3%, so buying options is the cheaper side",
      "vol_date": "2026-11-27",
      "dte": 70
     }
