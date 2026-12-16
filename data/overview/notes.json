@@ -3,50 +3,50 @@
  "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
  "markets": {
   "cotton": {
-   "fundamental": "Mar is steady near 90.3-90.5, still just below the 90.52 fund buy trigger, with no new crop, export or weather news overnight. Old-crop Mar/May remains a positioning story: the high-grade certificated stock is still deliverable supply, so longs need a close back above 90.52 before adding.",
+   "fundamental": "Mar has slipped about 1% to near 89.4-89.5 midday, now clearly under the 90.52 fund buy trigger, though no crop, export or weather news explains the move. For old-crop Mar/May this looks like longs trimming against a strong dollar; with the high-grade certificated stock still available for delivery, a rebound above 90.52 is needed before the long case firms up again.",
    "events": [
-    "Mar ~90.4 (+0.1%), under 90.52 trigger (ICE)",
-    "No fresh crop or export headlines overnight (news feed)",
-    "Firmer dollar, weak equities a mild headwind (Yahoo Finance)"
+    "Mar ~89.4 (-1.1%), further below 90.52 trigger (ICE)",
+    "No new US crop or export news midday (news feed)",
+    "Dollar near 20-month high weighs on fibres (WSJ, Reuters)"
    ],
    "date": "2026-12-16",
    "by": "claude",
-   "time": "07:55 CT"
+   "time": "11:45 CT"
   },
   "sugar": {
-   "fundamental": "Mar is up about 1% near 17.6, back above 17.50/17.53 resistance, as a firmer crude market lifts ethanol parity for Brazilian mills. Nothing has changed in Brazil, though: the late centre-south crush is still adding export supply, so the bounce is energy-led rather than a supply story.",
+   "fundamental": "Mar is up about 0.7% near 17.56, holding just above the 17.50/17.53 break as crude rallies again on Gulf tanker attacks, which supports ethanol parity. The Brazil side is still heavy: the latest centre-south figures show output running strong into the end of the crush, so the bounce rests on energy rather than tighter supply.",
    "events": [
-    "Mar ~17.62 (+1.0%), through 17.50/17.53 (ICE)",
-    "WTI +2% on surprise US crude draw (OilPrice.com)",
-    "Strong Brazil output still caps rallies (Nasdaq)"
+    "Mar ~17.56 (+0.7%), holds above 17.50/17.53 (ICE)",
+    "Strong late-season Brazil sugar output (ADMIS)",
+    "Crude up ~3% on Middle East tanker attacks (Reuters)"
    ],
    "date": "2026-12-16",
    "by": "claude",
-   "time": "07:55 CT",
-   "fund_score": -0.15
+   "time": "11:45 CT",
+   "fund_score": -0.2
   },
   "coffee": {
-   "fundamental": "Mar is little changed near 271, still under 272.65, while trade waits for USDA's December coffee update. Deliverability has not changed: ICE certified arabica near 414k bags, much of it Brazilian coffee in Antwerp, keeps nearby supply comfortable, so a firmer dollar today removes yesterday's short-covering support.",
+   "fundamental": "No intraday quote; Mar last settled near 270.8, under 272.65, with trade still waiting on USDA's December coffee figures. Nothing has changed on deliverability: ICE certified arabica has more than doubled from the mid-November low and sits largely in Antwerp, so nearby supply stays comfortable while Brazil's next crop develops under favourable rain.",
    "events": [
-    "Modest rebound ahead of USDA coffee figures (Comunicaffe)",
-    "ICE arabica certs ~414k bags, Antwerp-heavy (ICE)",
-    "Dollar index up ~0.4% to 106.3 (Yahoo Finance)"
+    "Market waits for USDA coffee update (Comunicaffe)",
+    "ICE certs well above November's 27-year low, Antwerp-heavy (ICE, Trading Economics)",
+    "Brazil crop development seen favourable (Trading Economics)"
    ],
    "date": "2026-12-16",
    "by": "claude",
-   "time": "07:55 CT",
+   "time": "11:45 CT",
    "fund_score": -0.45
   },
   "cocoa": {
-   "fundamental": "Mar is holding near 5,160-5,170, just above 5,160/5,145 support after Tuesday's drop. ICE-monitored stocks are still building, which offsets slower Ivory Coast arrivals for now; drought damage from El Niño remains the upside risk for the second half of the season.",
+   "fundamental": "No intraday quote; Mar last settled near 5,167 on the 5,160 support. ICE-monitored stocks have climbed past 4.0m bags, the highest in about 2.5 years, which offsets slow Ivory Coast port arrivals for now; El Niño dryness in West Africa remains the main upside risk for the mid-crop.",
    "events": [
-    "Mar ~5,167, testing 5,160 support (ICE)",
-    "ICE inventories build further (Nasdaq)",
-    "Ivory Coast arrivals lag on dry weather (Reuters via BusinessDay)"
+    "ICE stocks ~4.04m bags, 2.5-year high (ICE via Trading Economics)",
+    "Ivory Coast arrivals still behind last year on dry weather (Reuters, Finimize)",
+    "StoneX sees 2026/27 tipping into a small deficit (Trading Economics)"
    ],
    "date": "2026-12-16",
    "by": "claude",
-   "time": "07:55 CT",
+   "time": "11:45 CT",
    "fund_score": -0.1
   }
  }
