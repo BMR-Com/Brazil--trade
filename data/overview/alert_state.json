@@ -1,38 +1,38 @@
 {
- "updated": "2026-12-15 20:45 UTC",
+ "updated": "2026-12-16 13:55 UTC",
  "by": "claude",
  "views": {
   "cotton": {
    "view": "strongly bullish",
    "shade": "bull3",
-   "score": 0.73
+   "score": 0.79
   },
   "sugar": {
    "view": "mildly bullish",
    "shade": "bull1",
-   "score": 0.16
+   "score": 0.18
   },
   "coffee": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.36
+   "score": -0.24
   },
   "cocoa": {
-   "view": "mildly bearish",
-   "shade": "bear1",
-   "score": -0.15
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.31
   }
  },
  "alerts": {
   "cotton": [],
-  "sugar": [],
+  "sugar": [
+   "Broke above R1 17.50",
+   "Broke above R2 17.53"
+  ],
   "coffee": [],
   "cocoa": []
  },
  "news": [
-  "2026-11-18 Coffee Dec -6.4 to ~280.2 after failing at 284.65",
-  "2026-11-18 Cotton Dec ~75.8 below 76.47 S2 in FND week",
-  "2026-11-18 Cocoa Mar ~5,035 tests 4,978 support (low 4,984)",
   "2026-11-18 Crude -4% on US stock builds",
   "2026-11-19 BRL -1.9% to 5.89; sugar Mar ~17.92, coffee Dec ~279.7",
   "2026-11-19 Sugar Mar -4.7% to ~17.19 (7-week low), below 17.92/17.23 supports as BRL slides ~2% to 5.90",
@@ -91,6 +91,7 @@
   "2026-12-15 07:50 CT: sugar Mar ~17.59 (-1%) back below R1 17.75 as BRL weakens to 5.78; view bullish -> mildly bullish (0.20); cotton Mar ~91.0 holds 90.52; dollar at 20-month high",
   "2026-12-15 11:50 CT: cocoa Mar ~5,158 (-2.5%) back below 5,236/5,226 support; sugar Mar ~17.39 (-2.1%) below 17.63 as India rally fades, BRL 5.79; cotton Mar ~90.1 at 90.52 trigger; coffee Mar ~272 holds 270",
   "2026-12-15 Late: sugar Mar ~17.44 (-1.8%) on Brazil output ramp; cocoa slips as ICE stocks build; coffee steady on short covering",
-  "2026-12-15 Crude at 4-month low on demand worries (Reuters)"
+  "2026-12-15 Crude at 4-month low on demand worries (Reuters)",
+  "2026-12-16 07:55 CT: sugar Mar ~17.62 (+1%) breaks R1/R2 17.50/17.53 on crude rebound; cocoa view mildly bearish -> bearish (Mar ~5,167 at 5,160 support); coffee ~271 under 272.65; cotton ~90.4 under 90.52"
  ]
 }
