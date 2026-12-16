@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16 19:28 UTC",
+ "generated": "2026-12-16 20:44 UTC",
  "note": "Support tests in tight markets: a selloff down to the active contract's own 200-day average while the market still looks tight. Research only, not investment advice; option prices are model values from settlement vols, check live prices.",
  "markets": {
   "SB": {
@@ -57,7 +57,7 @@
      "debit": 0.619,
      "max_gain": 1.631,
      "usd_debit_per_lot": 693,
-     "why": "implied vol 30.4% is below 20-day realized 31.9%, so buying options is the cheaper side",
+     "why": "implied vol 30.4% is below 20-day realized 31.8%, so buying options is the cheaper side",
      "vol_date": "2026-11-27",
      "dte": 81
     }
@@ -108,16 +108,16 @@
     "horizon": "4 weeks",
     "rr": 2.3,
     "options": {
-     "structure": "Sell the Mar 27 82/76 put spread",
+     "structure": "Buy the Mar 27 90/99 call spread",
      "option_month": "Mar 27",
      "strikes": [
-      82.0,
-      76.0
+      90.0,
+      99.0
      ],
-     "credit": 0.696,
-     "max_loss": 5.304,
-     "usd_credit_per_lot": 348,
-     "why": "implied vol 23.9% is at or above 20-day realized 23.8%, so selling the downside under support collects the premium",
+     "debit": 2.594,
+     "max_gain": 6.406,
+     "usd_debit_per_lot": 1297,
+     "why": "implied vol 23.9% is below 20-day realized 24.4%, so buying options is the cheaper side",
      "vol_date": "2026-11-27",
      "dte": 70
     }
@@ -174,7 +174,7 @@
      "credit": 7.793,
      "max_loss": 19.707,
      "usd_credit_per_lot": 2922,
-     "why": "implied vol 36.3% is at or above 20-day realized 27.3%, so selling the downside under support collects the premium",
+     "why": "implied vol 36.3% is at or above 20-day realized 26.1%, so selling the downside under support collects the premium",
      "vol_date": "2026-11-27",
      "dte": 75
     }
@@ -232,7 +232,7 @@
      "credit": 162.4,
      "max_loss": 437.6,
      "usd_credit_per_lot": 1624,
-     "why": "implied vol 42.0% is at or above 20-day realized 40.1%, so selling the downside under support collects the premium",
+     "why": "implied vol 42.0% is at or above 20-day realized 40.0%, so selling the downside under support collects the premium",
      "vol_date": "2026-11-27",
      "dte": 77
     }
