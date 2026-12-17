@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-16 02:45 UTC",
+ "checked": "2026-12-17 02:46 UTC",
  "repo": "BMR-Com/Brazil--trade",
  "mode": "wait+recheck",
  "late_or_failed_at_start": [
@@ -200,20 +200,6 @@
    "action": "rerun dispatched"
   },
   {
-   "id": "ico_groups",
-   "report": "ICO composite and group prices (monthly)",
-   "tab": "Coffee > Certs profile",
-   "latest": "2026-10-28",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-10-28 is older than the 40 days limit",
-   "workflow": "BMR-Com/Brazil--trade/coffee.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
-  },
-  {
    "id": "br_export_diffs",
    "report": "Public Brazil export diff quotes",
    "tab": "Coffee > tender parity calibration",
@@ -285,21 +271,21 @@
    "workflow": "BMR-Com/Brazil--trade/coffee.yml",
    "file": "coffee.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-16T02:45+00:00",
+   "at": "2026-12-17T02:46+00:00",
    "ok": true,
    "for": "coffee_certs_profile",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/49704294750"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/49962090062"
   },
   {
    "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
    "file": "coffee_diffs.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-16T02:45+00:00",
+   "at": "2026-12-17T02:46+00:00",
    "ok": true,
    "for": "safras_en",
-   "result": "failure",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/49704297510"
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/49962092515"
   }
  ],
  "still_late": [
@@ -318,92 +304,21 @@
    "action": "rerun dispatched"
   },
   {
-   "id": "ico_groups",
-   "report": "ICO composite and group prices (monthly)",
-   "tab": "Coffee > Certs profile",
-   "latest": "2026-10-28",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-10-28 is older than the 40 days limit",
-   "workflow": "BMR-Com/Brazil--trade/coffee.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
-  },
-  {
    "id": "safras_en",
    "report": "SAFRAS & Mercado differentials notes (English desk)",
    "tab": "Coffee > Differentials",
    "latest": "2026-04-24",
    "expected": null,
    "late": true,
-   "failed": true,
-   "reason": "data 2026-04-24 is older than the 75 days limit; last run of coffee_diffs.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/49704297510)",
+   "failed": false,
+   "reason": "data 2026-04-24 is older than the 75 days limit",
    "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
    "action": "rerun dispatched"
   }
  ],
- "last_run_failed": [
-  {
-   "id": "ihcafe_daily",
-   "report": "IHCAFE Cifras Cafeteras daily report (PDF, reposted on GitHub)",
-   "tab": "Coffee > Differentials",
-   "latest": "2026-12-14",
-   "expected": null,
-   "late": false,
-   "failed": true,
-   "reason": "last run of coffee_diffs.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/49704297510)",
-   "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": null
-  },
-  {
-   "id": "safras_pt",
-   "report": "SAFRAS & Mercado physical coffee market notes (Portuguese desk)",
-   "tab": "Coffee > Differentials",
-   "latest": "2026-12-14",
-   "expected": null,
-   "late": false,
-   "failed": true,
-   "reason": "last run of coffee_diffs.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/49704297510)",
-   "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": null
-  },
-  {
-   "id": "ibge_stocks",
-   "report": "IBGE Pesquisa de Estoques, table 254 (coffee in storage, 30 Jun and 31 Dec)",
-   "tab": "Coffee > Differentials",
-   "latest": "2026-06-30",
-   "expected": null,
-   "late": false,
-   "failed": true,
-   "reason": "last run of coffee_diffs.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/49704297510)",
-   "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": null
-  },
-  {
-   "id": "nso_vn_exports",
-   "report": "NSO (Cục Thống kê) monthly socio-economic report, export table",
-   "tab": "Coffee > Differentials",
-   "latest": "2026-11-28",
-   "expected": null,
-   "late": false,
-   "failed": true,
-   "reason": "last run of coffee_diffs.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/49704297510)",
-   "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": null
-  }
- ],
+ "last_run_failed": [],
  "needs_ma": [
   {
    "id": "ice_options",
@@ -665,55 +580,6 @@
  "result": "red",
  "dispatch_log": [
   {
-   "workflow": "BMR-Com/Brazil--trade/coffee.yml",
-   "file": "coffee.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-09T02:47+00:00",
-   "ok": true,
-   "for": "coffee_certs_profile",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/48215921287"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
-   "file": "coffee_diffs.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-09T02:47+00:00",
-   "ok": true,
-   "for": "safras_en",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/48215923843"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/coffee.yml",
-   "file": "coffee.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-10T02:43+00:00",
-   "ok": true,
-   "for": "coffee_certs_profile",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/48458877105"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/softs_coffee.yml",
-   "file": "softs_coffee.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-10T02:43+00:00",
-   "ok": true,
-   "for": "cecafe",
-   "result": "still running after wait"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
-   "file": "coffee_diffs.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-10T02:43+00:00",
-   "ok": true,
-   "for": "safras_en",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/48458882739"
-  },
-  {
    "workflow": "BMR-Com/Brazil--trade/cotton_loan.yml",
    "file": "cotton_loan.yml",
    "repo": "BMR-Com/Brazil--trade",
@@ -892,6 +758,26 @@
    "for": "safras_en",
    "result": "failure",
    "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/49704297510"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/coffee.yml",
+   "file": "coffee.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-17T02:46+00:00",
+   "ok": true,
+   "for": "coffee_certs_profile",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/49962090062"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
+   "file": "coffee_diffs.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-17T02:46+00:00",
+   "ok": true,
+   "for": "safras_en",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/49962092515"
   }
  ],
  "last_email": null
