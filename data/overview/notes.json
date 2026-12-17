@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
  "markets": {
   "cotton": {
-   "fundamental": "Mar settled about 0.9% lower near 89.4, still under the 90.52 fund buy trigger, as a stronger dollar (index up ~0.9% to 106.6) weighed. There is no fresh crop or export news; for old-crop Mar/May the high-grade certificated stock that can be delivered keeps the long case dependent on a rebound above 90.52.",
+   "fundamental": "Mar is up about 0.9% overnight near 90.2 as the dollar eases back from its 22-month high and crude extends gains, but it is still just under the 90.52 fund buy trigger. No new crop or export data; for old-crop Mar/May the deliverable high-grade certificated stock means a close above 90.52 is still needed before leaning long.",
    "events": [
-    "Mar ~89.4 (-0.9%), below 90.52 trigger (ICE)",
-    "Dollar pressure cited for the drop (Barchart)",
-    "No new US crop or export data (news feed)"
+    "Mar ~90.2 (+0.9%), under 90.52 trigger (ICE)",
+    "Dollar index ~106.1 (-0.5%) off its high (ICE)",
+    "Growers recount a volatile 2026 season (Farm Progress)"
    ],
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "by": "claude",
-   "time": "14:50 CT"
+   "time": "07:50 CT"
   },
   "sugar": {
-   "fundamental": "Mar is up about 0.4% near 17.52, sitting right on the 17.50/17.53 breakout zone, helped by broad risk-on buying and crude's 3.5% jump, which lifts ethanol parity in Brazil. Brazil's late-season output is still running strong, so the gain is energy- and sentiment-led rather than a tighter Brazil supply picture.",
+   "fundamental": "Mar is up about 1.2% near 17.76, holding above the 17.50-17.56 breakout zone as crude rises again and the real firms about 1% to ~5.72/USD, which makes Brazilian export sales less attractive and lifts ethanol parity. Brazil's own supply picture has not tightened; the strength is energy- and currency-led.",
    "events": [
-    "Mar ~17.52 (+0.4%), at 17.50/17.53 (ICE)",
-    "Risk-on mood lifts sugar (Nasdaq)",
-    "Brazil sugar output surges late in the crush (Barchart, ADMIS)"
+    "Mar ~17.76 (+1.2%), above 17.53/17.56 (ICE)",
+    "Real +1% to ~5.72/USD (FX)",
+    "WTI +2.9% on Gulf tanker attacks (Reuters)"
    ],
-   "date": "2026-12-16",
+   "fund_score": -0.15,
+   "date": "2026-12-17",
    "by": "claude",
-   "time": "14:50 CT",
-   "fund_score": -0.2
+   "time": "07:50 CT"
   },
   "coffee": {
    "fundamental": "Mar is up about 0.3% near 273.5, nudging above the 272.65 resistance despite headlines that supply worries are easing. Nothing has changed on deliverability: ICE certified arabica remains well above November's low and largely in Antwerp, and favourable Brazil rain supports the next crop, so the bounce looks like position squaring ahead of USDA's coffee update.",

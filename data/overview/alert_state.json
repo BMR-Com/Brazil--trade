@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16 20:50 UTC",
+ "updated": "2026-12-17 13:50 UTC",
  "by": "claude",
  "views": {
   "cotton": {
@@ -10,7 +10,7 @@
   "sugar": {
    "view": "mildly bullish",
    "shade": "bull1",
-   "score": 0.17
+   "score": 0.19
   },
   "coffee": {
    "view": "mildly bearish",
@@ -20,18 +20,19 @@
   "cocoa": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.37
+   "score": -0.31
   }
  },
  "alerts": {
   "cotton": [],
-  "sugar": [],
+  "sugar": [
+   "Broke above R1 17.53",
+   "Broke above R2 17.56"
+  ],
   "coffee": [],
   "cocoa": []
  },
  "news": [
-  "2026-11-26 Real +2% to ~5.77/USD; ICE US closed for Thanksgiving",
-  "2026-11-27 Bradesco chairman Trabuco agrees to be Brazil finance minister: real +5.5% to ~5.50/USD, Bovespa +6%; sugar Mar ~18.82 (+2.6%) (Reuters)",
   "2026-11-30 Cocoa Mar ~5,306 (-3.5%) gives back Friday's 3-week high; coffee Mar ~271 (-1.5%) testing S1 270; cotton Mar ~83.4 on S1 83.40",
   "2026-11-30 Midday: cocoa Mar ~5,175 (-5.9%) below 5,236/5,226; coffee Mar ~267.8 (-2.8%) below 270/268.2; cotton Mar ~84.9 through R1 84.26",
   "2026-11-30 Late: Ivory Coast rains lift 2027 mid-crop hopes (Reuters); cocoa Mar settles ~5,172 (-6%); coffee Mar ~267.8 closes below 268.2; cotton Mar ~84.9 holds above R1",
@@ -70,6 +71,7 @@
   "2026-12-15 Crude at 4-month low on demand worries (Reuters)",
   "2026-12-16 07:55 CT: sugar Mar ~17.62 (+1%) breaks R1/R2 17.50/17.53 on crude rebound; cocoa view mildly bearish -> bearish (Mar ~5,167 at 5,160 support); coffee ~271 under 272.65; cotton ~90.4 under 90.52",
   "2026-12-16 11:45 CT: cotton Mar ~89.4 (-1.1%) slides further below 90.52 trigger; sugar Mar ~17.56 holds above 17.50/17.53 as crude jumps on Gulf tanker attacks",
-  "2026-12-16 Close: wheat Mar ~546 (-2.9%) new 52-wk low, below 551.3 sell trigger; KC Mar ~591.5 below 596.5/592.5; corn Mar ~437.75 new contract low; crude WTI ~78.8 (+3.6%) on Gulf tanker attacks; coffee Mar ~273.5 view to mildly bearish"
+  "2026-12-16 Close: wheat Mar ~546 (-2.9%) new 52-wk low, below 551.3 sell trigger; KC Mar ~591.5 below 596.5/592.5; corn Mar ~437.75 new contract low; crude WTI ~78.8 (+3.6%) on Gulf tanker attacks; coffee Mar ~273.5 view to mildly bearish",
+  "2026-12-17 07:50 CT: sugar Mar ~17.76 (+1.2%) through R1/R2 17.53/17.56 on crude and a firmer real; cotton Mar ~90.2 (+0.9%) just under 90.52; natgas Jan ~3.75 (-3.8%) below 3.863 on mild forecasts; WTI ~80.6 (+2.9%) on tanker attacks"
  ]
 }
