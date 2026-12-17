@@ -605,9 +605,9 @@
   {
    "group": "Coffee",
    "source": "Honduras export prices and sales by quality, IHCAFE (daily)",
-   "latest": "2026-12-15",
+   "latest": "2026-12-16",
    "cadence": "daily",
-   "age": 2,
+   "age": 1,
    "age_unit": "business days",
    "limit": 4,
    "state": "ok",
