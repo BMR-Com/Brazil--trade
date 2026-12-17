@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-17 03:26 UTC",
- "asof": "2026-12-16",
+ "generated": "2026-12-17 23:55 UTC",
+ "asof": "2026-12-17",
  "min_n": 10,
  "open": [
   {
@@ -100,6 +100,23 @@
    "entry": "5167",
    "horizon": "2027-01-14",
    "text": "Overview mildly bearish (2026-12-15); measured on Mar 27",
+   "status": "open",
+   "exit_date": "",
+   "exit": "",
+   "move": ""
+  },
+  {
+   "id": "2026-12-17-Overview-KC",
+   "logged": "2026-12-17",
+   "source": "Overview read",
+   "market": "KC",
+   "kind": "outright",
+   "leg1": "KCH2027",
+   "leg2": "",
+   "direction": "up",
+   "entry": "282.6",
+   "horizon": "2027-01-19",
+   "text": "Overview mildly bullish (2026-12-17); measured on Mar 27",
    "status": "open",
    "exit_date": "",
    "exit": "",

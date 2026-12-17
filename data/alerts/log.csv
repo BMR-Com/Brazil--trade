@@ -191,3 +191,6 @@ date,id,market,event,text
 2026-12-16,CC_mm_lo,Cocoa,triggered,"Managed money net -16,765 lots (2026-12-14) below its 3-year 10th percentile (-16,510)"
 2026-12-16,wx_br_zm_dry,Coffee C,cleared,"Manhuaçu, Zona da Mata (MG): next-15-day ensemble read dry (2026-12-15 to 2026-12-29; ECMWF ENS only)"
 2026-12-16,data_ICO_group_prices_for_the_certs_physical_comparison,Data,cleared,"ICO group prices for the certs physical comparison: late (latest 2026-10-28, limit 40 days)"
+2026-12-17,data_Cotton_loan__FSA_,Data,triggered,"Cotton loan (FSA): late (latest 2026-12-07, limit 9 days)"
+2026-12-17,data_Ethanol_price_used_for_parity__CEPEA__else_B3_futures_,Data,triggered,"Ethanol price used for parity (CEPEA, else B3 futures): late (latest 2026-12-11, limit 3 business days)"
+2026-12-17,data_Reports__Sucafina___StoneX___Rabobank_key_points__weekly_rea,Data,cleared,"Reports: Sucafina / StoneX / Rabobank key points (weekly read): late (latest 2026-11-16, limit 10 days)"
