@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16 23:50 UTC",
+ "generated": "2026-12-17 02:17 UTC",
  "today": "2026-12-16",
  "sources": [
   {
@@ -281,7 +281,7 @@
   {
    "group": "Cotton",
    "source": "WASDE brief, latest-data section",
-   "latest": "2026-12-16",
+   "latest": "2026-12-17",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -845,7 +845,7 @@
   {
    "group": "Sugar",
    "source": "Brazil sugar export line-up (weekly)",
-   "latest": "2026-12-16",
+   "latest": "2026-12-17",
    "cadence": "weekly",
    "age": 0,
    "age_unit": "days",
@@ -1061,9 +1061,9 @@
   {
    "group": "Desk watch",
    "source": "What changed strip (settlement date)",
-   "latest": "2026-12-15",
+   "latest": "2026-12-16",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1073,9 +1073,9 @@
   {
    "group": "Desk watch",
    "source": "Delivery-period dashboard (settlement date)",
-   "latest": "2026-12-15",
+   "latest": "2026-12-16",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1097,9 +1097,9 @@
   {
    "group": "Desk watch",
    "source": "Desk call log / track record",
-   "latest": "2026-12-15",
+   "latest": "2026-12-16",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1157,7 +1157,7 @@
   {
    "group": "Macro",
    "source": "Contract calendar (notice and roll dates)",
-   "latest": "2026-12-16",
+   "latest": "2026-12-17",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -1181,9 +1181,9 @@
   {
    "group": "Embedded dashboards",
    "source": "COT positioning dashboard (BMR-Com/cftc-cot-full), positions date",
-   "latest": "2026-12-08",
+   "latest": "2026-12-14",
    "cadence": "twice weekly (Mon out Wed, Wed out Fri)",
-   "age": 8,
+   "age": 2,
    "age_unit": "days",
    "limit": 9,
    "state": "ok",
@@ -1241,7 +1241,7 @@
   {
    "group": "Embedded dashboards",
    "source": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update",
-   "latest": "2026-12-16",
+   "latest": "2026-12-17",
    "cadence": "monthly",
    "age": 0,
    "age_unit": "days",
