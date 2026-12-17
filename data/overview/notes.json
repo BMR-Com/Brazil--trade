@@ -1,53 +1,60 @@
 {
- "updated": "2026-12-17",
- "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
- "markets": {
-  "cotton": {
-   "fundamental": "Mar is up about 0.9% overnight near 90.2 as the dollar eases back from its 22-month high and crude extends gains, but it is still just under the 90.52 fund buy trigger. No new crop or export data; for old-crop Mar/May the deliverable high-grade certificated stock means a close above 90.52 is still needed before leaning long.",
-   "events": [
-    "Mar ~90.2 (+0.9%), under 90.52 trigger (ICE)",
-    "Dollar index ~106.1 (-0.5%) off its high (ICE)",
-    "Growers recount a volatile 2026 season (Farm Progress)"
-   ],
-   "date": "2026-12-17",
-   "by": "claude",
-   "time": "07:50 CT"
+  "updated": "2026-12-17",
+  "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
+  "markets": {
+    "cotton": {
+      "date": "2026-12-17",
+      "by": "bot",
+      "time": "13:45 CT",
+      "claude_date": "2026-12-17",
+      "fundamental": "3 headlines in the last 30 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 1 up, 1 down by keyword).",
+      "events": [
+        "Cotton Showing early Thursday Gains (Barchart.com, 2026-12-17)",
+        "3 cotton growers reflect on a wild season (Farm Progress, 2026-12-17)",
+        "Cotton Falling Lower on Wednesday, with Dollar Pressure (Barchart.com, 2026-12-16)"
+      ]
+    },
+    "sugar": {
+      "date": "2026-12-17",
+      "by": "bot",
+      "time": "13:45 CT",
+      "claude_date": "2026-12-17",
+      "fundamental": "4 headlines in the last 30 hours; the news flow leans bearish (bigger supplies or weaker demand outnumber supply risks), prices mostly reported higher (0 supply-tight, 1 supply-loose, 3 up, 0 down by keyword).",
+      "events": [
+        "Law firm Paul Weiss defeats bid to disqualify it from sugar price-fixing defense (Reuters, 2026-12-16)",
+        "Brazilian Sugar Output Surges (ADMIS, 2026-12-16)",
+        "Sugar Prices Climb on Risk-On Sentiment in Asset Markets (Nasdaq, 2026-12-16)"
+      ],
+      "claude_fund_score": -0.15,
+      "fund_score": -0.22
+    },
+    "coffee": {
+      "date": "2026-12-17",
+      "by": "bot",
+      "time": "13:45 CT",
+      "claude_date": "2026-12-16",
+      "fundamental": "4 headlines in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), prices mostly reported lower (1 supply-tight, 0 supply-loose, 0 up, 1 down by keyword).",
+      "events": [
+        "Brazil’s Arabica Outlook Dims (ADMIS, 2026-12-17)",
+        "Are Consumer Staples Stocks Lagging Luckin Coffee (LKNCY) This Year? (Nasdaq, 2026-12-17)",
+        "Arabica Coffee Prices Pressured as Supply Concerns Ease (Nasdaq, 2026-12-16)"
+      ],
+      "claude_fund_score": -0.45,
+      "fund_score": -0.08
+    },
+    "cocoa": {
+      "date": "2026-12-17",
+      "by": "bot",
+      "time": "13:45 CT",
+      "claude_date": "2026-12-16",
+      "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 1 up, 0 down by keyword).",
+      "events": [
+        "West African Weather Concerns Spur Short Covering in Cocoa (Barchart.com, 2026-12-16)",
+        "Cocoa Prices Rebound on Short Covering (Nasdaq, 2026-12-16)"
+      ],
+      "claude_fund_score": -0.1,
+      "fund_score": -0.1
+    }
   },
-  "sugar": {
-   "fundamental": "Mar is up about 1.2% near 17.76, holding above the 17.50-17.56 breakout zone as crude rises again and the real firms about 1% to ~5.72/USD, which makes Brazilian export sales less attractive and lifts ethanol parity. Brazil's own supply picture has not tightened; the strength is energy- and currency-led.",
-   "events": [
-    "Mar ~17.76 (+1.2%), above 17.53/17.56 (ICE)",
-    "Real +1% to ~5.72/USD (FX)",
-    "WTI +2.9% on Gulf tanker attacks (Reuters)"
-   ],
-   "fund_score": -0.15,
-   "date": "2026-12-17",
-   "by": "claude",
-   "time": "07:50 CT"
-  },
-  "coffee": {
-   "fundamental": "Mar is up about 0.3% near 273.5, nudging above the 272.65 resistance despite headlines that supply worries are easing. Nothing has changed on deliverability: ICE certified arabica remains well above November's low and largely in Antwerp, and favourable Brazil rain supports the next crop, so the bounce looks like position squaring ahead of USDA's coffee update.",
-   "events": [
-    "Mar ~273.5 (+0.3%), just above 272.65 (ICE)",
-    "Arabica pressured as supply concerns ease (Barchart)",
-    "Trade waits for USDA coffee figures (Comunicaffe)"
-   ],
-   "date": "2026-12-16",
-   "by": "claude",
-   "time": "14:50 CT",
-   "fund_score": -0.45
-  },
-  "cocoa": {
-   "fundamental": "Mar recovered from early losses to settle about 0.25% higher near 5,187, staying above the 5,160 support, as worries about dry weather in West Africa prompted short covering. ICE-monitored stocks near a 2.5-year high still cap rallies, so the weather risk to the mid-crop is what keeps the downside in check.",
-   "events": [
-    "Mar ~5,187 (+0.25%), holds above 5,160 (ICE)",
-    "West African weather worries spur short covering (Barchart, Nasdaq)",
-    "ICE stocks ~4.0m bags, 2.5-year high (ICE via Trading Economics)"
-   ],
-   "date": "2026-12-16",
-   "by": "claude",
-   "time": "14:50 CT",
-   "fund_score": -0.1
-  }
- }
+  "bot_note": "Automatic backup read (GitHub Actions) at 2026-12-17 13:45 CT: Claude's desk read had not run for 5+ hours."
 }
