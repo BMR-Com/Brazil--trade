@@ -25,8 +25,8 @@ jobs:
       - name: cotton export sales
         id: step1
         continue-on-error: true
-        timeout-minutes: 30
-        run: python pipelines/grains_trade.py export_sales_release
+        timeout-minutes: 55   # longer than ESR_WAIT (45 min of polling), so a late FAS feed is waited out, not killed
+        run: python -u pipelines/grains_trade.py export_sales_release
         env: {FAS_API_KEY: '${{ secrets.FAS_API_KEY }}', ESR_WAIT: '45'}
       - name: export sales brief, balance sheet, price outlook
         id: step2
