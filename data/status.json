@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18 19:44 UTC",
+ "generated": "2026-12-18 20:47 UTC",
  "today": "2026-12-18",
  "sources": [
   {
@@ -41,9 +41,9 @@
   {
    "group": "Positions",
    "source": "CFTC COT, positions date",
-   "latest": "2026-12-14",
+   "latest": "2026-12-16",
    "cadence": "twice weekly (Mon out Wed, Wed out Fri)",
-   "age": 4,
+   "age": 2,
    "age_unit": "days",
    "limit": 9,
    "state": "ok",
@@ -77,9 +77,9 @@
   {
    "group": "Cotton",
    "source": "ICE quality grid (AMS daily spot quotes)",
-   "latest": "2026-12-17",
+   "latest": "2026-12-18",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1181,9 +1181,9 @@
   {
    "group": "Embedded dashboards",
    "source": "COT positioning dashboard (BMR-Com/cftc-cot-full), positions date",
-   "latest": "2026-12-14",
+   "latest": "2026-12-16",
    "cadence": "twice weekly (Mon out Wed, Wed out Fri)",
-   "age": 4,
+   "age": 2,
    "age_unit": "days",
    "limit": 9,
    "state": "ok",
