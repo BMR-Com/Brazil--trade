@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18 20:56 UTC",
+ "generated": "2026-12-18 21:19 UTC",
  "today": "2026-12-18",
  "sources": [
   {
@@ -1241,9 +1241,9 @@
   {
    "group": "Embedded dashboards",
    "source": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update",
-   "latest": "2026-12-17",
+   "latest": "2026-12-18",
    "cadence": "monthly",
-   "age": 1,
+   "age": 0,
    "age_unit": "days",
    "limit": 40,
    "state": "ok",
