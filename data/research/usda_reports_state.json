@@ -11012,6 +11012,408 @@
    "text": true,
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Semi-annual_Jakarta_Indonesia_ID2026-0044.pdf"
   },
+  "ID2026-0051": {
+   "country": "Indonesia",
+   "date": "2026-12-18",
+   "file": "Cotton and Products Update_Jakarta_Indonesia_ID2026-0051",
+   "highlights": "Indonesia’s cotton production is forecast to remain insignificant in 2026/27 at 2,000 bales, and 2026/27 cotton imports are expected to decline slightly from 2.12 million bales to 2.1 million bales despite minimal trade barriers. The decline reflects weak demand from Indonesia’s textile industry, which continues to struggle with internal and global challenges impeding growth. Despite these conditions, Indonesia's cotton consumption is forecast to increase slightly in 2026/27 to 2.1 million bales, drawing on existing stocks and decreased exports.",
+   "key": "ID2026-0051",
+   "markets": [
+    "cotton"
+   ],
+   "name": "Cotton and Products Update",
+   "post": "Jakarta",
+   "tables": [
+    {
+     "country": "Indonesia",
+     "rows": {
+      "Area Harvested (1000 HA)": [
+       [
+        1.0,
+        1.0
+       ],
+       [
+        1.0,
+        1.0
+       ],
+       [
+        1.0,
+        1.0
+       ]
+      ],
+      "Beginning Stocks 1000 480 lb. Bales": [
+       [
+        397.0,
+        397.0
+       ],
+       [
+        408.0,
+        408.0
+       ],
+       [
+        458.0,
+        433.0
+       ]
+      ],
+      "Domestic Use 1000 480 lb. Bales": [
+       [
+        1950.0,
+        1950.0
+       ],
+       [
+        2050.0,
+        2075.0
+       ],
+       [
+        2100.0,
+        2100.0
+       ]
+      ],
+      "Domestic Use and Loss 1000 480 lb.": [
+       [
+        1950.0,
+        1950.0
+       ],
+       [
+        2050.0,
+        2075.0
+       ],
+       [
+        2100.0,
+        2100.0
+       ]
+      ],
+      "Ending Stocks 1000 480 lb. Bales": [
+       [
+        408.0,
+        408.0
+       ],
+       [
+        458.0,
+        433.0
+       ],
+       [
+        445.0,
+        420.0
+       ]
+      ],
+      "Exports 1000 480 lb. Bales": [
+       [
+        19.0,
+        19.0
+       ],
+       [
+        20.0,
+        20.0
+       ],
+       [
+        15.0,
+        15.0
+       ]
+      ],
+      "Imports 1000 480 lb. Bales": [
+       [
+        1978.0,
+        1978.0
+       ],
+       [
+        2118.0,
+        2118.0
+       ],
+       [
+        2100.0,
+        2100.0
+       ]
+      ],
+      "Loss 1000 480 lb. Bales": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "Production 1000 480 lb. Bales": [
+       [
+        2.0,
+        2.0
+       ],
+       [
+        2.0,
+        2.0
+       ],
+       [
+        2.0,
+        2.0
+       ]
+      ],
+      "Stock to Use % (PERCENT)": [
+       [
+        20.72,
+        20.72
+       ],
+       [
+        22.13,
+        20.67
+       ],
+       [
+        21.04,
+        19.86
+       ]
+      ],
+      "Total Distribution 1000 480 lb. Bales": [
+       [
+        2377.0,
+        2377.0
+       ],
+       [
+        2528.0,
+        2528.0
+       ],
+       [
+        2560.0,
+        2535.0
+       ]
+      ],
+      "Total Supply 1000 480 lb. Bales": [
+       [
+        2377.0,
+        2377.0
+       ],
+       [
+        2528.0,
+        2528.0
+       ],
+       [
+        2560.0,
+        2535.0
+       ]
+      ],
+      "Yield (KG/HA)": [
+       [
+        435.0,
+        435.0
+       ],
+       [
+        435.0,
+        435.0
+       ],
+       [
+        435.0,
+        435.0
+       ]
+      ]
+     },
+     "title": "I. Statistical Tables Table 3. Production, Supply, and Distribution: Cotton (HS Code 5201) in Bales Cotton Aug 2024 Aug 2025 Aug 2026",
+     "years": [
+      "2024/25",
+      "2025/26",
+      "2026/27"
+     ]
+    },
+    {
+     "country": "Indonesia",
+     "rows": {
+      "Area Harvested (1000 HA)": [
+       [
+        1.0,
+        1.0
+       ],
+       [
+        1.0,
+        1.0
+       ],
+       [
+        1.0,
+        1.0
+       ]
+      ],
+      "Beginning Stocks MT": [
+       [
+        86437.0,
+        86437.0
+       ],
+       [
+        88832.0,
+        88832.0
+       ],
+       [
+        99719.0,
+        94276.0
+       ]
+      ],
+      "Domestic Use MT": [
+       [
+        424567.0,
+        424567.0
+       ],
+       [
+        446339.0,
+        451782.0
+       ],
+       [
+        457225.0,
+        457225.0
+       ]
+      ],
+      "Domestic Use and Loss MT": [
+       [
+        424567.0,
+        424567.0
+       ],
+       [
+        446339.0,
+        451782.0
+       ],
+       [
+        457225.0,
+        457225.0
+       ]
+      ],
+      "Ending Stocks MT": [
+       [
+        88832.0,
+        88832.0
+       ],
+       [
+        99719.0,
+        94276.0
+       ],
+       [
+        96888.0,
+        91445.0
+       ]
+      ],
+      "Exports MT": [
+       [
+        4137.0,
+        4137.0
+       ],
+       [
+        4355.0,
+        4355.0
+       ],
+       [
+        3266.0,
+        3266.0
+       ]
+      ],
+      "Imports MT": [
+       [
+        430663.0,
+        430663.0
+       ],
+       [
+        461145.0,
+        461145.0
+       ],
+       [
+        457225.0,
+        457225.0
+       ]
+      ],
+      "Loss MT": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "Production MT": [
+       [
+        435.0,
+        435.0
+       ],
+       [
+        435.0,
+        435.0
+       ],
+       [
+        435.0,
+        435.0
+       ]
+      ],
+      "Stock to Use % (PERCENT)": [
+       [
+        20.72,
+        20.72
+       ],
+       [
+        22.13,
+        20.67
+       ],
+       [
+        21.04,
+        20.0
+       ]
+      ],
+      "Total Distribution MT": [
+       [
+        517536.0,
+        517536.0
+       ],
+       [
+        550412.0,
+        550412.0
+       ],
+       [
+        557380.0,
+        551936.0
+       ]
+      ],
+      "Total Supply MT": [
+       [
+        517536.0,
+        517536.0
+       ],
+       [
+        550412.0,
+        550412.0
+       ],
+       [
+        557380.0,
+        551936.0
+       ]
+      ],
+      "Yield (KG/HA)": [
+       [
+        435.0,
+        435.0
+       ],
+       [
+        435.0,
+        435.0
+       ],
+       [
+        435.0,
+        435.0
+       ]
+      ]
+     },
+     "title": " Table 4. Production, Supply, and Distribution: Cotton (HS Code 5201) in MT Cotton Aug 2024 Aug 2025 Aug 2026",
+     "years": [
+      "2024/25",
+      "2025/26",
+      "2026/27"
+     ]
+    }
+   ],
+   "text": true,
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Jakarta_Indonesia_ID2026-0051.pdf"
+  },
   "IN2026-0020": {
    "country": "India",
    "date": "2026-04-03",
@@ -22331,6 +22733,21 @@
    "text": true,
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Annual_Nairobi_Uganda_UG2026-0001.pdf"
   },
+  "UV2026-0001": {
+   "country": "Burkina Faso",
+   "date": "2026-12-18",
+   "file": "Burkina Faso Announces Cotton Sector Reforms_Dakar_Burkina Faso_UV2026-0001",
+   "highlights": "On December 3, 2026, Burkina Faso announced an institutional, organizational, and economic reform to the national cotton sector, implemented via three decrees. These reforms aim to reorganize production, strengthen the supervision of producers, and accelerate local cotton processing. Burkina Faso ranks among the three largest cotton producers in West Africa with a production of 710,000 bales forecast for MY 2026/27.",
+   "key": "UV2026-0001",
+   "markets": [
+    "cotton"
+   ],
+   "name": "Burkina Faso Announces Cotton Sector Reforms",
+   "post": "Dakar",
+   "tables": [],
+   "text": true,
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Burkina%20Faso%20Announces%20Cotton%20Sector%20Reforms_Dakar_Burkina%20Faso_UV2026-0001.pdf"
+  },
   "UZ2026-0002": {
    "country": "Uzbekistan",
    "date": "2026-05-07",
@@ -23436,8 +23853,8 @@
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0052.pdf"
   }
  },
- "last_ok": "2026-12-17T23:26Z",
- "updated": "2026-12-17T23:26Z",
+ "last_ok": "2026-12-18T20:43Z",
+ "updated": "2026-12-18T20:43Z",
  "wmt": {
   "wmt-coffee-2026-07": {
    "first_seen": "2026-11-18",

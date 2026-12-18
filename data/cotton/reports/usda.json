@@ -7,6 +7,68 @@
  "note": "GAIN reports are written by USDA's overseas posts and are not official USDA estimates; the official number is the one in the report's own table (USDA Official). Following the desk's rule, the points show how far Post is from USDA and how Post changed its own numbers, not the levels alone.",
  "entries": [
   {
+   "date": "2026-12-18",
+   "title": "Indonesia: Cotton and Products Update",
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Jakarta_Indonesia_ID2026-0051.pdf",
+   "kind": "gain",
+   "country": "Indonesia",
+   "tag": "FAS attaché",
+   "key_points": [
+    "MY 2026/27, Post vs USDA official: ending stocks 420k bales vs 445k bales (−25k bales).",
+    "MY 2025/26, Post vs USDA: ending stocks 433k bales vs 458k bales.",
+    "Post's own revision since its Cotton and Products Annual (Apr 2026), MY 2026/27: exports 15k bales from 25k bales (−40.0%); imports 2.10m bales from 1.90m bales (+10.5%); mill use 2.10m bales from 1.90m bales (+10.5%); ending stocks 420k bales from 435k bales (−3.4%)."
+   ],
+   "auto": true,
+   "post_vs_usda": [
+    {
+     "my": "2026/27",
+     "rows": [
+      {
+       "line": "Production",
+       "usda": 2.0,
+       "post": 2.0,
+       "diff": 0.0
+      },
+      {
+       "line": "Exports",
+       "usda": 15.0,
+       "post": 15.0,
+       "diff": 0.0
+      },
+      {
+       "line": "Imports",
+       "usda": 2100.0,
+       "post": 2100.0,
+       "diff": 0.0
+      },
+      {
+       "line": "Mill use",
+       "usda": 2100.0,
+       "post": 2100.0,
+       "diff": 0.0
+      },
+      {
+       "line": "Ending stocks",
+       "usda": 445.0,
+       "post": 420.0,
+       "diff": -25.0
+      }
+     ],
+     "country": "Indonesia"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Burkina Faso: Burkina Faso Announces Cotton Sector Reforms",
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Burkina%20Faso%20Announces%20Cotton%20Sector%20Reforms_Dakar_Burkina%20Faso_UV2026-0001.pdf",
+   "kind": "gain",
+   "country": "Burkina Faso",
+   "tag": "FAS attaché",
+   "key_points": [],
+   "auto": true
+  },
+  {
    "date": "2026-12-10",
    "title": "FAS Cotton: World Markets and Trade, December 2026 — U.S. Cotton Exports Forecast Higher on Strong",
    "url": "https://apps.fas.usda.gov/psdonline/circulars/cotton.pdf",
@@ -1723,6 +1785,45 @@
   "unit": "thousand 480-lb bales",
   "rows": [
    {
+    "country": "Indonesia",
+    "date": "2026-12-18",
+    "report": "Cotton and Products Update",
+    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Jakarta_Indonesia_ID2026-0051.pdf",
+    "my": "2026/27",
+    "rows": [
+     {
+      "line": "Production",
+      "usda": 2.0,
+      "post": 2.0,
+      "diff": 0.0
+     },
+     {
+      "line": "Exports",
+      "usda": 15.0,
+      "post": 15.0,
+      "diff": 0.0
+     },
+     {
+      "line": "Imports",
+      "usda": 2100.0,
+      "post": 2100.0,
+      "diff": 0.0
+     },
+     {
+      "line": "Mill use",
+      "usda": 2100.0,
+      "post": 2100.0,
+      "diff": 0.0
+     },
+     {
+      "line": "Ending stocks",
+      "usda": 445.0,
+      "post": 420.0,
+      "diff": -25.0
+     }
+    ]
+   },
+   {
     "country": "China",
     "date": "2026-12-10",
     "report": "Cotton and Products Update",
@@ -2146,45 +2247,6 @@
     ]
    },
    {
-    "country": "Indonesia",
-    "date": "2026-04-24",
-    "report": "Cotton and Products Annual",
-    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Annual_Jakarta_Indonesia_ID2026-0015.pdf",
-    "my": "2026/27",
-    "rows": [
-     {
-      "line": "Production",
-      "usda": 0,
-      "post": 2.0,
-      "diff": 2.0
-     },
-     {
-      "line": "Exports",
-      "usda": 0,
-      "post": 25.0,
-      "diff": 25.0
-     },
-     {
-      "line": "Imports",
-      "usda": 0,
-      "post": 1900.0,
-      "diff": 1900.0
-     },
-     {
-      "line": "Mill use",
-      "usda": 0,
-      "post": 1900.0,
-      "diff": 1900.0
-     },
-     {
-      "line": "Ending stocks",
-      "usda": 0,
-      "post": 435.0,
-      "diff": 435.0
-     }
-    ]
-   },
-   {
     "country": "Egypt",
     "date": "2026-04-02",
     "report": "Cotton and Products Annual",
@@ -2264,5 +2326,5 @@
    }
   ]
  },
- "built": "2026-12-17 23:27 UTC"
+ "built": "2026-12-18 20:43 UTC"
 }
