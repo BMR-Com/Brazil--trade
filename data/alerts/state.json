@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18 02:48 UTC",
+ "generated": "2026-12-18 03:27 UTC",
  "asof": "2026-12-17",
  "today": "2026-12-17",
  "active": [
@@ -152,16 +152,6 @@
    "date": "2026-12-17",
    "new": false,
    "since": "2026-12-09"
-  },
-  {
-   "id": "data_Cotton_loan__FSA_",
-   "market": "Data",
-   "text": "Cotton loan (FSA): late (latest 2026-12-07, limit 9 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-17",
-   "new": false,
-   "since": "2026-12-17"
   },
   {
    "id": "data_US_clothing_stores_sales_and_inventories__Census_MRTS_",
@@ -619,16 +609,6 @@
    "date": "2026-12-14",
    "new": true,
    "since": "2026-12-16"
-  },
-  {
-   "id": "data_Cotton_loan__FSA_",
-   "market": "Data",
-   "text": "Cotton loan (FSA): late (latest 2026-12-07, limit 9 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-17",
-   "new": true,
-   "since": "2026-12-17"
   },
   {
    "id": "data_Ethanol_price_used_for_parity__CEPEA__else_B3_futures_",
