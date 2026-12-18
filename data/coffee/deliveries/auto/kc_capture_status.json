@@ -2,33 +2,48 @@
  "contract": "KCZ26",
  "ltd": "2026-12-18",
  "checked": [
+  "https://blog.pricegroup.com/2026/11/18/softs-report-11-18-2026/",
+  "https://blog.pricegroup.com/2026/11/19/softs-report-11-19-2026/",
+  "https://blog.pricegroup.com/2026/11/20/softs-report-11-20-2026/",
+  "https://blog.pricegroup.com/2026/11/23/softs-report-11-23-2026/",
+  "https://blog.pricegroup.com/2026/11/24/softs-report-11-24-2026/",
+  "https://blog.pricegroup.com/2026/11/25/softs-report-11-25-2026/",
+  "https://blog.pricegroup.com/2026/11/30/softs-report-11-30-2026/",
+  "https://blog.pricegroup.com/2026/12/01/softs-report-12-01-2026/",
+  "https://blog.pricegroup.com/2026/12/02/softs-report-12-02-2026/",
+  "https://blog.pricegroup.com/2026/12/04/softs-report-12-04-2026/",
+  "https://blog.pricegroup.com/2026/12/07/softs-report-12-07-2026/",
+  "https://blog.pricegroup.com/2026/12/08/softs-report-12-08-2026/",
+  "https://blog.pricegroup.com/2026/12/09/softs-report-12-09-2026/",
+  "https://blog.pricegroup.com/2026/12/10/softs-report-12-10-2026/",
+  "https://blog.pricegroup.com/2026/12/11/softs-report-12-11-2026/",
+  "https://blog.pricegroup.com/2026/12/14/softs-report-12-14-2026/",
   "https://blog.pricegroup.com/2026/12/15/softs-report-12-15-2026/",
   "https://blog.pricegroup.com/2026/12/16/softs-report-12-16-2026/",
-  "https://blog.pricegroup.com/2026/12/17/softs-report-12-17-2026/"
+  "https://blog.pricegroup.com/2026/12/17/softs-report-12-17-2026/",
+  "https://blog.pricegroup.com/2026/12/18/softs-report-12-18-2026/"
  ],
- "found": [],
+ "found": [
+  {
+   "url": "https://blog.pricegroup.com/2026/12/18/softs-report-12-18-2026/",
+   "figs": [
+    [
+     "daily",
+     0.0,
+     null
+    ],
+    [
+     "running",
+     14.0,
+     null
+    ]
+   ],
+   "firms": []
+  }
+ ],
  "errors": [
-  "https://blog.pricegroup.com/2026/11/18/: The read operation timed out",
-  "https://blog.pricegroup.com/2026/11/19/: The read operation timed out",
-  "https://blog.pricegroup.com/2026/11/20/: The read operation timed out",
-  "https://blog.pricegroup.com/2026/11/23/: The read operation timed out",
-  "https://blog.pricegroup.com/2026/11/24/: The read operation timed out",
-  "https://blog.pricegroup.com/2026/11/25/: The read operation timed out",
-  "https://blog.pricegroup.com/2026/11/26/: The read operation timed out",
-  "https://blog.pricegroup.com/2026/11/27/: The read operation timed out",
-  "https://blog.pricegroup.com/2026/11/30/: The read operation timed out",
-  "https://blog.pricegroup.com/2026/12/01/: The read operation timed out",
-  "https://blog.pricegroup.com/2026/12/02/: The read operation timed out",
-  "https://blog.pricegroup.com/2026/12/03/: The read operation timed out",
-  "https://blog.pricegroup.com/2026/12/04/: The read operation timed out",
-  "https://blog.pricegroup.com/2026/12/07/: The read operation timed out",
-  "https://blog.pricegroup.com/2026/12/08/: The read operation timed out",
-  "https://blog.pricegroup.com/2026/12/09/: The read operation timed out",
-  "https://blog.pricegroup.com/2026/12/10/: The read operation timed out",
-  "https://blog.pricegroup.com/2026/12/11/: The read operation timed out",
-  "https://blog.pricegroup.com/2026/12/14/: The read operation timed out",
   "https://www.stonex.com/en/insights/: HTTP Error 403: Forbidden",
   "https://www.stonex.com/en-us/insights/: HTTP Error 403: Forbidden"
  ],
- "run_utc": "2026-12-18 14:43"
+ "run_utc": "2026-12-18 22:12"
 }
