@@ -1,5 +1,5 @@
 {
- "run": "2026-12-18 11:37 UTC",
+ "run": "2026-12-19 11:38 UTC",
  "http": {
   "200": 127
  },
@@ -21,16 +21,16 @@
    "updated": 52
   },
   "trade_monthly": {
-   "rows": 1853,
-   "updated": 768
+   "rows": 1861,
+   "updated": 680
   },
   "gujarat_pressing": {
    "rows": 742,
    "updated": 14
   },
   "spot_daily": {
-   "rows": 2083,
-   "updated": 2073,
+   "rows": 2084,
+   "updated": 2074,
    "pdftotext": true
   },
   "pdf_index": {
@@ -39,5 +39,5 @@
  },
  "robots_disallowed": 0,
  "mode": "incremental",
- "secs": 404
+ "secs": 384
 }
