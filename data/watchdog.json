@@ -1,21 +1,21 @@
 {
- "checked": "2026-12-18 02:47 UTC",
+ "checked": "2026-12-19 02:44 UTC",
  "repo": "BMR-Com/Brazil--trade",
  "mode": "wait+recheck",
  "late_or_failed_at_start": [
   {
-   "id": "fsa_loan",
-   "report": "USDA FSA cotton loan reports (weekly, as of Monday)",
-   "tab": "Cotton > Loan",
-   "latest": "2026-12-07",
-   "expected": null,
+   "id": "wasde_dashboard",
+   "report": "USDA WASDE",
+   "tab": "Cotton > WASDE (full dashboard)",
+   "latest": null,
+   "expected": "2026-12-10",
    "late": true,
    "failed": false,
-   "reason": "data 2026-12-07 is older than the 9 days limit",
-   "workflow": "BMR-Com/Brazil--trade/cotton_loan.yml",
+   "reason": "data missing; release of 2026-12-10 12:00 ET (data 2026-12-10) should be in since 2026-12-10 22:00 ET",
+   "workflow": "BMR-Com/wasde-analytics/update.yml",
    "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
+   "owner": "BMR-Com/wasde-analytics",
+   "action": "rerun by BMR-Com/wasde-analytics's own catch-up job"
   },
   {
    "id": "ice_options",
@@ -253,20 +253,6 @@
    "owner": "Ma (upload / manual entry)"
   },
   {
-   "id": "ethanol",
-   "report": "CEPEA hydrous ethanol / B3",
-   "tab": "Sugar > Ethanol parity",
-   "latest": "2026-12-11",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-12-11 is older than the 3 business days limit",
-   "workflow": "BMR-Com/Brazil--trade/desk_watch.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
-  },
-  {
    "id": "fnc_production",
    "report": "FNC registered production (Precios, área y producción xlsx)",
    "tab": "Coffee > Centrals & Col",
@@ -274,7 +260,7 @@
    "expected": null,
    "late": false,
    "failed": true,
-   "reason": "last run of colombia_fnc.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/50193012601)",
+   "reason": "last run of colombia_fnc.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/50417692232)",
    "workflow": "BMR-Com/Brazil--trade/colombia_fnc.yml",
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
@@ -288,7 +274,7 @@
    "expected": null,
    "late": false,
    "failed": true,
-   "reason": "last run of colombia_fnc.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/50193012601)",
+   "reason": "last run of colombia_fnc.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/50417692232)",
    "workflow": "BMR-Com/Brazil--trade/colombia_fnc.yml",
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
@@ -298,11 +284,11 @@
    "id": "fnc_internal",
    "report": "FNC precio interno de referencia (precio_cafe.pdf)",
    "tab": "Coffee > Centrals & Col",
-   "latest": "2026-12-17",
+   "latest": "2026-12-18",
    "expected": null,
    "late": false,
    "failed": true,
-   "reason": "last run of colombia_fnc.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/50193012601)",
+   "reason": "last run of colombia_fnc.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/50417692232)",
    "workflow": "BMR-Com/Brazil--trade/colombia_fnc.yml",
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
@@ -316,7 +302,7 @@
    "expected": null,
    "late": false,
    "failed": true,
-   "reason": "last run of colombia_fnc.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/50193012601)",
+   "reason": "last run of colombia_fnc.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/50417692232)",
    "workflow": "BMR-Com/Brazil--trade/colombia_fnc.yml",
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
@@ -339,57 +325,51 @@
  ],
  "reruns": [
   {
-   "workflow": "BMR-Com/Brazil--trade/cotton_loan.yml",
-   "file": "cotton_loan.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-18T02:47+00:00",
-   "ok": true,
-   "for": "fsa_loan",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/50212114429"
-  },
-  {
    "workflow": "BMR-Com/Brazil--trade/coffee.yml",
    "file": "coffee.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-18T02:47+00:00",
+   "at": "2026-12-19T02:44+00:00",
    "ok": true,
    "for": "coffee_certs_profile",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/50212116513"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/desk_watch.yml",
-   "file": "desk_watch.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-18T02:47+00:00",
-   "ok": true,
-   "for": "ethanol",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/50212118913"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/50433476095"
   },
   {
    "workflow": "BMR-Com/Brazil--trade/colombia_fnc.yml",
    "file": "colombia_fnc.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-18T02:47+00:00",
+   "at": "2026-12-19T02:44+00:00",
    "ok": true,
    "for": "fnc_production",
    "result": "failure",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/50212121436"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/50433478017"
   },
   {
    "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
    "file": "coffee_diffs.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-18T02:47+00:00",
+   "at": "2026-12-19T02:44+00:00",
    "ok": true,
    "for": "safras_en",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/50212123892"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/50433480013"
   }
  ],
  "still_late": [
+  {
+   "id": "wasde_dashboard",
+   "report": "USDA WASDE",
+   "tab": "Cotton > WASDE (full dashboard)",
+   "latest": null,
+   "expected": "2026-12-10",
+   "late": true,
+   "failed": false,
+   "reason": "data missing; release of 2026-12-10 12:00 ET (data 2026-12-10) should be in since 2026-12-10 22:00 ET",
+   "workflow": "BMR-Com/wasde-analytics/update.yml",
+   "manual": false,
+   "owner": "BMR-Com/wasde-analytics",
+   "action": "rerun by BMR-Com/wasde-analytics's own catch-up job"
+  },
   {
    "id": "coffee_certs_profile",
    "report": "Certs profile and delivery economics (built from the ICE files)",
@@ -400,20 +380,6 @@
    "failed": false,
    "reason": "data 2026-11-30 is older than the 2 business days limit",
    "workflow": "BMR-Com/Brazil--trade/coffee.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
-  },
-  {
-   "id": "ethanol",
-   "report": "CEPEA hydrous ethanol / B3",
-   "tab": "Sugar > Ethanol parity",
-   "latest": "2026-12-11",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-12-11 is older than the 3 business days limit",
-   "workflow": "BMR-Com/Brazil--trade/desk_watch.yml",
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
    "action": "rerun dispatched"
@@ -442,7 +408,7 @@
    "expected": null,
    "late": false,
    "failed": true,
-   "reason": "last run of colombia_fnc.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/50212121436)",
+   "reason": "last run of colombia_fnc.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/50433478017)",
    "workflow": "BMR-Com/Brazil--trade/colombia_fnc.yml",
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
@@ -456,7 +422,7 @@
    "expected": null,
    "late": false,
    "failed": true,
-   "reason": "last run of colombia_fnc.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/50212121436)",
+   "reason": "last run of colombia_fnc.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/50433478017)",
    "workflow": "BMR-Com/Brazil--trade/colombia_fnc.yml",
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
@@ -466,11 +432,11 @@
    "id": "fnc_internal",
    "report": "FNC precio interno de referencia (precio_cafe.pdf)",
    "tab": "Coffee > Centrals & Col",
-   "latest": "2026-12-17",
+   "latest": "2026-12-18",
    "expected": null,
    "late": false,
    "failed": true,
-   "reason": "last run of colombia_fnc.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/50212121436)",
+   "reason": "last run of colombia_fnc.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/50433478017)",
    "workflow": "BMR-Com/Brazil--trade/colombia_fnc.yml",
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
@@ -484,7 +450,7 @@
    "expected": null,
    "late": false,
    "failed": true,
-   "reason": "last run of colombia_fnc.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/50212121436)",
+   "reason": "last run of colombia_fnc.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/50433478017)",
    "workflow": "BMR-Com/Brazil--trade/colombia_fnc.yml",
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
@@ -946,6 +912,36 @@
    "for": "safras_en",
    "result": "success",
    "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/50212123892"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/coffee.yml",
+   "file": "coffee.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-19T02:44+00:00",
+   "ok": true,
+   "for": "coffee_certs_profile",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/50433476095"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/colombia_fnc.yml",
+   "file": "colombia_fnc.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-19T02:44+00:00",
+   "ok": true,
+   "for": "fnc_production",
+   "result": "failure",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/50433478017"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
+   "file": "coffee_diffs.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-19T02:44+00:00",
+   "ok": true,
+   "for": "safras_en",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/50433480013"
   }
  ],
  "last_email": null
