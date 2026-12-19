@@ -14,11 +14,14 @@
    "country": "Indonesia",
    "tag": "FAS attaché",
    "key_points": [
+    "Post vs USDA: same 2026/27 crop (2,000 bales, negligible), imports (2.10m) and use (2.10m); Post carries ~25k bales more stocks because it puts 2025/26 mill use at 2.05m vs USDA 2.075m, so 2026/27 end stocks 445k vs USDA 420k.",
+    "Post's own call: imports edge down from 2.12m to 2.10m bales on a weak textile sector (cheap Chinese/Bangladeshi/Vietnamese goods rerouted to Indonesia by US tariffs, smuggled used clothing, synthetic cotton-look yarns); layoffs Jan–Nov 80.8k vs 43k in H1.",
+    "Use seen up only slightly, drawn from stocks. Small but negative for US/Brazil export demand into SE Asia.",
     "MY 2026/27, Post vs USDA official: ending stocks 420k bales vs 445k bales (−25k bales).",
     "MY 2025/26, Post vs USDA: ending stocks 433k bales vs 458k bales.",
     "Post's own revision since its Cotton and Products Annual (Apr 2026), MY 2026/27: exports 15k bales from 25k bales (−40.0%); imports 2.10m bales from 1.90m bales (+10.5%); mill use 2.10m bales from 1.90m bales (+10.5%); ending stocks 420k bales from 435k bales (−3.4%)."
    ],
-   "auto": true,
+   "auto": false,
    "post_vs_usda": [
     {
      "my": "2026/27",
@@ -65,8 +68,12 @@
    "kind": "gain",
    "country": "Burkina Faso",
    "tag": "FAS attaché",
-   "key_points": [],
-   "auto": true
+   "key_points": [
+    "Policy note, no balance revision: Burkina Faso dissolved its cotton interprofession (AICB/UNPCB) on 3 Dec 2026, moved production support to the Agriculture Ministry and gave state-owned SOFITEX (fully nationalised since April 2026) exclusive buying in the eastern zone after SOCOMA quit in 2025 on insecurity.",
+    "Aim is more local spinning/weaving (new Bobo-Dioulasso mill, up to 50k t lint/yr) and less raw-fibre export. Post keeps 2026/27 crop at 710k bales.",
+    "Market read: near-term no change to West African export supply; medium-term state control plus local processing could trim Burkina's exportable lint."
+   ],
+   "auto": false
   },
   {
    "date": "2026-12-10",
@@ -2326,5 +2333,5 @@
    }
   ]
  },
- "built": "2026-12-18 23:28 UTC"
+ "built": "2026-12-19 19:44 UTC"
 }

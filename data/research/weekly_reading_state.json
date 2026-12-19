@@ -1,5 +1,5 @@
 {
- "last_run_utc": "2026-12-12T19:55:00Z",
+ "last_run_utc": "2026-12-19T19:45:41Z",
  "urls": [
   "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0050.pdf",
   "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Ankara_Turkiye_TU2026-0031.pdf",
@@ -12,8 +12,11 @@
   "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Brasilia_Brazil_BR2026-0056.pdf",
   "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Beijing_China%20-%20People%27s%20Republic%20of_CH2026-0159.pdf",
   "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0052.pdf",
-  "https://apps.fas.usda.gov/psdonline/circulars/cotton.pdf#2026-12"
+  "https://apps.fas.usda.gov/psdonline/circulars/cotton.pdf#2026-12",
+  "https://apps.fas.usda.gov/psdonline/circulars/coffee.pdf#2026-12",
+  "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Jakarta_Indonesia_ID2026-0051.pdf",
+  "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Burkina%20Faso%20Announces%20Cotton%20Sector%20Reforms_Dakar_Burkina%20Faso_UV2026-0001.pdf"
  ],
  "last_monthly": null,
- "note": "2026-12-12 run: all web sources blocked a third straight week (fetch permission prompts unanswered; no built-in browser in the cloud run). Four pending USDA notes written from stored PDF text (BR2026-0056, CH2026-0159, VM2026-0052, wmt-cotton-2026-12). Monthly sugar items (Dec) still not done; Sucden 'Coffee Crop Update - Weathering the Range' still unread."
+ "note": "2026-12-19 run: all web sources blocked a fourth straight week (fetch permission prompts unanswered; no built-in browser in the cloud run). Three pending USDA notes written from stored PDF text (wmt-coffee-2026-12, ID2026-0051, UV2026-0001). Monthly sugar items (Dec) still not done; Sucden 'Coffee Crop Update - Weathering the Range' still unread."
 }

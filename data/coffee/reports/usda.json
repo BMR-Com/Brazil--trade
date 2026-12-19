@@ -13,10 +13,12 @@
    "kind": "wmt",
    "tag": "FAS WMT",
    "key_points": [
-    "In 2026/27, Vietnam coffee production is forecast to increase by 1.5 million bags (60 kilograms) to 33.2 million on new area coming into production and higher yields, primarily for Robusta.",
-    "In 1999/2000, total production eclipsed for the ﬁrst time that of Colombia, up until then the second-largest producer, and has continued to push higher."
+    "USDA's December revisions to 2026/27 (vs June/July): world crop +1.9m to a record 191.6m bags; Brazil +0.6m to 72.5m, but split the other way under the hood — Arabica +1.7m to 49.2m, Robusta (conilon) −1.1m to 23.3m; Vietnam +0.7m to 33.2m (record); India Arabica trimmed.",
+    "Trade and balance: bean exports +1.6m to 133.0m (Vietnam +1.4m to 26.8m, Colombia −0.7m to 11.5m; Brazil unchanged at a record 45.0m); world use −0.4m to 179.3m; ending stocks −0.9m to 25.4m, with Brazil's carry-out cut 1.0m to 3.4m. Stocks still build vs 2025/26 (22.3m) but by less than USDA thought in summer.",
+    "2025/26 restated: world crop +1.8m to 180.6m (Laos, Guatemala on trade data); exports +4.1m (Vietnam +1.6m, India +1.0m, Brazil +0.8m, Colombia −0.7m); US imports −1.2m to 21.9m on weaker use.",
+    "Feature on Vietnam: Robusta ~96% of output, now ~20% of world bean exports; Post flags El Niño as the open question for the 2027/28 crop. Desk read: a bigger Brazil Arabica number with lower Brazil end stocks means the Arabica surplus is being shipped, not stored — watch whether it shows up as ICE certs."
    ],
-   "auto": true
+   "auto": false
   },
   {
    "date": "2026-12-04",
@@ -1923,5 +1925,5 @@
    }
   ]
  },
- "built": "2026-12-18 23:28 UTC"
+ "built": "2026-12-19 19:44 UTC"
 }
