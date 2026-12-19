@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18 23:56 UTC",
+ "generated": "2026-12-19 03:25 UTC",
  "asof": "2026-12-18",
  "today": "2026-12-18",
  "active": [
@@ -234,16 +234,6 @@
    "since": "2026-11-26"
   },
   {
-   "id": "data_Ethanol_price_used_for_parity__CEPEA__else_B3_futures_",
-   "market": "Data",
-   "text": "Ethanol price used for parity (CEPEA, else B3 futures): late (latest 2026-12-11, limit 3 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-18",
-   "new": false,
-   "since": "2026-12-17"
-  },
-  {
    "id": "data_Crop_progress_dashboard__crop_conditions__BMR_Com_cotton_cro",
    "market": "Data",
    "text": "Crop progress dashboard: crop conditions (BMR-Com/cotton-crop-progress): off season (latest 2026-11-29, limit 9 days)",
@@ -252,6 +242,16 @@
    "date": "2026-12-18",
    "new": false,
    "since": "2026-12-09"
+  },
+  {
+   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
+   "market": "Data",
+   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
+   "on": true,
+   "level": null,
+   "date": "2026-12-18",
+   "new": true,
+   "since": "2026-12-18"
   },
   {
    "id": "data_Options_terminal__cotton__BMR_Com_softs__options__",
@@ -591,14 +591,14 @@
    "since": "2026-12-16"
   },
   {
-   "id": "data_Ethanol_price_used_for_parity__CEPEA__else_B3_futures_",
+   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
    "market": "Data",
-   "text": "Ethanol price used for parity (CEPEA, else B3 futures): late (latest 2026-12-11, limit 3 business days)",
+   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
    "on": true,
    "level": null,
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "new": true,
-   "since": "2026-12-17"
+   "since": "2026-12-18"
   }
  ],
  "last_email": null,

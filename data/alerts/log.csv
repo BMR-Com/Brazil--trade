@@ -196,3 +196,5 @@ date,id,market,event,text
 2026-12-17,data_Reports__Sucafina___StoneX___Rabobank_key_points__weekly_rea,Data,cleared,"Reports: Sucafina / StoneX / Rabobank key points (weekly read): late (latest 2026-11-16, limit 10 days)"
 2026-12-17,data_Cotton_loan__FSA_,Data,cleared,"Cotton loan (FSA): late (latest 2026-12-07, limit 9 days)"
 2026-12-18,data_US_clothing_stores_sales_and_inventories__Census_MRTS_,Data,cleared,"US clothing stores sales and inventories (Census MRTS): late (latest 2026-09-28, limit 75 days)"
+2026-12-18,data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat,Data,triggered,"WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)"
+2026-12-18,data_Ethanol_price_used_for_parity__CEPEA__else_B3_futures_,Data,cleared,"Ethanol price used for parity (CEPEA, else B3 futures): late (latest 2026-12-11, limit 3 business days)"
