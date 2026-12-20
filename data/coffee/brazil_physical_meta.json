@@ -1,6 +1,6 @@
 {
  "history": {
-  "built": "2026-12-19 02:49 UTC",
+  "built": "2026-12-20 02:49 UTC",
   "rows": 7545,
   "last": "2026-12-18",
   "first": {
@@ -6982,7 +6982,13 @@
  "manual_inputs": "CEPEA/ESALQ arabica and robusta indices: manual weekly download by Ma from cepea.org.br, dropped into inbox/ (cepea.org.br disallows automated access)",
  "cepea_download": "not fetched automatically (cepea.org.br disallows automated access); CEPEA files come only from Ma's downloads dropped into inbox/",
  "ptax": {
-  "2026-11-09": "error Expecting value: line 1 column 1 (char 0)"
+  "1996-09-01": "HTTP 200, 2260 days",
+  "2005-08-31": "HTTP 200, 2259 days",
+  "2014-08-30": "HTTP 200, 2258 days",
+  "2023-08-29": "HTTP 200, 830 days",
+  "first": "1996-09-02",
+  "last": "2026-12-18",
+  "n": 7607
  },
  "noticias_agricolas": {
   "robots": {
@@ -7015,10 +7021,10 @@
   }
  },
  "log": [
-  "PTAX {'2026-11-09': 'error Expecting value: line 1 column 1 (char 0)'}"
+  "PTAX {'1996-09-01': 'HTTP 200, 2260 days', '2005-08-31': 'HTTP 200, 2259 days', '2014-08-30': 'HTTP 200, 2258 days', '2023-08-29': 'HTTP 200, 830 days', 'first': '1996-09-02', 'last': '2026-12-18', 'n': 7607}"
  ],
  "backfill": {
-  "ran": "2026-12-12"
+  "ran": "2026-12-20"
  },
  "coop_quotes": "discontinued after the last stored date (Notícias Agrícolas blocks GitHub runners); CEPEA (Ma's inbox uploads) is the Brazil physical source"
 }
