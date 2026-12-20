@@ -1,5 +1,5 @@
 {
- "last_run_utc": "2026-12-19T19:45:41Z",
+ "last_run_utc": "2026-12-20T13:26:24Z",
  "urls": [
   "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0050.pdf",
   "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Ankara_Turkiye_TU2026-0031.pdf",
@@ -15,8 +15,31 @@
   "https://apps.fas.usda.gov/psdonline/circulars/cotton.pdf#2026-12",
   "https://apps.fas.usda.gov/psdonline/circulars/coffee.pdf#2026-12",
   "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Jakarta_Indonesia_ID2026-0051.pdf",
-  "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Burkina%20Faso%20Announces%20Cotton%20Sector%20Reforms_Dakar_Burkina%20Faso_UV2026-0001.pdf"
+  "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Burkina%20Faso%20Announces%20Cotton%20Sector%20Reforms_Dakar_Burkina%20Faso_UV2026-0001.pdf",
+  "https://www.sucdenfinancial.com/en/market-insights/soft-commodities-outlook/coffee-market-outlook/",
+  "https://www.sucdenfinancial.com/en/market-insights/soft-commodities-outlook/coffee-market-outlook/coffee-crop-update-grounds-for-caution/",
+  "https://www.sucdenfinancial.com/en/market-insights/soft-commodities-outlook/coffee-market-outlook/coffee-crop-update-walking-a-fine-line/",
+  "https://sucafina.com/na/news?category=from_the_field",
+  "https://sucafina.com/na/news?category=resources_for_roasters",
+  "https://sucafina.com/na/news/ethiopia-2026-27-harvest-update",
+  "https://sucafina.com/na/origins/brazil?offerlistmode=0",
+  "https://sucafina.com/na/origins/colombia?offerlistmode=0",
+  "https://sucafina.com/na/origins/honduras",
+  "https://www.stonex.com/en-us/insights/",
+  "https://www.stonex.com/en-us/insights/daily-coffee-report-12-16-26/",
+  "https://www.stonex.com/en-us/insights/daily-coffee-report-12-17-26/",
+  "https://www.stonex.com/en-us/insights/what-uneven-brazil-coffee-flowering-means-for-harvest-and-bean-weight/",
+  "https://www.cic.org.pg/category/weekly-market-report/",
+  "https://www.cic.org.pg/weekly-market-report-29-november-2026/",
+  "https://www.cic.org.pg/weekly-market-report-22-november-2026/",
+  "https://www.rabobank.com/knowledge/tag/011085190/coffee",
+  "https://www.rabobank.com/knowledge/q011558845-brazil-coffee-survey-higher-inventories-advancing-traceability-and-ai-adoption",
+  "https://www.rabobank.com/knowledge/q011552031-chinas-coffee-brands-go-regional-part-i-from-domestic-growth-to-regional-expansion-in-southeast-asia",
+  "https://www.rabobank.com/knowledge/q011332980-brazilian-coffee-monthly-update-september-2026#2026-11",
+  "https://www.edfmansugar.com/sugar-reports/",
+  "https://www.edfmansugar.com/wp-content/uploads/2026/11/Monthly-Sugar-Note-Nov-2026.pdf",
+  "https://www.sucdenfinancial.com/en/market-insights/soft-commodities-outlook/soft-commodity-technical-charts/"
  ],
- "last_monthly": null,
- "note": "2026-12-19 run: all web sources blocked a fourth straight week (fetch permission prompts unanswered; no built-in browser in the cloud run). Three pending USDA notes written from stored PDF text (wmt-coffee-2026-12, ID2026-0051, UV2026-0001). Monthly sugar items (Dec) still not done; Sucden 'Coffee Crop Update - Weathering the Range' still unread."
+ "last_monthly": "2026-12",
+ "note": "2026-12-20 retry in a live session: all web sources read. New: StoneX 12/16-17 dailies + Brazil flowering piece, CIC 22 and 29 Nov (diffs added), Rabobank Nov monthly, Sucafina Ethiopia, ED&F Man Nov note. Sucden coffee: nothing newer than Grounds for Caution (Jun 2026). Sucden technicals page stale (nothing new beyond 18 Nov entry). December monthly done."
 }
