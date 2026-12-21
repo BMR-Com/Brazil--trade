@@ -1,12 +1,15 @@
 {
- "run": "2026-12-18 22:57 UTC",
+ "run": "2026-12-21 00:44 UTC",
  "from": "2026-12-19",
- "tried": 0,
- "pages_with_prices": 0,
- "http": {},
- "latest": "2026-12-18",
+ "tried": 3,
+ "pages_with_prices": 1,
+ "http": {
+  "200": 1,
+  "404": 2
+ },
+ "latest": "2026-12-19",
  "earliest": "2023-02-27",
- "rows": 12601,
+ "rows": 12613,
  "robots_txt": "read",
  "disallowed": 0,
  "backfill": {
