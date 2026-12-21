@@ -82,6 +82,7 @@ const SugarWorld = (() => {
         ${kpi('White import parity, full duty', 'Rs ' + f0(P.white_full_duty_rs_qtl) + '/qtl', `No. 5 Mar $${f1(inp.w_mar27_usd_t)}/t × INR × (1 + ${f0(inp.duty_full_pct)}% duty); at zero duty Rs ${f0(P.white_zero_duty_rs_qtl)}`)}
         ${dom ? kpi('Domestic ex-mill (latest public quote)', 'Rs ' + f0(dom.value) + '/qtl', `${esc(dom.item)}, ${dom.date}${age(dom.date)}`) : ''}</div>
       ${signalsCard(I.signals)}
+      ${nextCropCard(I.next_crop, I.crush && I.crush.imports)}
       ${crushCards(I.crush, P)}
       ${quotaCard(I.quota)}
       <div class="grid g2" style="margin-top:12px">
@@ -123,6 +124,41 @@ const SugarWorld = (() => {
         { label: 'NY No. 11 raw, front', data: R.map(r => r.sb_c), borderColor: PAL[0], borderWidth: 1.6, pointRadius: 0, spanGaps: true }] },
         options: { scales: { y: { title: { display: true, text: 'US cents per lb' } } } } });
     }
+  }
+
+  // ---------- India: 2027/28 crop scenarios from the 2026 drought, and the import need ----------
+  function nextCropCard(N, IM) {
+    if (!N) return '';
+    const mt = v => v == null ? '–' : f1(v / 10);
+    const B = N.balance, R = N.rain;
+    const cell = c => `<td class="n"><b>${f0(c.total)}</b><br><span class="note">${pct(c.vs_2627_pct)}; MH+KA ${f0(c.sw)}</span></td>`;
+    return `<div class="card" style="margin-top:12px"><h2>2027/28 crop: what the 2026 drought has already decided</h2>
+      <div class="grid g4">
+        ${kpi('Central case 2027/28', f0(N.central) + ' lakh t', `${mt(N.central)} Mt, ${pct(100 * (N.central / N.base_2627 - 1))} on this season's ${f0(N.base_2627)}; suru planting at ${f0(100 * N.planting.suru_planted.mid)}% of normal and a normal 2027 monsoon`)}
+        ${kpi('Maximum with best weather', f0(N.best) + ' lakh t', `${mt(N.best)} Mt: good suru planting, strong ratoons and a best-case 2027 monsoon`)}
+        ${kpi('Worst case', f0(N.worst) + ' lakh t', `${mt(N.worst)} Mt: little suru (no water) and a poor 2027 monsoon`)}
+        ${kpi('Already lost', f0(N.locked) + ' lakh t', `adsali and pre-seasonal cane not planted (${f0(N.locked_area_pct)}% of the drought belt's area); about ${f0(N.normal_year - N.best)} lakh t below a normal year (${f0(N.normal_year)}) even at best`)}</div>
+      <div class="grid g2" style="margin-top:10px"><div>
+        <p><b>Why most of next year is set now.</b> Cane harvested from October 2027 is ratoon from this season's harvest plus cane planted between July 2026 and March 2027. In Maharashtra and Karnataka the 2026 monsoon failed: adsali planting (July–August) nearly stalled and only about 30% of the target area had been planted by mid-December. That cane cannot be replaced. What is still open is suru planting in January–March, which depends on reservoir water (Marathwada's major dams ${f1(N.reservoir.marathwada_pct)}% full against ${f0(N.reservoir.marathwada_last_year)}% a year ago; Jayakwadi ${f0(N.reservoir.jayakwadi_pct)}% against ${f0(N.reservoir.jayakwadi_last_year)}%), and how many drought-stressed ratoons survive. The 2027 monsoon then sets cane yield and recovery. Uttar Pradesh and the north had a normal or wet 2026 monsoon and move with the 2027 monsoon only.</p>
+        <div class="tbl"><table><tr><th class="l">Lakh t (gross, no ethanol)</th>${N.grid[0].cells.map(c => `<th>${esc(c.monsoon)}</th>`).join('')}</tr>
+          ${N.grid.map(r => `<tr><td class="l">${esc(r.area_case)}<br><span class="note">drought-belt cane area ${f0(100 * r.area_index)}% of this season</span></td>${r.cells.map(cell).join('')}</tr>`).join('')}</table></div>
+        <p class="note">Rows: cane area that can be harvested in Maharashtra and Karnataka (ratoon kept ${f0(100 * N.planting.ratoon_kept.low)}–${f0(100 * N.planting.ratoon_kept.high)}%, adsali ${f0(100 * N.planting.adsali_planted.mid)}%, pre-seasonal ${f0(100 * N.planting.preseasonal_planted.low)}–${f0(100 * N.planting.preseasonal_planted.high)}%, suru ${f0(100 * N.planting.suru_planted.low)}–${f0(100 * N.planting.suru_planted.high)}% of normal). Columns: the 2027 monsoon, through yield and recovery against this season's drought-hit levels. Base: ISMA's 2026/27 state estimates. ${N.nfcsf ? link('NFCSF', N.nfcsf.url) + ' warns output may not exceed 20 Mt without corrective steps.' : ''}${N.annual_model ? ` The desk's annual rain-and-price model, which does not yet see the planting shortfall, has ${pct(N.annual_model.pct)} for 2027/28; the planting data override it here.` : ''}</p>
+      </div><div>
+        ${R ? `<h3>Rain so far (June–September 2026, % of normal)</h3><div class="tbl"><table><tr><th class="l">Region</th><th>2026</th><th>2015</th><th>2018</th><th>2025</th></tr>
+          ${R.rows.map(r => `<tr><td class="l">${esc(r.region)}</td><td class="n"><b>${sgn(r.pct_2026, 0, '%')}</b></td><td class="n">${sgn(r.pct_2015, 0, '%')}</td><td class="n">${sgn(r.pct_2018, 0, '%')}</td><td class="n">${sgn(r.pct_2025, 0, '%')}</td></tr>`).join('')}</table></div>
+          <p class="note">${esc(R.source)}. 2015 and 2018 are the last two droughts in the cane belt.</p>` : ''}
+        <h3 style="margin-top:8px">What happened after the last two droughts</h3>
+        <div class="tbl"><table><tr><th class="l">Drought</th><th class="l">Crop after</th><th>Maharashtra</th><th>Karnataka</th><th>India</th><th class="l">Next monsoon</th></tr>
+          ${N.analogs.map(a => `<tr><td class="l">${a.drought}</td><td class="l">${a.season}</td><td class="n">${sgn(a.mh_pct, 0, '%')}</td><td class="n">${sgn(a.ka_pct, 0, '%')}</td><td class="n">${sgn(a.in_pct, 0, '%')}</td><td class="l">${esc(a.next_monsoon)}</td></tr>`).join('')}</table></div>
+        <p class="note">${N.analogs.map(a => esc(a.season + ': ' + a.note)).join('. ')}. The central case has the drought belt ${pct(N.sw_central_pct)} and India ${pct(100 * (N.central / N.base_2627 - 1))}, in line with these; reservoirs are fuller than in spring 2016, which is why it is not worse.</p>
+      </div></div>
+      <h3 style="margin-top:10px">What it means for imports</h3>
+      <div class="grid g2"><div><div class="tbl"><table><tr><th class="l">2027/28 crop case</th><th>Production</th><th>2027/28 import need</th><th>Range (2026/27 imports and crop)</th></tr>
+        ${B.rows.map(r => `<tr><td class="l">${esc(r.case)}</td><td class="n">${f0(r.production)}</td><td class="n"><b>${f0(r.need)}</b> (${mt(r.need)} Mt)</td><td class="n">${f0(r.need_range[0])}–${f0(r.need_range[1])}</td></tr>`).join('')}</table></div>
+        <p class="note">Lakh tonnes. Opening stock 1 Oct 2027 ${f0(B.opening.mid)} (range ${f0(B.opening.low)}–${f0(B.opening.high)}) from this season's crop and ${f0(B.imports_2627.low)}–${f0(B.imports_2627.high)} lakh t of 2026/27 imports; consumption ${f0(B.consumption)} (rationed by price); closing stock ${f1(B.norm_months)} months. No sugar to ethanol.</p></div>
+        <div><p><b>Feedback into 2026/27.</b> With the 2027/28 crop short in every case, the government cannot run stocks down to the pre-crush floor by September 2027: it needs the carry-out the desk's import model sets for a poor monsoon (about 2.25 months). That pushes 2026/27 imports to what India can land and refine by 31 July 2027${IM ? ` (about ${f0((IM.implied && IM.implied.cap) || (IM.range || [])[1])} lakh t; the model's most likely figure today is ${f0(IM.likely)})` : ''}, and makes an extension of the duty-free Registration Certificate route beyond July likely. Calendar 2027 imports could then reach 3–4 Mt: the 2026/27 tail plus the start of a 2027/28 requirement of about ${mt(B.rows[2].need)} Mt in the central case.</p>
+        <p class="note">Next checks: ${N.next_checks.map(esc).join('; ')}.</p></div></div>
+      <p class="note">Variables: ${N.variables.map(esc).join('; ')}.</p></div>`;
   }
 
   // ---------- India: production read from the crush next to what prices and policy say ----------

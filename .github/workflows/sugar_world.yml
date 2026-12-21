@@ -15,6 +15,7 @@ on:
       - "models/india_crush.py"
       - "models/india_imports.py"
       - "models/india_sugar_signals.py"
+      - "models/india_next_crop.py"
   workflow_dispatch:
     inputs:
       schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}

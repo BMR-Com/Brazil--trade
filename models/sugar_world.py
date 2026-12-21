@@ -483,7 +483,13 @@ def india(fri):
         signals = india_sugar_signals.build(par, crush, quota, hist)
     except Exception as e:
         print("india signals failed:", repr(e))
-    return {"releases": rows.to_dict("records"), "parity": par, "prices": prices, "collector": st, "history": hist, "crush": crush, "quota": quota, "signals": signals}
+    nxt = None
+    try:
+        import india_next_crop
+        nxt = india_next_crop.build()
+    except Exception as e:
+        print("india next crop failed:", repr(e))
+    return {"releases": rows.to_dict("records"), "parity": par, "prices": prices, "collector": st, "history": hist, "crush": crush, "quota": quota, "signals": signals, "next_crop": nxt}
 
 
 def india_history():

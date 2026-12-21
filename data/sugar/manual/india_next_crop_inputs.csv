@@ -1,0 +1,21 @@
+item,low,mid,high,unit,as_of,source,url,note
+base_mh,86.85,86.85,86.85,lakh t,2026-11-25,ISMA first estimate 2026/27,https://www.chinimandi.com/isma-releases-preliminary-sugar-production-estimates-for-2026-27-sugar-season-production-expected-to-moderate/,No ethanol diversion (gross)
+base_ka,46.19,46.19,46.19,lakh t,2026-11-25,ISMA first estimate 2026/27,https://www.chinimandi.com/isma-releases-preliminary-sugar-production-estimates-for-2026-27-sugar-season-production-expected-to-moderate/,
+base_up,88.96,88.96,88.96,lakh t,2026-11-25,ISMA first estimate 2026/27,https://www.chinimandi.com/isma-releases-preliminary-sugar-production-estimates-for-2026-27-sugar-season-production-expected-to-moderate/,
+base_gj,7.08,7.08,7.08,lakh t,2026-11-25,ISMA first estimate 2026/27,https://www.chinimandi.com/isma-releases-preliminary-sugar-production-estimates-for-2026-27-sugar-season-production-expected-to-moderate/,
+base_tn,8.44,8.44,8.44,lakh t,2026-11-25,ISMA first estimate 2026/27,https://www.chinimandi.com/isma-releases-preliminary-sugar-production-estimates-for-2026-27-sugar-season-production-expected-to-moderate/,
+base_other,27.70,27.70,27.70,lakh t,2026-11-25,ISMA first estimate 2026/27,https://www.chinimandi.com/isma-releases-preliminary-sugar-production-estimates-for-2026-27-sugar-season-production-expected-to-moderate/,
+share_ratoon,0.40,0.40,0.40,share of harvested area,2026-12-21,Desk assumption (typical Maharashtra/Karnataka mix),,Ratoon about 35-40% of harvested cane area
+share_adsali,0.15,0.15,0.15,share of harvested area,2026-12-21,Desk assumption,,18-month cane planted Jul-Aug of the previous year
+share_preseasonal,0.30,0.30,0.30,share of harvested area,2026-12-21,Desk assumption,,15-month cane planted Oct-Dec
+share_suru,0.15,0.15,0.15,share of harvested area,2026-12-21,Desk assumption,,12-month cane planted Jan-Mar
+ratoon_kept,0.75,0.85,0.95,share of normal,2026-12-21,Desk case,,Drought-stressed stools and cane cut for fodder (ChiniMandi 30 Nov 2026)
+adsali_planted,0.25,0.25,0.25,share of normal,2026-11-30,Free Press Journal via ChiniMandi,https://www.chinimandi.com/maharashtra-sugarcane-planting-falls-sharply-raising-concerns-over-cane-shortage-in-2027-28/,Adsali planting nearly stalled (window closed)
+preseasonal_planted,0.30,0.35,0.45,share of normal,2026-12-16,NFCSF via ChiniMandi; Free Press Journal,https://www.chinimandi.com/indias-sugar-output-in-2027-28-may-fall-below-20-million-tonnes-as-drought-hits-cane-planting-nfcsf/,About 30% of targeted area in Maharashtra/Karnataka/Gujarat planted by mid-December; pre-seasonal estimated at 25-30% of normal
+suru_planted,0.40,0.60,0.90,share of normal,2026-12-11,Desk case from reservoir storage (PTI via ThePrint),https://theprint.in/india/drought-in-marathwada-27-barrages-dry-up-in-latur-dharashiv-44-pc-water-in-major-dams/3124199/,Jan-Mar planting depends on canal releases; Marathwada major dams 44% vs 97% a year ago; Jayakwadi 57% vs 98%
+yield_sw,0.90,1.08,1.18,vs 2026/27,2026-12-21,Desk case by 2027 monsoon (poor / normal / best),,Cane yield and recovery against this season's drought-hit levels; Maharashtra recovery down about 0.25 points this season
+yield_rest,0.93,1.04,1.08,vs 2026/27,2026-12-21,Desk case by 2027 monsoon (poor / normal / best),,UP and other states had a normal or wet 2026 monsoon; area steady
+consumption_2728,270,275,282,lakh t,2026-12-21,Desk case,,Demand rationed by high prices (2025/26 about 277; government uses 290)
+closing_norm_2728,1.75,2.0,2.5,months,2026-12-21,Desk case,,
+imports_2627,10,20,26,lakh t,2026-12-21,Desk import model range,,Low: quota cargoes only; high: what India can land by 31 Jul 2027
+production_2627,265.2,270,275.6,lakh t,2026-12-18,ISMA / government / desk projection,,
