@@ -476,7 +476,14 @@ def india(fri):
         quota = india_sugar_quota.build()
     except Exception as e:
         print("india quota tracker failed:", repr(e))
-    return {"releases": rows.to_dict("records"), "parity": par, "prices": prices, "collector": st, "history": india_history(), "crush": crush, "quota": quota}
+    hist = india_history()
+    signals = None
+    try:
+        import india_sugar_signals
+        signals = india_sugar_signals.build(par, crush, quota, hist)
+    except Exception as e:
+        print("india signals failed:", repr(e))
+    return {"releases": rows.to_dict("records"), "parity": par, "prices": prices, "collector": st, "history": hist, "crush": crush, "quota": quota, "signals": signals}
 
 
 def india_history():

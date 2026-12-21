@@ -75,12 +75,13 @@ const SugarWorld = (() => {
   function india(el) {
     const I = W.india, P = I.parity, rows = I.releases, inp = P.inputs;
     const prod = rows.filter(r => r.kind === 'production'), pol = rows.filter(r => r.kind === 'policy'), pr = rows.filter(r => r.kind === 'price');
-    const dom = P.domestic, sm = prod.find(r => /^all-india/i.test(r.item) && /to date/i.test(r.item));
+    const dom = P.domestic, sm = prod.filter(r => /all-india/i.test(r.item) && /to date|production to /i.test(r.item)).sort((a, b) => b.date.localeCompare(a.date))[0];
     el.innerHTML = `<div class="grid g4">
         ${sm ? kpi(`Sugar made to ${sm.date}`, f2(+sm.value) + ' lakh t', `${f2(+sm.prev_value)} lakh t a year ago; ${esc(sm.note)}`) : ''}
         ${kpi('Raw import parity (zero duty)', 'Rs ' + f0(P.raw_trq_rs_qtl) + '/qtl', `No. 11 Mar ${f2(inp.sb_mar27_c_lb)}¢ = $${f1(P.raw_usd_t)}/t × ${f2(inp.usd_inr)} INR; ex-freight, before refining`)}
         ${kpi('White import parity, full duty', 'Rs ' + f0(P.white_full_duty_rs_qtl) + '/qtl', `No. 5 Mar $${f1(inp.w_mar27_usd_t)}/t × INR × (1 + ${f0(inp.duty_full_pct)}% duty); at zero duty Rs ${f0(P.white_zero_duty_rs_qtl)}`)}
         ${dom ? kpi('Domestic ex-mill (latest public quote)', 'Rs ' + f0(dom.value) + '/qtl', `${esc(dom.item)}, ${dom.date}${age(dom.date)}`) : ''}</div>
+      ${signalsCard(I.signals)}
       ${crushCards(I.crush, P)}
       ${quotaCard(I.quota)}
       <div class="grid g2" style="margin-top:12px">
@@ -122,6 +123,55 @@ const SugarWorld = (() => {
         { label: 'NY No. 11 raw, front', data: R.map(r => r.sb_c), borderColor: PAL[0], borderWidth: 1.6, pointRadius: 0, spanGaps: true }] },
         options: { scales: { y: { title: { display: true, text: 'US cents per lb' } } } } });
     }
+  }
+
+  // ---------- India: production read from the crush next to what prices and policy say ----------
+  function signalsCard(G) {
+    if (!G || !G.production) return '';
+    const Pd = G.production, Pr = G.prices, Po = G.policy || {}, Sc = G.scenarios, Br = G.brazil, In = G.industry || {};
+    const mt = v => v == null ? '–' : f1(v / 10);
+    const paceRows = (Pd.pace || []).map(r => `<tr><td class="l">${r.from} → ${r.to}</td><td class="n"><b>${f2(r.per_day)}</b></td><td class="n">${r.ly_gross_per_day != null ? f2(r.ly_gross_per_day) : '–'}</td><td class="n">${r.vs_ly_pct != null ? pct(r.vs_ly_pct) : '–'}</td></tr>`).join('');
+    const scRows = (Sc ? Sc.rows : []).map(r => `<tr><td class="l">${esc(r.case)}</td><td class="n"><b>${f1(r.production)}</b> (${mt(r.production)} Mt)</td><td class="n">${f1(r.need_desk)}</td><td class="n">${f1(r.need_govt)}</td><td class="n">${f1(r.close_no_imports_months)}</td></tr>`).join('');
+    const sl = Po.stock_limits || [], q = Po.quota, gv = Po.govt;
+    return `<div class="card" style="margin-top:12px"><h2>2026/27 production: what the crush says, and what prices and policy say</h2>
+      <div class="grid g4">
+        ${kpi('Headline vs a year ago', pct(Pd.yoy_headline_pct), `${f2(Pd.to_date)} lakh t to ${Pd.as_of} against ${f2(Pd.year_ago_net)} (net of ethanol last year)`)}
+        ${kpi('Like for like', pct(Pd.yoy_lfl_pct), `gross of ethanol both years; Maharashtra compared at ${Pd.mh_days} days since its start (${Pd.mh_start} vs ${Pd.mh_start_prev})`)}
+        ${kpi('Crush-implied season', Pd.crush_implied != null ? f0(Pd.crush_implied) + ' lakh t' : '–', `last season ${f0(Pd.last_final_gross)} gross (${f0(Pd.last_final_net)} net + ${f0(Pd.diversion_last)} to ethanol) × like-for-like ratio`)}
+        ${Pr ? kpi('Import break-even, No. 11', f2(Pr.breakeven_c) + '¢', `at Maharashtra S-grade Rs ${f0(Pr.mh_s_mid * 10)}/t; No. 11 Mar ${f2(Pr.sb)}¢: window ${Pr.read}`) : ''}</div>
+      <div class="grid g2" style="margin-top:10px"><div>
+        <p><b>Reading.</b> ${(G.lines || []).map(esc).join(' ')}</p>
+        <div class="tbl"><table><tr><th class="l">Item</th><th>2026/27</th><th>2025/26 same point</th><th>Change</th></tr>
+          <tr><td class="l">All India, by date (headline)</td><td class="n">${f2(Pd.to_date)}</td><td class="n">${f2(Pd.year_ago_net)} net / ${f1(Pd.year_ago_gross)} gross</td><td class="n">${pct(Pd.yoy_headline_pct)} / ${pct(Pd.yoy_gross_pct)}</td></tr>
+          <tr><td class="l">Maharashtra, same days since start</td><td class="n">${f2(Pd.mh_now)}</td><td class="n">${f2(Pd.mh_prev_same_days)} net</td><td class="n">${pct(Pd.mh_lfl_pct)} gross</td></tr>
+          <tr><td class="l">Rest of India, by date</td><td class="n">${f2(Pd.rest_now)}</td><td class="n">${f2(Pd.rest_prev)} net</td><td class="n">${pct(Pd.rest_lfl_pct)} gross</td></tr>
+          <tr><td class="l"><b>Like for like</b></td><td class="n"><b>${f2(Pd.to_date)}</b></td><td class="n">${f1(Pd.lfl_prev_gross)} gross</td><td class="n"><b>${pct(Pd.yoy_lfl_pct)}</b></td></tr></table></div>
+        <p class="note">Lakh tonnes of sugar, season to date (ISMA). Last season's releases are net of the ${f0(Pd.diversion_last)} lakh t diverted to ethanol (converted to gross at the season average); there is no diversion this season. Maharashtra began ${Pd.mh_early_days} days earlier this year, so it is compared at the same number of days into its crush.</p>
+        <h3 style="margin-top:10px">Crush pace, lakh t a day</h3>
+        <div class="tbl"><table><tr><th class="l">Fortnight</th><th>2026/27</th><th>2025/26 gross, same weeks</th><th>Change</th></tr>${paceRows}</table></div>
+        ${Pd.slowdown ? `<p class="note">Slowdown check: <b>${esc(Pd.slowdown.flag)}</b>. A fortnight that slows against the one before, or runs well behind last season's gross pace, would point to the low end of the range and imports above 2 Mt. Next: ${esc(Pd.slowdown.next_release)}.</p>` : ''}
+      </div><div>
+        ${Pr ? `<h3>What Indian prices are pricing</h3>
+        <div class="tbl"><table><tr><th class="l">Maharashtra S-grade, Rs/t</th>${Pr.grid.map(g => `<th>${f0(g.sgrade_rs_t)}</th>`).join('')}</tr>
+          <tr><td class="l">No. 11 at which imports break even, ¢/lb</td>${Pr.grid.map(g => `<td class="n">${f2(g.breakeven_c)}</td>`).join('')}</tr></table></div>
+        <p>Today: S-grade Rs ${f0(Pr.mh_s_low * 10)}–${f0(Pr.mh_s_mid * 10)}/t, No. 11 Mar ${f2(Pr.sb)}¢, rupee ${f2(Pr.inr)}. Imports pay below about ${f2(Pr.breakeven_c)}¢ (headroom ${sgn(Pr.headroom_c, 2)}¢); at today's No. 11 they need S-grade near Rs ${f0(Pr.sgrade_needed_rs_t)}/t.
+          Indian white sugar at the mill is ${f2(Pr.gap_sb_c)}¢/lb over No. 11, higher than on ${f0(Pr.gap_sb_pctile)}% of the ${f0(Pr.gap_n)} days in the desk's price history: the home market is pricing a shortage, and with India at import parity its buying puts a floor under No. 11 while the window stays open.
+          ${Pr.fair_lo ? `Industry estimates put No. 11 fair value for 2026/27 at ${f2(Pr.fair_lo)}–${f2(Pr.fair_hi)}¢: India imports heavily under the low end; demand suffers near the top.` : ''}</p>
+        <p class="note">Break-even uses Maharashtra S/30 ex-mill (ChiniMandi), ICE No. 11 March, USD/INR and the industry rule of thumb (S-grade Rs 50,000/t needs raws at or below about 17.50¢; Rs 52,000/t about 18.50¢), which covers freight, port, refining and margin.</p>` : ''}
+        <h3 style="margin-top:10px">Policy signals</h3>
+        <div class="tbl"><table><tr><th class="l">Signal</th><th class="l">Now</th><th class="l">What it says</th></tr>
+          ${q ? `<tr><td class="l">Monthly sales quota</td><td class="l"><b>${f1(q.quota)} lakh t</b> for ${q.month} (${sgn(q.mom, 1)} m/m, ${sgn(q.yoy, 1)} y/y)</td><td class="l">${pct(q.vs_desk_cons_pct)} vs monthly consumption at 278 lakh t a year, ${pct(q.vs_govt_cons_pct)} at the government's 290. ${link('Mills had to sell 45% by 15 Dec', q.pacing_url)} after slow early-month selling: the government is pushing sugar out of mill godowns to hold prices, while mills prefer to wait.</td></tr>` : ''}
+          ${Po.stock_limit_now ? `<tr><td class="l">Dealer stock limits</td><td class="l"><b>${f0(Po.stock_limit_now.limit_qtl)} qtl, ${Po.stock_limit_now.days} days</b> to ${Po.stock_limit_now.valid_to}</td><td class="l">${esc(Po.stock_limit_now.direction)} from ${f0(Po.stock_limit_now.prev_qtl)} qtl and ${Po.stock_limit_now.prev_days} days (October, the tightest point): the hoarding worry has faded as the crush arrived, but curbs stay in place through March.</td></tr>` : ''}
+          ${gv ? `<tr><td class="l">Government balance</td><td class="l"><b>${mt(gv.production)} Mt</b> output, ${mt(gv.consumption)} Mt use</td><td class="l">${mt(gv.opening)} Mt opening leaves ${mt(gv.closing_no_imports)} Mt (${f1(gv.closing_months)} months) at end-September without imports; target ${mt(gv.import_target_lo)}–${mt(gv.import_target_hi)} Mt through Registration Certificates, ${f2(gv.arrived / 10)} Mt arrived. ${link('Food Secretary, 18 Dec', gv.url)}</td></tr>` : ''}
+          ${In.india_lo ? `<tr><td class="l">Industry estimates</td><td class="l"><b>${mt(In.india_lo)}–${mt(In.india_hi)} Mt</b> white value</td><td class="l">The headline gain is flattered by the early start and no ethanol diversion; a slower crush raises the odds of imports above 2 Mt.</td></tr>` : ''}</table></div>
+        <details style="margin-top:6px"><summary>Stock-limit history</summary><div class="tbl"><table><tr><th class="l">From</th><th class="l">To</th><th class="l">Who</th><th>Limit, qtl</th><th>Days</th><th class="l">Source</th></tr>
+          ${sl.map(r => `<tr><td class="l">${r.effective}</td><td class="l">${r.valid_to}</td><td class="l">${esc(r.holder)}</td><td class="n">${r.limit_qtl ? f0(r.limit_qtl) : '–'}${r.metro_limit_qtl ? ` (${esc(r.metro)} ${f0(r.metro_limit_qtl)})` : ''}</td><td class="n">${r.holding_days || '–'}</td><td class="l">${link(r.source, r.url)}</td></tr>`).join('')}</table></div></details>
+      </div></div>
+      ${Sc ? `<h3 style="margin-top:10px">Production cases and the import need</h3>
+      <div class="tbl"><table><tr><th class="l">Case</th><th>Production, lakh t</th><th>Imports for ${f1(Sc.norm_months)} months' stock at ${f0(Sc.cons)} use</th><th>Imports for 2 months at the government's ${f0(Sc.govt_cons)}</th><th>End-Sep stock with no imports, months</th></tr>${scRows}</table></div>
+      <p class="note">Opening stock ${f0(Sc.opening)} lakh t, no exports. Every case needs imports well beyond the 10 lakh t duty-free quota. Production would have to be above about ${f0(Sc.price_ceiling_production)} lakh t for the quota cargoes already contracted to fill the stock norm, which is when ex-mill prices should drop below import parity; today's prices say the market sees nothing like that.</p>` : ''}
+      ${Br ? `<h3 style="margin-top:10px">Centre-South endgame</h3><p>MAPA: ${f2(Br.sugar_mt)} Mt of sugar to ${Br.to} (last fortnight ${f2(Br.last_fortnight_mt)} Mt). ${esc(Br.text)} That leaves ${f2(Br.left_lo)}–${f2(Br.left_hi)} Mt to come from December to March. Next: ${esc(Br.next)}.</p>` : ''}
+      <p class="note">Variables: ${(G.variables || []).map(esc).join('; ')}.</p></div>`;
   }
 
   // ---------- India crush tracker, season projection, balance and import need ----------

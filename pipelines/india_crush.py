@@ -259,7 +259,7 @@ def main():
         if not t:
             continue
         got = []
-        if "isma" in tl and ("production" in tl or "output" in tl):
+        if ("isma" in tl or re.search(r"(india.s|all.india) sugar (production|output)", tl)) and ("production" in tl or "output" in tl):  # titles without "ISMA" (15 Dec 2026)
             got = parse_isma(title + ". " + t, ref)
             src = "ISMA via ChiniMandi (auto)"
         elif "maharashtra" in tl and ("quintal" in tl or "sugar production" in tl or "crush" in tl):

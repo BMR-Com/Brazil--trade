@@ -7,7 +7,7 @@ const Sugar = (() => {
     ['su-eth', 'Ethanol parity &amp; mix'], ['su-white', 'White premium'], ['su-exp', 'Brazil exports'], ['su-hedge', 'Mill hedge books'], ['su-asia', 'India &amp; Thailand'], ['su-india', 'India detail'], ['su-eu', 'Europe'], ['su-deliv', 'Deliveries &amp; revisions'],
     ['su-flows', 'Futures, options &amp; COT'], ['su-rv', 'Spreads &amp; vol'], ['su-outlook', 'Outlook'], ['su-reports', 'Reports'], ['su-seas', 'Seasonality &amp; technicals']];
   const body = () => $('#suBody');
-  const f1 = v => fmt(v, 1), f2 = v => fmt(v, 2);
+  const f0 = v => fmt(v, 0), f1 = v => fmt(v, 1), f2 = v => fmt(v, 2);
   const load = () => S ? Promise.resolve(S) : getJSON('sugar/data/sugar.json').then(d => (S = d));
   function shell() {
     $('#sugar').innerHTML = `<nav class="tabs" id="suTabs">${TABS.map(([k, l], i) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${i + 1} · ${l}</button>`).join('')}</nav><main><div id="suBody"></div></main>`;
@@ -381,6 +381,15 @@ const Sugar = (() => {
       ['Ethanol parity', tilt(Pa.eth_minus_sugar, 1), `Sugar ${f2(Pa.sb)} ¢/lb against hydrous parity ${f2(Pa.parity)} ¢/lb: ${Pa.eth_minus_sugar < 0 ? 'sugar pays more than ethanol, so mills keep the sugar mix high and Brazil makes more sugar (bearish), and the ethanol floor sits below today’s price. When sugar falls to parity, mills shift cane to ethanol, but that changes the mix over a season, not the price week to week' : 'ethanol pays more, so mills cut the sugar mix and Brazil makes less sugar (supportive); parity acts as a floor under No. 11'}.`],
       ['Refining demand', tilt((wp?.prem || 90) - 90, 10), wp ? `Front white premium $${f1(wp.prem)}/t (${wp.pair}), ${ordn(wp.pct_vs_hist)} percentile of past years.` : 'No white premium data.'],
     ];
+    const IG = await getJSON('data/sugar/world.json').then(w => w.india && w.india.signals).catch(() => null);
+    if (IG && IG.production) {
+      const d = IG.production, p = IG.prices, g = (IG.policy || {}).govt, b = IG.brazil;
+      F.push(['India crop and imports', d.yoy_lfl_pct < -5 ? '<span class="up">supportive</span>' : 'neutral',
+        `Headline crush ${sgn(d.yoy_headline_pct, 0, '%')} on the year, but ${sgn(d.yoy_lfl_pct, 0, '%')} like for like (early Maharashtra start and last year's ethanol diversion removed), pointing to about ${f0(d.crush_implied)} lakh t; ${d.slowdown ? 'crush pace: ' + d.slowdown.flag + '. ' : ''}${g ? `The government sees ${f1(g.production / 10)} Mt against ${f1(g.consumption / 10)} Mt use and wants ${f0(g.import_target_lo / 10)}–${f0(g.import_target_hi / 10)} Mt of imports. ` : ''}A slower crush lifts the odds of imports above 2 Mt.`]);
+      if (p) F.push(['India import parity', p.read === 'shut' ? '<span class="up">supportive</span>' : 'neutral',
+        `Maharashtra S-grade Rs ${f0(p.mh_s_mid * 10)}/t makes imports pay below about ${f2(p.breakeven_c)}¢ against No. 11 at ${f2(p.sb)}¢ (window ${p.read}). Indian buying should absorb dips toward the break-even; S-grade near Rs 52,000/t would let No. 11 reach about 18.5¢ with imports still working. Domestic sugar is ${f2(p.gap_sb_c)}¢ over No. 11, ${ordn(p.gap_sb_pctile)} percentile of the desk's history.`]);
+      if (b) F.push(['Centre-South endgame', 'neutral', `${f2(b.sugar_mt)} Mt to ${b.to}; industry estimates 37.5–38.4 Mt with nothing above 38.5 after early mill closures. First-half December at 0.5 Mt or more points to about 38.0 Mt; 0.3 Mt or less to 37.5–37.9.`]);
+    }
     body().innerHTML = `<div class="card"><h2>Sugar outlook factors</h2><div class="tbl"><table>${F.map(([a, t, x]) => `<tr><td class="l"><b>${a}</b></td><td>${t}</td><td class="l sv-w">${x}</td></tr>`).join('')}</table></div>
         <p class="note">Rule-of-thumb read of the data on these tabs, for the price of raw sugar: supportive = points to higher prices, bearish = lower. Not a forecast.</p></div>
       <div id="suSig" style="margin-top:12px"></div>
