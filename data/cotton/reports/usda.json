@@ -76,6 +76,17 @@
    "auto": false
   },
   {
+   "date": "2026-12-14",
+   "title": "ERS Cotton and Wool Outlook: December 2026 — Global 2026/27 Cotton Ending Stocks Projected the Lowest Since 2011/12",
+   "url": "https://www.ers.usda.gov/publications/116025",
+   "kind": "ers",
+   "tag": "ERS outlook",
+   "key_points": [
+    "Department of Agriculture (USDA) cotton projections for 2026/27 (August–July) indicate that global ending stocks are forecast to decline 9 percent (6.9 million bales) from the previous year to 67.7 million bales, the lowest in 15 years (figure 1)."
+   ],
+   "auto": true
+  },
+  {
    "date": "2026-12-10",
    "title": "FAS Cotton: World Markets and Trade, December 2026 — U.S. Cotton Exports Forecast Higher on Strong",
    "url": "https://apps.fas.usda.gov/psdonline/circulars/cotton.pdf",
@@ -2333,5 +2344,5 @@
    }
   ]
  },
- "built": "2026-12-19 19:44 UTC"
+ "built": "2026-12-21 20:42 UTC"
 }

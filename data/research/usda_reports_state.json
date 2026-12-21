@@ -1,6 +1,6 @@
 {
  "ers": {
-  "checked_max": 115690,
+  "checked_max": 116038,
   "items": {
    "ers-cotton-2026-04": {
     "code": "CWS-26d",
@@ -85,6 +85,18 @@
     "pdf": "https://www.ers.usda.gov/media/29738/cws-26j.pdf",
     "title": "Cotton and Wool Outlook: October 2026",
     "url": "https://www.ers.usda.gov/publications/115624"
+   },
+   "ers-cotton-2026-12": {
+    "code": "CWS-26k",
+    "date": "2026-12-14",
+    "headline": "Global 2026/27 Cotton Ending Stocks Projected the Lowest Since 2011/12",
+    "id": 116025,
+    "key": "ers-cotton-2026-12",
+    "market": "cotton",
+    "month": "2026-12",
+    "pdf": "https://www.ers.usda.gov/media/30499/cws-26k.pdf",
+    "title": "Cotton and Wool Outlook: December 2026",
+    "url": "https://www.ers.usda.gov/publications/116025"
    },
    "ers-sugar-2026-04": {
     "code": "SSS-M-452",
@@ -181,6 +193,18 @@
     "pdf": "https://www.ers.usda.gov/media/30375/sss-m-459.pdf",
     "title": "Sugar and Sweeteners Outlook: November 2026",
     "url": "https://www.ers.usda.gov/publications/115678"
+   },
+   "ers-sugar-2026-12": {
+    "code": "SSS-M-460",
+    "date": "2026-12-16",
+    "headline": "U.S. 2026/27 Sugar Supply Is Reduced Mostly on Lower Imports From Mexico",
+    "id": 116036,
+    "key": "ers-sugar-2026-12",
+    "market": "sugar",
+    "month": "2026-12",
+    "pdf": "https://www.ers.usda.gov/media/30540/sss-m-460.pdf",
+    "title": "Sugar and Sweeteners Outlook: December 2026",
+    "url": "https://www.ers.usda.gov/publications/116036"
    }
   }
  },
@@ -23853,8 +23877,8 @@
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0052.pdf"
   }
  },
- "last_ok": "2026-12-18T23:28Z",
- "updated": "2026-12-18T23:28Z",
+ "last_ok": "2026-12-21T20:42Z",
+ "updated": "2026-12-21T20:42Z",
  "wmt": {
   "wmt-coffee-2026-07": {
    "first_seen": "2026-11-18",

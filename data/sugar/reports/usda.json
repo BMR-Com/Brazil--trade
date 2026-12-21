@@ -7,6 +7,19 @@
  "note": "GAIN reports are written by USDA's overseas posts and are not official USDA estimates; the official number is the one in the report's own table (USDA Official). Following the desk's rule, the points show how far Post is from USDA and how Post changed its own numbers, not the levels alone.",
  "entries": [
   {
+   "date": "2026-12-16",
+   "title": "ERS Sugar and Sweeteners Outlook: December 2026 — U.S. 2026/27 Sugar Supply Is Reduced Mostly on Lower Imports From Mexico",
+   "url": "https://www.ers.usda.gov/publications/116036",
+   "kind": "ers",
+   "tag": "ERS outlook",
+   "key_points": [
+    "U.S. fiscal year 2026/27 (October 2026–September 2027) sugar supply is reduced from last month by 45,000 short tons, raw value (STRV) to 14.104 million, the lowest since 2020/21.",
+    "Beginning stocks are raised 25,000 STRV to 2.224 million, mainly on 2025/26 updates to sugar production (particularly for Louisiana) in the USDA, Farm Service Agency Sweetener Market Data (SMD) report.",
+    "U.S. 2026/27 sugar imports from Mexico are lowered to 940,000 STRV, a level that will achieve a 13.5-percent stocks-to-use ratio (per the U.S.-Mexico Sugar Suspension Agreements)."
+   ],
+   "auto": true
+  },
+  {
    "date": "2026-11-17",
    "title": "ERS Sugar and Sweeteners Outlook: November 2026 — U.S. 2026/27 Sugar Supply and Use Are Lowered",
    "url": "https://www.ers.usda.gov/publications/115678",
@@ -1576,5 +1589,5 @@
    }
   ]
  },
- "built": "2026-12-19 19:44 UTC"
+ "built": "2026-12-21 20:42 UTC"
 }
