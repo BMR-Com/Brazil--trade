@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-21 00:37 UTC",
- "asof": "2026-12-18",
+ "generated": "2026-12-21 23:56 UTC",
+ "asof": "2026-12-21",
  "markets": [
   {
    "sym": "CT",
@@ -13,17 +13,17 @@
     {
      "event": "First notice",
      "date": "2027-02-22",
-     "bd": 42
+     "bd": 41
     },
     {
      "event": "Last trading day",
      "date": "2027-03-08",
-     "bd": 52
+     "bd": 51
     },
     {
      "event": "Last notice",
      "date": "2027-03-17",
-     "bd": 59
+     "bd": 58
     }
    ],
    "index_roll": {
@@ -38,25 +38,25 @@
    },
    "spread": {
     "pair": "Mar 27/May 27",
-    "now": -0.89,
-    "date": "2026-12-18",
-    "chg_1w": 0.0,
-    "front": 91.81,
-    "next": 92.7,
+    "now": -0.96,
+    "date": "2026-12-21",
+    "chg_1w": -0.06,
+    "front": 89.43,
+    "next": 90.39,
     "unit": "¢/lb",
     "sign": "front minus next; negative = carry",
     "carry": {
-     "date": "2026-12-18",
-     "next_over_front": 0.89,
-     "full_carry": 4.18,
-     "pct_of_full_carry": 21.3,
-     "pct_1w_ago": 21.2,
+     "date": "2026-12-21",
+     "next_over_front": 0.96,
+     "full_carry": 4.13,
+     "pct_of_full_carry": 23.2,
+     "pct_1w_ago": 21.6,
      "storage": 2.01,
-     "financing": 0.81,
-     "penalties": 1.37,
+     "financing": 0.79,
+     "penalties": 1.33,
      "cert_premium_pts": 501.0,
      "basis": "certs on board",
-     "shortfall": 3.29,
+     "shortfall": 3.17,
      "src": "data/cotton/carry_history.csv (certs tab)"
     }
    },
@@ -91,75 +91,77 @@
     "src": "CFTC disaggregated, futures only"
    },
    "options": {
-    "series": "Jan 27",
+    "series": "Mar 27",
     "underlying": "Mar 27",
-    "expiry": "2026-12-18",
-    "bd_to_expiry": 0,
+    "expiry": "2027-02-05",
+    "bd_to_expiry": 31,
     "F": 84.24,
-    "call_oi": 11388,
-    "put_oi": 13702,
-    "pc_oi": 1.2,
+    "call_oi": 67606,
+    "put_oi": 37038,
+    "pc_oi": 0.55,
     "date": "2026-11-27",
     "top_calls": [
      {
-      "K": 80.0,
-      "oi": 1461,
-      "chg": 0
-     },
-     {
-      "K": 83.0,
-      "oi": 1219,
-      "chg": 0
+      "K": 85.0,
+      "oi": 8973,
+      "chg": -126
      },
      {
       "K": 90.0,
-      "oi": 1193,
-      "chg": -16
+      "oi": 8356,
+      "chg": 1027
      },
      {
-      "K": 86.0,
-      "oi": 1018,
+      "K": 95.0,
+      "oi": 7179,
+      "chg": 816
+     },
+     {
+      "K": 120.0,
+      "oi": 4412,
       "chg": 0
      },
      {
-      "K": 87.0,
-      "oi": 906,
-      "chg": -21
+      "K": 84.0,
+      "oi": 3339,
+      "chg": -90
      }
     ],
     "top_puts": [
      {
-      "K": 82.0,
-      "oi": 2906,
-      "chg": 0
+      "K": 81.0,
+      "oi": 6955,
+      "chg": 4033
      },
      {
-      "K": 83.0,
-      "oi": 1538,
-      "chg": 0
+      "K": 77.0,
+      "oi": 3810,
+      "chg": -1
      },
      {
       "K": 80.0,
-      "oi": 1533,
-      "chg": -5
+      "oi": 3595,
+      "chg": -159
+     },
+     {
+      "K": 84.0,
+      "oi": 2652,
+      "chg": 1618
      },
      {
       "K": 78.0,
-      "oi": 1282,
-      "chg": 0
-     },
-     {
-      "K": 81.0,
-      "oi": 885,
-      "chg": -274
+      "oi": 2542,
+      "chg": 495
      }
     ],
-    "expired": [],
+    "expired": [
+     "Jan 27 options expired 2026-12-18"
+    ],
     "src": "ICE option settlement files, last good session 2026-11-27"
    },
    "index_roll_past": false,
    "read": [
-    "Mar 27/May 27 pays +0.89¢, 21.3% of full carry (4.18¢) on 2026-12-18, up from 21.2% a week earlier. Taking certs and redelivering does not cover storage, financing and penalties (3.29¢ short), and the certs on board carry an average ICE premium of +501 pts that a taker pays.",
+    "Mar 27/May 27 pays +0.96¢, 23.2% of full carry (4.13¢) on 2026-12-21, up from 21.6% a week earlier. Taking certs and redelivering does not cover storage, financing and penalties (3.17¢ short), and the certs on board carry an average ICE premium of +501 pts that a taker pays.",
     "On-call against March 2027 (2026-12-11): 35,431 lots unfixed sales (mills still to buy futures to fix) and 15,923 lots unfixed purchases (sellers still to fix by selling); net +19,508 lots."
    ]
   },
@@ -167,53 +169,53 @@
    "sym": "KC",
    "name": "Coffee C",
    "errors": [],
-   "contract": "KCZ2026",
-   "next": "KCH2027",
-   "label": "Dec 26",
+   "contract": "KCH2027",
+   "next": "KCK2027",
+   "label": "Mar 27",
    "calendar": [
     {
      "event": "First notice",
-     "date": "2026-11-19",
-     "bd": -20
+     "date": "2027-02-18",
+     "bd": 39
     },
     {
      "event": "Last trading day",
-     "date": "2026-12-18",
-     "bd": 0
+     "date": "2027-03-18",
+     "bd": 59
     },
     {
      "event": "Last notice",
-     "date": "2026-12-21",
-     "bd": 1
+     "date": "2027-03-19",
+     "bd": 60
     }
    ],
    "index_roll": {
     "gsci": [
-     "2026-11-06",
-     "2026-11-12"
+     "2027-02-05",
+     "2027-02-11"
     ],
     "bcom": [
-     "2026-11-09",
-     "2026-11-13"
+     "2027-02-08",
+     "2027-02-12"
     ]
    },
    "spread": {
-    "pair": "Dec 26/Mar 27",
-    "now": 2.45,
-    "date": "2026-12-18",
-    "chg_1w": -1.65,
-    "front": 289.7,
-    "next": 287.25,
+    "pair": "Mar 27/May 27",
+    "now": 8.1,
+    "date": "2026-12-21",
+    "chg_1w": -0.4,
+    "front": 287.8,
+    "next": 279.7,
     "unit": "¢/lb",
     "sign": "front minus next; negative = carry"
    },
    "oi": null,
    "certs": {
-    "now": 467411,
-    "date": "2026-12-18",
+    "now": 466751,
+    "date": "2026-12-21",
     "unit": "bags",
-    "chg_1w": 53534,
-    "pending": 22986,
+    "chg_1w": 39879,
+    "pending": 28951,
     "src": "ICE daily certified arabica report"
    },
    "oncall": null,
@@ -232,7 +234,7 @@
     "series": "Mar 27",
     "underlying": "Mar 27",
     "expiry": "2027-02-10",
-    "bd_to_expiry": 35,
+    "bd_to_expiry": 34,
     "F": 275.55,
     "call_oi": 27210,
     "put_oi": 44779,
@@ -295,10 +297,9 @@
     "expired": [],
     "src": "ICE option settlement files, last good session 2026-11-27"
    },
-   "index_roll_past": true,
+   "index_roll_past": false,
    "read": [
-    "Dec 26 is in its delivery period (first notice was 2026-11-19); last trading day 2026-12-18 (0 business days).",
-    "Dec 26/Mar 27 +2.45¢ (inverted) on 2026-12-18; certified stock 467,411 bags on 2026-12-18, +53,534 on the week.",
+    "Mar 27/May 27 +8.10¢ (inverted) on 2026-12-21; certified stock 466,751 bags on 2026-12-21, +39,879 on the week.",
     "Read: front premium with certs not falling: the inversion depends on who holds the certs, not on stock size alone."
    ]
   },
@@ -313,17 +314,17 @@
     {
      "event": "First notice",
      "date": "2027-02-12",
-     "bd": 37
+     "bd": 36
     },
     {
      "event": "Last trading day",
      "date": "2027-03-15",
-     "bd": 57
+     "bd": 56
     },
     {
      "event": "Last notice",
      "date": "2027-03-16",
-     "bd": 58
+     "bd": 57
     }
    ],
    "index_roll": {
@@ -338,11 +339,11 @@
    },
    "spread": {
     "pair": "Mar 27/May 27",
-    "now": -63.0,
-    "date": "2026-12-18",
-    "chg_1w": -17.0,
-    "front": 5595.0,
-    "next": 5658.0,
+    "now": -66.0,
+    "date": "2026-12-21",
+    "chg_1w": -19.0,
+    "front": 5756.0,
+    "next": 5822.0,
     "unit": "$/t",
     "sign": "front minus next; negative = carry"
    },
@@ -364,7 +365,7 @@
     "series": "Feb 27",
     "underlying": "Mar 27",
     "expiry": "2027-01-08",
-    "bd_to_expiry": 13,
+    "bd_to_expiry": 12,
     "F": 5499.0,
     "call_oi": 2749,
     "put_oi": 400,
@@ -431,7 +432,7 @@
    },
    "index_roll_past": false,
    "read": [
-    "Mar 27/May 27 -63 $/t on 2026-12-18 (carry). Certified stocks are not on the desk, so delivery economics cannot be read here."
+    "Mar 27/May 27 -66 $/t on 2026-12-21 (carry). Certified stocks are not on the desk, so delivery economics cannot be read here."
    ]
   },
   {
@@ -445,7 +446,7 @@
     {
      "event": "Last trading day",
      "date": "2027-02-26",
-     "bd": 46
+     "bd": 45
     }
    ],
    "index_roll": {
@@ -460,11 +461,11 @@
    },
    "spread": {
     "pair": "Mar 27/May 27",
-    "now": 0.55,
-    "date": "2026-12-18",
-    "chg_1w": -0.01,
-    "front": 17.76,
-    "next": 17.21,
+    "now": 0.51,
+    "date": "2026-12-21",
+    "chg_1w": -0.11,
+    "front": 17.55,
+    "next": 17.04,
     "unit": "¢/lb",
     "sign": "front minus next; negative = carry"
    },
@@ -486,7 +487,7 @@
     "series": "Mar 27",
     "underlying": "Mar 27",
     "expiry": "2027-02-16",
-    "bd_to_expiry": 38,
+    "bd_to_expiry": 37,
     "F": 18.77,
     "call_oi": 278483,
     "put_oi": 145788,
@@ -553,7 +554,7 @@
    },
    "index_roll_past": false,
    "read": [
-    "Mar 27 expires 2027-02-26 (46 business days); No. 11 has no notice period and delivers FOB origin. Mar 27/May 27 +0.55¢ on 2026-12-18 (front premium). Index roll out of Mar 27: GSCI 2027-02-05 to 2027-02-11."
+    "Mar 27 expires 2027-02-26 (45 business days); No. 11 has no notice period and delivers FOB origin. Mar 27/May 27 +0.51¢ on 2026-12-21 (front premium). Index roll out of Mar 27: GSCI 2027-02-05 to 2027-02-11."
    ]
   }
  ]
