@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21 23:15 UTC",
+ "generated": "2026-12-21 23:32 UTC",
  "today": "2026-12-21",
  "sources": [
   {
@@ -665,9 +665,9 @@
   {
    "group": "Coffee",
    "source": "Cecaf\u00e9 daily registrations",
-   "latest": "2026-12-18",
+   "latest": "2026-12-21",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
