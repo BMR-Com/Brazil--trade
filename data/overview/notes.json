@@ -5,19 +5,19 @@
     "cotton": {
       "date": "2026-12-21",
       "by": "bot",
-      "time": "07:45 CT",
+      "time": "10:46 CT",
       "claude_date": "2026-12-17",
       "fundamental": "3 headlines in the last 76 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 2 up, 0 down by keyword).",
       "events": [
+        "Cotton Pulling Back in Early Monday Trade (Nasdaq, 2026-12-21)",
         "Cotton Posting a Friday Rally (Nasdaq, 2026-12-18)",
-        "Cotton Showing Early Friday Gain (Barchart.com, 2026-12-18)",
-        "Vietnam Offers Growing Market For American Cotton Growers (RFD-TV, 2026-12-18)"
+        "Cotton Showing Early Friday Gain (Barchart.com, 2026-12-18)"
       ]
     },
     "sugar": {
       "date": "2026-12-21",
       "by": "bot",
-      "time": "07:45 CT",
+      "time": "10:46 CT",
       "claude_date": "2026-12-17",
       "fundamental": "4 headlines in the last 76 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 1 up, 0 down by keyword).",
       "events": [
@@ -31,13 +31,13 @@
     "coffee": {
       "date": "2026-12-21",
       "by": "bot",
-      "time": "07:45 CT",
+      "time": "10:46 CT",
       "claude_date": "2026-12-16",
-      "fundamental": "4 headlines in the last 76 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 1 up, 0 down by keyword).",
+      "fundamental": "3 headlines in the last 76 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 1 up, 0 down by keyword).",
       "events": [
-        "ICE's Commodity Traceability Platform Accepted by the National Competent Authority for the Netherlands as a Private Control System for Coffee and Cocoa under EU Deforestation Regulation – Company Announcement - FT.com (Financial Times, 2026-12-18)",
         "Brazilian Real Strength Pushes Coffee Prices Higher (Barchart.com, 2026-12-18)",
-        "Robusta Drives Global Green Coffee Exports to Record High in 2025/26 (Daily Coffee News by Roast Magazine, 2026-12-18)"
+        "Robusta Drives Global Green Coffee Exports to Record High in 2025/26 (Daily Coffee News by Roast Magazine, 2026-12-18)",
+        "Expectations of Reduced Brazil Coffee Exports Boost Prices (Barchart.com, 2026-12-18)"
       ],
       "claude_fund_score": -0.45,
       "fund_score": -0.45
@@ -45,16 +45,16 @@
     "cocoa": {
       "date": "2026-12-21",
       "by": "bot",
-      "time": "07:45 CT",
+      "time": "10:46 CT",
       "claude_date": "2026-12-16",
-      "fundamental": "2 headlines in the last 76 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 1 up, 0 down by keyword).",
+      "fundamental": "2 headlines in the last 76 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 2 up, 0 down by keyword).",
       "events": [
-        "ICE's Commodity Traceability Platform Accepted by the National Competent Authority for the Netherlands as a Private Control System for Coffee and Cocoa under EU Deforestation Regulation – Company Announcement - FT.com (Financial Times, 2026-12-18)",
+        "Cocoa Climbs on Supply Fears (ADMIS, 2026-12-21)",
         "Cocoa Prices Rally on West African Weather Concerns (Nasdaq, 2026-12-19)"
       ],
       "claude_fund_score": -0.1,
       "fund_score": -0.1
     }
   },
-  "bot_note": "Automatic backup read (GitHub Actions) at 2026-12-21 07:45 CT: Claude's desk read had not run for 5+ hours."
+  "bot_note": "Automatic backup read (GitHub Actions) at 2026-12-21 10:46 CT: Claude's desk read had not run for 5+ hours."
 }
