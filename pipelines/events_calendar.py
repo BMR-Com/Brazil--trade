@@ -40,39 +40,8 @@ def bday(d):
 
 
 def nass_events():
-    ev = []
-    seen_months = set()
-    today = pd.Timestamp.now()
-    urls = ["https://www.nass.usda.gov/Publications/Calendar/reports_by_date.php"]
-    for k in range(0, 4):
-        m = (today + pd.DateOffset(months=k))
-        urls += [f"https://www.nass.usda.gov/Publications/Calendar/reports_by_date.php?month={m.month}&year={m.year}",
-                 f"https://www.nass.usda.gov/Publications/Calendar/reports_by_date.php?month={m.month:02d}&year={m.year % 100:02d}"]
-    for u in urls:
-        try:
-            t = requests.get(u, headers=H, timeout=60).text
-        except Exception:
-            continue
-        for cell in re.findall(r'<td class="calendar[^"]*"\s*>(.*?)</td>', t, re.S):
-            cur_time = None
-            for tok in re.finditer(r'<span class="boldThis"><br>([^<]+)</span>|<a href="\./calendar-landing\.php\?source=n&amp;year=(\d+)&amp;month=(\d+)&amp;day=(\d+)&amp;report_id=(\d+)">([^<]+)</a>', cell):
-                if tok.group(1):
-                    cur_time = tok.group(1).strip()
-                    continue
-                y, mo, dd, rid, title = tok.group(2), tok.group(3), tok.group(4), tok.group(5), tok.group(6).strip()
-                seen_months.add((y, mo))
-                if title not in NASS:
-                    continue
-                mk, imp = NASS[title]
-                tct = None
-                if cur_time and "ET" in cur_time:
-                    hh = pd.to_datetime(cur_time.replace(" ET", ""), format="%I:%M %p")
-                    tct = (hh - pd.Timedelta(hours=1)).strftime("%-I:%M %p") + " CT"
-                ev.append({"date": f"20{int(y):02d}-{int(mo):02d}-{int(dd):02d}", "time": tct, "event": f"NASS {title}", "cat": "USDA", "markets": mk, "importance": imp,
-                           "link": f"https://www.nass.usda.gov/Publications/Calendar/calendar-landing.php?source=n&year={y}&month={mo}&day={dd}&report_id={rid}"})
-        time.sleep(1)
-    print("NASS months parsed:", sorted(seen_months))
-    return ev
+    """NASS dates come from data/release_calendar.json and the WASDE list (the NASS calendar page does not allow automated reading)."""
+    return []
 
 
 def rules(start, end):
