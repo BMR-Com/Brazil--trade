@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22 13:44 UTC",
+ "built": "2026-12-22 13:48 UTC",
  "season": "2026/27",
  "arrivals": {
   "date": "2026-12-13",
@@ -15,11 +15,11 @@
   {
    "cc": "CI",
    "name": "Ivory Coast",
-   "kt": 1520.0,
-   "low": 1280.0,
-   "high": 1760.0,
+   "kt": 1540.0,
+   "low": 1330.0,
+   "high": 1720.0,
    "prev": 2185,
-   "basis": "Desk model: port arrivals and rain",
+   "basis": "Desk model: port arrivals and dry-season rain",
    "chg_pct": -30
   },
   {
@@ -65,19 +65,22 @@
  ],
  "cases": [
   {
-   "case": "Dry (40% short)",
+   "case": "Dry (40% short from here)",
    "rain_pct": -40,
-   "kt": 1420.0
+   "mid": 340.0,
+   "kt": 1440.0
   },
   {
-   "case": "Normal",
+   "case": "Normal from here",
    "rain_pct": 0,
-   "kt": 1520.0
+   "mid": 440.0,
+   "kt": 1540.0
   },
   {
-   "case": "Wet (30% above)",
+   "case": "Wet (30% above from here)",
    "rain_pct": 30,
-   "kt": 1600.0
+   "mid": 520.0,
+   "kt": 1620.0
   }
  ],
  "world": {
@@ -86,16 +89,16 @@
   "grindings": 4778,
   "stocks": 1766,
   "mid": {
-   "production": 4510.0,
-   "balance": -310.0
+   "production": 4530.0,
+   "balance": -290.0
   },
   "low": {
-   "production": 4270.0,
-   "balance": -550.0
+   "production": 4320.0,
+   "balance": -500.0
   },
   "high": {
-   "production": 4750.0,
-   "balance": -70.0
+   "production": 4710.0,
+   "balance": -110.0
   }
  },
  "lines": {
@@ -608,10 +611,126 @@
   "pct90": -14,
   "to": "2026-12-21"
  },
- "dry_season": {
-  "pct": -4,
-  "share_in": 16
+ "crops": {
+  "main": 1100.0,
+  "main_range": [
+   990.0,
+   1210.0
+  ],
+  "mid": 440.0,
+  "main_last": 1432,
+  "mid_last": 753
  },
+ "dry_season": {
+  "pct": -7,
+  "share_in": 58,
+  "last_season": 31,
+  "to": "2026-12-17"
+ },
+ "mid_history": [
+  {
+   "season": "2015/16",
+   "rain": -32,
+   "mid": 361
+  },
+  {
+   "season": "2016/17",
+   "rain": 23,
+   "mid": 617
+  },
+  {
+   "season": "2018/19",
+   "rain": 5,
+   "mid": 394
+  },
+  {
+   "season": "2019/20",
+   "rain": -12,
+   "mid": 457
+  },
+  {
+   "season": "2020/21",
+   "rain": 12,
+   "mid": 603
+  },
+  {
+   "season": "2021/22",
+   "rain": -17,
+   "mid": 251
+  },
+  {
+   "season": "2022/23",
+   "rain": 8,
+   "mid": 460
+  },
+  {
+   "season": "2023/24",
+   "rain": -18,
+   "mid": 376
+  },
+  {
+   "season": "2024/25",
+   "rain": -30,
+   "mid": 377
+  },
+  {
+   "season": "2025/26",
+   "rain": 31,
+   "mid": 755
+  }
+ ],
+ "farm_prices": [
+  {
+   "country": "Ivory Coast",
+   "system": "State fixes one price per crop",
+   "price": "1,200 CFA/kg",
+   "usd_t": 1957.0,
+   "share_pct": 37,
+   "as_of": "2026-09-01",
+   "how": "The regulator sells most of the crop forward, up to a year ahead, then guarantees farmers at least 60% of the average price it achieved. Separate prices for the main crop and the mid-crop.",
+   "lag": "Slowest: the farmer is paid on last season's market"
+  },
+  {
+   "country": "Ghana",
+   "system": "State fixes one price per season",
+   "price": "42,400 cedis/t",
+   "usd_t": 3516.0,
+   "share_pct": 66,
+   "as_of": "2026-09-25",
+   "how": "The cocoa board pays at least 70% of the export value it realised (71.18% this season). It can revise mid-season and has cut and raised within a year. Late payment by buyers pushes beans across the border.",
+   "lag": "Slow, but reviewed in season"
+  },
+  {
+   "country": "Cameroon",
+   "system": "Free market",
+   "price": "2,700–2,800 CFA/kg at Douala",
+   "usd_t": 4486.0,
+   "share_pct": 84,
+   "as_of": "2026-12-15",
+   "how": "Exporters bid daily against a published export reference price. The government names a floor price, but the market has traded below it.",
+   "lag": "Days"
+  },
+  {
+   "country": "Nigeria",
+   "system": "Free market since 1986",
+   "price": "5,419 naira/kg on the exchange",
+   "usd_t": 3953.0,
+   "share_pct": 67,
+   "as_of": "2026-11-27",
+   "how": "No marketing board. The local price is the world price times the naira, so a weaker naira raises farm income.",
+   "lag": "Days"
+  },
+  {
+   "country": "Ecuador",
+   "system": "Free market",
+   "price": "about 90% of the world price",
+   "usd_t": null,
+   "share_pct": 90,
+   "as_of": "2025-07-01",
+   "how": "Exporters compete and farmers replant fast with high-yield trees, so output follows price more than in Africa.",
+   "lag": "Days"
+  }
+ ],
  "forecasts": [
   {
    "cc": "CI",
@@ -722,16 +841,16 @@
   "Ivory Coast port arrivals since 1 October, against past seasons at the same date",
   "Past Ivory Coast and Ghana crops (FAO, ICCO, COCOBOD)",
   "Monthly rain in 16 growing areas of Ivory Coast, Ghana, Nigeria, Cameroon and Ecuador (CHIRPS, NASA POWER)",
-  "December to March rain ahead of the mid-crop",
+  "November to February rain (TAMSAT), ahead of the April–September mid-crop",
   "Published crop forecasts for the other origins",
   "ICCO world production and grindings"
  ],
  "track": [
   {
    "arrivals_to": "2026-12-13",
-   "ci": 1520.0,
-   "low": 1280.0,
-   "high": 1760.0
+   "ci": 1540.0,
+   "low": 1330.0,
+   "high": 1720.0
   }
  ]
 }

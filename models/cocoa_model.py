@@ -2,11 +2,12 @@
 
 1. Before arrivals (to about November): last season's crop and dry-season rain (Ivory Coast only; rain has not predicted
    Ghana's crop, so Ghana carries the middle of published forecasts).
-2. From December: Ivorian port arrivals since 1 October against past seasons at the same date (hard data), like the
-   ginnings step of the cotton model.
-3. December-March rain moves the mid-crop: shown as dry / normal / wet cases.
+2. Main crop (October-March, Ivory Coast): port arrivals since 1 October against past seasons at the same date (hard
+   data), like the ginnings step of the cotton model.
+3. Mid-crop (April-September, Ivory Coast): set by November-February rain, when its flowers open and its pods fill.
+   Daily TAMSAT rain; days still to come are taken as normal, with dry and wet cases.
 
-In:  data/cocoa/model/{arrivals,production,forecasts,chirps}.csv, wx/*.csv.gz, data/cocoa/icco.json
+In:  data/cocoa/model/{arrivals,main_crop,production,forecasts,farm_prices,chirps}.csv, tamsat_daily.csv.gz, wx/*.csv.gz, data/cocoa/icco.json
 Out: data/cocoa/model/forecast.json (outputs and variable names only). `--eval` prints past-season checks and writes nothing.
 """
 from pathlib import Path
@@ -53,10 +54,24 @@ def check():
         return None
 
 
-def dry_season(mm, nc, S):
-    """December-March rain before the mid-crop of season ending S, % against normal (missing months = normal)."""
-    ix = [pd.Period(f"{S-1}-12", "M")] + [pd.Period(f"{S}-{m:02d}", "M") for m in (1, 2, 3)]
-    return 100 * (sum(mm.get(i, nc[i.month]) for i in ix) / sum(nc[i.month] for i in ix) - 1)
+class DryRain:
+    """November-February rain over the Ivorian cocoa belt (TAMSAT daily, 2001-2020 normal)."""
+    def __init__(self):
+        T = pd.read_csv(D / "tamsat_daily.csv.gz", parse_dates=["day"]); T = T[T.cc == "CI"]
+        self.p = T.pivot(index="day", columns="cell", values="mm").mean(axis=1); q = self.p[(self.p.index.year >= 2001) & (self.p.index.year <= 2020)]
+        self.n = {(m, d): q[(q.index.month == m) & (q.index.day == d)].mean() for m in (11, 12, 1, 2) for d in range(1, 32) if (m, d) in set(zip(q.index.month, q.index.day)) and (m, d) != (2, 29)}
+        self.tot = sum(self.n.values()); self.last = self.p.index.max()
+
+    def pct(self, S, rest=0.0, until=None):
+        """% against normal; days not yet seen (or after `until`) run `rest` % off normal."""
+        t = 0.0
+        for (m, d), n in self.n.items():
+            day = pd.Timestamp(S - 1 if m > 10 else S, m, d); v = self.p.get(day, np.nan)
+            t += n * (1 + rest / 100) if np.isnan(v) or (until is not None and day > until) else v
+        return 100 * (t / self.tot - 1)
+
+    def seen(self, S):
+        return sum(n for (m, d), n in self.n.items() if pd.Timestamp(S - 1 if m > 10 else S, m, d) <= self.last) / self.tot
 
 
 def at(A, S, doy):
@@ -82,11 +97,15 @@ def loo(T):
     return pd.Series({i: T.f[i] / pace(T.drop(i), T.c[i]) for i in T.index})     # actual / predicted
 
 
-def rain_effect(P, mm, nc):
-    """% change in the crop per 1% of December-March rain, with last year's change as control (1999 on)."""
-    y = np.log(P / P.shift(1)); yrs = [s for s in range(1999, int(P.index.max()) + 1) if s in y.index]
-    X = np.c_[np.ones(len(yrs)), y.shift(1).loc[yrs], [min(dry_season(mm, nc, s), 60) for s in yrs]]
-    b = np.linalg.lstsq(X, y.loc[yrs], rcond=None)[0]; return float(b[2])
+def crops(A, P, DR, S, doy, c, skip=None, until=None, rest=0.0):
+    """Ivory Coast main crop and mid-crop for season S from arrivals `c` on day `doy`. skip: season left out (checks)."""
+    K = pd.read_csv(D / "main_crop.csv").set_index("season_end").main_kt; F = pd.DataFrame({"f": K}); F["mid"] = P.reindex(F.index) - F.f
+    F["rain"] = [DR.pct(i) for i in F.index]; F = F.drop([i for i in (S, skip) if i in F.index]).dropna()
+    b = np.polyfit(F.rain, F.mid, 1); r = DR.pct(S, rest, until); mid = max(150.0, float(np.polyval(b, r)))
+    if doy >= 182:
+        m = at(A, S, 182); return m, mid, [m, m], r
+    T = pd.DataFrame({"c": pd.Series({i: at(A, i, doy) for i in F.index}, dtype=float), "f": F.f}).dropna()
+    return pace(T, c), mid, sorted([c * (T.f / T.c).median(), c + (T.f - T.c).median()]), r
 
 
 def main():
@@ -95,21 +114,23 @@ def main():
     S = int(A.season_end.max()); cur = A[A.season_end == S].sort_values("d").iloc[-1]; doy, c = int(cur.d), float(cur.cum_kt)
     R = {k: rain(k) for k in W}; mm, pct, nc, last, firm = R["CI"]
     T = pace_table(A, P["CI"], doy, S)
+    DR = DryRain(); P1 = P["CI"]
     if "--eval" in sys.argv:
-        for q in (doy, 85, 130, 175):
-            t = pace_table(A, P["CI"], q, S); e = 100 * (1 / loo(t) - 1); prev = 100 * (P["CI"].shift(1).reindex(t.index) / t.f - 1)
-            print(f"day {q}: n={len(t)} median miss {e.abs().median():.1f}% mean {e.abs().mean():.1f}% range {e.min():.0f}..{e.max():.0f} over/under {(e>0).sum()}/{(e<0).sum()} | last-year guess {prev.abs().median():.1f}/{prev.abs().mean():.1f}"); print(e.round(1).to_dict())
-        print("rain effect", rain_effect(P["CI"], mm, nc)); return
-    b = rain_effect(P["CI"], mm, nc); har = dry_season(mm, nc, S); base = pace(T, c); q = loo(T)
-    done = sum(nc[p.month] for p in [pd.Period(f"{S-1}-12", "M")] + [pd.Period(f"{S}-{m:02d}", "M") for m in (1, 2, 3)] if p in mm.index) / sum(nc[m] for m in (12, 1, 2, 3))
-    done = min(1.0, done); adj = np.exp(b * har); ci = base * adj
-    r1, r2 = c * (T.f / T.c).median() * adj, (c + (T.f - T.c).median()) * adj          # the two readings also bound the range
-    lo, hi = min(ci * q.quantile(.1), r1, r2), max(ci * q.quantile(.9), r1, r2)
-    cases = [{"case": n, "rain_pct": v, "kt": rd(base * np.exp(b * (har + (1 - done) * v)), -1)} for n, v in (("Dry (40% short)", -40), ("Normal", 0), ("Wet (30% above)", 30))]
+        for q, md in ((doy, (12, 17)), (85, (12, 25)), (130, (2, 8)), (182, (2, 28))):
+            e = {}
+            for i in T.index:
+                x = at(A, i, q)
+                if x: m, d_, _, _ = crops(A, P1, DR, i, q, x, skip=i, until=pd.Timestamp(i - 1 if md[0] > 10 else i, *md)); e[i] = 100 * ((m + d_) / P1[i] - 1)
+            e = pd.Series(e); print(f"day {q}: n={len(e)} median {e.abs().median():.1f}% mean {e.abs().mean():.1f}% range {e.min():.0f}..{e.max():.0f} over/under {(e>0).sum()}/{(e<0).sum()}", e.round(1).to_dict())
+        return
+    run = lambda rest: crops(A, P1, DR, S, doy, c, rest=rest)
+    mainc, mid_, br, har = run(0.0); ci = mainc + mid_; done = DR.seen(S)
+    cases = [{"case": n, "rain_pct": v, "mid": rd(run(v)[1], -1), "kt": rd(mainc + run(v)[1], -1)} for n, v in (("Dry (40% short from here)", -40), ("Normal from here", 0), ("Wet (30% above from here)", 30))]
+    lo, hi = br[0] + run(-40.0)[1], br[1] + run(30.0)[1]
     f = FC[FC.season_end == S]; mid = lambda cc: (lambda g: float(((g.low.fillna(g.high) + g.high) / 2).median()) if len(g) else None)(f[(f.cc == cc)])
     rng = lambda cc: [rd(f[f.cc == cc].low.min()), rd(f[f.cc == cc].high.max())]
     prev = {"CI": float(P["CI"][S - 1]), "GH": float(P["GH"][S - 1]), "NG": 355.0}
-    orig = [{"cc": "CI", "name": NAMES["CI"], "kt": rd(ci, -1), "low": rd(lo, -1), "high": rd(hi, -1), "prev": rd(prev["CI"]), "basis": "Desk model: port arrivals and rain"}]
+    orig = [{"cc": "CI", "name": NAMES["CI"], "kt": rd(ci, -1), "low": rd(lo, -1), "high": rd(hi, -1), "prev": rd(prev["CI"]), "basis": "Desk model: port arrivals and dry-season rain"}]
     for k in ("GH", "NG", "CM", "EC"):
         orig.append({"cc": k, "name": NAMES[k], "kt": 5 * round(mid(k) / 5), "low": rng(k)[0], "high": rng(k)[1], "prev": rd(prev.get(k)) if prev.get(k) else None, "basis": "Middle of published forecasts"})
     for o in orig: o["chg_pct"] = rd(100 * (o["kt"] / o["prev"] - 1)) if o.get("prev") else None
@@ -119,6 +140,8 @@ def main():
         L = L[-1]; ch = sum(o["kt"] - o["prev"] for o in orig if o.get("prev"))
         w = lambda x: {"production": rd(L["production"] + x, -1), "balance": rd((L["production"] + x) * .99 - L["grindings"], -1)}
         world = {"base_season": L["season"], "base_production": L["production"], "grindings": L["grindings"], "stocks": L["stocks"], "mid": w(ch), "low": w(ch - (orig[0]["kt"] - orig[0]["low"])), "high": w(ch + orig[0]["high"] - orig[0]["kt"])}
+    K = pd.read_csv(D / "main_crop.csv").set_index("season_end").main_kt
+    MH = [{"season": f"{i-1}/{str(i)[2:]}", "rain": rd(DR.pct(i)), "mid": rd(P1[i] - K[i])} for i in K.index]
     # chart: this season, last season, average share-of-crop curve
     lines = {str(s): [[int(r.d), float(r.cum_kt)] for r in A[A.season_end == s].sort_values("d").itertuples()] for s in (S - 2, S - 1, S)}
     hist = [{"season": f"{s-1}/{str(s)[2:]}", "ci": rd(P["CI"].get(s, np.nan)), "gh": rd(P["GH"].get(s, np.nan))} for s in range(2008, S)]
@@ -127,9 +150,11 @@ def main():
         ix = p_.index[p_.index >= pd.Period(f"{S-1}-01", "M")]; tab[k] = {"name": NAMES[k], "pct": [[str(i), rd(p_[i])] for i in ix]}
     ly = at(A, S - 1, doy); avg = T.c[T.index >= S - 5].mean()
     out = {"built": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "season": f"{S-1}/{str(S)[2:]}", "arrivals": {"date": str(cur.date.date()), "kt": c, "last_year": rd(ly), "vs_ly_pct": rd(100 * (c / ly - 1)), "avg5": rd(avg), "vs_avg5_pct": rd(100 * (c / avg - 1)), "day": doy, "slowest": bool(c < T.c.min())},
-           "origins": orig, "cases": cases, "world": world, "lines": lines, "history": hist, "rain": tab, "rain_through": str(last.date()), "rain_firm_to": firm, "rain_check": check(), "dry_season": {"pct": rd(har), "share_in": rd(100 * done)},
+           "origins": orig, "cases": cases, "world": world, "lines": lines, "history": hist, "rain": tab, "rain_through": str(last.date()), "rain_firm_to": firm, "rain_check": check(), "crops": {"main": rd(mainc, -1), "main_range": [rd(br[0], -1), rd(br[1], -1)], "mid": rd(mid_, -1), "main_last": rd(at(A, S - 1, 182)), "mid_last": rd(P1[S - 1] - at(A, S - 1, 182))},
+           "dry_season": {"pct": rd(har), "share_in": rd(100 * done), "last_season": rd(DR.pct(S - 1)), "to": str(DR.last.date())},
+           "mid_history": MH, "farm_prices": json.loads(pd.read_csv(D / "farm_prices.csv").to_json(orient="records")),
            "forecasts": json.loads(f.drop(columns="season_end").to_json(orient="records")),
-           "variables": ["Ivory Coast port arrivals since 1 October, against past seasons at the same date", "Past Ivory Coast and Ghana crops (FAO, ICCO, COCOBOD)", "Monthly rain in 16 growing areas of Ivory Coast, Ghana, Nigeria, Cameroon and Ecuador (CHIRPS, NASA POWER)", "December to March rain ahead of the mid-crop", "Published crop forecasts for the other origins", "ICCO world production and grindings"]}
+           "variables": ["Ivory Coast port arrivals since 1 October, against past seasons at the same date", "Past Ivory Coast and Ghana crops (FAO, ICCO, COCOBOD)", "Monthly rain in 16 growing areas of Ivory Coast, Ghana, Nigeria, Cameroon and Ecuador (CHIRPS, NASA POWER)", "November to February rain (TAMSAT), ahead of the April–September mid-crop", "Published crop forecasts for the other origins", "ICCO world production and grindings"]}
     fn = D / "forecast.json"; old = json.loads(fn.read_text()) if fn.exists() else {}
     tr = [x for x in old.get("track", []) if x["arrivals_to"] != str(cur.date.date())]; tr.append({"arrivals_to": str(cur.date.date()), "ci": rd(ci, -1), "low": rd(lo, -1), "high": rd(hi, -1)})
     out["track"] = sorted(tr, key=lambda x: x["arrivals_to"])[-60:]
