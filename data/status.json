@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22 14:19 UTC",
+ "generated": "2026-12-22 14:20 UTC",
  "today": "2026-12-22",
  "sources": [
   {
@@ -689,9 +689,9 @@
   {
    "group": "Sugar",
    "source": "Sugar desk",
-   "latest": "2026-12-21",
+   "latest": "2026-12-22",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -784,7 +784,19 @@
   },
   {
    "group": "Sugar",
-   "source": "Agency revisions: ISO, EC, Conab, USDA (manual)",
+   "source": "Conab cane and cotton surveys",
+   "latest": "2026-12-22",
+   "cadence": "each survey",
+   "age": 0,
+   "age_unit": "days",
+   "limit": 5,
+   "state": "ok",
+   "manual": false,
+   "used_in": "conab crops"
+  },
+  {
+   "group": "Sugar",
+   "source": "Agency revisions: ISO, EC, USDA (manual)",
    "latest": "2026-12-14",
    "cadence": "monthly",
    "age": 8,
