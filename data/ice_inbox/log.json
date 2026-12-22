@@ -57,18 +57,18 @@
    "stored": "data/ice_staging/pdfs/SB_2026_12_18.pdf"
   },
   "ct_grade": {
-   "received": "2026-11-17 16:34 UTC",
-   "file": "CottonGradeAndStapleReport-3.csv",
+   "received": "2026-12-22 15:17 UTC",
+   "file": "cotton_grade_staple_20261221.csv",
    "label": "Cotton certs: grade / staple",
-   "report_date": "2026-11-16",
-   "stored": "data/cotton/ice/grade_staple_2026-11-16.csv"
+   "report_date": "2026-12-21",
+   "stored": "data/cotton/ice/grade_staple_2026-12-21.csv"
   },
   "ct_warehouse": {
-   "received": "2026-11-17 16:34 UTC",
-   "file": "CottonStockByWarehouseReport-3.csv",
+   "received": "2026-12-22 15:17 UTC",
+   "file": "cotton_warehouse_20261221.csv",
    "label": "Cotton certs: stock by warehouse",
-   "report_date": "2026-11-16",
-   "stored": "data/cotton/ice/warehouse_2026-11-16.csv"
+   "report_date": "2026-12-21",
+   "stored": "data/cotton/ice/warehouse_2026-12-21.csv"
   },
   "ct_strength": {
    "received": "2026-11-17 16:34 UTC",
@@ -78,15 +78,15 @@
    "stored": "data/cotton/ice/strength_2026-11-16.csv"
   },
   "ct_yog": {
-   "received": "2026-11-17 16:34 UTC",
-   "file": "CottonYearOfGrowthReport-2.csv",
+   "received": "2026-12-22 15:17 UTC",
+   "file": "cotton_crop_year_20261221.csv",
    "label": "Cotton certs: year of growth",
-   "report_date": "2026-11-16",
-   "stored": "data/cotton/ice/year_of_growth_2026-11-16.csv"
+   "report_date": "2026-12-21",
+   "stored": "data/cotton/ice/year_of_growth_2026-12-21.csv"
   },
   "ct_four_months": {
-   "received": "2026-11-17 16:34 UTC",
-   "file": "FourMonthsAndOlderReport.csv",
+   "received": "2026-12-22 15:17 UTC",
+   "file": "cotton_four_months_and_older_2026-11-02.csv",
    "label": "Cotton certs: four months and older",
    "report_date": "2026-11-02",
    "stored": "data/cotton/ice/four_months_older_2026-11-02.csv"
@@ -156,6 +156,83 @@
   }
  },
  "recent": [
+  {
+   "received": "2026-12-22 15:17 UTC",
+   "file": "cotton_warehouse_20261221.csv",
+   "type": "ct_warehouse",
+   "label": "Cotton certs: stock by warehouse",
+   "market": "CT",
+   "report_date": "2026-12-21",
+   "stored": "data/cotton/ice/warehouse_2026-12-21.csv",
+   "note": "26 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_warehouse_20261221.csv"
+  },
+  {
+   "received": "2026-12-22 15:17 UTC",
+   "file": "cotton_warehouse_20261214.csv",
+   "type": "ct_warehouse",
+   "label": "Cotton certs: stock by warehouse",
+   "market": "CT",
+   "report_date": "2026-12-14",
+   "stored": "data/cotton/ice/warehouse_2026-12-14.csv",
+   "note": "26 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_warehouse_20261214.csv"
+  },
+  {
+   "received": "2026-12-22 15:17 UTC",
+   "file": "cotton_grade_staple_20261221.csv",
+   "type": "ct_grade",
+   "label": "Cotton certs: grade / staple",
+   "market": "CT",
+   "report_date": "2026-12-21",
+   "stored": "data/cotton/ice/grade_staple_2026-12-21.csv",
+   "note": "17 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_grade_staple_20261221.csv"
+  },
+  {
+   "received": "2026-12-22 15:17 UTC",
+   "file": "cotton_grade_staple_20261214.csv",
+   "type": "ct_grade",
+   "label": "Cotton certs: grade / staple",
+   "market": "CT",
+   "report_date": "2026-12-14",
+   "stored": "data/cotton/ice/grade_staple_2026-12-14.csv",
+   "note": "17 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_grade_staple_20261214.csv"
+  },
+  {
+   "received": "2026-12-22 15:17 UTC",
+   "file": "cotton_four_months_and_older_2026-11-02.csv",
+   "type": "ct_four_months",
+   "label": "Cotton certs: four months and older",
+   "market": "CT",
+   "report_date": "2026-11-02",
+   "stored": "data/cotton/ice/four_months_older_2026-11-02.csv",
+   "note": "5 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_four_months_and_older_2026-11-02.csv"
+  },
+  {
+   "received": "2026-12-22 15:17 UTC",
+   "file": "cotton_crop_year_20261221.csv",
+   "type": "ct_yog",
+   "label": "Cotton certs: year of growth",
+   "market": "CT",
+   "report_date": "2026-12-21",
+   "stored": "data/cotton/ice/year_of_growth_2026-12-21.csv",
+   "note": "6 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_crop_year_20261221.csv"
+  },
+  {
+   "received": "2026-12-22 15:17 UTC",
+   "file": "cotton_crop_year_20261214.csv",
+   "type": "ct_yog",
+   "label": "Cotton certs: year of growth",
+   "market": "CT",
+   "report_date": "2026-12-14",
+   "stored": "data/cotton/ice/year_of_growth_2026-12-14.csv",
+   "note": "6 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_crop_year_20261214.csv"
+  },
   {
    "received": "2026-12-22 15:05 UTC",
    "file": "cotton_cert_stock_20261218.csv",
@@ -2313,83 +2390,6 @@
    "stored": "data/ice_staging/pdfs/SB_2026_11_25.pdf",
    "note": "staged 643 contract rows for the options archive",
    "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-30 23:57 UTC",
-   "file": "SB_Options_2026-11-24.pdf",
-   "type": "SB_options",
-   "label": "Sugar No 11 options settlement (ICE daily market report)",
-   "market": "SB",
-   "report_date": "2026-11-24",
-   "stored": "data/ice_staging/pdfs/SB_2026_11_24.pdf",
-   "note": "staged 636 contract rows for the options archive",
-   "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-30 23:57 UTC",
-   "file": "SB_Futures_2026-11-25.pdf",
-   "type": "SB_futures",
-   "label": "Sugar No 11 futures settlement (ICE daily market report)",
-   "market": "SB",
-   "report_date": "2026-11-25",
-   "stored": "data/ice_staging/pdfs/SB_2026_11_25-2.pdf",
-   "note": "staged 12 contract rows for the options archive; 12 contracts added to data/sugar/ice_daily_contracts.csv",
-   "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-30 23:57 UTC",
-   "file": "SB_Futures_2026-11-24.pdf",
-   "type": "SB_futures",
-   "label": "Sugar No 11 futures settlement (ICE daily market report)",
-   "market": "SB",
-   "report_date": "2026-11-24",
-   "stored": "data/ice_staging/pdfs/SB_2026_11_24-2.pdf",
-   "note": "staged 12 contract rows for the options archive; 12 contracts added to data/sugar/ice_daily_contracts.csv",
-   "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-30 23:57 UTC",
-   "file": "KC_Options_2026-11-25.pdf",
-   "type": "KC_options",
-   "label": "Coffee options settlement (ICE daily market report)",
-   "market": "KC",
-   "report_date": "2026-11-25",
-   "stored": "data/ice_staging/pdfs/KC_2026_11_25.pdf",
-   "note": "staged 545 contract rows for the options archive",
-   "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-30 23:57 UTC",
-   "file": "KC_Options_2026-11-24.pdf",
-   "type": "KC_options",
-   "label": "Coffee options settlement (ICE daily market report)",
-   "market": "KC",
-   "report_date": "2026-11-24",
-   "stored": "data/ice_staging/pdfs/KC_2026_11_24.pdf",
-   "note": "staged 529 contract rows for the options archive",
-   "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-30 23:57 UTC",
-   "file": "KC_Futures_2026-11-25.pdf",
-   "type": "KC_futures",
-   "label": "Coffee futures settlement (ICE daily market report)",
-   "market": "KC",
-   "report_date": "2026-11-25",
-   "stored": "data/ice_staging/pdfs/KC_2026_11_25-2.pdf",
-   "note": "staged 7 contract rows for the options archive; 7 contracts added to data/coffee/ice_daily_contracts.csv",
-   "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-30 23:57 UTC",
-   "file": "KC_Futures_2026-11-24.pdf",
-   "type": "KC_futures",
-   "label": "Coffee futures settlement (ICE daily market report)",
-   "market": "KC",
-   "report_date": "2026-11-24",
-   "stored": "data/ice_staging/pdfs/KC_2026_11_24-2.pdf",
-   "note": "staged 7 contract rows for the options archive; 7 contracts added to data/coffee/ice_daily_contracts.csv",
-   "original": "removed (the staged copy is the record)"
   }
  ],
  "unrecognised": [
@@ -2434,5 +2434,5 @@
    "received": "2026-11-30 23:57 UTC"
   }
  ],
- "updated": "2026-12-22 15:05 UTC"
+ "updated": "2026-12-22 15:17 UTC"
 }

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22 15:06 UTC",
+ "generated": "2026-12-22 15:17 UTC",
  "today": "2026-12-22",
  "sources": [
   {
@@ -89,36 +89,36 @@
   {
    "group": "Cotton",
    "source": "ICE certs: stock by warehouse (upload)",
-   "latest": "2026-11-16",
+   "latest": "2026-12-21",
    "cadence": "weekly (Mon)",
-   "age": 36,
+   "age": 1,
    "age_unit": "days",
    "limit": 9,
-   "state": "late",
+   "state": "ok",
    "manual": true,
    "used_in": "certs tab"
   },
   {
    "group": "Cotton",
    "source": "ICE certs: grade / staple (upload)",
-   "latest": "2026-11-16",
+   "latest": "2026-12-21",
    "cadence": "weekly (Mon)",
-   "age": 36,
+   "age": 1,
    "age_unit": "days",
    "limit": 9,
-   "state": "late",
+   "state": "ok",
    "manual": true,
    "used_in": "certs tab premiums"
   },
   {
    "group": "Cotton",
    "source": "ICE certs: year of growth (upload)",
-   "latest": "2026-11-16",
+   "latest": "2026-12-21",
    "cadence": "weekly (Mon)",
-   "age": 36,
+   "age": 1,
    "age_unit": "days",
    "limit": 9,
-   "state": "late",
+   "state": "ok",
    "manual": true,
    "used_in": "certs tab"
   },
@@ -1287,9 +1287,9 @@
    "used_in": "options terminal"
   }
  ],
- "late": 13,
+ "late": 10,
  "inbox": {
-  "updated": "2026-12-22 15:05 UTC",
+  "updated": "2026-12-22 15:17 UTC",
   "last": [
    {
     "type": "CT_options",
@@ -1365,27 +1365,27 @@
    },
    {
     "type": "ct_grade",
-    "received": "2026-11-17 16:34 UTC",
-    "file": "CottonGradeAndStapleReport-3.csv",
+    "received": "2026-12-22 15:17 UTC",
+    "file": "cotton_grade_staple_20261221.csv",
     "label": "Cotton certs: grade / staple",
-    "report_date": "2026-11-16",
-    "stored": "data/cotton/ice/grade_staple_2026-11-16.csv"
+    "report_date": "2026-12-21",
+    "stored": "data/cotton/ice/grade_staple_2026-12-21.csv"
    },
    {
     "type": "ct_warehouse",
-    "received": "2026-11-17 16:34 UTC",
-    "file": "CottonStockByWarehouseReport-3.csv",
+    "received": "2026-12-22 15:17 UTC",
+    "file": "cotton_warehouse_20261221.csv",
     "label": "Cotton certs: stock by warehouse",
-    "report_date": "2026-11-16",
-    "stored": "data/cotton/ice/warehouse_2026-11-16.csv"
+    "report_date": "2026-12-21",
+    "stored": "data/cotton/ice/warehouse_2026-12-21.csv"
    },
    {
     "type": "ct_yog",
-    "received": "2026-11-17 16:34 UTC",
-    "file": "CottonYearOfGrowthReport-2.csv",
+    "received": "2026-12-22 15:17 UTC",
+    "file": "cotton_crop_year_20261221.csv",
     "label": "Cotton certs: year of growth",
-    "report_date": "2026-11-16",
-    "stored": "data/cotton/ice/year_of_growth_2026-11-16.csv"
+    "report_date": "2026-12-21",
+    "stored": "data/cotton/ice/year_of_growth_2026-12-21.csv"
    },
    {
     "type": "ct_strength",
@@ -1397,8 +1397,8 @@
    },
    {
     "type": "ct_four_months",
-    "received": "2026-11-17 16:34 UTC",
-    "file": "FourMonthsAndOlderReport.csv",
+    "received": "2026-12-22 15:17 UTC",
+    "file": "cotton_four_months_and_older_2026-11-02.csv",
     "label": "Cotton certs: four months and older",
     "report_date": "2026-11-02",
     "stored": "data/cotton/ice/four_months_older_2026-11-02.csv"
