@@ -989,3 +989,48 @@ asof,sym,item,value,d1,d5,flag
 2026-12-21,CC,wx:ci_dl,,,,0
 2026-12-21,CC,wx:gh_ku,,,,0
 2026-12-21,CC,cot_date,2026-12-16,,,0
+2026-12-22,CT,Flat price (Mar 27),90.1,0.5,-0.17,0
+2026-12-22,CT,Front spread (Mar 27/May 27),-0.99,-0.07,-0.21,0
+2026-12-22,CT,ICE certificated cotton,49263.0,,0.0,0
+2026-12-22,CT,Spot basis (US average),-403.0,0.0,7.0,0
+2026-12-22,CT,Managed money net,85814.0,,15658.0,1
+2026-12-22,CT,Front implied vol (MAR27),28.6,,,0
+2026-12-22,CT,"On-call sales, old crop",69584.0,,642.0,0
+2026-12-22,CT,wx:us_tx,dry,,,0
+2026-12-22,CT,wx:br_mt,dry,,,0
+2026-12-22,CT,wx:br_ba,dry,,,0
+2026-12-22,CT,wx:in_gj,near normal,,,0
+2026-12-22,CT,wx:au_nsw,near normal,,,0
+2026-12-22,CT,cot_date,2026-12-16,,,0
+2026-12-22,SB,Flat price (Mar 27),17.41,-0.15,-0.04,0
+2026-12-22,SB,Front spread (Mar 27/May 27),0.53,0.02,-0.09,0
+2026-12-22,SB,Certified stocks,,,,0
+2026-12-22,SB,Managed money net,121140.0,,-14844.0,0
+2026-12-22,SB,Front implied vol (MAR27),24.9,,,0
+2026-12-22,SB,wx:br_sp,dry,,,0
+2026-12-22,SB,wx:br_spw,dry,,,0
+2026-12-22,SB,wx:br_gos,dry,,,0
+2026-12-22,SB,wx:br_mgc,dry,,,0
+2026-12-22,SB,wx:in_sl,near normal,,,0
+2026-12-22,SB,wx:th_kk,near normal,,,0
+2026-12-22,SB,cot_date,2026-12-16,,,0
+2026-12-22,KC,Flat price (Mar 27),282.05,-4.3,9.35,0
+2026-12-22,KC,Front spread (Mar 27/May 27),8.55,0.65,-0.25,0
+2026-12-22,KC,ICE certified arabica,450707.0,-16044.0,9488.0,1
+2026-12-22,KC,Managed money net,507.0,,-1194.0,0
+2026-12-22,KC,Front implied vol (MAR27),37.4,,,0
+2026-12-22,KC,wx:br_mg,dry,,,0
+2026-12-22,KC,wx:br_cer,dry,,,0
+2026-12-22,KC,wx:br_zm,dry,,,0
+2026-12-22,KC,wx:br_es,dry,,,0
+2026-12-22,KC,wx:vn_dl,near normal,,,0
+2026-12-22,KC,cot_date,2026-12-16,,,0
+2026-12-22,CC,Flat price (Mar 27),5737.0,27.0,563.0,1
+2026-12-22,CC,Front spread (Mar 27/May 27),-65.0,-1.0,-17.0,0
+2026-12-22,CC,Certified stocks,,,,0
+2026-12-22,CC,Managed money net,-19335.0,,-3107.0,0
+2026-12-22,CC,Front implied vol (FEB27),41.0,,,0
+2026-12-22,CC,wx:ci_sb,near normal,,,0
+2026-12-22,CC,wx:ci_dl,near normal,,,0
+2026-12-22,CC,wx:gh_ku,near normal,,,0
+2026-12-22,CC,cot_date,2026-12-16,,,0

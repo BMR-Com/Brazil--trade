@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-22 14:56 UTC",
- "asof": "2026-12-21",
+ "generated": "2026-12-22 23:53 UTC",
+ "asof": "2026-12-22",
  "today": "2026-12-22",
  "active": [
   {
@@ -36,42 +36,12 @@
   {
    "id": "wx_br_es_dry",
    "market": "Coffee C",
-   "text": "Linhares, Espírito Santo: next-15-day ensemble read dry (2026-12-22 to 2027-01-05; ECMWF ENS only)",
+   "text": "Linhares, Espírito Santo: next-15-day ensemble read dry (2026-12-22 to 2027-01-05; ECMWF ENS + AIFS)",
    "on": true,
    "level": null,
    "date": "2026-12-22",
    "new": false,
    "since": "2026-12-14"
-  },
-  {
-   "id": "data_ICE_certs__stock_by_warehouse__upload_",
-   "market": "Data",
-   "text": "ICE certs: stock by warehouse (upload): late (latest 2026-11-16, limit 9 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-22",
-   "new": false,
-   "since": "2026-11-26"
-  },
-  {
-   "id": "data_ICE_certs__grade___staple__upload_",
-   "market": "Data",
-   "text": "ICE certs: grade / staple (upload): late (latest 2026-11-16, limit 9 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-22",
-   "new": false,
-   "since": "2026-11-26"
-  },
-  {
-   "id": "data_ICE_certs__year_of_growth__upload_",
-   "market": "Data",
-   "text": "ICE certs: year of growth (upload): late (latest 2026-11-16, limit 9 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-22",
-   "new": false,
-   "since": "2026-11-26"
   },
   {
    "id": "data_ICE_certs__strength__upload_",
@@ -84,19 +54,9 @@
    "since": "2026-11-26"
   },
   {
-   "id": "data_ICE_certs__stock_by_delivery_point__upload_",
-   "market": "Data",
-   "text": "ICE certs: stock by delivery point (upload): late (latest 2026-11-27, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-22",
-   "new": false,
-   "since": "2026-12-02"
-  },
-  {
    "id": "data_ICE_certs__four_months_and_older__upload_",
    "market": "Data",
-   "text": "ICE certs: four months and older (upload): late (latest 2026-11-02, limit 9 days)",
+   "text": "ICE certs: four months and older (upload): late (latest 2026-12-07, limit 9 days)",
    "on": true,
    "level": null,
    "date": "2026-12-22",
@@ -202,36 +162,46 @@
    "date": "2026-12-22",
    "new": false,
    "since": "2026-12-09"
+  },
+  {
+   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
+   "market": "Data",
+   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
+   "on": true,
+   "level": null,
+   "date": "2026-12-22",
+   "new": true,
+   "since": "2026-12-22"
   }
  ],
  "watch": [
   {
    "market": "Cotton",
-   "text": "Mar 27/May 27 80% of full carry at 3.30¢ May 27 over Mar 27 (now +0.96¢, 2026-12-21)"
+   "text": "Mar 27/May 27 80% of full carry at 3.33¢ May 27 over Mar 27 (now +0.99¢, 2026-12-22)"
   },
   {
    "market": "Cotton",
-   "text": "Certs weekly change beyond ±10,000 bales (latest +0, 2026-11-27)"
+   "text": "Certs weekly change beyond ±10,000 bales (latest +0, 2026-12-21)"
   },
   {
    "market": "Coffee C",
-   "text": "Certs weekly change beyond ±40,000 bags (latest +39,879, 2026-12-21)"
+   "text": "Certs weekly change beyond ±40,000 bags (latest +9,488, 2026-12-22)"
   },
   {
    "market": "Cotton",
-   "text": "Mar 27: 55-day high 92.39, 55-day low 78.88 ¢/lb (settle 89.43 on 2026-12-21)"
+   "text": "Mar 27: 55-day high 92.39, 55-day low 78.88 ¢/lb (settle 90.10 on 2026-12-22)"
   },
   {
    "market": "Sugar No. 11",
-   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 17.55 on 2026-12-21)"
+   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 17.41 on 2026-12-22)"
   },
   {
    "market": "Coffee C",
-   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 287.80 on 2026-12-21)"
+   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 282.05 on 2026-12-22)"
   },
   {
    "market": "Cocoa",
-   "text": "Mar 27: 55-day high 5,989, 55-day low 4,871 $/t (settle 5,756 on 2026-12-21)"
+   "text": "Mar 27: 55-day high 5,954, 55-day low 4,871 $/t (settle 5,737 on 2026-12-22)"
   },
   {
    "market": "Cotton",
@@ -255,7 +225,7 @@
   },
   {
    "market": "Sugar No. 11",
-   "text": "Ethanol parity 16.15¢/lb: No. 11 Mar 27 now 17.55¢ (2026-12-21)"
+   "text": "Ethanol parity 16.10¢/lb: No. 11 Mar 27 now 17.41¢ (2026-12-22)"
   }
  ],
  "rules_checked": 180,
@@ -321,36 +291,6 @@
    "since": "2026-11-24"
   },
   {
-   "id": "data_ICE_certs__stock_by_warehouse__upload_",
-   "market": "Data",
-   "text": "ICE certs: stock by warehouse (upload): late (latest 2026-11-16, limit 9 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-11-26",
-   "new": true,
-   "since": "2026-11-26"
-  },
-  {
-   "id": "data_ICE_certs__grade___staple__upload_",
-   "market": "Data",
-   "text": "ICE certs: grade / staple (upload): late (latest 2026-11-16, limit 9 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-11-26",
-   "new": true,
-   "since": "2026-11-26"
-  },
-  {
-   "id": "data_ICE_certs__year_of_growth__upload_",
-   "market": "Data",
-   "text": "ICE certs: year of growth (upload): late (latest 2026-11-16, limit 9 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-11-26",
-   "new": true,
-   "since": "2026-11-26"
-  },
-  {
    "id": "data_ICE_certs__strength__upload_",
    "market": "Data",
    "text": "ICE certs: strength (upload): late (latest 2026-11-16, limit 9 days)",
@@ -379,16 +319,6 @@
    "date": "2026-11-26",
    "new": true,
    "since": "2026-11-26"
-  },
-  {
-   "id": "data_ICE_certs__stock_by_delivery_point__upload_",
-   "market": "Data",
-   "text": "ICE certs: stock by delivery point (upload): late (latest 2026-11-27, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-02",
-   "new": true,
-   "since": "2026-12-02"
   },
   {
    "id": "data_Crop_projection_input__crop_progress",
@@ -459,6 +389,16 @@
    "date": "2026-12-14",
    "new": true,
    "since": "2026-12-16"
+  },
+  {
+   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
+   "market": "Data",
+   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
+   "on": true,
+   "level": null,
+   "date": "2026-12-22",
+   "new": true,
+   "since": "2026-12-22"
   }
  ],
  "last_email": null,
