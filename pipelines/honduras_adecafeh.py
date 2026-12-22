@@ -60,7 +60,7 @@ def parse(page):
     R = {}
     cy = f(r"Cosecha (\d{4}/\d{4}) Cifras") or f(r"Cosecha (\d{4}/\d{4})(?! \(cerrada\))")
     a = f(r"datos al (\d{1,2}) de (\w+),? (?:de |del )?(\d{4})")
-    e = f(r"pron[óo]stico(?: preliminar)? de exportaciones es de ([\d.]+) millones de sacos.{0,120}?(reducci[óo]n|disminuci[óo]n|aumento|incremento) interanual del? ([\d.]+)%")
+    e = f(r"pron[óo]stico(?: preliminar)? de exportaciones es de ([\d.]+) millones de sacos.{0,120}?(reducci[óo]n|disminuci[óo]n|aumento|incremento) interanual(?: aproximad[ao])? del? ([\d.]+)%")
     if not (cy and a):
         k = x.lower().find("cosecha")
         raise ValueError("ADECAFEH: crop year or 'datos al' date not found; page text: " + x[max(0, k - 200):k + 1200])
@@ -76,9 +76,12 @@ def parse(page):
     s = f(r"ventas de caf[ée] suman ([\d.,]+) (mil|millones de) sacos \(([+-]?[\d.]+)% interanual")
     if s:
         R["sales_k"] = num(s[0]) * (1000 if s[1].startswith("mill") else 1); R["sales_yoy_pct"] = num(s[2])
-    s = f(r"se exportaron ([\d.,]+) (mil|millones de) sacos \(([+-]?[\d.]+)% interanual[^)]*\).{0,120}?US\$ ?([\d.,]+) millones")
+    s = f(r"se (?:exportaron|han exportado|ha exportado) ([\d.,]+) (mil|millones de) sacos \(([+-]?[\d.]+)% interanual[^)]*\).{0,120}?US\$ ?([\d.,]+) millones")
     if s:
         R["exports_k"] = num(s[0]) * (1000 if s[1].startswith("mill") else 1); R["exports_yoy_pct"] = num(s[2]); R["exports_value_musd"] = num(s[3])
+    if not s:
+        k = x.find("De este total")
+        print("ADECAFEH: exports sentence not recognised:", x[max(0, k):k + 600])
     m = f(r"cierre preliminar de (\w+) reporta ([\d.,]+) (mil|millones de) sacos exportados, lo que representa un[a]? (disminuci[óo]n|aumento|incremento) del ([\d.]+)%")
     if m:
         mo = MESES.index(m[0].lower()) + 1
