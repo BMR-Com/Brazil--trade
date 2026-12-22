@@ -58,11 +58,13 @@ const SugarWorld = (() => {
           <h3>Season sugar (mt) by sugar per tonne of the remaining cane</h3><div class="tbl"><table><tr><th class="l">Case</th>${R.grid_kgt.map(k => `<th>${f1(k)} kg/t</th>`).join('')}</tr>
           ${R.grid.map(g => `<tr><td class="l">${g.case}</td>${g.season_sugar.map(v => `<td class="n">${f2(v)}</td>`).join('')}</tr>`).join('')}</table></div>
           <p class="note">So far ${f1(R.so_far.cane_mt)} mt cane and ${f2(R.so_far.sugar_mt)} mt sugar; last fortnight ${f2(R.last_fortnight.cane_mt)} mt cane at ${f1(R.last_fortnight.kgt)} kg sugar per tonne (central case for the remaining cane: ${f1(R.last_fortnight.kgt_remaining)} kg/t; last season's post-October crush ran nearer the left-hand columns).
-          Cross-checks: the desk's pace projection on the crush tab is ${f1(R.checks.desk_pace_projection_cane)} mt cane and ${f2(R.checks.desk_pace_projection_sugar)} mt sugar; Conab's all-Brazil cane estimate (${R.checks.conab_date}) is ${f1(R.checks.conab_brazil_cane)} mt, about ${f1(R.checks.conab_cs_implied)} mt for the Centre-South at its ${f1(R.checks.cs_share_of_brazil_cane)}% share in ${R.checks.cs_share_season}.</p>
+          Cross-checks: the desk's pace projection on the crush tab is ${f1(R.checks.desk_pace_projection_cane)} mt cane and ${f2(R.checks.desk_pace_projection_sugar)} mt sugar; Conab's Centre-South estimate (${R.checks.conab_date}) is ${f1(R.checks.conab_cs_implied)} mt cane and ${f2(R.checks.conab_cs_sugar)} mt sugar.</p>
           <details><summary>Assumptions (public inputs only)</summary><ul>${R.assumptions.map(a => `<li class="note">${a}</li>`).join('')}</ul></details></div></div>
+      <div id="swConab" style="margin-top:12px"></div>
       <div class="card" style="margin-top:12px"><h2>Brazil fuel policy that moves ethanol parity</h2><div class="tbl"><table><tr><th class="l">From</th><th class="l">Until</th><th class="l">Measure</th><th class="l">Detail</th><th class="l">Why it matters for sugar</th><th class="l">Source</th></tr>
         ${fp.map(r => `<tr><td class="l">${r.date}</td><td class="l">${esc(r.until)}</td><td class="l"><b>${esc(r.item)}</b></td><td class="l">${esc(r.detail)}</td><td class="l">${esc(r.effect_on_ethanol_parity)}</td><td class="l">${link(r.source, r.url)}</td></tr>`).join('')}</table></div>
         ${fs ? `<p class="note">At USD/BRL ${f2(fs.fx)} (${fs.date}), R$1 per litre of hydrous ethanol at the mill is worth <b>${f2(fs.c_lb_per_real_litre)}¢/lb</b> of sugar-equivalent; the R$${fs.subsidy_r_l}/l producer subsidy is about <b>${f2(fs.subsidy_c_lb)}¢/lb</b>. Hydrous parity now ${f2(fs.parity_now)}¢/lb against No. 11 front ${f2(fs.sb_now)}¢ (Ethanol parity tab). Whether mills keep the subsidy or pass it to the pump decides how much of it reaches parity.</p>` : ''}</div>${foot()}`;
+    getJSON('data/brazil/conab_crops.json').then(J => conabCane(document.getElementById('swConab'), J)).catch(() => {});
     const ch = C.chart;
     chart('swRain', { type: 'line', data: { labels: ch.days.map(d => d.slice(5)), datasets: [
       { label: '2026', data: ch.cur, borderColor: PAL[2], borderWidth: 2.4, pointRadius: 0 },
@@ -451,6 +453,18 @@ const SugarWorld = (() => {
         ${bw.map(r => `<tr><td class="l">${esc(r.name)}</td><td class="n"><b>${f0(r.rain?.oct_2026)}</b></td><td class="n">${f0(r.rain?.oct_2025)}</td><td class="n">${f0(r.rain?.avg_2021_25)}</td><td class="n">${f0(r.rain?.avg_2011_25)}</td>
           <td class="n"><b>${sm(r.sm100?.oct_2026)}</b></td><td class="n">${sm(r.sm100?.oct_2025)}</td><td class="n">${sm(r.sm100?.avg_2021_25)}</td><td class="n">${sm(r.sm100?.avg_2011_25)}</td><td class="n">${f0(r.rain30?.now)}</td><td class="n">${f0(r.rain30?.avg_2011_25)}</td></tr>`).join('') || '<tr><td class="note">Beet-region history is fetched on the first workflow run.</td></tr>'}</table></div>
         <p class="note">ERA5 / ERA5-Land via Open-Meteo, one representative point per beet area (France north and centre, Lower Saxony, Saxony-Anhalt, Kujawy, Flevoland, Hesbaye, Haná). Late-season rain matters for lifting and for the sugar content of beet still in the ground; root-zone moisture shows how much of the summer drought is left. The JRC MARS bulletin (monthly) gives the official beet-yield forecast.</p></div>${foot()}`;
+  }
+
+  // ---------- Conab cane surveys, this season against last ----------
+  function conabCane(el, J) {
+    if (!el) return;
+    const V = Object.values(J.cane), c = V[V.length - 1], S = V.filter(v => v.season === c.season), L = c.brazil.last_season ? c : V.filter(v => v.season < c.season).pop();
+    const ls = (a, k) => c[a].last_season ? c[a].last_season[k] : L[a][k];
+    const rows = [['Brazil cane, mt', 'brazil', 'cane_kt', 1000, 1], ['Centre-South cane, mt', 'cs', 'cane_kt', 1000, 1], ['Harvested area, m ha', 'brazil', 'area_kha', 1000, 2], ['Sugar content (ATR), kg/t', 'brazil', 'atr', 1, 1],
+      ['Brazil sugar, mt', 'brazil', 'sugar_kt', 1000, 2], ['Centre-South sugar, mt', 'cs', 'sugar_kt', 1000, 2], ['Cane ethanol, bn L', 'brazil', 'cane_ethanol_ml', 1000, 2]];
+    el.innerHTML = `<div class="card"><h2>Conab cane surveys, ${c.season}: Brazil sugar ${f2(c.brazil.sugar_kt / 1000)} mt</h2><div class="tbl"><table><tr><th class="l"></th>${S.map(v => `<th>Survey ${v.survey}${v.released ? '<br>' + v.released : ''}</th>`).join('')}<th>Change</th><th>Last season</th><th>vs last season</th></tr>
+      ${rows.map(([n, a, k, d, dp]) => { const now = c[a][k] / d, pv = S.length > 1 ? S[S.length - 2][a][k] / d : null, l = ls(a, k) / d; return `<tr><td class="l">${n}</td>${S.map(v => `<td class="n">${v === c ? '<b>' : ''}${(v[a][k] / d).toFixed(dp)}${v === c ? '</b>' : ''}</td>`).join('')}<td class="n">${pv == null ? '–' : sgn(now - pv, dp)}</td><td class="n">${l.toFixed(dp)}</td><td class="n">${sgn(100 * (now / l - 1), 1)}%</td></tr>`; }).join('')}</table></div>
+      <p class="note">Source: ${link('Conab', c.url || 'https://www.gov.br/conab')}. April–March season; cane for sugar and ethanol.</p></div>`;
   }
 
   // ---------- deliveries and revisions ----------

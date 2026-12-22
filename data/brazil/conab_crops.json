@@ -1,0 +1,845 @@
+{
+"cane": {
+"2022/23-1": {
+"season": "2022/23",
+"survey": 1,
+"from": "open",
+"brazil": {
+"area_kha": 8209.5,
+"cane_kt": 596066.2,
+"atr": 142.5,
+"sugar_kt": 40282.3,
+"cane_ethanol_ml": 24812.0
+},
+"cs": {
+"area_kha": 7294.6,
+"cane_kt": 539054.3,
+"atr": 144.2,
+"sugar_kt": 36435.0,
+"cane_ethanol_ml": 22971.0
+}
+},
+"2022/23-2": {
+"season": "2022/23",
+"survey": 2,
+"from": "open",
+"brazil": {
+"area_kha": 8149.1,
+"cane_kt": 572874.9,
+"atr": 133.2,
+"sugar_kt": 33893.4,
+"cane_ethanol_ml": 25828.0
+},
+"cs": {
+"area_kha": 7233.2,
+"cane_kt": 514532.3,
+"atr": 133.6,
+"sugar_kt": 30719.1,
+"cane_ethanol_ml": 23486.0
+}
+},
+"2022/23-3": {
+"season": "2022/23",
+"survey": 3,
+"from": "open",
+"brazil": {
+"area_kha": 8307.4,
+"cane_kt": 598345.4,
+"atr": 133.5,
+"sugar_kt": 36372.7,
+"cane_ethanol_ml": 26596.0
+},
+"cs": {
+"area_kha": 7385.5,
+"cane_kt": 539569.6,
+"atr": 133.9,
+"sugar_kt": 33121.2,
+"cane_ethanol_ml": 24334.0
+}
+},
+"2022/23-4": {
+"season": "2022/23",
+"survey": 4,
+"from": "open",
+"brazil": {
+"area_kha": 8288.6,
+"cane_kt": 610131.3,
+"atr": 133.5,
+"sugar_kt": 37036.3,
+"cane_ethanol_ml": 27366.0
+},
+"cs": {
+"area_kha": 7369.9,
+"cane_kt": 550247.5,
+"atr": 134.1,
+"sugar_kt": 33529.8,
+"cane_ethanol_ml": 25054.0
+}
+},
+"2023/24-1": {
+"season": "2023/24",
+"survey": 1,
+"from": "open",
+"brazil": {
+"area_kha": 8410.4,
+"cane_kt": 637092.5,
+"atr": 134.4,
+"sugar_kt": 38771.7,
+"cane_ethanol_ml": 27532.0
+},
+"cs": {
+"area_kha": 7468.4,
+"cane_kt": 577329.8,
+"atr": 135.0,
+"sugar_kt": 35148.2,
+"cane_ethanol_ml": 25164.0
+}
+},
+"2023/24-2": {
+"season": "2023/24",
+"survey": 2,
+"from": "open",
+"brazil": {
+"area_kha": 8288.4,
+"cane_kt": 652947.2,
+"atr": 132.2,
+"sugar_kt": 40893.3,
+"cane_ethanol_ml": 27722.0
+},
+"cs": {
+"area_kha": 7343.7,
+"cane_kt": 590370.4,
+"atr": 132.6,
+"sugar_kt": 37223.2,
+"cane_ethanol_ml": 25369.0
+}
+},
+"2023/24-3": {
+"season": "2023/24",
+"survey": 3,
+"from": "open",
+"brazil": {
+"area_kha": 8352.1,
+"cane_kt": 677602.1,
+"atr": 132.9,
+"sugar_kt": 46880.6,
+"cane_ethanol_ml": 27986.0
+},
+"cs": {
+"area_kha": 7390.5,
+"cane_kt": 614078.9,
+"atr": 133.5,
+"sugar_kt": 43221.7,
+"cane_ethanol_ml": 25717.0
+}
+},
+"2023/24-4": {
+"season": "2023/24",
+"survey": 4,
+"from": "open",
+"brazil": {
+"area_kha": 8334.1,
+"cane_kt": 713214.3,
+"atr": 134.5,
+"sugar_kt": 45678.8,
+"cane_ethanol_ml": 29690.0
+},
+"cs": {
+"area_kha": 7402.0,
+"cane_kt": 652793.4,
+"atr": 135.2,
+"sugar_kt": 42286.4,
+"cane_ethanol_ml": 27417.0
+}
+},
+"2024/25-1": {
+"season": "2024/25",
+"survey": 1,
+"from": "open",
+"brazil": {
+"area_kha": 8673.0,
+"cane_kt": 685856.9,
+"atr": 136.0,
+"sugar_kt": 46292.1,
+"cane_ethanol_ml": 27317.0
+},
+"cs": {
+"area_kha": 7736.6,
+"cane_kt": 625425.0,
+"atr": 136.8,
+"sugar_kt": 42676.4,
+"cane_ethanol_ml": 25124.0
+}
+},
+"2024/25-2": {
+"season": "2024/25",
+"survey": 2,
+"from": "open",
+"brazil": {
+"area_kha": 8627.9,
+"cane_kt": 689831.5,
+"atr": 134.6,
+"sugar_kt": 45996.3,
+"cane_ethanol_ml": 28469.0
+},
+"cs": {
+"area_kha": 7659.5,
+"cane_kt": 626170.2,
+"atr": 135.5,
+"sugar_kt": 42065.1,
+"cane_ethanol_ml": 26306.0
+}
+},
+"2024/25-3": {
+"season": "2024/25",
+"survey": 3,
+"from": "open",
+"brazil": {
+"area_kha": 8695.5,
+"cane_kt": 678668.4,
+"atr": 136.7,
+"sugar_kt": 44006.3,
+"cane_ethanol_ml": 28857.0
+},
+"cs": {
+"area_kha": 7726.1,
+"cane_kt": 616858.6,
+"atr": 137.4,
+"sugar_kt": 40315.3,
+"cane_ethanol_ml": 26762.0
+}
+},
+"2024/25-4": {
+"season": "2024/25",
+"survey": 4,
+"from": "open",
+"brazil": {
+"area_kha": 8853.8,
+"cane_kt": 687058.8,
+"atr": 137.3,
+"sugar_kt": 44853.6,
+"cane_ethanol_ml": 29336.0
+},
+"cs": {
+"area_kha": 7886.9,
+"cane_kt": 626212.3,
+"atr": 137.6,
+"sugar_kt": 40819.2,
+"cane_ethanol_ml": 27158.0
+}
+},
+"2025/26-1": {
+"season": "2025/26",
+"survey": 1,
+"from": "open",
+"brazil": {
+"area_kha": 8793.0,
+"cane_kt": 663438.2,
+"atr": 139.2,
+"sugar_kt": 45874.9,
+"cane_ethanol_ml": 28111.0
+},
+"cs": {
+"area_kha": 7826.3,
+"cane_kt": 602917.8,
+"atr": 140.0,
+"sugar_kt": 41800.6,
+"cane_ethanol_ml": 25933.0
+}
+},
+"2025/26-2": {
+"season": "2025/26",
+"survey": 2,
+"from": "open",
+"brazil": {
+"area_kha": 8849.7,
+"cane_kt": 668820.0,
+"atr": 133.5,
+"sugar_kt": 44461.8,
+"cane_ethanol_ml": 26765.0
+},
+"cs": {
+"area_kha": 7890.0,
+"cane_kt": 609759.3,
+"atr": 133.8,
+"sugar_kt": 40639.7,
+"cane_ethanol_ml": 24528.0
+}
+},
+"2025/26-3": {
+"season": "2025/26",
+"survey": 3,
+"from": "open",
+"brazil": {
+"area_kha": 8974.8,
+"cane_kt": 666445.3,
+"atr": 133.4,
+"sugar_kt": 45018.4,
+"cane_ethanol_ml": 26551.0
+},
+"cs": {
+"area_kha": 8013.6,
+"cane_kt": 607383.5,
+"atr": 133.8,
+"sugar_kt": 41338.1,
+"cane_ethanol_ml": 24413.0
+}
+},
+"2025/26-4": {
+"season": "2025/26",
+"survey": 4,
+"from": "open",
+"brazil": {
+"area_kha": 8954.7,
+"cane_kt": 673283.7,
+"atr": 134.9,
+"sugar_kt": 44179.0,
+"cane_ethanol_ml": 27331.0
+},
+"cs": {
+"area_kha": 8012.0,
+"cane_kt": 616238.9,
+"atr": 135.4,
+"sugar_kt": 40784.4,
+"cane_ethanol_ml": 25054.0
+}
+},
+"2026/27-1": {
+"season": "2026/27",
+"survey": 1,
+"from": "open",
+"brazil": {
+"area_kha": 9120.2,
+"cane_kt": 709129.1,
+"atr": 133.8,
+"sugar_kt": 43952.3,
+"cane_ethanol_ml": 29259.0
+},
+"cs": {
+"area_kha": 8166.2,
+"cane_kt": 649772.5,
+"atr": 134.3,
+"sugar_kt": 40221.3,
+"cane_ethanol_ml": 27014.0
+},
+"released": "2026-04-28"
+},
+"2026/27-2": {
+"season": "2026/27",
+"survey": 2,
+"from": "open",
+"brazil": {
+"area_kha": 9052.4,
+"cane_kt": 705232.6,
+"atr": 132.9,
+"sugar_kt": 42886.7,
+"cane_ethanol_ml": 29976.0
+},
+"cs": {
+"area_kha": 8076.2,
+"cane_kt": 645697.9,
+"atr": 133.3,
+"sugar_kt": 39513.5,
+"cane_ethanol_ml": 27570.0
+},
+"released": "2026-08-20"
+},
+"2026/27-3": {
+"season": "2026/27",
+"survey": 3,
+"from": "table",
+"url": "https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/safra-de-cana-de-acucar/arquivos-boletins/3o-levantamento-safra-2026-27/3o-levantamento-safra-2026-27",
+"released": "2026-12-22",
+"brazil": {
+"area_kha": 8766.6,
+"cane_kt": 694249.9,
+"atr": 131.3,
+"sugar_kt": 42234.6,
+"cane_ethanol_ml": 28557.0,
+"last_season": {
+"area_kha": 8954.6,
+"cane_kt": 673283.8,
+"atr": 134.9,
+"sugar_kt": 44179.1,
+"cane_ethanol_ml": 27331.0
+}
+},
+"cs": {
+"area_kha": 7798.9,
+"cane_kt": 635486.2,
+"atr": 131.4,
+"sugar_kt": 38916.6,
+"cane_ethanol_ml": 26156.0,
+"last_season": {
+"area_kha": 8012.0,
+"cane_kt": 616238.9,
+"atr": 135.5,
+"sugar_kt": 40784.5,
+"cane_ethanol_ml": 25054.0
+}
+}
+}
+},
+"cotton": {
+"2022/23-1": {
+"season": "2022/23",
+"survey": 1,
+"area_kha": 1630.2,
+"lint_kt": 2924.8,
+"mt_kt": 2079.9,
+"ba_kt": 585.6,
+"seen": "2026-12-22"
+},
+"2022/23-2": {
+"season": "2022/23",
+"survey": 2,
+"area_kha": 1642.2,
+"lint_kt": 2979.9,
+"mt_kt": 2099.2,
+"ba_kt": 600.2,
+"seen": "2026-12-22"
+},
+"2022/23-3": {
+"season": "2022/23",
+"survey": 3,
+"area_kha": 1638.0,
+"lint_kt": 2972.5,
+"mt_kt": 2099.2,
+"ba_kt": 600.2,
+"seen": "2026-12-22"
+},
+"2022/23-4": {
+"season": "2022/23",
+"survey": 4,
+"area_kha": 1641.7,
+"lint_kt": 2978.8,
+"mt_kt": 2101.2,
+"ba_kt": 600.2,
+"seen": "2026-12-22"
+},
+"2022/23-5": {
+"season": "2022/23",
+"survey": 5,
+"area_kha": 1673.4,
+"lint_kt": 3042.7,
+"mt_kt": 2148.2,
+"ba_kt": 600.2,
+"seen": "2026-12-22"
+},
+"2022/23-6": {
+"season": "2022/23",
+"survey": 6,
+"area_kha": 1664.5,
+"lint_kt": 2783.7,
+"mt_kt": 1901.6,
+"ba_kt": 592.4,
+"seen": "2026-12-22"
+},
+"2022/23-7": {
+"season": "2022/23",
+"survey": 7,
+"area_kha": 1633.5,
+"lint_kt": 2734.3,
+"mt_kt": 1854.0,
+"ba_kt": 591.5,
+"seen": "2026-12-22"
+},
+"2022/23-8": {
+"season": "2022/23",
+"survey": 8,
+"area_kha": 1693.2,
+"lint_kt": 2901.0,
+"mt_kt": 2017.2,
+"ba_kt": 591.5,
+"seen": "2026-12-22"
+},
+"2022/23-9": {
+"season": "2022/23",
+"survey": 9,
+"area_kha": 1635.5,
+"lint_kt": 2978.1,
+"mt_kt": 2097.8,
+"ba_kt": 591.5,
+"seen": "2026-12-22"
+},
+"2022/23-10": {
+"season": "2022/23",
+"survey": 10,
+"area_kha": 1658.7,
+"lint_kt": 3007.7,
+"mt_kt": 2124.3,
+"ba_kt": 591.5,
+"seen": "2026-12-22"
+},
+"2022/23-11": {
+"season": "2022/23",
+"survey": 11,
+"area_kha": 1658.5,
+"lint_kt": 3030.6,
+"mt_kt": 2145.8,
+"ba_kt": 597.9,
+"seen": "2026-12-22"
+},
+"2022/23-12": {
+"season": "2022/23",
+"survey": 12,
+"area_kha": 1663.7,
+"lint_kt": 3150.1,
+"mt_kt": 2248.1,
+"ba_kt": 613.1,
+"seen": "2026-12-22"
+},
+"2023/24-1": {
+"season": "2023/24",
+"survey": 1,
+"area_kha": 1711.8,
+"lint_kt": 3002.4,
+"mt_kt": 2087.3,
+"ba_kt": 630.4,
+"seen": "2026-12-22"
+},
+"2023/24-2": {
+"season": "2023/24",
+"survey": 2,
+"area_kha": 1733.1,
+"lint_kt": 3039.9,
+"mt_kt": 2113.9,
+"ba_kt": 630.4,
+"seen": "2026-12-22"
+},
+"2023/24-3": {
+"season": "2023/24",
+"survey": 3,
+"area_kha": 1745.0,
+"lint_kt": 3061.2,
+"mt_kt": 2120.1,
+"ba_kt": 630.4,
+"seen": "2026-12-22"
+},
+"2023/24-4": {
+"season": "2023/24",
+"survey": 4,
+"area_kha": 1766.6,
+"lint_kt": 3099.1,
+"mt_kt": 2152.9,
+"ba_kt": 630.4,
+"seen": "2026-12-22"
+},
+"2023/24-5": {
+"season": "2023/24",
+"survey": 5,
+"area_kha": 1877.1,
+"lint_kt": 3288.1,
+"mt_kt": 2329.8,
+"ba_kt": 627.5,
+"seen": "2026-12-22"
+},
+"2023/24-6": {
+"season": "2023/24",
+"survey": 6,
+"area_kha": 1935.6,
+"lint_kt": 3560.1,
+"mt_kt": 2600.0,
+"ba_kt": 626.7,
+"seen": "2026-12-22"
+},
+"2023/24-7": {
+"season": "2023/24",
+"survey": 7,
+"area_kha": 1935.5,
+"lint_kt": 3600.0,
+"mt_kt": 2638.8,
+"ba_kt": 626.7,
+"seen": "2026-12-22"
+},
+"2023/24-8": {
+"season": "2023/24",
+"survey": 8,
+"area_kha": 1941.9,
+"lint_kt": 3643.5,
+"mt_kt": 2638.8,
+"ba_kt": 669.0,
+"seen": "2026-12-22"
+},
+"2023/24-9": {
+"season": "2023/24",
+"survey": 9,
+"area_kha": 1944.5,
+"lint_kt": 3657.1,
+"mt_kt": 2656.1,
+"ba_kt": 669.0,
+"seen": "2026-12-22"
+},
+"2023/24-10": {
+"season": "2023/24",
+"survey": 10,
+"area_kha": 1944.7,
+"lint_kt": 3636.2,
+"mt_kt": 2632.1,
+"ba_kt": 669.0,
+"seen": "2026-12-22"
+},
+"2023/24-11": {
+"season": "2023/24",
+"survey": 11,
+"area_kha": 1944.1,
+"lint_kt": 3644.0,
+"mt_kt": 2637.9,
+"ba_kt": 669.0,
+"seen": "2026-12-22"
+},
+"2023/24-12": {
+"season": "2023/24",
+"survey": 12,
+"area_kha": 1944.2,
+"lint_kt": 3654.0,
+"mt_kt": 2639.1,
+"ba_kt": 672.3,
+"seen": "2026-12-22"
+},
+"2024/25-1": {
+"season": "2024/25",
+"survey": 1,
+"area_kha": 2001.3,
+"lint_kt": 3665.2,
+"mt_kt": 2608.0,
+"ba_kt": 697.4,
+"seen": "2026-12-22"
+},
+"2024/25-2": {
+"season": "2024/25",
+"survey": 2,
+"area_kha": 2007.8,
+"lint_kt": 3704.1,
+"mt_kt": 2620.6,
+"ba_kt": 714.4,
+"seen": "2026-12-22"
+},
+"2024/25-3": {
+"season": "2024/25",
+"survey": 3,
+"area_kha": 2002.8,
+"lint_kt": 3694.9,
+"mt_kt": 2620.6,
+"ba_kt": 714.4,
+"seen": "2026-12-22"
+},
+"2024/25-4": {
+"season": "2024/25",
+"survey": 4,
+"area_kha": 2005.6,
+"lint_kt": 3699.8,
+"mt_kt": 2620.6,
+"ba_kt": 714.4,
+"seen": "2026-12-22"
+},
+"2024/25-5": {
+"season": "2024/25",
+"survey": 5,
+"area_kha": 2036.9,
+"lint_kt": 3761.6,
+"mt_kt": 2605.2,
+"ba_kt": 778.1,
+"seen": "2026-12-22"
+},
+"2024/25-6": {
+"season": "2024/25",
+"survey": 6,
+"area_kha": 2043.3,
+"lint_kt": 3822.0,
+"mt_kt": 2665.0,
+"ba_kt": 783.0,
+"seen": "2026-12-22"
+},
+"2024/25-7": {
+"season": "2024/25",
+"survey": 7,
+"area_kha": 2079.3,
+"lint_kt": 3890.8,
+"mt_kt": 2696.3,
+"ba_kt": 820.4,
+"seen": "2026-12-22"
+},
+"2024/25-8": {
+"season": "2024/25",
+"survey": 8,
+"area_kha": 2083.6,
+"lint_kt": 3904.8,
+"mt_kt": 2696.3,
+"ba_kt": 836.6,
+"seen": "2026-12-22"
+},
+"2024/25-9": {
+"season": "2024/25",
+"survey": 9,
+"area_kha": 2081.5,
+"lint_kt": 3912.8,
+"mt_kt": 2717.5,
+"ba_kt": 825.3,
+"seen": "2026-12-22"
+},
+"2024/25-10": {
+"season": "2024/25",
+"survey": 10,
+"area_kha": 2083.8,
+"lint_kt": 3938.2,
+"mt_kt": 2744.8,
+"ba_kt": 823.6,
+"seen": "2026-12-22"
+},
+"2024/25-11": {
+"season": "2024/25",
+"survey": 11,
+"area_kha": 2085.7,
+"lint_kt": 3934.8,
+"mt_kt": 2750.3,
+"ba_kt": 804.7,
+"seen": "2026-12-22"
+},
+"2024/25-12": {
+"season": "2024/25",
+"survey": 12,
+"area_kha": 2086.1,
+"lint_kt": 4061.1,
+"mt_kt": 2872.9,
+"ba_kt": 804.7,
+"seen": "2026-12-22"
+},
+"2025/26-1": {
+"season": "2025/26",
+"survey": 1,
+"area_kha": 2138.2,
+"lint_kt": 4030.6,
+"mt_kt": 2767.3,
+"ba_kt": 859.4,
+"seen": "2026-12-22"
+},
+"2025/26-2": {
+"season": "2025/26",
+"survey": 2,
+"area_kha": 2137.1,
+"lint_kt": 4027.9,
+"mt_kt": 2767.3,
+"ba_kt": 859.4,
+"seen": "2026-12-22"
+},
+"2025/26-3": {
+"season": "2025/26",
+"survey": 3,
+"area_kha": 2100.2,
+"lint_kt": 3959.6,
+"mt_kt": 2699.4,
+"ba_kt": 859.4,
+"seen": "2026-12-22"
+},
+"2025/26-4": {
+"season": "2025/26",
+"survey": 4,
+"area_kha": 2026.5,
+"lint_kt": 3818.2,
+"mt_kt": 2636.8,
+"ba_kt": 803.3,
+"seen": "2026-12-22"
+},
+"2025/26-5": {
+"season": "2025/26",
+"survey": 5,
+"area_kha": 2018.1,
+"lint_kt": 3803.0,
+"mt_kt": 2623.2,
+"ba_kt": 803.3,
+"seen": "2026-12-22"
+},
+"2025/26-6": {
+"season": "2025/26",
+"survey": 6,
+"area_kha": 2013.6,
+"lint_kt": 3795.1,
+"mt_kt": 2623.2,
+"ba_kt": 803.3,
+"seen": "2026-12-22"
+},
+"2025/26-7": {
+"season": "2025/26",
+"survey": 7,
+"area_kha": 2041.5,
+"lint_kt": 3843.2,
+"mt_kt": 2623.2,
+"ba_kt": 834.6,
+"seen": "2026-12-22"
+},
+"2025/26-8": {
+"season": "2025/26",
+"survey": 8,
+"area_kha": 2039.7,
+"lint_kt": 3973.4,
+"mt_kt": 2753.4,
+"ba_kt": 834.6,
+"seen": "2026-12-22"
+},
+"2025/26-9": {
+"season": "2025/26",
+"survey": 9,
+"area_kha": 2020.2,
+"lint_kt": 3978.4,
+"mt_kt": 2721.5,
+"ba_kt": 862.2,
+"seen": "2026-12-22"
+},
+"2025/26-10": {
+"season": "2025/26",
+"survey": 10,
+"area_kha": 2018.6,
+"lint_kt": 4059.8,
+"mt_kt": 2801.3,
+"ba_kt": 862.2,
+"seen": "2026-12-22"
+},
+"2025/26-11": {
+"season": "2025/26",
+"survey": 11,
+"area_kha": 2018.3,
+"lint_kt": 4084.6,
+"mt_kt": 2819.1,
+"ba_kt": 862.2,
+"seen": "2026-12-22"
+},
+"2025/26-12": {
+"season": "2025/26",
+"survey": 12,
+"area_kha": 2018.4,
+"lint_kt": 4143.8,
+"mt_kt": 2802.6,
+"ba_kt": 931.5,
+"seen": "2026-12-22"
+},
+"2026/27-1": {
+"season": "2026/27",
+"survey": 1,
+"area_kha": 2093.0,
+"lint_kt": 4157.5,
+"mt_kt": 2831.7,
+"ba_kt": 904.2,
+"seen": "2026-12-22"
+},
+"2026/27-2": {
+"season": "2026/27",
+"survey": 2,
+"area_kha": 2093.0,
+"lint_kt": 4157.5,
+"mt_kt": 2831.7,
+"ba_kt": 904.2,
+"seen": "2026-12-22"
+},
+"2026/27-3": {
+"season": "2026/27",
+"survey": 3,
+"area_kha": 2086.2,
+"lint_kt": 4143.9,
+"mt_kt": 2831.7,
+"ba_kt": 901.7,
+"seen": "2026-12-15"
+}
+},
+"checked": "2026-12-22"
+}

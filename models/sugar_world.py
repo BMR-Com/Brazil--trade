@@ -392,7 +392,10 @@ def season_range(t, W, S):
     conab = rev[rev.agency == "Conab"].iloc[0] if (rev.agency == "Conab").any() else None
     checks = {"desk_pace_projection_cane": (Pj.get("cane") or {}).get("mid"), "desk_pace_projection_sugar": (Pj.get("sugar") or {}).get("mid"),
               "cs_share_of_brazil_cane": rd(100 * cs_share, 1), "cs_share_season": prevs}
-    if conab is not None:
+    cc, _ = conab_cane()
+    if cc:
+        checks.update({"conab_brazil_cane": rd(cc["brazil"]["cane_kt"] / 1000), "conab_date": cc.get("released", ""), "conab_cs_implied": rd(cc["cs"]["cane_kt"] / 1000), "conab_cs_sugar": rd(cc["cs"]["sugar_kt"] / 1000, 2), "conab_url": cc.get("url", "")})
+    elif conab is not None:
         checks.update({"conab_brazil_cane": float(conab.value), "conab_date": conab.release_date, "conab_cs_implied": rd(float(conab.value) * cs_share), "conab_url": conab.url})
     return {"from_fortnight": str(E.date()), "so_far": {"cane_mt": rd(last.cum_cane / 1e6), "sugar_mt": rd(last.cum_sugar / 1e6, 2)},
             "last_fortnight": {"cane_mt": rd(last.cane / 1e6, 2), "kgt": rd(kgt_now), "kgt_remaining": rd(kgt_now * kr)},
@@ -599,6 +602,22 @@ def europe(fri):
     return out
 
 
+def conab_cane():
+    """Newest Conab cane survey and the one before it (pipelines/conab_crops.py)."""
+    p = ROOT / "data" / "brazil" / "conab_crops.json"
+    v = list(json.loads(p.read_text())["cane"].values()) if p.exists() else []
+    return v[-1] if v else None, (v[-2] if len(v) > 1 and v[-2]["season"] == v[-1]["season"] else None)
+
+
+def revisions():
+    """Agency revisions table: hand-kept rows, with Conab's taken from its own survey files."""
+    R = csv_records("agency_revisions.csv"); c, b = conab_cane()
+    if not c: return R
+    mk = lambda item, area, f: {"agency": "Conab", "item": item, "season": c["season"], "unit": "mt", "release_date": c.get("released", ""), "value": str(round(c[area][f] / 1000, 2)),
+                                "prev_release": (b or {}).get("released", ""), "prev_value": str(round(b[area][f] / 1000, 2)) if b else "", "note": f"Survey {c['survey']}", "source": "Conab", "url": c.get("url", "")}
+    return [mk("Brazil cane crop (all regions)", "brazil", "cane_kt"), mk("Brazil sugar production", "brazil", "sugar_kt"), mk("Centre-South sugar production", "cs", "sugar_kt")] + [r for r in R if r["agency"] != "Conab"]
+
+
 def csv_records(name):
     p = MAN / name
     return pd.read_csv(p, dtype=str).fillna("").to_dict("records") if p.exists() else []
@@ -647,7 +666,7 @@ def main():
         print("calendar imports failed:", repr(e))
     res["europe"] = europe(fri)
     res["deliveries"] = csv_records("deliveries.csv")
-    res["revisions"] = csv_records("agency_revisions.csv")
+    res["revisions"] = revisions()
     res["fuel_policy"] = csv_records("fuel_policy.csv")
     res["fuel_sensitivity"] = fuel_sensitivity(S)
     try:

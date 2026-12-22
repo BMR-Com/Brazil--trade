@@ -371,6 +371,12 @@ def main():
     res["psd"] = psd()
     est = os.path.join(DATA, "estimates.json")
     res["estimates"] = json.load(open(est)) if os.path.exists(est) else []
+    cj = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "brazil", "conab_crops.json")
+    if os.path.exists(cj):   # Conab rows come from its own surveys
+        c = list(json.load(open(cj))["cane"].values())[-1]
+        row = lambda scope, k: {"country": "Brazil", "scope": scope, "season": c["season"], "item": "Sugar production", "value": round(c[k]["sugar_kt"] / 1000, 2), "unit": "mmt",
+                                "source": f"Conab (survey {c['survey']})", "date": c.get("released", ""), "url": c.get("url", "")}
+        res["estimates"] = [row("Total", "brazil"), row("Centre-South", "cs")] + [e for e in res["estimates"] if not e["source"].startswith("Conab")]
     # exportable surplus cross-check: projected CS sugar + N/NE (last season) − domestic use (USDA)
     try:
         pj = res["crush"]["projection"]["sugar"]

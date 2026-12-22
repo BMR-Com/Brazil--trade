@@ -447,13 +447,23 @@ const Cotton = (() => {
     analyse();
   }
 
+  // Brazil lint crop as Conab revises it through the season
+  function conabCotton(el, J) {
+    const V = Object.values(J.cotton), c = V[V.length - 1], S = V.filter(v => v.season === c.season), P = V.filter(v => v.season < c.season), l = P[P.length - 1], b = S[S.length - 2], L1 = P.filter(v => v.season === l.season)[0];
+    const mb = x => (x / 217.724).toFixed(2), pc = (x, y) => `${x >= y ? '+' : ''}${(100 * (x / y - 1)).toFixed(1)}%`;
+    if (!el) return;
+    el.innerHTML = `<div class="card"><h2>Brazil cotton, ${c.season}: Conab ${mb(c.lint_kt)}m bales</h2><div class="tbl"><table><tr><th class="l"></th><th>Survey ${c.survey}</th><th>${b ? 'Survey ' + b.survey : 'Previous'}</th><th>${l.season}</th><th>vs ${l.season}</th></tr>
+      ${[['Lint, thousand t', 'lint_kt', 0], ['Area, thousand ha', 'area_kha', 0], ['Mato Grosso lint, thousand t', 'mt_kt', 0], ['Bahia lint, thousand t', 'ba_kt', 0]].map(([n, k]) => `<tr><td class="l">${n}</td><td class="n"><b>${Math.round(c[k]).toLocaleString('en-US')}</b></td><td class="n">${b ? Math.round(b[k]).toLocaleString('en-US') : '–'}</td><td class="n">${Math.round(l[k]).toLocaleString('en-US')}</td><td class="n">${pc(c[k], l[k])}</td></tr>`).join('')}</table></div>
+      <p class="note">Conab starts from trend yields, so early surveys move: ${l.season} went from ${Math.round(L1.lint_kt).toLocaleString('en-US')} at survey ${L1.survey} to ${Math.round(l.lint_kt).toLocaleString('en-US')} at survey ${l.survey}. Bales of 480 lb.</p></div>`;
+  }
   async function outlook() {
-    body().innerHTML = `<div id="ctOb" style="margin-bottom:12px"></div><div id="ctBal" style="margin-bottom:12px"></div><div id="ctPx" style="margin-bottom:12px"></div><div id="ctTech"></div>
+    body().innerHTML = `<div id="ctOb" style="margin-bottom:12px"></div><div id="ctBal" style="margin-bottom:12px"></div><div id="ctConab" style="margin-bottom:12px"></div><div id="ctPx" style="margin-bottom:12px"></div><div id="ctTech"></div>
       <div class="grid g2" style="margin-top:12px"><div class="card"><h2>WASDE outlook factors</h2><div id="ctFac"><p class="note">Loading…</p></div></div>
       <div class="card"><h2>Next events</h2><div id="ctCal"></div></div></div>
       <div id="ctSzUp" style="margin-top:12px"></div>
       <div class="card" style="margin-top:12px"><h2>Cotton headlines</h2><div id="ctNews"></div></div>`;
     OutlookBrief.mount($('#ctOb'), 'cotton'); BalanceSheet.mount($('#ctBal'), 'cotton'); if (typeof PriceOutlook !== 'undefined') PriceOutlook.mount($('#ctPx'));
+    getJSON('data/brazil/conab_crops.json').then(J => conabCotton($('#ctConab'), J)).catch(() => {});
     Tech.mount($('#ctTech'), ['CT']);
     MktStudy.upcoming($('#ctSzUp'), ['CT'], () => $('#ctTabs button[data-t="ct-seas"]').click());
     Intel.calendar($('#ctCal'), { markets: ['CT'], days: 30, minImp: 2 });

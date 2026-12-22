@@ -4,22 +4,11 @@
     "scope": "Total",
     "season": "2026/27",
     "item": "Sugar production",
-    "value": 42.5,
+    "value": 40.5,
     "unit": "mmt",
-    "source": "USDA (May 2026 PSD)",
-    "date": "2026-05-12",
+    "source": "USDA (November 2026)",
+    "date": "2026-11-20",
     "url": "https://apps.fas.usda.gov/psdonline/"
-  },
-  {
-    "country": "Brazil",
-    "scope": "Total",
-    "season": "2026/27",
-    "item": "Sugar production",
-    "value": 43.95,
-    "unit": "mmt",
-    "source": "Conab (1st survey)",
-    "date": "2026-04-28",
-    "url": "https://www.conab.gov.br/info-agro/safras/cana"
   },
   {
     "country": "Brazil",
@@ -48,10 +37,10 @@
     "scope": "All India",
     "season": "2026/27",
     "item": "Sugar production",
-    "value": 33.6,
+    "value": 29.5,
     "unit": "mmt",
-    "source": "USDA (May 2026 PSD)",
-    "date": "2026-05-12",
+    "source": "USDA (November 2026)",
+    "date": "2026-11-20",
     "url": "https://apps.fas.usda.gov/psdonline/"
   },
   {
