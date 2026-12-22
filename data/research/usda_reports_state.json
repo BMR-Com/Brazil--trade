@@ -19085,6 +19085,21 @@
    "text": true,
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Sugar%20Semi-annual_Manila_Philippines_RP2026-0032.pdf"
   },
+  "RP2026-0050": {
+   "country": "Philippines",
+   "date": "2026-12-22",
+   "file": "Philippines Authorizes Imports of Refined Sugar for MY 2026-2027_Manila_Philippines_RP2026-0050",
+   "highlights": "The Philippine Sugar Regulatory Administration (SRA) authorized imports of 85,000 metric tons of refined sugar for marketing year (MY) 2026/27 amid a projected decline in local production. The local industry faces compounding challenges from pest infestation, unfavorable weather, and higher input costs. Due to these challenges, on October 19, 2026, SRA classified 100 percent of local sugar production for MY 2026/27 as sugar for domestic consumption. The imported sugar is intended to help maintain a two-month buffer stock of refined sugar and stabilize supply and prices. As of December 18, 2026, SRA has not classified any volume as sugar for the U.S. market to fill the 2027 U.S. sugar tariff-rate quota.",
+   "key": "RP2026-0050",
+   "markets": [
+    "sugar"
+   ],
+   "name": "Philippines Authorizes Imports of Refined Sugar for MY 2026-2027",
+   "post": "Manila",
+   "tables": [],
+   "text": true,
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Philippines%20Authorizes%20Imports%20of%20Refined%20Sugar%20for%20MY%202026-2027_Manila_Philippines_RP2026-0050.pdf"
+  },
   "SG2026-0002": {
    "country": "Senegal",
    "date": "2026-04-03",
@@ -23877,8 +23892,8 @@
    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0052.pdf"
   }
  },
- "last_ok": "2026-12-21T23:27Z",
- "updated": "2026-12-21T23:27Z",
+ "last_ok": "2026-12-22T20:44Z",
+ "updated": "2026-12-22T20:44Z",
  "wmt": {
   "wmt-coffee-2026-07": {
    "first_seen": "2026-11-18",

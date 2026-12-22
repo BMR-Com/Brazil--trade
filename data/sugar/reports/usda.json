@@ -7,6 +7,16 @@
  "note": "GAIN reports are written by USDA's overseas posts and are not official USDA estimates; the official number is the one in the report's own table (USDA Official). Following the desk's rule, the points show how far Post is from USDA and how Post changed its own numbers, not the levels alone.",
  "entries": [
   {
+   "date": "2026-12-22",
+   "title": "Philippines: Philippines Authorizes Imports of Refined Sugar for MY 2026-2027",
+   "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Philippines%20Authorizes%20Imports%20of%20Refined%20Sugar%20for%20MY%202026-2027_Manila_Philippines_RP2026-0050.pdf",
+   "kind": "gain",
+   "country": "Philippines",
+   "tag": "FAS attaché",
+   "key_points": [],
+   "auto": true
+  },
+  {
    "date": "2026-12-16",
    "title": "ERS Sugar and Sweeteners Outlook: December 2026 — U.S. 2026/27 Sugar Supply Is Reduced Mostly on Lower Imports From Mexico",
    "url": "https://www.ers.usda.gov/publications/116036",
@@ -1589,5 +1599,5 @@
    }
   ]
  },
- "built": "2026-12-21 23:27 UTC"
+ "built": "2026-12-22 20:44 UTC"
 }
