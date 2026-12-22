@@ -1,0 +1,8 @@
+name: probe-conab
+on: {push: {branches: [probe-conab]}}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python pipelines/conab_crops.py
