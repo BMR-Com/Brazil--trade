@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-22 01:26 UTC",
+"generated": "2026-12-22 02:18 UTC",
 "events": [
 {
 "date": "2026-12-16",
@@ -10,8 +10,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2026-12-17",
@@ -22,8 +22,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2026-12-17",
@@ -34,8 +34,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2026-12-18",
@@ -46,8 +46,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2026-12-22",
@@ -58,8 +58,8 @@
 "CT"
 ],
 "importance": 3,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2026-12-23",
@@ -70,8 +70,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2026-12-24",
@@ -82,8 +82,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2026-12-24",
@@ -94,8 +94,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2026-12-25",
@@ -106,8 +106,8 @@
 "ALL"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2026-12-29",
@@ -118,8 +118,8 @@
 "SB"
 ],
 "importance": 3,
-"estimated": true,
-"link": null
+"link": null,
+"estimated": true
 },
 {
 "date": "2026-12-30",
@@ -130,8 +130,8 @@
 "SB"
 ],
 "importance": 2,
-"estimated": true,
-"link": null
+"link": null,
+"estimated": true
 },
 {
 "date": "2026-12-30",
@@ -143,8 +143,8 @@
 "CC"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2026-12-30",
@@ -155,8 +155,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2026-12-31",
@@ -167,8 +167,8 @@
 "CT"
 ],
 "importance": 3,
-"estimated": false,
-"link": "https://taxguru.in/custom-duty/government-extends-customs-duty-exemption-cotton-imports-31-december-2026.html"
+"link": "https://taxguru.in/custom-duty/government-extends-customs-duty-exemption-cotton-imports-31-december-2026.html",
+"estimated": false
 },
 {
 "date": "2026-12-31",
@@ -179,8 +179,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2026-12-31",
@@ -191,8 +191,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-01",
@@ -203,8 +203,8 @@
 "ALL"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-02",
@@ -215,8 +215,8 @@
 "SB"
 ],
 "importance": 3,
-"estimated": true,
-"link": null
+"link": null,
+"estimated": true
 },
 {
 "date": "2027-01-04",
@@ -227,8 +227,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-06",
@@ -239,8 +239,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-07",
@@ -251,8 +251,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-07",
@@ -263,8 +263,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-07",
@@ -278,8 +278,8 @@
 "CC"
 ],
 "importance": 2,
-"estimated": false,
-"link": "https://assets.bbhub.io/professional/sites/27/BCOM-2027-Target-Weights.pdf"
+"link": "https://assets.bbhub.io/professional/sites/27/BCOM-2027-Target-Weights.pdf",
+"estimated": false
 },
 {
 "date": "2027-01-08",
@@ -290,21 +290,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
-},
-{
-"date": "2027-01-11",
-"time": "11:00 AM CT",
-"event": "USDA WASDE (date estimated; USDA has not published the 2027 schedule here)",
-"cat": "USDA",
-"markets": [
-"CT",
-"SB"
-],
-"importance": 3,
-"estimated": true,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-11",
@@ -318,8 +305,8 @@
 "CC"
 ],
 "importance": 3,
-"estimated": false,
-"link": "https://assets.bbhub.io/professional/sites/27/BCOM-2027-Target-Weights.pdf"
+"link": "https://assets.bbhub.io/professional/sites/27/BCOM-2027-Target-Weights.pdf",
+"estimated": false
 },
 {
 "date": "2027-01-11",
@@ -330,8 +317,20 @@
 "KC"
 ],
 "importance": 2,
-"estimated": true,
-"link": null
+"link": null,
+"estimated": true
+},
+{
+"date": "2027-01-12",
+"time": "11:00 AM CT",
+"event": "USDA WASDE",
+"cat": "USDA",
+"markets": [
+"CT"
+],
+"importance": 3,
+"link": "https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates",
+"estimated": false
 },
 {
 "date": "2027-01-13",
@@ -342,8 +341,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-14",
@@ -354,8 +353,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-14",
@@ -366,8 +365,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-15",
@@ -378,8 +377,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-18",
@@ -390,8 +389,8 @@
 "SB"
 ],
 "importance": 2,
-"estimated": true,
-"link": null
+"link": null,
+"estimated": true
 },
 {
 "date": "2027-01-18",
@@ -402,8 +401,8 @@
 "ALL"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-20",
@@ -414,8 +413,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-21",
@@ -426,8 +425,8 @@
 "CC"
 ],
 "importance": 3,
-"estimated": true,
-"link": "https://www.icco.org/statistics/"
+"link": "https://www.icco.org/statistics/",
+"estimated": true
 },
 {
 "date": "2027-01-21",
@@ -438,8 +437,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-21",
@@ -450,8 +449,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-22",
@@ -462,8 +461,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-27",
@@ -474,8 +473,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-28",
@@ -486,8 +485,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-28",
@@ -498,8 +497,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-29",
@@ -510,8 +509,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-02-03",
@@ -522,8 +521,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-02-04",
@@ -534,8 +533,8 @@
 "KC"
 ],
 "importance": 3,
-"estimated": true,
-"link": "https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras"
+"link": "https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras",
+"estimated": true
 },
 {
 "date": "2027-02-04",
@@ -546,8 +545,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-02-04",
@@ -558,8 +557,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-02-05",
@@ -570,21 +569,20 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
-"date": "2027-02-09",
+"date": "2027-02-10",
 "time": "11:00 AM CT",
-"event": "USDA WASDE (date estimated; USDA has not published the 2027 schedule here)",
+"event": "USDA WASDE",
 "cat": "USDA",
 "markets": [
-"CT",
-"SB"
+"CT"
 ],
 "importance": 3,
-"estimated": true,
-"link": null
+"link": "https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates",
+"estimated": false
 },
 {
 "date": "2027-02-10",
@@ -595,8 +593,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-02-11",
@@ -607,8 +605,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-02-11",
@@ -619,8 +617,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-02-11",
@@ -631,8 +629,8 @@
 "KC"
 ],
 "importance": 2,
-"estimated": true,
-"link": null
+"link": null,
+"estimated": true
 },
 {
 "date": "2027-02-12",
@@ -643,8 +641,8 @@
 "CC"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-02-12",
@@ -655,8 +653,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-02-15",
@@ -667,8 +665,8 @@
 "ALL"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-02-17",
@@ -679,8 +677,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-02-18",
@@ -691,8 +689,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-02-18",
@@ -703,8 +701,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-02-18",
@@ -715,8 +713,8 @@
 "KC"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-02-19",
@@ -727,8 +725,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-02-22",
@@ -739,8 +737,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": true,
-"link": null
+"link": null,
+"estimated": true
 },
 {
 "date": "2027-02-24",
@@ -751,8 +749,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-02-25",
@@ -763,8 +761,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-02-25",
@@ -775,8 +773,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-02-26",
@@ -787,8 +785,8 @@
 "SB"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-02-26",
@@ -799,8 +797,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-03-03",
@@ -811,8 +809,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-03-04",
@@ -823,8 +821,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-03-04",
@@ -835,8 +833,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-03-05",
@@ -847,8 +845,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-03-08",
@@ -859,21 +857,20 @@
 "CT"
 ],
 "importance": 1,
-"estimated": true,
-"link": null
+"link": null,
+"estimated": true
 },
 {
-"date": "2027-03-09",
+"date": "2027-03-10",
 "time": "11:00 AM CT",
-"event": "USDA WASDE (date estimated; USDA has not published the 2027 schedule here)",
+"event": "USDA WASDE",
 "cat": "USDA",
 "markets": [
-"CT",
-"SB"
+"CT"
 ],
 "importance": 3,
-"estimated": true,
-"link": null
+"link": "https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates",
+"estimated": false
 },
 {
 "date": "2027-03-10",
@@ -884,8 +881,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-03-11",
@@ -896,8 +893,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-03-11",
@@ -908,8 +905,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-03-11",
@@ -920,8 +917,8 @@
 "KC"
 ],
 "importance": 2,
-"estimated": true,
-"link": null
+"link": null,
+"estimated": true
 },
 {
 "date": "2027-03-12",
@@ -932,8 +929,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-03-15",
@@ -944,8 +941,8 @@
 "CC"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-03-17",
@@ -956,8 +953,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-03-18",
@@ -968,8 +965,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-03-18",
@@ -980,8 +977,8 @@
 "CT"
 ],
 "importance": 2,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-03-18",
@@ -992,8 +989,8 @@
 "KC"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-03-19",
@@ -1004,8 +1001,8 @@
 "ALL"
 ],
 "importance": 1,
-"estimated": false,
-"link": null
+"link": null,
+"estimated": false
 }
 ]
 }
