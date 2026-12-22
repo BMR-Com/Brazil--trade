@@ -5,7 +5,7 @@
 Only new days are fetched after the first run. TAMSAT days that are not published yet are skipped and picked up next time.
 """
 import io, json, os, sys, time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 from datetime import date, timedelta
 import numpy as np, pandas as pd, requests
 import cane_model_data as C
@@ -49,7 +49,7 @@ def tamsat(y0):
     C.log("tamsat to fetch", len(todo)); t0 = time.time(); rows = []; bad = {}
     for k in range(0, len(todo), 200):
         if time.time() - t0 > 4200: C.log("time limit; rest next run"); break
-        with ThreadPoolExecutor(8) as ex: res = list(ex.map(one, todo[k:k + 200]))
+        with ProcessPoolExecutor(8) as ex: res = list(ex.map(one, todo[k:k + 200], chunksize=5))
         for d, r in zip(todo[k:k + 200], res):
             if isinstance(r, list): rows += r
             else: bad[str(d)] = r
@@ -94,7 +94,7 @@ def chirps():
 
 if __name__ == "__main__":
     ok = False
-    for f in (lambda: tamsat(int(os.environ.get("Y0", 1999))), chirps):
+    for f in (chirps, lambda: tamsat(int(os.environ.get("Y0", 1999)))):
         try: ok |= bool(f())
         except Exception as e: C.log("failed", repr(e))
     sys.exit(0 if ok else 1)
