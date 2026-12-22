@@ -1,31 +1,34 @@
 {
- "updated": "2026-12-21 22:47 UTC",
+ "updated": "2026-12-22 13:45 UTC",
  "by": "bot",
  "views": {
   "cotton": {
    "view": "strongly bullish",
    "shade": "bull3",
-   "score": 0.77
+   "score": 0.76
   },
   "sugar": {
    "view": "bullish",
    "shade": "bull2",
-   "score": 0.26
+   "score": 0.44
   },
   "coffee": {
-   "view": "bullish",
-   "shade": "bull2",
-   "score": 0.25
+   "view": "mildly bullish",
+   "shade": "bull1",
+   "score": 0.12
   },
   "cocoa": {
-   "view": "bullish",
-   "shade": "bull2",
-   "score": 0.28
+   "view": "mildly bullish",
+   "shade": "bull1",
+   "score": 0.2
   }
  },
  "alerts": {
   "cotton": [],
-  "sugar": [],
+  "sugar": [
+   "Broke above R1 17.41",
+   "Broke above the fund buy trigger (20-day momentum flip) 17.46"
+  ],
   "coffee": [],
   "cocoa": []
  },
