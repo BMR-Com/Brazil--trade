@@ -5,4 +5,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests && python pipelines/conab_crops.py
+      - run: pip install -q requests pandas openpyxl && python pipelines/conab_crops.py
