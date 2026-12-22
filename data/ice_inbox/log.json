@@ -85,11 +85,11 @@
    "stored": "data/cotton/ice/year_of_growth_2026-12-21.csv"
   },
   "ct_four_months": {
-   "received": "2026-12-22 15:17 UTC",
-   "file": "cotton_four_months_and_older_2026-11-02.csv",
+   "received": "2026-12-22 15:19 UTC",
+   "file": "cotton_four_months_and_older_2026-12-07.csv",
    "label": "Cotton certs: four months and older",
-   "report_date": "2026-11-02",
-   "stored": "data/cotton/ice/four_months_older_2026-11-02.csv"
+   "report_date": "2026-12-07",
+   "stored": "data/cotton/ice/four_months_older_2026-12-07.csv"
   },
   "kc_eom": {
    "received": "2026-11-17 16:34 UTC",
@@ -156,6 +156,17 @@
   }
  },
  "recent": [
+  {
+   "received": "2026-12-22 15:19 UTC",
+   "file": "cotton_four_months_and_older_2026-12-07.csv",
+   "type": "ct_four_months",
+   "label": "Cotton certs: four months and older",
+   "market": "CT",
+   "report_date": "2026-12-07",
+   "stored": "data/cotton/ice/four_months_older_2026-12-07.csv",
+   "note": "5 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_four_months_and_older_2026-12-07.csv"
+  },
   {
    "received": "2026-12-22 15:17 UTC",
    "file": "cotton_warehouse_20261221.csv",
@@ -2379,17 +2390,6 @@
    "note": "962,536 bags certified; 63,986 pending grading",
    "kept_copy": "data/ice_raw/latest/cc_certs.xls",
    "original": "data/ice_raw/latest/cc_certs.xls"
-  },
-  {
-   "received": "2026-11-30 23:57 UTC",
-   "file": "SB_Options_2026-11-25.pdf",
-   "type": "SB_options",
-   "label": "Sugar No 11 options settlement (ICE daily market report)",
-   "market": "SB",
-   "report_date": "2026-11-25",
-   "stored": "data/ice_staging/pdfs/SB_2026_11_25.pdf",
-   "note": "staged 643 contract rows for the options archive",
-   "original": "removed (the staged copy is the record)"
   }
  ],
  "unrecognised": [
@@ -2434,5 +2434,5 @@
    "received": "2026-11-30 23:57 UTC"
   }
  ],
- "updated": "2026-12-22 15:17 UTC"
+ "updated": "2026-12-22 15:19 UTC"
 }

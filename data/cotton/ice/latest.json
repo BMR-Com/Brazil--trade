@@ -33,12 +33,16 @@
    "path": "data/cotton/ice/warehouse_2026-12-21.csv"
   }
  ],
- "four_months_older": "data/cotton/ice/four_months_older_2026-11-02.csv",
- "four_months_older_date": "2026-11-02",
+ "four_months_older": "data/cotton/ice/four_months_older_2026-12-07.csv",
+ "four_months_older_date": "2026-12-07",
  "four_months_older_history": [
   {
    "date": "2026-11-02",
    "path": "data/cotton/ice/four_months_older_2026-11-02.csv"
+  },
+  {
+   "date": "2026-12-07",
+   "path": "data/cotton/ice/four_months_older_2026-12-07.csv"
   }
  ]
 }
