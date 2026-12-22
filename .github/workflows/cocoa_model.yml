@@ -1,0 +1,33 @@
+name: Cocoa — production model
+# Weather for the cocoa belts, then models/cocoa_model.py. Started twice a week by the desk clock.
+on:
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
+permissions: {contents: write}
+concurrency: {group: cocoa-model, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q requests pandas numpy netCDF4
+      - name: Weather (keeps whatever finished)
+        continue-on-error: true
+        run: timeout 2700 python -u pipelines/cocoa_wx.py
+      - name: Model
+        continue-on-error: true
+        run: "[ -f models/cocoa_model.py ] && python -u models/cocoa_model.py || echo 'no model yet'"
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/cocoa/model; git diff --cached --quiet && exit 0
+          git commit -q -m "data: cocoa model $(date -u +%F) [bot]"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && ok=1 && break; sleep 8; done; [ -n "$ok" ] || exit 1
