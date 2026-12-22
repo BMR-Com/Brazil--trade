@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22 14:55 UTC",
+ "generated": "2026-12-22 15:06 UTC",
  "today": "2026-12-22",
  "sources": [
   {
@@ -137,12 +137,12 @@
   {
    "group": "Cotton",
    "source": "ICE certs: stock by delivery point (upload)",
-   "latest": "2026-11-27",
+   "latest": "2026-12-18",
    "cadence": "daily",
-   "age": 17,
+   "age": 2,
    "age_unit": "business days",
    "limit": 2,
-   "state": "late",
+   "state": "ok",
    "manual": true,
    "used_in": "certs tab"
   },
@@ -1287,9 +1287,9 @@
    "used_in": "options terminal"
   }
  ],
- "late": 14,
+ "late": 13,
  "inbox": {
-  "updated": "2026-12-22 14:44 UTC",
+  "updated": "2026-12-22 15:05 UTC",
   "last": [
    {
     "type": "CT_options",
@@ -1357,11 +1357,11 @@
    },
    {
     "type": "ct_stock",
-    "received": "2026-11-30 23:57 UTC",
-    "file": "cotton_cert_stock_2026-11-30.csv",
+    "received": "2026-12-22 15:05 UTC",
+    "file": "cotton_cert_stock_20261218.csv",
     "label": "Cotton certs: stock by delivery point",
-    "report_date": "2026-11-27",
-    "stored": "data/cotton/ice/stock_2026-11-27.csv"
+    "report_date": "2026-12-18",
+    "stored": "data/cotton/ice/stock_2026-12-18.csv"
    },
    {
     "type": "ct_grade",

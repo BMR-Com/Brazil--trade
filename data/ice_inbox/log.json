@@ -148,14 +148,168 @@
    "stored": "data/coffee/ice_grading_monthly.csv"
   },
   "ct_stock": {
-   "received": "2026-11-30 23:57 UTC",
-   "file": "cotton_cert_stock_2026-11-30.csv",
+   "received": "2026-12-22 15:05 UTC",
+   "file": "cotton_cert_stock_20261218.csv",
    "label": "Cotton certs: stock by delivery point",
-   "report_date": "2026-11-27",
-   "stored": "data/cotton/ice/stock_2026-11-27.csv"
+   "report_date": "2026-12-18",
+   "stored": "data/cotton/ice/stock_2026-12-18.csv"
   }
  },
  "recent": [
+  {
+   "received": "2026-12-22 15:05 UTC",
+   "file": "cotton_cert_stock_20261218.csv",
+   "type": "ct_stock",
+   "label": "Cotton certs: stock by delivery point",
+   "market": "CT",
+   "report_date": "2026-12-18",
+   "stored": "data/cotton/ice/stock_2026-12-18.csv",
+   "note": "3 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_cert_stock_20261218.csv"
+  },
+  {
+   "received": "2026-12-22 15:05 UTC",
+   "file": "cotton_cert_stock_20261217.csv",
+   "type": "ct_stock",
+   "label": "Cotton certs: stock by delivery point",
+   "market": "CT",
+   "report_date": "2026-12-17",
+   "stored": "data/cotton/ice/stock_2026-12-17.csv",
+   "note": "3 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_cert_stock_20261217.csv"
+  },
+  {
+   "received": "2026-12-22 15:05 UTC",
+   "file": "cotton_cert_stock_20261216.csv",
+   "type": "ct_stock",
+   "label": "Cotton certs: stock by delivery point",
+   "market": "CT",
+   "report_date": "2026-12-16",
+   "stored": "data/cotton/ice/stock_2026-12-16.csv",
+   "note": "3 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_cert_stock_20261216.csv"
+  },
+  {
+   "received": "2026-12-22 15:05 UTC",
+   "file": "cotton_cert_stock_20261215.csv",
+   "type": "ct_stock",
+   "label": "Cotton certs: stock by delivery point",
+   "market": "CT",
+   "report_date": "2026-12-15",
+   "stored": "data/cotton/ice/stock_2026-12-15.csv",
+   "note": "3 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_cert_stock_20261215.csv"
+  },
+  {
+   "received": "2026-12-22 15:05 UTC",
+   "file": "cotton_cert_stock_2026-12-14.csv",
+   "type": "ct_stock",
+   "label": "Cotton certs: stock by delivery point",
+   "market": "CT",
+   "report_date": "2026-12-14",
+   "stored": "data/cotton/ice/stock_2026-12-14.csv",
+   "note": "3 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_cert_stock_2026-12-14.csv"
+  },
+  {
+   "received": "2026-12-22 15:05 UTC",
+   "file": "cotton_cert_stock_2026-12-11.csv",
+   "type": "ct_stock",
+   "label": "Cotton certs: stock by delivery point",
+   "market": "CT",
+   "report_date": "2026-12-11",
+   "stored": "data/cotton/ice/stock_2026-12-11.csv",
+   "note": "3 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_cert_stock_2026-12-11.csv"
+  },
+  {
+   "received": "2026-12-22 15:05 UTC",
+   "file": "cotton_cert_stock_2026-12-10.csv",
+   "type": "ct_stock",
+   "label": "Cotton certs: stock by delivery point",
+   "market": "CT",
+   "report_date": "2026-12-10",
+   "stored": "data/cotton/ice/stock_2026-12-10.csv",
+   "note": "3 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_cert_stock_2026-12-10.csv"
+  },
+  {
+   "received": "2026-12-22 15:05 UTC",
+   "file": "cotton_cert_stock_2026-12-09.csv",
+   "type": "ct_stock",
+   "label": "Cotton certs: stock by delivery point",
+   "market": "CT",
+   "report_date": "2026-12-09",
+   "stored": "data/cotton/ice/stock_2026-12-09.csv",
+   "note": "3 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_cert_stock_2026-12-09.csv"
+  },
+  {
+   "received": "2026-12-22 15:05 UTC",
+   "file": "cotton_cert_stock_2026-12-08.csv",
+   "type": "ct_stock",
+   "label": "Cotton certs: stock by delivery point",
+   "market": "CT",
+   "report_date": "2026-12-08",
+   "stored": "data/cotton/ice/stock_2026-12-08.csv",
+   "note": "3 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_cert_stock_2026-12-08.csv"
+  },
+  {
+   "received": "2026-12-22 15:05 UTC",
+   "file": "cotton_cert_stock_2026-12-07.csv",
+   "type": "ct_stock",
+   "label": "Cotton certs: stock by delivery point",
+   "market": "CT",
+   "report_date": "2026-12-07",
+   "stored": "data/cotton/ice/stock_2026-12-07.csv",
+   "note": "3 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_cert_stock_2026-12-07.csv"
+  },
+  {
+   "received": "2026-12-22 15:05 UTC",
+   "file": "cotton_cert_stock_2026-12-04.csv",
+   "type": "ct_stock",
+   "label": "Cotton certs: stock by delivery point",
+   "market": "CT",
+   "report_date": "2026-12-04",
+   "stored": "data/cotton/ice/stock_2026-12-04.csv",
+   "note": "3 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_cert_stock_2026-12-04.csv"
+  },
+  {
+   "received": "2026-12-22 15:05 UTC",
+   "file": "cotton_cert_stock_2026-12-03.csv",
+   "type": "ct_stock",
+   "label": "Cotton certs: stock by delivery point",
+   "market": "CT",
+   "report_date": "2026-12-03",
+   "stored": "data/cotton/ice/stock_2026-12-03.csv",
+   "note": "3 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_cert_stock_2026-12-03.csv"
+  },
+  {
+   "received": "2026-12-22 15:05 UTC",
+   "file": "cotton_cert_stock_2026-12-02.csv",
+   "type": "ct_stock",
+   "label": "Cotton certs: stock by delivery point",
+   "market": "CT",
+   "report_date": "2026-12-02",
+   "stored": "data/cotton/ice/stock_2026-12-02.csv",
+   "note": "3 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_cert_stock_2026-12-02.csv"
+  },
+  {
+   "received": "2026-12-22 15:05 UTC",
+   "file": "cotton_cert_stock_2026-12-01.csv",
+   "type": "ct_stock",
+   "label": "Cotton certs: stock by delivery point",
+   "market": "CT",
+   "report_date": "2026-12-01",
+   "stored": "data/cotton/ice/stock_2026-12-01.csv",
+   "note": "3 rows",
+   "original": "data/ice_raw/2026-12-22/cotton_cert_stock_2026-12-01.csv"
+  },
   {
    "received": "2026-12-22 14:44 UTC",
    "file": "coffee_cert_stock_20261221.xls",
@@ -2236,161 +2390,6 @@
    "stored": "data/ice_staging/pdfs/KC_2026_11_24-2.pdf",
    "note": "staged 7 contract rows for the options archive; 7 contracts added to data/coffee/ice_daily_contracts.csv",
    "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-30 23:57 UTC",
-   "file": "CT_Options_2026-11-25.pdf",
-   "type": "CT_options",
-   "label": "Cotton options settlement (ICE daily market report)",
-   "market": "CT",
-   "report_date": "2026-11-25",
-   "stored": "data/ice_staging/pdfs/CT_2026_11_25.pdf",
-   "note": "staged 404 contract rows for the options archive",
-   "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-30 23:57 UTC",
-   "file": "CT_Options_2026-11-24.pdf",
-   "type": "CT_options",
-   "label": "Cotton options settlement (ICE daily market report)",
-   "market": "CT",
-   "report_date": "2026-11-24",
-   "stored": "data/ice_staging/pdfs/CT_2026_11_24.pdf",
-   "note": "staged 401 contract rows for the options archive",
-   "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-30 23:57 UTC",
-   "file": "CT_Futures_2026-11-25.pdf",
-   "type": "CT_futures",
-   "label": "Cotton futures settlement (ICE daily market report)",
-   "market": "CT",
-   "report_date": "2026-11-25",
-   "stored": "data/ice_staging/pdfs/CT_2026_11_25-2.pdf",
-   "note": "staged 15 contract rows for the options archive; 11 contracts added to data/cotton/ice_daily_contracts.csv",
-   "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-30 23:57 UTC",
-   "file": "CT_Futures_2026-11-24.pdf",
-   "type": "CT_futures",
-   "label": "Cotton futures settlement (ICE daily market report)",
-   "market": "CT",
-   "report_date": "2026-11-24",
-   "stored": "data/ice_staging/pdfs/CT_2026_11_24-2.pdf",
-   "note": "staged 15 contract rows for the options archive; 11 contracts added to data/cotton/ice_daily_contracts.csv",
-   "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-30 23:57 UTC",
-   "file": "CC_Options_2026-11-25.pdf",
-   "type": "CC_options",
-   "label": "Cocoa options settlement (ICE daily market report)",
-   "market": "CC",
-   "report_date": "2026-11-25",
-   "stored": "data/ice_staging/pdfs/CC_2026_11_25.pdf",
-   "note": "staged 401 contract rows for the options archive",
-   "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-30 23:57 UTC",
-   "file": "CC_Options_2026-11-24.pdf",
-   "type": "CC_options",
-   "label": "Cocoa options settlement (ICE daily market report)",
-   "market": "CC",
-   "report_date": "2026-11-24",
-   "stored": "data/ice_staging/pdfs/CC_2026_11_24.pdf",
-   "note": "staged 401 contract rows for the options archive",
-   "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-30 23:57 UTC",
-   "file": "CC_Futures_2026-11-25.pdf",
-   "type": "CC_futures",
-   "label": "Cocoa futures settlement (ICE daily market report)",
-   "market": "CC",
-   "report_date": "2026-11-25",
-   "stored": "data/ice_staging/pdfs/CC_2026_11_25-2.pdf",
-   "note": "staged 10 contract rows for the options archive; 10 contracts added to data/cocoa/ice_daily_contracts.csv",
-   "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-30 23:57 UTC",
-   "file": "CC_Futures_2026-11-24.pdf",
-   "type": "CC_futures",
-   "label": "Cocoa futures settlement (ICE daily market report)",
-   "market": "CC",
-   "report_date": "2026-11-24",
-   "stored": "data/ice_staging/pdfs/CC_2026_11_24-2.pdf",
-   "note": "staged 10 contract rows for the options archive; 10 contracts added to data/cocoa/ice_daily_contracts.csv",
-   "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-27 22:19 UTC",
-   "file": "cocoa_cert_stock_20261127.xls",
-   "type": "cc_certs",
-   "label": "Cocoa certs: certified stock and grading (daily)",
-   "market": "CC",
-   "report_date": "2026-11-27",
-   "stored": "data/cocoa/ice_certs_daily.csv",
-   "note": "968,811 bags certified; 57,481 pending grading",
-   "kept_copy": "data/ice_raw/latest/cc_certs.xls",
-   "original": "data/ice_raw/latest/cc_certs.xls"
-  },
-  {
-   "received": "2026-11-26 15:40 UTC",
-   "file": "faad5495-CT_Futures_2026-11-18.pdf",
-   "type": "CT_futures",
-   "label": "Cotton futures settlement (ICE daily market report)",
-   "market": "CT",
-   "report_date": "2026-11-18",
-   "stored": "data/ice_staging/pdfs/CT_2026_11_18-2.pdf",
-   "note": "staged 15 contract rows for the options archive; 11 contracts added to data/cotton/ice_daily_contracts.csv",
-   "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-26 15:40 UTC",
-   "file": "f3c0ad64-KC_2026_11_20.pdf",
-   "type": "KC_futures",
-   "label": "Coffee futures settlement (ICE daily market report)",
-   "market": "KC",
-   "report_date": "2026-11-20",
-   "stored": "data/ice_staging/pdfs/KC_2026_11_20-2.pdf",
-   "note": "staged 7 contract rows for the options archive; 7 contracts added to data/coffee/ice_daily_contracts.csv",
-   "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-26 15:40 UTC",
-   "file": "ea95747d-CT_2026_11_19.pdf",
-   "type": "CT_futures",
-   "label": "Cotton futures settlement (ICE daily market report)",
-   "market": "CT",
-   "report_date": "2026-11-19",
-   "stored": "data/ice_staging/pdfs/CT_2026_11_19-2.pdf",
-   "note": "staged 15 contract rows for the options archive; 11 contracts added to data/cotton/ice_daily_contracts.csv",
-   "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-26 15:40 UTC",
-   "file": "df3c0630-KC_Options_2026-11-20.pdf",
-   "type": "KC_options",
-   "label": "Coffee options settlement (ICE daily market report)",
-   "market": "KC",
-   "report_date": "2026-11-20",
-   "stored": "data/ice_staging/pdfs/KC_2026_11_20.pdf",
-   "note": "staged 521 contract rows for the options archive",
-   "original": "removed (the staged copy is the record)"
-  },
-  {
-   "received": "2026-11-26 15:40 UTC",
-   "file": "db771272-KC_2026_11_19.pdf",
-   "type": "KC_futures",
-   "label": "Coffee futures settlement (ICE daily market report)",
-   "market": "KC",
-   "report_date": "2026-11-19",
-   "stored": "data/ice_staging/pdfs/KC_2026_11_19-2.pdf",
-   "note": "staged 7 contract rows for the options archive; 7 contracts added to data/coffee/ice_daily_contracts.csv",
-   "original": "removed (the staged copy is the record)"
   }
  ],
  "unrecognised": [
@@ -2435,5 +2434,5 @@
    "received": "2026-11-30 23:57 UTC"
   }
  ],
- "updated": "2026-12-22 14:44 UTC"
+ "updated": "2026-12-22 15:05 UTC"
 }
