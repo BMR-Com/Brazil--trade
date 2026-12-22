@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22 13:29 UTC",
+ "generated": "2026-12-22 15:31 UTC",
  "note": "Support tests in tight markets: a selloff down to the active contract's own 200-day average while the market still looks tight. Research only, not investment advice; option prices are model values from settlement vols, check live prices.",
  "markets": {
   "SB": {
@@ -48,18 +48,18 @@
     "horizon": "4 weeks",
     "rr": 1.3,
     "options": {
-     "structure": "Sell the Mar 27 16.75/15.25 put spread",
+     "structure": "Sell the Mar 27 17/15.75 put spread",
      "option_month": "Mar 27",
      "strikes": [
-      16.75,
-      15.25
+      17.0,
+      15.75
      ],
-     "credit": 0.402,
-     "max_loss": 1.098,
-     "usd_credit_per_lot": 450,
-     "why": "implied vol 30.4% is at or above 20-day realized 23.9%, so selling the downside under support collects the premium",
-     "vol_date": "2026-11-27",
-     "dte": 81
+     "credit": 0.327,
+     "max_loss": 0.923,
+     "usd_credit_per_lot": 366,
+     "why": "implied vol 24.9% is at or above 20-day realized 23.8%, so selling the downside under support collects the premium",
+     "vol_date": "2026-12-18",
+     "dte": 60
     }
    },
    "evidence": "Setup with a confirming filter that has tested better than plain 200-day tests on this desk's history (small sample). Size small; the stop is the 200-day average failing.",
@@ -137,12 +137,12 @@
       272.5,
       242.5
      ],
-     "credit": 8.324,
-     "max_loss": 21.676,
-     "usd_credit_per_lot": 3121,
-     "why": "implied vol 36.3% is at or above 20-day realized 25.7%, so selling the downside under support collects the premium",
-     "vol_date": "2026-11-27",
-     "dte": 75
+     "credit": 7.241,
+     "max_loss": 22.759,
+     "usd_credit_per_lot": 2715,
+     "why": "implied vol 37.4% is at or above 20-day realized 25.8%, so selling the downside under support collects the premium",
+     "vol_date": "2026-12-18",
+     "dte": 54
     }
    },
    "evidence": "Watch only: no confirming input has separated good and bad 200-day tests in this market, so this is not a tested trade.",
@@ -188,18 +188,18 @@
     "horizon": "4 weeks",
     "rr": 0.9,
     "options": {
-     "structure": "Sell the Mar 27 5050/4350 put spread",
+     "structure": "Sell the Mar 27 5050/4300 put spread",
      "option_month": "Mar 27",
      "strikes": [
       5050,
-      4350
+      4300
      ],
-     "credit": 117.2,
-     "max_loss": 582.8,
-     "usd_credit_per_lot": 1172,
-     "why": "implied vol 42.0% is at or above 20-day realized 40.0%, so selling the downside under support collects the premium",
-     "vol_date": "2026-11-27",
-     "dte": 77
+     "credit": 92.9,
+     "max_loss": 657.1,
+     "usd_credit_per_lot": 929,
+     "why": "implied vol 44.0% is at or above 20-day realized 40.5%, so selling the downside under support collects the premium",
+     "vol_date": "2026-12-18",
+     "dte": 56
     }
    },
    "evidence": "Watch only: no confirming input has separated good and bad 200-day tests in this market, so this is not a tested trade.",
