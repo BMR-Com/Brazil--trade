@@ -195,7 +195,8 @@ const Cotton = (() => {
       try { REPO.ewr = await getJSON('data/cotton/ewr/latest.json'); } catch (e) {}
       try { REPO.cfr = await getJSON('data/cotton/cfr_compare.json'); } catch (e) {}
       try { REPO.cal = await getJSON('data/specs/calendar.json'); } catch (e) {}
-      try { const L2 = await getJSON('data/cotton/ice/latest.json'); REPO.whHist = await Promise.all((L2.warehouse_history || []).map(async x => { const t = await fetch(x.path).then(r => r.text()); const R = t.trim().split(/\r?\n/).map(l => l.split(',')), h = R[0].map(v => v.toLowerCase()), j = h.findIndex(v => /receipt|bales|stock/.test(v)); return { date: x.date, total: R.slice(1).reduce((a, r) => a + (+r[r.length - 1] || 0), 0) }; })); } catch (e) { REPO.whHist = []; }
+      try { const L2 = await getJSON('data/cotton/ice/latest.json'); REPO.whHist = await Promise.all((L2.warehouse_history || []).map(async x => { const t = await fetch(x.path).then(r => r.text()); const R = t.trim().split(/\r?\n/).map(l => l.split(',')), h = R[0].map(v => v.toLowerCase()), j = h.findIndex(v => /receipt|bales|stock/.test(v)); return { date: x.date, total: R.slice(1).reduce((a, r) => a + (+r[r.length - 1] || 0), 0) }; }));
+        REPO.oldHist = await Promise.all((L2.four_months_older_history || []).map(async x => { const t = await fetch(x.path).then(r => r.text()), D0 = new Date(x.date); return { date: x.date, rows: t.trim().split(/\r?\n/).slice(1).map(l => l.split(',')).filter(r => +r[r.length - 1] > 0).map(r => { const k = D0.getUTCFullYear() * 12 + D0.getUTCMonth() - +r[1]; return { q: { y: Math.floor(k / 12), m: k % 12 + 1 }, n: +r[r.length - 1] }; }) }; })); } catch (e) { REPO.whHist = REPO.whHist || []; }
       try { REPO.tariffTxt = await fetch('data/cotton/ref/ice_tariffs_2026-27.csv').then(r => r.ok ? r.text() : null); } catch (e) {}
       try { const T = await getJSON('data/technicals/CT.json'); REPO.px = Object.fromEntries((T.series || []).map(x => [x.ticker, { label: x.label, close: x.bars[x.bars.length - 1][4], date: x.bars[x.bars.length - 1][0] }])); } catch (e) {}
       await Promise.all([['ctIceStock', 'stock'], ['ctIceGrade', 'grade'], ['ctIceWh', 'warehouse'], ['ctIceWhPrev', 'warehouse_prev'], ['ctIceStr', 'strength'], ['ctIceYog', 'year_of_growth']].map(async ([k, f]) => { if (Lt[f]) { REPO[k] = await fetch(Lt[f]).then(r => r.ok ? r.text() : null); REPO[k + 'Date'] = Lt[f + '_date']; } })); } catch (e) {}
@@ -227,6 +228,19 @@ const Cotton = (() => {
         prev = x.total; });
       return co.filter(c => c.n > 0);
     }
+    // Age and weight allowances the deliverer gives back at delivery month q, ¢/lb, averaged over the certs on board. ICE's
+    // four-months-and-older report dates the old certs; the rest are dated by when the weekly warehouse totals rose.
+    function allowances(q, inv) {
+      const byD = (a, b) => a.date < b.date ? -1 : 1, H = (REPO.whHist || []).slice().sort(byD), O = (REPO.oldHist || []).slice().sort(byD), sum = R => R.reduce((a, r) => a + r.n, 0);
+      if (!H.length) return { age: 0, wt: 0 };
+      let young = [], prev = 0, old = [];
+      H.forEach(x => { old = (O.filter(o => o.date <= x.date).pop() || O[0] || { rows: [] }).rows; const y = Math.max(0, x.total - sum(old));
+        if (y > prev) { const d = new Date(x.date); d.setDate(d.getDate() - 7); young.push({ q: { y: d.getFullYear(), m: d.getMonth() + 1 }, n: y - prev }); } else if (prev) young.forEach(c => { c.n *= y / prev; });
+        prev = y; });
+      const co = young.concat(old), T = sum(co) || 1;
+      return { age: co.reduce((a, c) => a + c.n * ageSched(mdiff(c.q, q)), 0) / T / CF.bw * inv, wt: co.reduce((a, c) => a + c.n * 0.5 * Math.max(0, mdiff(c.q, q)), 0) / T / CF.bw * inv };
+    }
+    const cfrFresh = C => C && (Date.now() - new Date(C.asof)) < 35 * 864e5;   // month-old CFR quotes are not compared with today's certs
     function carry(premPts, S) {
       const P = pair(); if (!P) return '';
       const sw = stWeighted(), st = CF.st != null ? CF.st : (sw || 5.0);
@@ -241,8 +255,8 @@ const Cotton = (() => {
       const yog = YG.reduce((a, x) => a + x.n * (yogPen(x.y, P.nq.y) - yogPen(x.y, P.fq.y)), 0) / YT;
       const yogShare = YG.filter(x => yogPen(x.y, P.nq.y) > yogPen(x.y, P.fq.y)).reduce((a, x) => a + x.n, 0) / YT;
       const coTxt = co.map(c => `${MN[c.q.m]} ${fmt(c.n / T * 100, 0)}%`).join(', ');
-      const tot = storage + interest + agePen + wda + yog, gap = spread - tot;
-      EC.c = { P, z: P.F, h: P.N, dec, mar, spread, st, sw, storage, interest, agePen, ageLb, coTxt, wda, yog, yogShare, tot, gap, inv, months };
+      const tot = storage + interest + agePen + wda + yog, gap = spread - tot, al = allowances(P.fq, inv);
+      EC.c = { al, P, z: P.F, h: P.N, dec, mar, spread, st, sw, storage, interest, agePen, ageLb, coTxt, wda, yog, yogShare, tot, gap, inv, months };
       return '';
     }
     // Take December delivery, decertify and ship: the receiver pays storage until the bales load out (about two months
@@ -257,18 +271,18 @@ const Cotton = (() => {
       const rows = dps.map(([dp, v]) => { const m = MKT[dp] || 'US Average', g = MG[m] || {}, b = (B.markets[m] || B.markets['US Average'] || {});
         let pts = 0; S.cells.forEach(x => { const q = g[mk(x.c, x.l, x.s)]; if (q == null) { miss += x.n * v.n / T; pts += x.n * x.p; } else pts += x.n * q; });
         const diff = pts / (N || 1), adj = b.basis_month && h && new RegExp('^' + PP.nl.slice(0, 3), 'i').test(b.basis_month) ? (h.close - z.close) * 100 : 0, basis = (b.basis_41_4_34 || 0) + adj;
-        return { dp, m, n: v.n, w: v.n / T, diff, basis, val: basis + diff, bm: b.basis_month }; });
-      const val = rows.reduce((a, r) => a + r.w * r.val, 0), over = (premPts - val) / 100;
+        return { dp, m, n: v.n, w: v.n / T, diff, basis, adj, val: basis + diff, bm: b.basis_month }; });
+      const val = rows.reduce((a, r) => a + r.w * r.val, 0), over = (premPts - val) / 100, sprIn = rows.some(r => r.adj);
       const stw = (typeof stWeighted === 'function' && stWeighted()) || 5.0, st = CF.st != null ? CF.st : stw, inv = z.close + premPts / 100;
       const storage = st * DC.m / CF.bw * 100, fin = inv * CF.ir / 100 * DC.m / 12, tot = over + storage + fin;
-      EC.d = { rows, val, over, storage, fin, tot, st, inv, B, miss, carry: storage + fin };
+      EC.d = { sprIn, rows, val, over, storage, fin, tot, st, inv, B, miss, carry: storage + fin };
       return '';
     }
     // one table: premium/discount kept separate from the carry (storage + financing), for the two things a long can do with December certs
     const EC = {};
     function econ(premPts) {
       const c = EC.c, d = EC.d; if (!c) return '';
-      const f = v => v == null || isNaN(v) ? '–' : v.toFixed(2), P = premPts / 100;
+      const f = v => v == null || isNaN(v) ? '–' : v.toFixed(2), G0 = premPts / 100, alw = c.al.age + c.al.wt, P = G0 - alw, SD = d && d.sprIn ? 0 : c.spread;
       const carryR = c.storage + c.interest, pen = c.agePen + c.wda + c.yog, needR = carryR + pen, gapR = c.spread - needR;
       const carryD = d ? d.carry : null;
       const row = (lab, a, b, note) => `<tr><td class="l">${lab}</td><td class="n">${a}</td><td class="n">${b}</td><td class="l note">${note || ''}</td></tr>`;
@@ -282,31 +296,33 @@ const Cotton = (() => {
         ${row('Weight-date allowance', f(c.wda), '–', `½ lb/bale for each of the ${c.months} extra months`)}
         ${row('Year of growth', f(c.yog), '–', c.yog ? `2¢/lb more on the ${fmt(c.yogShare * 100, 1)}% of bales whose penalty steps up between the two deliveries` : 'no step-up between the two deliveries')}
         ${row('<b>Breakeven carry</b>', `<b>${f(needR)}</b> <span class="note">${c.P.nl} over ${c.P.fl}</span>`, `<b>${d ? f(carryD) : '–'}</b> <span class="note">to load-out</span>`, `Redeliver: what ${c.P.nl} has to pay over ${c.P.fl}. Decert: the cost of holding the bales until they leave the warehouse`)}
-        ${row('Market now', `${f(c.spread)} <span class="note">${c.P.nl} − ${c.P.fl}</span>`, `${f(c.spread)} <span class="note">carry the market pays</span>`, `Decert: taking ${c.P.fl.slice(0, 3)} cotton instead of rolling to ${c.P.nl.slice(0, 3)} buys it ${f(c.spread)}¢ cheaper`)}
-        ${row('<b>Carry earned less carry cost</b>', `<b class="${gapR < 0 ? 'dn' : 'up'}">${sg(gapR, 2)}</b>`, d ? `<b class="${c.spread - carryD < 0 ? 'dn' : 'up'}">${sg(c.spread - carryD, 2)}</b>` : '–', `redeliver: if the ICE grid premium in ${c.P.nl.slice(0, 3)} is the same as today`)}
+        ${row('Market now', `${f(c.spread)} <span class="note">${c.P.nl} − ${c.P.fl}</span>`, `${f(SD)} <span class="note">${d && d.sprIn ? 'already in the physical price' : 'carry the market pays'}</span>`, `Decert: taking ${c.P.fl.slice(0, 3)} cotton instead of rolling to ${c.P.nl.slice(0, 3)} buys it ${f(c.spread)}¢ cheaper`)}
+        ${row('<b>Carry earned less carry cost</b>', `<b class="${gapR < 0 ? 'dn' : 'up'}">${sg(gapR, 2)}</b>`, d ? `<b class="${SD - carryD < 0 ? 'dn' : 'up'}">${sg(SD - carryD, 2)}</b>` : '–', `redeliver: if the ICE grid premium in ${c.P.nl.slice(0, 3)} is the same as today`)}
         <tr><td class="l" colspan="4"><b>Premium / discount</b> <span class="note">kept separate: the receiver pays it now; what comes back is unknown</span></td></tr>
-        ${row('ICE premium paid on the certs', sg(P, 2), sg(P, 2), `grade, staple and strength of the certs on board, ${sg(premPts)} pts at the ${D.date} grid`)}
+        ${row('ICE premium on the certs', sg(G0, 2), sg(G0, 2), `grade, staple and strength, less the year-of-growth discount at ${c.P.fl} delivery: ${sg(premPts)} pts at the ${D.date} grid`)}
+        ${row('Age and weight allowances', sg(-alw, 2), sg(-alw, 2), `given back by the deliverer at ${c.P.fl} delivery: age ${f(c.al.age)}¢, weight ${f(c.al.wt)}¢`)}
+        ${row('<b>Paid over ' + c.P.fl + '</b>', `<b>${sg(P, 2)}</b>`, `<b>${sg(P, 2)}</b>`, 'average cert; new-crop certs cost more, old certs less')}
         ${row('Same qualities in the physical market', '–', d ? sg(d.val / 100, 2) : '–', d ? `AMS Texas spot quotes vs ${c.P.fl.slice(0, 3)} (${d.B.date})` : '')}
         ${row('Premium paid over the physical market', '–', d ? sg(P - d.val / 100, 2) : '–', '')}
         <tr><td class="l" colspan="4"><b>Net</b></td></tr>
-        ${row('<b>Net advantage (+) / disadvantage (−)</b>', `<b class="${gapR < 0 ? 'dn' : 'up'}">${sg(gapR, 2)}</b>`, d ? `<b class="${(c.spread - carryD) - (P - d.val / 100) < 0 ? 'dn' : 'up'}">${sg((c.spread - carryD) - (P - d.val / 100), 2)}</b>` : '–', 'decert: carry earned less carry cost, less the premium paid over the physical market')}
-        ${row('<b>Breakeven</b>', `<b>${f(needR)}</b> <span class="note">${c.P.nl.slice(0, 3)} − ${c.P.fl.slice(0, 3)} needed, or ${sg(P - gapR, 2)} on the ${c.P.nl.slice(0, 3)} grid</span>`, d ? `<b>${f(carryD + P - d.val / 100)}</b> <span class="note">${c.P.nl.slice(0, 3)} − ${c.P.fl.slice(0, 3)} needed, or physical ${sg(P + carryD - c.spread, 2)} over ${c.P.nl.slice(0, 3)}</span>` : '–', 'decert: the spread has to cover carry to load-out plus the premium paid over the physical market')}
+        ${row('<b>Net advantage (+) / disadvantage (−)</b>', `<b class="${gapR < 0 ? 'dn' : 'up'}">${sg(gapR, 2)}</b>`, d ? `<b class="${(SD - carryD) - (P - d.val / 100) < 0 ? 'dn' : 'up'}">${sg((SD - carryD) - (P - d.val / 100), 2)}</b>` : '–', 'decert: carry earned less carry cost, less the premium paid over the physical market')}
+        ${row('<b>Breakeven</b>', `<b>${f(needR)}</b> <span class="note">${c.P.nl.slice(0, 3)} − ${c.P.fl.slice(0, 3)} needed, or ${sg(G0 - gapR, 2)} on the ${c.P.nl.slice(0, 3)} grid</span>`, d ? `<b>${f(carryD + P - d.val / 100)}</b> <span class="note">${c.P.nl.slice(0, 3)} − ${c.P.fl.slice(0, 3)} needed, or physical ${sg(P + carryD - c.spread, 2)} over ${c.P.nl.slice(0, 3)}</span>` : '–', 'decert: the spread has to cover carry to load-out plus the premium paid over the physical market')}
         </table></div>
-        <p class="note">Rules: ICE Cotton No. 2 (deliverer pays storage up to delivery and load-out to car/truck; receiver pays storage after; over-age allowance from the 4th month after the month of certification; ½ lb/bale/month weight-date allowance; 2¢/lb year-of-growth penalty from 1 January on older crop).${d ? ` For reference, AMS spot quotations on ${d.B.date} put the same qualities at ${sg(d.val)} pts vs ${c.P.fl} in the Texas markets (base 41-4-34 ${sg(d.rows.reduce((a, r) => a + r.w * r.basis, 0))} pts, quality differences ${sg(d.rows.reduce((a, r) => a + r.w * r.diff, 0))} pts); what a buyer actually pays for high grades can differ.` : ''}</p>`;
+        <p class="note">Rules: ICE Cotton No. 2 (deliverer pays storage up to delivery and load-out to car/truck; receiver pays storage from the next day, per day at the monthly rate × 12 ÷ 365. Decertifying does not stop storage, loading out does; the warehouse has nine weeks to load out from the decertification with shipping instructions; over-age allowance from the 4th month after the month of certification; ½ lb/bale/month weight-date allowance; 2¢/lb year-of-growth penalty from 1 January on older crop).${d ? ` For reference, AMS spot quotations on ${d.B.date} put the same qualities at ${sg(d.val)} pts vs ${c.P.fl} in the Texas markets (base 41-4-34 ${sg(d.rows.reduce((a, r) => a + r.w * r.basis, 0))} pts, quality differences ${sg(d.rows.reduce((a, r) => a + r.w * r.diff, 0))} pts); what a buyer actually pays for high grades can differ.` : ''}</p>`;
     }
     // Plain-language read of the delivery numbers, regenerated from the same inputs
     function brief(premPts) {
       const c = EC.c, d = EC.d, C = REPO.cfr; if (!c) return '';
-      const f = v => v.toFixed(2), P = premPts / 100, fl = c.P.fl, nl = c.P.nl, f3 = fl.slice(0, 3), n3 = nl.slice(0, 3);
+      const f = v => v.toFixed(2), P = premPts / 100 - c.al.age - c.al.wt, SD = d && d.sprIn ? 0 : c.spread, fl = c.P.fl, nl = c.P.nl, f3 = fl.slice(0, 3), n3 = nl.slice(0, 3);
       const needR = c.storage + c.interest + c.agePen + c.wda + c.yog, gapR = c.spread - needR, payR = gapR >= 0;
       const carryD = d ? d.carry : null, needD = d ? P + carryD : null, spotD = d ? d.val / 100 : null, payD = d ? spotD >= needD : false;
-      const best = C && C.rows && C.rows.length ? C.rows.slice().sort((a, b) => b.basis - a.basis)[0] : null;
+      const best = cfrFresh(C) && C.rows && C.rows.length ? C.rows.slice().sort((a, b) => b.basis - a.basis)[0] : null;
       const cfrGap = best ? [C.cert_basis[0] - best.basis, C.cert_basis[1] - best.basis] : null;
-      const payD2 = d ? ((c.spread - carryD) - (P - spotD)) >= 0 : false; const verdict = payR || payD2 ? `<b class="up">Taking ${f3} delivery can pay</b>` : `<b class="dn">Taking ${f3} delivery does not pay at today's prices</b>`;
+      const payD2 = d ? ((SD - carryD) - (P - spotD)) >= 0 : false; const verdict = payR || payD2 ? `<b class="up">Taking ${f3} delivery can pay</b>` : `<b class="dn">Taking ${f3} delivery does not pay at today's prices</b>`;
       const li = [];
-      li.push(`<b>Redeliver against ${n3}.</b> Holding the certs ${c.months} months costs <b>${f(needR)}¢</b>: storage and financing ${f(c.storage + c.interest)}¢ plus delivery penalties ${f(c.agePen + c.wda + c.yog)}¢. ${n3} is ${f(c.spread)}¢ over ${f3}, ${payR ? `<b>${f(gapR)}¢ more than full carry</b>, so stopping and redelivering earns money` : `<b>${f(-gapR)}¢ short of full carry</b>`}. It makes sense once ${nl}/${fl} reaches <b>${f(needR)}¢</b> (${f3} at or below ${f(c.mar - needR)} with ${n3} at ${f(c.mar)}), or if the ${n3} ICE grid pays at least ${sg(P * 100 - gapR * 100)} pts on these qualities against ${sg(premPts)} today.`);
-      const netD = d ? (c.spread - carryD) - (P - spotD) : null;
-      if (d) li.push(`<b>Decertify and sell.</b> Taking ${f3} cotton instead of rolling to ${n3} buys it ${f(c.spread)}¢ cheaper, against ${f(carryD)}¢ of storage and financing for ${DC.m} months to load-out: <b>${sg(c.spread - carryD, 2)}¢ net carry</b>. But the ICE premium on the certs (${sg(P, 2)}¢) is ${f(P - spotD)}¢ more than the physical market pays for the same grades (${sg(spotD, 2)}¢), so the effective ${netD >= 0 ? 'advantage' : 'cost'} is <b>${f(Math.abs(netD))}¢</b>. It makes sense once ${n3}/${f3} reaches <b>${f(carryD + P - spotD)}¢</b>, or the physical basis for these grades reaches ${sg(P + carryD - c.spread, 2)}¢ over ${n3}.`);
+      li.push(`<b>Redeliver against ${n3}.</b> Holding the certs ${c.months} months costs <b>${f(needR)}¢</b>: storage and financing ${f(c.storage + c.interest)}¢ plus delivery penalties ${f(c.agePen + c.wda + c.yog)}¢. ${n3} is ${f(c.spread)}¢ over ${f3}, ${payR ? `<b>${f(gapR)}¢ more than full carry</b>, so stopping and redelivering earns money` : `<b>${f(-gapR)}¢ short of full carry</b>`}. It makes sense once ${nl}/${fl} reaches <b>${f(needR)}¢</b> (${f3} at or below ${f(c.mar - needR)} with ${n3} at ${f(c.mar)}), or if the ${n3} ICE grid pays at least ${sg(premPts - gapR * 100)} pts on these qualities against ${sg(premPts)} today.`);
+      const netD = d ? (SD - carryD) - (P - spotD) : null;
+      if (d) li.push(`<b>Decertify and sell.</b> ${d.sprIn ? `Storage and financing for ${DC.m} months to load-out cost ${f(carryD)}¢` : `Taking ${f3} cotton instead of rolling to ${n3} buys it ${f(c.spread)}¢ cheaper, against ${f(carryD)}¢ of storage and financing for ${DC.m} months to load-out: <b>${sg(SD - carryD, 2)}¢ net carry</b>`}. The average cert is invoiced ${f(Math.abs(P))}¢ ${P >= 0 ? 'over' : 'under'} ${f3} after year-of-growth, age and weight allowances, ${f(Math.abs(P - spotD))}¢ ${P >= spotD ? 'more' : 'less'} than Texas spot quotes for the same grades (${sg(spotD, 2)}¢), so the effective ${netD >= 0 ? 'advantage' : 'cost'} is <b>${f(Math.abs(netD))}¢</b>. It makes sense once ${n3}/${f3} reaches <b>${f(carryD + P - spotD)}¢</b>, or the physical basis for these grades reaches ${sg(P + carryD - c.spread, 2)}¢ over ${n3}.`);
       const adjC = d ? Math.round((c.spread - carryD) * 100) : 0;
       if (best) li.push(`<b>Export.</b> Priced CFR Far East, and allowing for the net carry, the delivered certs come to ${sg(C.cert_basis[0] - adjC)} to ${sg(C.cert_basis[1] - adjC)} pts over Dec (quotes of ${C.asof}), against ${sg(best.basis)} for ${best.origin}, the highest high-grade quote: ${fmt(cfrGap[0] - adjC, 0)}–${fmt(cfrGap[1] - adjC, 0)} pts too dear.`);
       li.push(payR || payD2 ? `<b>For the spread:</b> with at least one route paying, longs can stop certs, which supports ${f3} against ${n3}.` : `<b>For the spread:</b> no route pays, so longs roll rather than stop. Certs stay with the deliverers, which keeps ${f3} under pressure against ${n3} until the spread widens toward ${f(needR)}¢.`);
@@ -315,7 +331,7 @@ const Cotton = (() => {
     }
     // Final output only: certs taken on December delivery, priced CFR Far East, against other origins' quotes (all vs December)
     function cfrOut() {
-      const C0 = REPO.cfr; if (!C0) return '';
+      const C0 = REPO.cfr; if (!cfrFresh(C0)) return '';
       const adj = EC.c && EC.d ? Math.round((EC.c.spread - EC.d.carry) * 100) : 0, C = { ...C0, cert_basis: C0.cert_basis.map(v => v - adj), rows: C0.rows.map(r => ({ ...r, gap: r.gap.map(g => g - adj) })) };
       return `<h3 style="margin-top:14px">December certs vs other origins, CFR Far East <span class="note">basis in points over December futures (${C.dec.toFixed(2)}), quotes of ${C.asof}</span></h3>
         <div class="tbl"><table><tr><th class="l">CFR Far East, Nov/Dec shipment</th><th>Basis vs Dec</th><th>Certs over it</th></tr>
@@ -386,8 +402,8 @@ const Cotton = (() => {
         const T = Y.reduce((a, x) => a + x.n, 0), yrs = [...new Set(Y.map(x => x.y))].sort(), dps = [...new Set(Y.map(x => x.dp))];
         const now = new Date(), cy = now.getFullYear();
         const pen = (crop, dy) => dy <= crop + 1 ? 0 : 2 * (dy - crop - 1);        // ¢/lb: free through 31 Dec of the year after the crop year
-        const months = [['Dec ' + String(cy).slice(2), cy], ['Mar ' + String(cy + 1).slice(2), cy + 1], ['Dec ' + String(cy + 1).slice(2), cy + 1], ['Mar ' + String(cy + 2).slice(2), cy + 2]];
-        const avgPen = dy => Y.reduce((a, x) => a + x.n * pen(x.y, dy), 0) / (T || 1); SUM.yog = months.slice(0, 2).map(([l, dy]) => [l, -avgPen(dy) * 100]); SUM.yogOld = Y.filter(x => pen(x.y, cy + 1) > 0).reduce((a, x) => a + x.n, 0); SUM.yogT = T; SUM.yogCrops = Y;
+        const PY = pair(), months = [['Dec', cy, 12], ['Mar', cy + 1, 3], ['Dec', cy + 1, 12], ['Mar', cy + 2, 3], ['Dec', cy + 2, 12]].filter(([, y, m]) => !PY || y * 12 + m >= PY.fq.y * 12 + PY.fq.m).slice(0, 4).map(([l, y]) => [l + ' ' + String(y).slice(2), y]);
+        const avgPen = dy => Y.reduce((a, x) => a + x.n * pen(x.y, dy), 0) / (T || 1); SUM.yog = (PY ? [[PY.fl, PY.fq.y], [PY.nl, PY.nq.y]] : months.slice(0, 2)).map(([l, dy]) => [l, -avgPen(dy) * 100]); SUM.yogOld = Y.filter(x => pen(x.y, cy + 1) > 0).reduce((a, x) => a + x.n, 0); SUM.yogT = T; SUM.yogCrops = Y;
         html += `<h3 style="margin-top:14px">Year of growth <span class="note">ICE report ${got('ctIceYogDate') || ''}: ${fmt(T, 0)} bales</span></h3>
           <div class="grid g2"><div class="tbl"><table><tr><th class="l">Crop year</th>${dps.map(d => `<th>${d}</th>`).join('')}<th>Total</th><th>Share</th></tr>
             ${yrs.map(y => { const t = Y.filter(x => x.y === y).reduce((a, x) => a + x.n, 0); return `<tr><td class="l">${y}</td>${dps.map(d => `<td class="n">${fmt(Y.filter(x => x.y === y && x.dp === d).reduce((a, x) => a + x.n, 0), 0)}</td>`).join('')}<td class="n">${fmt(t, 0)}</td><td class="n">${fmt(t / T * 100, 1)}%</td></tr>`; }).join('')}</table></div>
@@ -423,7 +439,7 @@ const Cotton = (() => {
           <div class="tbl"><table><tr><th class="l">Component</th>${y.map(([l]) => `<th>If delivered ${l}</th>`).join('')}<th class="l">Basis</th></tr>
           ${row('Grade and staple', SUM.grade, `average of ${fmt(SUM.gradeN, 0)} bales at the USDA grid (invoicing staple)`)}
           ${row('Strength', sp, SUM.str ? (SUM.str.low ? `${fmt(SUM.str.low, 0)} bales in 25.0–25.9 at ${sg(SUM.str.disc)} pts` : 'no bales in 25.0–25.9') : 'no strength report loaded')}
-          ${row('Year of growth', 'yog', SUM.yog ? `${fmt(SUM.yogOld, 0)} of ${fmt(SUM.yogT, 0)} bales are older crop: free in December, 2¢/lb discount from March` : 'no year-of-growth report loaded')}
+          ${row('Year of growth', 'yog', SUM.yog ? `${fmt(SUM.yogOld, 0)} of ${fmt(SUM.yogT, 0)} bales are older crop: free until 31 December of the year after growth, then 2¢/lb` : 'no year-of-growth report loaded')}
           <tr><td class="l"><b>Net average premium</b></td>${y.map(([, yv]) => `<td class="n"><b>${sg(net(yv))} pts</b><br><span class="note">${sg(net(yv) / 100, 2)}¢/lb · $${fmt(net(yv) * 5, 0)}/lot</span></td>`).join('')}<td class="l note">what a receiver pays over the notice price, on average</td></tr></table></div>` + (carry(net(y[0][1]), SUM), decert(net(y[0][1]), SUM), econ(net(y[0][1]))) + cfrOut() + html;
         html = brief(net(y[0][1])) + html;
       }
