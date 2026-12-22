@@ -1,8 +1,12 @@
 name: probe-conab
-on: {push: {branches: [probe-conab]}}
+on: {push: {branches: [probe-conab], paths: ['pipelines/conab_crops.py']}}
+permissions: {contents: write}
 jobs:
   p:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests pandas openpyxl && python pipelines/conab_crops.py
+      - run: |
+          pip install -q requests && python pipelines/conab_crops.py
+          git config user.name x; git config user.email x@users.noreply.github.com; git add probe_out; git commit -qm out; git push -q
