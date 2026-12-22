@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22 13:05 UTC",
+ "generated": "2026-12-22 13:43 UTC",
  "today": "2026-12-22",
  "sources": [
   {
@@ -809,9 +809,9 @@
   {
    "group": "Sugar",
    "source": "India ex-mill prices (ChiniMandi daily update)",
-   "latest": "2026-12-21",
+   "latest": "2026-12-22",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 4,
    "state": "ok",
@@ -1277,7 +1277,7 @@
  ],
  "late": 19,
  "inbox": {
-  "updated": "2026-12-21 23:44 UTC",
+  "updated": "2026-12-22 13:42 UTC",
   "last": [
    {
     "type": "CT_options",
