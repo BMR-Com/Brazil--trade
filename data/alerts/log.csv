@@ -200,3 +200,6 @@ date,id,market,event,text
 2026-12-18,data_Ethanol_price_used_for_parity__CEPEA__else_B3_futures_,Data,cleared,"Ethanol price used for parity (CEPEA, else B3 futures): late (latest 2026-12-11, limit 3 business days)"
 2026-12-20,data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat,Data,cleared,"WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)"
 2026-12-21,KC_certs_week,Coffee C,cleared,"ICE certified arabica +53,534 bags in a week to 2026-12-18 (threshold ±40,000 bags)"
+2026-12-22,data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat,Data,triggered,"WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)"
+2026-12-22,data_ICE_certs_detail__pending__transition__passed_failed__rebagg,Data,cleared,"ICE certs detail: pending, transition, passed/failed, rebagging (upload): late (latest 2026-11-30, limit 2 business days)"
+2026-12-22,data_Certs_profile_and_delivery_economics__built_from_the_ICE_fil,Data,cleared,"Certs profile and delivery economics (built from the ICE files): late (latest 2026-11-30, limit 2 business days)"

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22 14:25 UTC",
+ "generated": "2026-12-22 14:51 UTC",
  "asof": "2026-12-21",
  "rule": "A move is flagged when it is larger than the 80th percentile of the same series' absolute changes over the past year (same horizon: one business day or one week).",
  "weather": {
@@ -88,18 +88,18 @@
      "new": false
     },
     {
-     "item": "Front implied vol (JAN27)",
+     "item": "Front implied vol (MAR27)",
      "unit": "vol pts",
      "dp": 1,
-     "now": 24.3,
-     "d1": null,
-     "d5": null,
+     "now": 28.6,
+     "d1": 0.3,
+     "d5": -1.5,
      "norm1": 1.4,
      "norm5": 4.0,
      "flag1": false,
      "flag5": false,
-     "date": "2026-11-27",
-     "note": "ATM vol of the first option series with at least 15 days to expiry (JAN27); ICE settlement files to 2026-11-27; normal range from 68 sessions only; option data 16 business days old",
+     "date": "2026-12-18",
+     "note": "ATM vol of the first option series with at least 15 days to expiry (MAR27); ICE settlement files to 2026-12-18; normal range from 82 sessions only",
      "kind": "daily"
     },
     {
@@ -253,23 +253,24 @@
      "new": false
     },
     {
-     "item": "Front implied vol (JAN27)",
+     "item": "Front implied vol (MAR27)",
      "unit": "vol pts",
      "dp": 1,
-     "now": 29.6,
-     "d1": null,
-     "d5": null,
-     "norm1": 1.2,
-     "norm5": 2.9,
-     "flag1": false,
+     "now": 24.9,
+     "d1": -1.4,
+     "d5": -2.4,
+     "norm1": 1.1,
+     "norm5": 2.7,
+     "flag1": true,
      "flag5": false,
-     "date": "2026-11-27",
-     "note": "ATM vol of the first option series with at least 15 days to expiry (JAN27); ICE settlement files to 2026-11-27; normal range from 68 sessions only; option data 16 business days old",
+     "date": "2026-12-18",
+     "note": "ATM vol of the first option series with at least 15 days to expiry (MAR27); ICE settlement files to 2026-12-18; normal range from 82 sessions only",
      "kind": "daily"
     }
    ],
    "flags": [
-    "Front spread (Mar 27/May 27) −0.11 ¢/lb on the week (normal within ±0.09)"
+    "Front spread (Mar 27/May 27) −0.11 ¢/lb on the week (normal within ±0.09)",
+    "Front implied vol (MAR27) −1.4 vol pts on the day (normal within ±1.1)"
    ],
    "errors": [],
    "weather": [
@@ -346,7 +347,7 @@
      "window": null
     }
    ],
-   "summary": "Front spread (Mar 27/May 27) −0.11 ¢/lb on the week (normal within ±0.09)"
+   "summary": "Front spread (Mar 27/May 27) −0.11 ¢/lb on the week (normal within ±0.09); Front implied vol (MAR27) −1.4 vol pts on the day (normal within ±1.1)"
   },
   {
    "sym": "KC",
@@ -417,19 +418,21 @@
      "item": "Front implied vol (MAR27)",
      "unit": "vol pts",
      "dp": 1,
-     "now": 36.3,
-     "d1": null,
-     "d5": null,
+     "now": 37.4,
+     "d1": 1.8,
+     "d5": 2.3,
      "norm1": 1.4,
-     "norm5": 3.3,
-     "flag1": false,
+     "norm5": 2.9,
+     "flag1": true,
      "flag5": false,
-     "date": "2026-11-27",
-     "note": "ATM vol of the first option series with at least 15 days to expiry (MAR27); ICE settlement files to 2026-11-27; normal range from 68 sessions only; option data 16 business days old",
+     "date": "2026-12-18",
+     "note": "ATM vol of the first option series with at least 15 days to expiry (MAR27); ICE settlement files to 2026-12-18; normal range from 82 sessions only",
      "kind": "daily"
     }
    ],
-   "flags": [],
+   "flags": [
+    "Front implied vol (MAR27) +1.8 vol pts on the day (normal within ±1.4)"
+   ],
    "errors": [],
    "weather": [
     {
@@ -493,7 +496,7 @@
      "window": "2026-12-22 to 2027-01-05"
     }
    ],
-   "summary": "No notable change."
+   "summary": "Front implied vol (MAR27) +1.8 vol pts on the day (normal within ±1.4)"
   },
   {
    "sym": "CC",
@@ -564,20 +567,21 @@
      "item": "Front implied vol (FEB27)",
      "unit": "vol pts",
      "dp": 1,
-     "now": 40.6,
-     "d1": null,
-     "d5": null,
-     "norm1": null,
-     "norm5": null,
-     "flag1": false,
+     "now": 41.0,
+     "d1": 2.5,
+     "d5": 1.9,
+     "norm1": 1.9,
+     "norm5": 3.0,
+     "flag1": true,
      "flag5": false,
-     "date": "2026-11-27",
-     "note": "ATM vol of the first option series with at least 15 days to expiry (FEB27); ICE settlement files to 2026-11-27; normal range from 17 sessions only; option data 16 business days old",
+     "date": "2026-12-18",
+     "note": "ATM vol of the first option series with at least 15 days to expiry (FEB27); ICE settlement files to 2026-12-18; normal range from 31 sessions only",
      "kind": "daily"
     }
    ],
    "flags": [
-    "Front spread (Mar 27/May 27) −19 $/t on the week (normal within ±18)"
+    "Front spread (Mar 27/May 27) −19 $/t on the week (normal within ±18)",
+    "Front implied vol (FEB27) +2.5 vol pts on the day (normal within ±1.9)"
    ],
    "errors": [],
    "weather": [
@@ -618,7 +622,7 @@
      "window": null
     }
    ],
-   "summary": "Front spread (Mar 27/May 27) −19 $/t on the week (normal within ±18)"
+   "summary": "Front spread (Mar 27/May 27) −19 $/t on the week (normal within ±18); Front implied vol (FEB27) +2.5 vol pts on the day (normal within ±1.9)"
   }
  ]
 }
