@@ -639,11 +639,22 @@ def main():
     if W:
         res["range"] = season_range(t, W, S)
     res["india"] = india(fri)
+    try:
+        import sugar_next_season as sns
+        nx = (res["india"] or {}).get("next_crop")
+        if nx: nx["calendar_2027"] = sns.calendar_2027((res["india"].get("crush") or {}).get("imports"), nx)
+    except Exception as e:
+        print("calendar imports failed:", repr(e))
     res["europe"] = europe(fri)
     res["deliveries"] = csv_records("deliveries.csv")
     res["revisions"] = csv_records("agency_revisions.csv")
     res["fuel_policy"] = csv_records("fuel_policy.csv")
     res["fuel_sensitivity"] = fuel_sensitivity(S)
+    try:
+        import sugar_next_season as sns
+        res["next_season"] = sns.build(res)
+    except Exception as e:
+        print("next season failed:", repr(e))
     OUT.write_text(json.dumps(clean(res), ensure_ascii=False, separators=(",", ":")))
     print("wrote", OUT, OUT.stat().st_size)
 

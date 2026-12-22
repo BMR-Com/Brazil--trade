@@ -2,7 +2,7 @@
 // seasonality & technicals, news flow and the outlook tile. Uses the desk modules with symbol CC.
 const Cocoa = (() => {
   let built = false, tab = 'cc-primer', I = null;
-  const TABS = [['cc-primer', 'Primer'], ['cc-bal', 'World balance (ICCO)'], ['cc-grind', 'Grinds &amp; chocolate makers'], ['cc-wx', 'West Africa &amp; Ecuador weather'],
+  const TABS = [['cc-primer', 'Primer'], ['cc-prod', 'Production'], ['cc-bal', 'World balance (ICCO)'], ['cc-grind', 'Grinds &amp; chocolate makers'], ['cc-wx', 'West Africa &amp; Ecuador weather'],
     ['cc-certs', 'Certs profile &amp; delivery value'], ['cc-flows', 'Futures, options &amp; COT'], ['cc-seas', 'Seasonality &amp; technicals'], ['cc-news', 'News'], ['cc-outlook', 'Outlook']];
   const body = () => $('#ccBody');
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -24,7 +24,7 @@ const Cocoa = (() => {
     history.replaceState(null, '', '#' + tab);
     body().innerHTML = '<div class="card"><p class="note">Loading…</p></div>';
     if (typeof Enso !== 'undefined') Enso.strip(body(), tab);
-    ({ 'cc-primer': guard(primer), 'cc-bal': guard(balance), 'cc-wx': guard(weather), 'cc-certs': guard(certs), 'cc-flows': guard(flows),
+    ({ 'cc-primer': guard(primer), 'cc-prod': guard(production), 'cc-bal': guard(balance), 'cc-wx': guard(weather), 'cc-certs': guard(certs), 'cc-flows': guard(flows),
       'cc-seas': () => MktStudy.mount(body(), ['CC']), 'cc-news': guard(news), 'cc-grind': () => Consumers.mount(body(), 'cocoa'), 'cc-outlook': guard(outlook) })[tab]();
   }
 
@@ -66,7 +66,7 @@ const Cocoa = (() => {
       <div class="card"><h2>ICCO world balance (latest estimate per season)</h2><div class="tbl"><table>
         <tr><th>Season</th><th>Production</th><th>Grindings</th><th>Surplus / deficit</th><th>End stocks</th><th>Stocks/grind</th></tr>
         ${seasons.map(r => `<tr><td>${r.season}</td><td>${k(r.production)}</td><td>${k(r.grindings)}</td><td>${sk(r.surplus)}</td><td>${k(r.stocks)}</td><td>${r.stocks_grind_pct.toFixed(1)}%</td></tr>`).join('')}</table></div>
-        <p class="note">Thousand tonnes. After the record 2023/24 deficit, the 2024/25 surplus estimate has been revised down at each bulletin since February — a smaller cushion than first thought. Read the revisions, not the level.</p></div>
+        <p class="note">Thousand tonnes. 2025/26 closed with a 550,000 t surplus, after a 2024/25 surplus that was revised down at every bulletin. Read the revisions, not the level.</p></div>
       <div class="card"><h2>How ICCO's 2024/25 surplus estimate moved</h2><div style="position:relative;height:240px"><canvas id="ccRev"></canvas></div></div></div>
       <div class="card" style="margin-top:12px"><h2>Every bulletin</h2><div class="tbl"><table><tr><th class="l">Bulletin</th><th>Season</th><th></th><th>Production</th><th>Grindings</th><th>Surplus</th><th>Stocks</th><th>Stocks/grind</th><th class="l"></th></tr>${rows}</table></div></div>
       <div class="card" style="margin-top:12px"><h2>Other published forecasts (surplus, thousand tonnes)</h2><div class="tbl"><table><tr><th class="l">Source</th><th>Season</th><th>Surplus</th><th class="l">When / note</th></tr>
@@ -76,6 +76,32 @@ const Cocoa = (() => {
     chart('ccRev', { type: 'bar', data: { labels: r25.map(r => r.label), datasets: [{ label: '2024/25 surplus (kt)', data: r25.map(r => r.surplus), backgroundColor: '#2f6b3a' },
       { label: 'Stocks/grindings %', data: r25.map(r => r.stocks_grind_pct), type: 'line', yAxisID: 'y1', borderColor: '#c0392b' }] },
       options: { scales: { y1: { position: 'right', grid: { display: false }, ticks: { font: { size: 10 } } } } } });
+  }
+
+  // Production model: data/cocoa/model/forecast.json (models/cocoa_model.py).
+  async function production() {
+    const M = await getJSON('data/cocoa/model/forecast.json'), A = M.arrivals, ci = M.origins[0], w = M.world, dt = s => new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    const rg = o => o.low == null || o.low === o.high ? '–' : `${k(o.low)}–${k(o.high)}`, sg = v => v == null ? '–' : `<span class="${v > 0 ? 'up' : v < 0 ? 'dn' : ''}">${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}%</span>`;
+    const [dry, , wet] = M.cases, prev = M.track.length > 1 ? M.track.at(-2) : null, S = M.season, months = M.rain.CI.pct.map(x => x[0]);
+    const mon = p => new Date(p + '-15').toLocaleDateString('en-GB', { month: 'short' }), cell = ([p, v]) => { const pre = p > M.rain_firm_to, t = v == null ? '–' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}`; return `<td class="${pre ? 'note' : v <= -20 ? 'dn' : v >= 20 ? 'up' : ''}">${pre ? `<i>${t}</i>` : t}</td>`; };
+    body().innerHTML = `<div class="card"><h2>Ivory Coast ${S}: about ${k(ci.kt)}k t, ${Math.abs(ci.chg_pct)}% ${ci.chg_pct < 0 ? 'below' : 'above'} last season</h2>
+      <p>Ports took ${k(A.kt)}k t from 1 October to ${dt(A.date)}, ${Math.abs(A.vs_ly_pct)}% ${A.vs_ly_pct < 0 ? 'less' : 'more'} than a year earlier and ${Math.abs(A.vs_avg5_pct)}% ${A.vs_avg5_pct < 0 ? 'below' : 'above'} the recent average. The range is wide, ${k(ci.low)}–${k(ci.high)}k t${A.slowest ? ', because no season in the record started this slowly and part of the crop is late' : ''}.${prev ? ` Previous reading: ${k(prev.ci)}k t (arrivals to ${dt(prev.arrivals_to)}).` : ''}</p>
+      <p>What is still open is the April–September mid-crop, which December–March rain decides: ${k(dry.kt)}k t if those rains run 40% short, ${k(wet.kt)}k t if they run 30% above normal.</p></div>
+      <div class="grid g2" style="margin-top:12px"><div class="card"><h2>Port arrivals since 1 October (thousand t)</h2><div style="position:relative;height:280px"><canvas id="ccArr"></canvas></div></div>
+      <div class="card"><h2>Crop by season (thousand t)</h2><div style="position:relative;height:280px"><canvas id="ccHist"></canvas></div></div></div>
+      <div class="grid g2" style="margin-top:12px"><div class="card"><h2>By origin, ${S}</h2><div class="tbl"><table><tr><th class="l">Origin</th><th>Estimate</th><th>Range</th><th>Last season</th><th>Change</th><th class="l">Basis</th></tr>
+        ${M.origins.map(o => `<tr><td class="l"><b>${esc(o.name)}</b></td><td>${k(o.kt)}</td><td>${rg(o)}</td><td>${k(o.prev)}</td><td>${sg(o.chg_pct)}</td><td class="l note">${esc(o.basis)}</td></tr>`).join('')}</table></div><p class="note">Thousand tonnes. Rain has been a poor guide to Ghana's crop, so Ghana and the smaller origins carry published forecasts.</p></div>
+      ${w ? `<div class="card"><h2>What it means for the world balance</h2><div class="tbl"><table><tr><th class="l">Ivory Coast at</th><th>World output</th><th>Surplus / deficit</th></tr>${[['Low end', w.low], ['Estimate', w.mid], ['High end', w.high]].map(([n, x]) => `<tr><td class="l">${n}</td><td>${k(x.production)}</td><td>${sk(x.balance)}</td></tr>`).join('')}</table></div>
+        <p class="note">Starts from ICCO's ${w.base_season} output of ${k(w.base_production)}k t. Only Ivory Coast, Ghana and Nigeria change; other origins and grindings (${k(w.grindings)}k t) are held flat, so this is a direction, not a full balance. Stocks going in: ${k(w.stocks)}k t.</p></div>` : ''}</div>
+      <div class="card" style="margin-top:12px"><h2>Rain in the growing areas, % against normal</h2><div class="tbl"><table><tr><th class="l">Origin</th>${months.map(p => `<th>${mon(p)}</th>`).join('')}</tr>${Object.values(M.rain).map(r => `<tr><td class="l">${esc(r.name)}</td>${r.pct.map(cell).join('')}</tr>`).join('')}</table></div>
+        <p class="note">1991–2020 normal; to ${dt(M.rain_through)}. Grey italics are preliminary satellite readings that can change a lot${M.rain_check ? `; a second source puts Ivory Coast rain over the 90 days to ${dt(M.rain_check.to)} at ${M.rain_check.pct90 < 0 ? Math.abs(M.rain_check.pct90) + '% below' : M.rain_check.pct90 + '% above'} normal` : ''}. April–June rain sets flowers and young pods, July–October fills the main crop, December–March carries the mid-crop. December–February normals are small, so big percentages there can be little rain.</p></div>
+      <div class="card" style="margin-top:12px"><h2>Published forecasts, ${S}</h2><div class="tbl"><table><tr><th class="l">Origin</th><th class="l">Source</th><th>Thousand t</th><th class="l">Date</th><th class="l"></th></tr>${M.forecasts.map(f => `<tr><td class="l">${esc({ CI: 'Ivory Coast', GH: 'Ghana', EC: 'Ecuador', NG: 'Nigeria', CM: 'Cameroon', WORLD: 'World' }[f.cc])}</td><td class="l">${esc(f.source)}</td><td>${f.low == null ? 'up to ' + k(f.high) : f.low === f.high ? k(f.high) : k(f.low) + '–' + k(f.high)}</td><td class="l">${dt(f.date)}</td><td class="l note">${esc(f.note || '')}</td></tr>`).join('')}</table></div>
+        <p class="note"><b>Variables used:</b> ${M.variables.map(esc).join('; ')}. Updated ${esc(M.built)}.</p></div>`;
+    const keys = Object.keys(M.lines), col = ['#b9b2a3', '#6a7f8f', '#c0392b'];
+    chart('ccArr', { type: 'line', data: { datasets: keys.map((s, i) => ({ label: `${+s - 1}/${s.slice(2)}`, data: M.lines[s].map(([x, y]) => ({ x, y })), borderColor: col[i], backgroundColor: col[i], borderWidth: i === 2 ? 3 : 1.8, pointRadius: i === 2 ? 3 : 1.5, tension: 0 })) },
+      options: { parsing: false, scales: { x: { type: 'linear', min: 0, max: 210, afterBuildTicks: a => { a.ticks = [0, 31, 61, 92, 123, 151, 182].map(value => ({ value })); }, ticks: { font: { size: 10 }, callback: v => new Date(Date.UTC(2025, 9, 1 + v)).toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }) } }, y: { min: 0, suggestedMax: 1600 } } } });
+    const H = M.history;
+    chart('ccHist', { type: 'bar', data: { labels: [...H.map(h => h.season), S], datasets: [{ label: 'Ivory Coast', data: [...H.map(h => h.ci), ci.kt], backgroundColor: [...H.map(() => '#6a7f8f'), '#c0392b'] }, { label: 'Ghana', data: [...H.map(h => h.gh), M.origins[1].kt], backgroundColor: [...H.map(() => '#c9b58a'), '#e29a8f'] }] }, options: { scales: { x: { ticks: { font: { size: 9 }, maxRotation: 60 } }, y: { min: 0 } } } });
   }
 
   async function weather() {

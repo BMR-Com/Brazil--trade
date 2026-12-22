@@ -172,7 +172,7 @@ const Sugar = (() => {
     const i = n - 1, j = n - 2;
     const row = (c, k) => { const d = P[c]; return `<td class="n">${f1(d[k][i])}</td><td class="n">${sgn(d[k][i] - d[k][j], 1)}</td>`; };
     const est = (S.estimates || []).slice().sort((a, b) => (a.country + a.season + a.item).localeCompare(b.country + b.season + b.item) || b.date.localeCompare(a.date));
-    body().innerHTML = `<div class="grid g4">${kpi(`World production ${yl(W.years[i])}`, f1(W.prod[i]) + ' mt', `${sgn(W.prod[i] - W.prod[j], 1)} mt on the year`)}
+    body().innerHTML = `<div id="suNext"></div><div class="grid g4">${kpi(`World production ${yl(W.years[i])}`, f1(W.prod[i]) + ' mt', `${sgn(W.prod[i] - W.prod[j], 1)} mt on the year`)}
         ${kpi('World consumption', f1(W.cons[i]) + ' mt', `${sgn(W.cons[i] - W.cons[j], 1)} mt`)}
         ${kpi('Surplus (prod − cons)', sgn(W.prod[i] - W.cons[i], 1) + ' mt', `last year ${sgn(W.prod[j] - W.cons[j], 1)}`)}
         ${kpi('Stocks / use', f1(W.stu[i]) + '%', `last year ${f1(W.stu[j])}%`)}</div>
@@ -184,6 +184,7 @@ const Sugar = (() => {
           <div style="position:relative;height:220px;margin-top:8px"><canvas id="suX"></canvas></div><p class="note">Exports by country, mt. Brazil supplies about half of world exports.</p></div></div>
       <div class="card" style="margin-top:12px"><h2>Latest estimates from the trade and agencies</h2><div class="tbl"><table><tr><th class="l">Country</th><th class="l">Scope</th><th>Season</th><th class="l">Item</th><th>Value</th><th class="l">Source</th><th>Date</th></tr>
         ${est.map(e => `<tr><td class="l">${e.country}</td><td class="l">${e.scope}</td><td>${e.season}</td><td class="l">${e.item}</td><td class="n"><b>${f2(e.value)}</b> ${e.unit}</td><td class="l">${e.url ? `<a href="${e.url}" target="_blank" rel="noopener">${e.source}</a>` : e.source}</td><td>${e.date}</td></tr>`).join('')}</table></div></div>${asof()}`;
+    SugarWorld.nextSeason($('#suNext')).catch(e => console.error(e));
     const lab = W.years.map(yl);
     chart('suW', { type: 'bar', data: { labels: lab, datasets: [
       { label: 'Production', data: W.prod, backgroundColor: '#2f6b3a', yAxisID: 'y' }, { label: 'Consumption', data: W.cons, backgroundColor: '#d68910', yAxisID: 'y' },

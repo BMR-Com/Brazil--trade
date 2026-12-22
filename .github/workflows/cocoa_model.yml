@@ -21,6 +21,9 @@ jobs:
       - name: Weather (keeps whatever finished)
         continue-on-error: true
         run: timeout 2700 python -u pipelines/cocoa_wx.py
+      - name: Port arrivals from headlines
+        continue-on-error: true
+        run: python -u pipelines/cocoa_arrivals.py
       - name: Model
         continue-on-error: true
         run: "[ -f models/cocoa_model.py ] && python -u models/cocoa_model.py || echo 'no model yet'"

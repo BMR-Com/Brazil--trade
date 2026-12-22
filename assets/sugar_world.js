@@ -126,6 +126,27 @@ const SugarWorld = (() => {
     }
   }
 
+  // India imports by calendar year (models/sugar_next_season.py)
+  function calendarCard(C, mt) {
+    if (!C) return '';
+    return `<h3 style="margin-top:10px">India's imports in calendar 2027: about ${mt(C.central)} Mt if duty-free entry is extended, ${mt(C.no_ext)} Mt if it is not</h3>
+      <div class="grid g2"><div><div class="tbl"><table><tr><th class="l">January–December 2027</th><th>Lakh t</th><th>Mt</th></tr>${C.rows.map(r => `<tr><td class="l">${r.central ? '<b>' + esc(r.case) + '</b>' : esc(r.case)}</td><td class="n">${f1(r.kt)}</td><td class="n">${r.central ? '<b>' + mt(r.kt) + '</b>' : mt(r.kt)}</td></tr>`).join('')}</table></div></div>
+      <div><div class="tbl"><table><tr><th class="l">When it lands (extended case)</th><th>Lakh t</th></tr><tr><td class="l">January–March</td><td class="n">${f1(C.jan_mar)}</td></tr><tr><td class="l">April–July</td><td class="n">${f1(C.apr_jul)}</td></tr><tr><td class="l">August–December, needs an extension</td><td class="n">${f1(C.aug_dec)}</td></tr></table></div>
+      <p class="note">About ${f1(C.landed_2026)} lakh t should have landed by the end of 2026. The August–December line is what ports and refineries can take (${f0(C.pipe)} lakh t a month) against a 2027/28 need of ${f0(C.need_2728)} lakh t. Without an extension that demand waits.</p></div></div>`;
+  }
+
+  // Next season's three swing crops, on the World balance tab
+  async function nextSeason(el) {
+    await load(); const X = W.next_season; if (!X || !el) return;
+    const s1 = v => v == null ? '–' : sgn(v, 1), nm = { BR: 'Brazil Centre-South', TH: 'Thailand', IN: 'India' };
+    el.innerHTML = `<div class="card" style="margin-bottom:12px"><h2>${X.season}: ${Math.abs(X.net) < 1 ? 'Brazil’s recovery roughly cancels India and Thailand' : X.net > 0 ? 'Brazil adds more than India and Thailand lose' : 'India and Thailand lose more than Brazil adds'}</h2>
+      <div class="grid g2"><div class="tbl"><table><tr><th class="l">Sugar, Mt</th><th>2026/27</th><th>${X.season}</th><th>Change</th><th>Range</th><th class="l">Basis</th></tr>
+      ${X.rows.map(r => `<tr><td class="l"><b>${esc(r.name)}</b></td><td class="n">${f1(r.now)}</td><td class="n"><b>${f1(r.next)}</b></td><td class="n">${s1(r.chg)}</td><td class="n">${f1(r.low)}–${f1(r.high)}</td><td class="l note">${esc(r.basis)}</td></tr>`).join('')}
+      <tr><td class="l"><b>Net</b></td><td></td><td></td><td class="n"><b>${s1(X.net)}</b></td><td></td><td></td></tr></table></div>
+      <div><h3 style="margin-top:0">Published forecasts used</h3><div class="tbl"><table><tr><th class="l">Origin</th><th class="l">Source</th><th>Sugar, Mt</th><th>Cane, Mt</th><th class="l">Date</th></tr>${X.published.map(p => `<tr><td class="l">${nm[p.origin]}</td><td class="l">${link(p.source, p.url)}</td><td class="n">${p.sugar_mt == null ? '–' : f1(p.sugar_mt)}</td><td class="n">${p.cane_mt == null ? '–' : f0(p.cane_mt)}</td><td class="l">${esc(p.date)}</td></tr>`).join('')}</table></div></div></div>
+      <p class="note">India: gross sugar, no ethanol. Brazil's crop is still growing: January–March rain is the next test, and the sugar share of cane depends on ethanol prices. Variables: ${X.variables.map(esc).join('; ')}.</p></div>`;
+  }
+
   // ---------- India: 2027/28 crop scenarios from the 2026 drought, and the import need ----------
   function nextCropCard(N, IM) {
     if (!N) return '';
@@ -156,8 +177,9 @@ const SugarWorld = (() => {
       <div class="grid g2"><div><div class="tbl"><table><tr><th class="l">2027/28 crop case</th><th>Production</th><th>2027/28 import need</th><th>Range (2026/27 imports and crop)</th></tr>
         ${B.rows.map(r => `<tr><td class="l">${esc(r.case)}</td><td class="n">${f0(r.production)}</td><td class="n"><b>${f0(r.need)}</b> (${mt(r.need)} Mt)</td><td class="n">${f0(r.need_range[0])}–${f0(r.need_range[1])}</td></tr>`).join('')}</table></div>
         <p class="note">Lakh tonnes. Opening stock 1 Oct 2027 ${f0(B.opening.mid)} (range ${f0(B.opening.low)}–${f0(B.opening.high)}) from this season's crop and ${f0(B.imports_2627.low)}–${f0(B.imports_2627.high)} lakh t of 2026/27 imports; consumption ${f0(B.consumption)} (rationed by price); closing stock ${f1(B.norm_months)} months. No sugar to ethanol.</p></div>
-        <div><p><b>Feedback into 2026/27.</b> With the 2027/28 crop short in every case, the government cannot run stocks down to the pre-crush floor by September 2027: it needs the carry-out the desk's import model sets for a poor monsoon (about 2.25 months). That pushes 2026/27 imports to what India can land and refine by 31 July 2027${IM ? ` (about ${f0((IM.implied && IM.implied.cap) || (IM.range || [])[1])} lakh t; the model's most likely figure today is ${f0(IM.likely)})` : ''}, and makes an extension of the duty-free Registration Certificate route beyond July likely. Calendar 2027 imports could then reach 3–4 Mt: the 2026/27 tail plus the start of a 2027/28 requirement of about ${mt(B.rows[2].need)} Mt in the central case.</p>
+        <div><p><b>Feedback into 2026/27.</b> With the 2027/28 crop short in every case, the government cannot run stocks down to the pre-crush floor by September 2027: it needs the carry-out the desk's import model sets for a poor monsoon (about 2.25 months). That pushes 2026/27 imports to what India can land and refine by 31 July 2027${IM ? ` (about ${f0((IM.implied && IM.implied.cap) || (IM.range || [])[1])} lakh t; the model's most likely figure today is ${f0(IM.likely)})` : ''}, and makes an extension of the duty-free Registration Certificate route beyond July likely.</p>
         <p class="note">Next checks: ${N.next_checks.map(esc).join('; ')}.</p></div></div>
+      ${calendarCard(N.calendar_2027, mt)}
       <p class="note">Variables: ${N.variables.map(esc).join('; ')}.</p></div>`;
   }
 
@@ -472,5 +494,5 @@ const SugarWorld = (() => {
     await load();
     return ({ cane, india, europe, deliveries })[k](el);
   }
-  return { mount };
+  return { mount, nextSeason };
 })();

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-22",
   "about": "ICCO Quarterly Bulletin of Cocoa Statistics (QBCS) headline world balance, as published in ICCO's free press releases (thousand tonnes; cocoa year Oct-Sep). Surplus/deficit = production minus grindings minus a 1% loss-in-weight allowance. The full bulletin (by country) is paid. Update when a new bulletin is released (end of Feb, May, Aug/Sep, Nov).",
   "source": "https://www.icco.org/statistics/",
   "releases": [
@@ -7,7 +7,9 @@
     {"release": "2025-11-28", "label": "Nov 2025 QBCS", "season": "2024/25", "production": 4698, "grindings": 4602, "surplus": 49, "stocks": 1324, "stocks_grind_pct": 28.8, "kind": "forecast"},
     {"release": "2026-02-27", "label": "Feb 2026 QBCS", "season": "2024/25", "production": 4728, "grindings": 4606, "surplus": 75, "stocks": 1347, "stocks_grind_pct": 29.2, "kind": "revised"},
     {"release": "2026-05-29", "label": "May 2026 QBCS", "season": "2024/25", "production": 4723, "grindings": 4628, "surplus": 48, "stocks": 1320, "stocks_grind_pct": 28.5, "kind": "revised"},
-    {"release": "2026-08", "label": "Aug 2026 QBCS", "season": "2024/25", "production": 4733, "grindings": 4649, "surplus": 37, "stocks": 1309, "stocks_grind_pct": 28.2, "kind": "revised", "note": "ICCO withheld its 2025/26 production and grindings figures in this bulletin"}
+    {"release": "2026-08", "label": "Aug 2026 QBCS", "season": "2024/25", "production": 4733, "grindings": 4649, "surplus": 37, "stocks": 1309, "stocks_grind_pct": 28.2, "kind": "revised", "note": "ICCO withheld its 2025/26 production and grindings figures in this bulletin"},
+    {"release": "2026-11-30", "label": "Nov 2026 QBCS", "season": "2024/25", "production": 4725, "grindings": 4653, "surplus": 25, "stocks": 1216, "stocks_grind_pct": 26.1, "kind": "revised"},
+    {"release": "2026-11-30", "label": "Nov 2026 QBCS", "season": "2025/26", "production": 5382, "grindings": 4778, "surplus": 550, "stocks": 1766, "stocks_grind_pct": 37.0, "kind": "estimate", "note": "First 2025/26 figures; the recovery came mainly from Ivory Coast and Ghana"}
   ],
   "others": [
     {"source": "StoneX", "season": "2025/26", "surplus": 247, "when": "2026", "note": "cut from 287"},

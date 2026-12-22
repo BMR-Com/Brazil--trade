@@ -1,0 +1,737 @@
+{
+ "built": "2026-12-22 12:59 UTC",
+ "season": "2026/27",
+ "arrivals": {
+  "date": "2026-12-13",
+  "kt": 525.9,
+  "last_year": 896,
+  "vs_ly_pct": -41,
+  "avg5": 860,
+  "vs_avg5_pct": -39,
+  "day": 73,
+  "slowest": true
+ },
+ "origins": [
+  {
+   "cc": "CI",
+   "name": "Ivory Coast",
+   "kt": 1520.0,
+   "low": 1280.0,
+   "high": 1760.0,
+   "prev": 2185,
+   "basis": "Desk model: port arrivals and rain",
+   "chg_pct": -30
+  },
+  {
+   "cc": "GH",
+   "name": "Ghana",
+   "kt": 590,
+   "low": 470,
+   "high": 650,
+   "prev": 750,
+   "basis": "Middle of published forecasts",
+   "chg_pct": -21
+  },
+  {
+   "cc": "NG",
+   "name": "Nigeria",
+   "kt": 310,
+   "low": 290,
+   "high": 335,
+   "prev": 355,
+   "basis": "Middle of published forecasts",
+   "chg_pct": -13
+  },
+  {
+   "cc": "CM",
+   "name": "Cameroon",
+   "kt": 285,
+   "low": 285,
+   "high": 285,
+   "prev": null,
+   "basis": "Middle of published forecasts",
+   "chg_pct": null
+  },
+  {
+   "cc": "EC",
+   "name": "Ecuador",
+   "kt": 590,
+   "low": 580,
+   "high": 600,
+   "prev": null,
+   "basis": "Middle of published forecasts",
+   "chg_pct": null
+  }
+ ],
+ "cases": [
+  {
+   "case": "Dry (40% short)",
+   "rain_pct": -40,
+   "kt": 1420.0
+  },
+  {
+   "case": "Normal",
+   "rain_pct": 0,
+   "kt": 1520.0
+  },
+  {
+   "case": "Wet (30% above)",
+   "rain_pct": 30,
+   "kt": 1600.0
+  }
+ ],
+ "world": {
+  "base_season": "2025/26",
+  "base_production": 5382,
+  "grindings": 4778,
+  "stocks": 1766,
+  "mid": {
+   "production": 4510.0,
+   "balance": -310.0
+  },
+  "low": {
+   "production": 4270.0,
+   "balance": -550.0
+  },
+  "high": {
+   "production": 4750.0,
+   "balance": -70.0
+  }
+ },
+ "lines": {
+  "2025": [
+   [
+    19,
+    193.0
+   ],
+   [
+    61,
+    735.0
+   ],
+   [
+    74,
+    895.0
+   ],
+   [
+    81,
+    972.0
+   ],
+   [
+    89,
+    1054.0
+   ],
+   [
+    103,
+    1157.0
+   ],
+   [
+    130,
+    1322.0
+   ],
+   [
+    144,
+    1369.0
+   ],
+   [
+    180,
+    1441.0
+   ],
+   [
+    200,
+    1481.0
+   ]
+  ],
+  "2026": [
+   [
+    17,
+    133.0
+   ],
+   [
+    52,
+    619.0
+   ],
+   [
+    66,
+    804.0
+   ],
+   [
+    73,
+    895.5
+   ],
+   [
+    81,
+    968.0
+   ],
+   [
+    88,
+    1028.0
+   ],
+   [
+    95,
+    1071.0
+   ],
+   [
+    123,
+    1233.0
+   ],
+   [
+    130,
+    1263.0
+   ],
+   [
+    144,
+    1307.0
+   ],
+   [
+    151,
+    1335.0
+   ],
+   [
+    172,
+    1392.0
+   ],
+   [
+    179,
+    1424.0
+   ],
+   [
+    200,
+    1482.0
+   ],
+   [
+    305,
+    2110.0
+   ],
+   [
+    333,
+    2140.0
+   ],
+   [
+    361,
+    2180.0
+   ]
+  ],
+  "2027": [
+   [
+    17,
+    78.2
+   ],
+   [
+    24,
+    122.5
+   ],
+   [
+    52,
+    330.8
+   ],
+   [
+    60,
+    387.4
+   ],
+   [
+    66,
+    454.5
+   ],
+   [
+    73,
+    525.9
+   ]
+  ]
+ },
+ "history": [
+  {
+   "season": "2007/08",
+   "ci": 1382,
+   "gh": 681
+  },
+  {
+   "season": "2008/09",
+   "ci": 1223,
+   "gh": 711
+  },
+  {
+   "season": "2009/10",
+   "ci": 1301,
+   "gh": 632
+  },
+  {
+   "season": "2010/11",
+   "ci": 1511,
+   "gh": 700
+  },
+  {
+   "season": "2011/12",
+   "ci": 1486,
+   "gh": 879
+  },
+  {
+   "season": "2012/13",
+   "ci": 1449,
+   "gh": 836
+  },
+  {
+   "season": "2013/14",
+   "ci": 1746,
+   "gh": 859
+  },
+  {
+   "season": "2014/15",
+   "ci": 1796,
+   "gh": 859
+  },
+  {
+   "season": "2015/16",
+   "ci": 1581,
+   "gh": 859
+  },
+  {
+   "season": "2016/17",
+   "ci": 2020,
+   "gh": 969
+  },
+  {
+   "season": "2017/18",
+   "ci": 1964,
+   "gh": 905
+  },
+  {
+   "season": "2018/19",
+   "ci": 2154,
+   "gh": 812
+  },
+  {
+   "season": "2019/20",
+   "ci": 2105,
+   "gh": 800
+  },
+  {
+   "season": "2020/21",
+   "ci": 2248,
+   "gh": 1047
+  },
+  {
+   "season": "2021/22",
+   "ci": 2121,
+   "gh": 683
+  },
+  {
+   "season": "2022/23",
+   "ci": 2241,
+   "gh": 654
+  },
+  {
+   "season": "2023/24",
+   "ci": 1674,
+   "gh": 449
+  },
+  {
+   "season": "2024/25",
+   "ci": 1820,
+   "gh": 597
+  },
+  {
+   "season": "2025/26",
+   "ci": 2185,
+   "gh": 750
+  }
+ ],
+ "rain": {
+  "CI": {
+   "name": "Ivory Coast",
+   "pct": [
+    [
+     "2026-01",
+     120
+    ],
+    [
+     "2026-02",
+     124
+    ],
+    [
+     "2026-03",
+     63
+    ],
+    [
+     "2026-04",
+     27
+    ],
+    [
+     "2026-05",
+     7
+    ],
+    [
+     "2026-06",
+     17
+    ],
+    [
+     "2026-07",
+     -56
+    ],
+    [
+     "2026-08",
+     -27
+    ],
+    [
+     "2026-09",
+     -53
+    ],
+    [
+     "2026-10",
+     -78
+    ],
+    [
+     "2026-11",
+     3
+    ],
+    [
+     "2026-12",
+     -27
+    ]
+   ]
+  },
+  "GH": {
+   "name": "Ghana",
+   "pct": [
+    [
+     "2026-01",
+     53
+    ],
+    [
+     "2026-02",
+     113
+    ],
+    [
+     "2026-03",
+     73
+    ],
+    [
+     "2026-04",
+     43
+    ],
+    [
+     "2026-05",
+     12
+    ],
+    [
+     "2026-06",
+     30
+    ],
+    [
+     "2026-07",
+     -28
+    ],
+    [
+     "2026-08",
+     40
+    ],
+    [
+     "2026-09",
+     -41
+    ],
+    [
+     "2026-10",
+     -29
+    ],
+    [
+     "2026-11",
+     28
+    ],
+    [
+     "2026-12",
+     -30
+    ]
+   ]
+  },
+  "NG": {
+   "name": "Nigeria",
+   "pct": [
+    [
+     "2026-01",
+     0
+    ],
+    [
+     "2026-02",
+     92
+    ],
+    [
+     "2026-03",
+     15
+    ],
+    [
+     "2026-04",
+     1
+    ],
+    [
+     "2026-05",
+     -17
+    ],
+    [
+     "2026-06",
+     -10
+    ],
+    [
+     "2026-07",
+     -11
+    ],
+    [
+     "2026-08",
+     -5
+    ],
+    [
+     "2026-09",
+     4
+    ],
+    [
+     "2026-10",
+     -4
+    ],
+    [
+     "2026-11",
+     57
+    ],
+    [
+     "2026-12",
+     -47
+    ]
+   ]
+  },
+  "CM": {
+   "name": "Cameroon",
+   "pct": [
+    [
+     "2026-01",
+     30
+    ],
+    [
+     "2026-02",
+     60
+    ],
+    [
+     "2026-03",
+     17
+    ],
+    [
+     "2026-04",
+     4
+    ],
+    [
+     "2026-05",
+     -21
+    ],
+    [
+     "2026-06",
+     -19
+    ],
+    [
+     "2026-07",
+     14
+    ],
+    [
+     "2026-08",
+     8
+    ],
+    [
+     "2026-09",
+     -11
+    ],
+    [
+     "2026-10",
+     -7
+    ],
+    [
+     "2026-11",
+     -51
+    ],
+    [
+     "2026-12",
+     17
+    ]
+   ]
+  },
+  "EC": {
+   "name": "Ecuador",
+   "pct": [
+    [
+     "2026-01",
+     18
+    ],
+    [
+     "2026-02",
+     36
+    ],
+    [
+     "2026-03",
+     25
+    ],
+    [
+     "2026-04",
+     -12
+    ],
+    [
+     "2026-05",
+     26
+    ],
+    [
+     "2026-06",
+     70
+    ],
+    [
+     "2026-07",
+     40
+    ],
+    [
+     "2026-08",
+     52
+    ],
+    [
+     "2026-09",
+     399
+    ],
+    [
+     "2026-10",
+     383
+    ],
+    [
+     "2026-11",
+     534
+    ],
+    [
+     "2026-12",
+     1392
+    ]
+   ]
+  }
+ },
+ "rain_through": "2026-12-19",
+ "rain_firm_to": "2026-09",
+ "rain_check": {
+  "pct90": -14,
+  "to": "2026-12-21"
+ },
+ "dry_season": {
+  "pct": -4,
+  "share_in": 16
+ },
+ "forecasts": [
+  {
+   "cc": "CI",
+   "source": "Exporters and pod counters (Reuters survey)",
+   "date": "2026-11-04",
+   "low": 1500.0,
+   "high": 1600,
+   "note": "cut from about 1,700 in September; mid-crop 300-350"
+  },
+  {
+   "cc": "CI",
+   "source": "Hedgepoint",
+   "date": "2026-10-13",
+   "low": 1800.0,
+   "high": 1800,
+   "note": null
+  },
+  {
+   "cc": "CI",
+   "source": "Main crop only: exporters (Reuters)",
+   "date": "2026-12-09",
+   "low": null,
+   "high": 1000,
+   "note": "September-February arrivals unlikely to exceed this; 1,200 expected in November"
+  },
+  {
+   "cc": "GH",
+   "source": "COCOBOD",
+   "date": "2026-08-20",
+   "low": 650.0,
+   "high": 650,
+   "note": "field pod survey; an earlier range was 450-550"
+  },
+  {
+   "cc": "GH",
+   "source": "Cocoa Marketing Company",
+   "date": "2026-09-30",
+   "low": 470.0,
+   "high": 620,
+   "note": null
+  },
+  {
+   "cc": "GH",
+   "source": "StoneX",
+   "date": "2026-10-28",
+   "low": 580.0,
+   "high": 580,
+   "note": null
+  },
+  {
+   "cc": "GH",
+   "source": "Hedgepoint",
+   "date": "2026-10-13",
+   "low": 595.0,
+   "high": 595,
+   "note": null
+  },
+  {
+   "cc": "EC",
+   "source": "Analysts (Bloomberg survey)",
+   "date": "2026-12-14",
+   "low": 580.0,
+   "high": 580,
+   "note": "about 7% below earlier estimates after October floods"
+  },
+  {
+   "cc": "EC",
+   "source": "Hedgepoint",
+   "date": "2026-10-13",
+   "low": 600.0,
+   "high": 600,
+   "note": null
+  },
+  {
+   "cc": "NG",
+   "source": "StoneX",
+   "date": "2026-10-28",
+   "low": 335.0,
+   "high": 335,
+   "note": "355 last season"
+  },
+  {
+   "cc": "NG",
+   "source": "Hedgepoint",
+   "date": "2026-10-13",
+   "low": 290.0,
+   "high": 290,
+   "note": null
+  },
+  {
+   "cc": "CM",
+   "source": "Hedgepoint",
+   "date": "2026-10-13",
+   "low": 285.0,
+   "high": 285,
+   "note": null
+  },
+  {
+   "cc": "WORLD",
+   "source": "StoneX",
+   "date": "2026-10-28",
+   "low": 4740.0,
+   "high": 4740,
+   "note": "down 9.6%; world balance -64"
+  }
+ ],
+ "variables": [
+  "Ivory Coast port arrivals since 1 October, against past seasons at the same date",
+  "Past Ivory Coast and Ghana crops (FAO, ICCO, COCOBOD)",
+  "Monthly rain in 16 growing areas of Ivory Coast, Ghana, Nigeria, Cameroon and Ecuador (CHIRPS, NASA POWER)",
+  "December to March rain ahead of the mid-crop",
+  "Published crop forecasts for the other origins",
+  "ICCO world production and grindings"
+ ],
+ "track": [
+  {
+   "arrivals_to": "2026-12-13",
+   "ci": 1520.0,
+   "low": 1280.0,
+   "high": 1760.0
+  }
+ ]
+}

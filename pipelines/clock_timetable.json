@@ -697,6 +697,12 @@
    "cron": "59 21 * * *",
    "tz": "UTC",
    "input": true
+  },
+  {
+   "wf": "cocoa_model.yml",
+   "cron": "20 21 * * 1,4",
+   "tz": "UTC",
+   "input": true
   }
  ]
 }
