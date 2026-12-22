@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22 14:45 UTC",
+ "generated": "2026-12-22 14:55 UTC",
  "today": "2026-12-22",
  "sources": [
   {
@@ -29,12 +29,12 @@
   {
    "group": "Prices",
    "source": "ICE options settlements (uploaded ICE files)",
-   "latest": "2026-11-27",
+   "latest": "2026-12-18",
    "cadence": "daily",
-   "age": 17,
+   "age": 2,
    "age_unit": "business days",
    "limit": 2,
-   "state": "late",
+   "state": "ok",
    "manual": true,
    "used_in": "options pricer, vol, trade ideas"
   },
@@ -1253,41 +1253,41 @@
   {
    "group": "Embedded dashboards",
    "source": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update",
-   "latest": null,
+   "latest": "2026-12-22",
    "cadence": "monthly",
-   "age": null,
+   "age": 0,
    "age_unit": "days",
    "limit": 40,
-   "state": "missing",
+   "state": "ok",
    "manual": false,
    "used_in": "Cotton: WASDE tab (full dashboard)"
   },
   {
    "group": "Embedded dashboards",
    "source": "Options terminal, cotton (BMR-Com/softs--options-)",
-   "latest": "2026-11-27",
+   "latest": "2026-12-18",
    "cadence": "daily",
-   "age": 17,
+   "age": 2,
    "age_unit": "business days",
    "limit": 3,
-   "state": "late",
+   "state": "ok",
    "manual": false,
    "used_in": "options terminal, Delivery tab options"
   },
   {
    "group": "Embedded dashboards",
    "source": "Options terminal, coffee (BMR-Com/softs--options-)",
-   "latest": "2026-11-27",
+   "latest": "2026-12-18",
    "cadence": "daily",
-   "age": 17,
+   "age": 2,
    "age_unit": "business days",
    "limit": 3,
-   "state": "late",
+   "state": "ok",
    "manual": false,
    "used_in": "options terminal"
   }
  ],
- "late": 18,
+ "late": 14,
  "inbox": {
   "updated": "2026-12-22 14:44 UTC",
   "last": [
