@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22 13:53 UTC",
+ "built": "2026-12-22 14:05 UTC",
  "season": "2026/27",
  "arrivals": {
   "date": "2026-12-13",
@@ -55,8 +55,8 @@
   {
    "cc": "EC",
    "name": "Ecuador",
-   "kt": 590,
-   "low": 580,
+   "kt": 580,
+   "low": 470,
    "high": 600,
    "prev": null,
    "basis": "Middle of published forecasts",
@@ -835,6 +835,30 @@
    "low": 4740.0,
    "high": 4740,
    "note": "down 9.6%; world balance -64"
+  },
+  {
+   "cc": "EC",
+   "source": "StoneX",
+   "date": "2026-11-04",
+   "low": 585.0,
+   "high": 585,
+   "note": "cut 10% for El Niño (Reuters)"
+  },
+  {
+   "cc": "EC",
+   "source": "Expana",
+   "date": "2026-11-03",
+   "low": 576.0,
+   "high": 586,
+   "note": "626 exportable before El Niño, less 40–50 if rain lasts into early 2027"
+  },
+  {
+   "cc": "EC",
+   "source": "Anecacao (exporters' group)",
+   "date": "2026-11-19",
+   "low": 470.0,
+   "high": 565,
+   "note": "10% to 25% below 2026's 620–630; calendar 2027"
   }
  ],
  "variables": [
