@@ -38,3 +38,15 @@ data/cotton/spot_hist_raw
 vendor/
 # India import model fit and leave-one-out errors (repo only; added 2026-12-05)
 data/india/import_model_eval.json
+# Raw inputs and caches no page or script requests (string search and a tab-by-tab crawl on 2026-12-22)
+data/china/raw
+data/wasde/raw
+data/geo/raw
+data/grains/raw
+data/india/raw
+data/weather/normals_cache.json
+data/price_archive
+data/ice_raw
+data/enso/psd_enso.csv.gz
+data/research/usda_text
+data/dairy

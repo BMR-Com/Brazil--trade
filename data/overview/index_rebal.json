@@ -1,0 +1,64 @@
+{
+"generated": "2026-12-22 01:22 UTC",
+"window": [
+"2027-01-11",
+"2027-01-15"
+],
+"index": "Bloomberg Commodity Index",
+"index_level_date": "2026-12-21",
+"source": "https://assets.bbhub.io/professional/sites/27/BCOM-2027-Target-Weights.pdf",
+"rows": [
+{
+"sym": "CT",
+"name": "Cotton",
+"contract": "CTH2027",
+"price": 89.43,
+"asof": "2026-12-21",
+"rolled_return_pct": 17.2,
+"weight_now": 1.65,
+"target": 1.56,
+"lots_per_10bn": -180,
+"pct_oi": -0.04,
+"days_volume": -0.01
+},
+{
+"sym": "SB",
+"name": "Sugar No. 11",
+"contract": "SBH2027",
+"price": 17.55,
+"asof": "2026-12-21",
+"rolled_return_pct": 8.6,
+"weight_now": 2.82,
+"target": 2.7,
+"lots_per_10bn": -600,
+"pct_oi": -0.04,
+"days_volume": -0.01
+},
+{
+"sym": "KC",
+"name": "Coffee C",
+"contract": "KCH2027",
+"price": 287.8,
+"asof": "2026-12-21",
+"rolled_return_pct": -13.2,
+"weight_now": 2.23,
+"target": 2.87,
+"lots_per_10bn": 600,
+"pct_oi": 0.35,
+"days_volume": 0.04
+},
+{
+"sym": "CC",
+"name": "Cocoa",
+"contract": "CCH2027",
+"price": 5756.0,
+"asof": "2026-12-21",
+"rolled_return_pct": -13.0,
+"weight_now": 1.31,
+"target": 1.7,
+"lots_per_10bn": 670,
+"pct_oi": 0.33,
+"days_volume": 0.03
+}
+]
+}

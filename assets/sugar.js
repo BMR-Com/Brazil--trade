@@ -375,10 +375,11 @@ const Sugar = (() => {
     const Pj = S.crush.projection, Pa = S.parity.now, wp = S.white.curve[0], W = S.psd.World, n = W.years.length - 1, B = S.balance;
     const LY = (Pj.history || []).at(-1);   // last finished Centre-South season (MAPA final)
     const tilt = (v, t) => v > t ? '<span class="up">supportive</span>' : v < -t ? '<span class="dn">bearish</span>' : 'neutral';
+    const PR = await getJSON('data/sugar/parity_read.json').then(d => d.now).catch(() => null);
     const F = [
       ['World balance', tilt(-(W.prod[n] - W.cons[n]), 1.5), `USDA has world production ${f1(W.prod[n])} mt against consumption ${f1(W.cons[n])} mt, a ${W.prod[n] >= W.cons[n] ? 'surplus' : 'deficit'} of ${f1(Math.abs(W.prod[n] - W.cons[n]))} mt; stocks/use ${f1(W.stu[n])}%.`],
       ['Centre-South crop', LY ? tilt(LY.sugar - Pj.sugar.mid, 0.5) : 'neutral', `At past-season pace the Centre-South makes ${f2(Pj.sugar.mid)} mt of sugar this season (middle range ${f1(Pj.sugar.lo)}–${f1(Pj.sugar.hi)}), from ${f1(Pj.cane.mid)} mt of cane${LY ? `, against ${f2(LY.sugar)} mt last season (${LY.safra}): ${Pj.sugar.mid < LY.sugar ? 'less Brazilian sugar to export, which supports prices' : 'more Brazilian sugar to export, which weighs on prices'}` : ''}.`],
-      ['Ethanol parity', tilt(Pa.eth_minus_sugar, 1), `Sugar ${f2(Pa.sb)} ¢/lb against hydrous parity ${f2(Pa.parity)} ¢/lb: ${Pa.eth_minus_sugar < 0 ? 'sugar pays more than ethanol, so mills keep the sugar mix high and Brazil makes more sugar (bearish), and the ethanol floor sits below today’s price. When sugar falls to parity, mills shift cane to ethanol, but that changes the mix over a season, not the price week to week' : 'ethanol pays more, so mills cut the sugar mix and Brazil makes less sugar (supportive); parity acts as a floor under No. 11'}.`],
+      ['Ethanol parity', tilt(Pa.eth_minus_sugar, 1), `Sugar ${f2(Pa.sb)} ¢/lb against hydrous parity ${f2(Pa.parity)} ¢/lb on B3 ethanol futures${PR && PR.parity ? ` and ${f2(PR.parity)} on São Paulo mill prices (CEPEA)` : ''}: ${Pa.eth_minus_sugar < 0 ? 'sugar pays more than ethanol, so mills keep the sugar mix high and Brazil makes more sugar (bearish), and the ethanol floor sits below today’s price. When sugar falls to parity, mills shift cane to ethanol, but that changes the mix over a season, not the price week to week' : 'ethanol pays more, so mills cut the sugar mix and Brazil makes less sugar (supportive); parity acts as a floor under No. 11'}.`],
       ['Refining demand', tilt((wp?.prem || 90) - 90, 10), wp ? `Front white premium $${f1(wp.prem)}/t (${wp.pair}), ${ordn(wp.pct_vs_hist)} percentile of past years.` : 'No white premium data.'],
     ];
     const WI = await getJSON('data/sugar/world.json').then(w => w.india).catch(() => null), IG = WI && WI.signals, NX = WI && WI.next_crop;
@@ -402,9 +403,9 @@ const Sugar = (() => {
     getJSON('data/sugar/signals.json').then(G => {
       const N = G.now, H = G.history, k = v => v == null ? '–' : fmt(v, 0);
       $('#suSig').innerHTML = `<div class="card"><h2>Positioning, reais and parity <span class="note">CFTC ${G.cot_date}</span></h2>
-        <div class="grid g4">${kpi('Managed money net', sgn(N.mm_net, 0) + ' lots', `${f1(N.mm_pct_oi)}% of open interest; ${ordn(N.mm_pctile_3y)} percentile of 3 years; ${sgn(N.mm_chg_1w, 0)} on the week`)}
+        <div class="grid g4">${kpi('Managed money net (futures only)', sgn(N.mm_net, 0) + ' lots', `${f1(N.mm_pct_oi)}% of open interest; ${ordn(N.mm_pctile_3y)} percentile of 3 years; ${sgn(N.mm_chg_1w, 0)} on the week`)}
         ${kpi('Sugar in reais', 'R$ ' + k(N.brl_t) + '/t', `${ordn(N.brl_t_pctile_5y)} percentile of 5 years: the price mills see when they fix`)}
-        ${kpi('Over hydrous parity', sgn(N.parity_premium, 2) + ' ¢/lb', N.parity_premium > 0 ? 'sugar pays more than ethanol: mix stays at maximum sugar' : 'ethanol pays more: mills shift cane to ethanol')}
+        ${kpi('Over hydrous parity (B3 ethanol futures)', sgn(N.parity_premium, 2) + ' ¢/lb', N.parity_premium > 0 ? 'sugar pays more than ethanol: mix stays at maximum sugar' : 'ethanol pays more: mills shift cane to ethanol')}
         ${kpi('Market depth', k(N.lots_per_point_last) + ' lots/pt', `fund lots per point of price last week; median ${k(N.lots_per_point_median)} since 2021`)}</div>
         <div style="position:relative;height:220px;margin-top:8px"><canvas id="suSigC"></canvas></div>
         <p class="note">Managed money net as % of open interest (left) and sugar in R$ per tonne (right), weekly. Sources: CFTC, ICE, USD/BRL, B3 ethanol.</p></div>`;

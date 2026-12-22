@@ -11,6 +11,7 @@ Writes data/delivery/delivery.json.
 """
 from datetime import datetime, timezone
 
+import json
 import numpy as np
 import pandas as pd
 
@@ -105,6 +106,17 @@ def certs_block(sym, asof):
         return {"now": int(now), "date": L["warehouse_date"], "unit": "bales", "chg": int(now - prev) if prev is not None else None,
                 "chg_vs": str(pdte.date()) if pdte is not None else None, "src": "ICE certificated stock (weekly warehouse report, uploaded)"}
     return None
+
+
+def cocoa_certs():
+    try:
+        P = json.loads((D / "cocoa" / "certs_profile.json").read_text()); C, h = P["current"], P["history"]["daily"]
+        tot = [sum(v[i] or 0 for v in h["series"].values()) for i in range(len(h["dates"]))]
+        wk = C["tonnes"] - tot[-6] if len(tot) > 6 and abs(tot[-1] - C["tonnes"]) < 0.02 * C["tonnes"] else None
+        return (f"Certified stock {C['tonnes'] / 1000:.1f} kt ({C['lots']:,.0f} lots) on {C['date']}" + (f", {wk / 1000:+.1f} kt in five sessions" if wk is not None else "")
+                + f", against {C['first_lots']:,.0f} lots on {C['first_report']}. " + ("Rising certs with the front in carry: sellers have cocoa to deliver, so the front needs new buying to gain on May." if C["lots"] > C["first_lots"] else ""))
+    except Exception:
+        return ""
 
 
 def oncall_block(c):
@@ -207,7 +219,7 @@ def read(sym, X, asof):
         elif inv:
             out.append(f"Read: front premium with certs not falling: the inversion depends on who holds the certs, not on stock size alone.")
     elif sym == "CC":
-        out.append(f"{sp['pair']} {sp['now']:+,.0f} $/t on {sp['date']} ({'carry' if sp['now'] < 0 else 'inverted'}). Certified stocks are not on the desk, so delivery economics cannot be read here.")
+        out.append(f"{sp['pair']} {sp['now']:+,.0f} $/t on {sp['date']} ({'carry' if sp['now'] < 0 else 'inverted'}). " + cocoa_certs())
     elif sym == "SB":
         ltd = cal["Last trading day"]
         out.append(f"{lab} expires {ltd['date']} ({ltd['bd']} business days); No. 11 has no notice period and delivers FOB origin. "

@@ -58,13 +58,34 @@ const Overview = (() => {
     return `<div class="ov-lv">${chips.join('')}</div>${trig.length ? `<div class="ov-lv">${trig.join('')}</div>` : ''}${rng}`;
   }
 
+  // Price map: today's price, a one-month realized-vol band and the levels around it, on one scale
+  function priceMap(m) {
+    const A = m.anchors || [], p = m.price; if (!p || !A.length) return levels(m);
+    const px = p.last, dp = p.dp ?? 2, rv = m.vol && m.vol.rv20, sd = rv ? px * rv / 100 * Math.sqrt(21 / 252) : px * 0.06;
+    const near = A.filter(a => Math.abs((a.kind === 'band' ? (a.px + a.hi) / 2 : a.px) / px - 1) < 0.22);
+    const vals = near.flatMap(a => a.hi != null ? [a.px, a.hi] : [a.px]).concat([px - sd, px + sd]);
+    let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+    const W = 600, X = v => 8 + (W - 16) * (v - lo) / (hi - lo), COL = { fund: '#7a4b00', flow: '#6a2c91', tech: '#2c5a8a' };
+    const pts = near.filter(a => a.kind !== 'band').sort((a, b) => a.px - b.px), rows = [];
+    const lab = pts.map(a => { const t = `${a.name} ${f(a.px, dp)}`, w = t.length * 5.9 + 10; let x = X(a.px) - w / 2; x = Math.max(2, Math.min(W - w - 2, x)); let r = 0; while (rows[r] != null && rows[r] > x) r++; rows[r] = x + w + 4; return { a, t, x: x + w / 2, r }; });
+    const y0 = 34, H = y0 + 16 + rows.length * 16 + 4;
+    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;margin-top:4px" role="img" aria-label="Price map for ${esc(m.name)}">
+      <rect x="${X(px - sd)}" y="${y0 - 9}" width="${X(px + sd) - X(px - sd)}" height="18" fill="rgba(0,0,0,.08)" rx="3"><title>One standard deviation over a month at 20-day realized vol: ${f(px - sd, dp)}–${f(px + sd, dp)}</title></rect>
+      ${near.filter(a => a.kind === 'band').map(a => `<rect x="${X(a.px)}" y="${y0 - 4}" width="${X(a.hi) - X(a.px)}" height="8" fill="#e0a83a" opacity=".55" rx="2"><title>${esc(a.name)} ${f(a.px, dp)}–${f(a.hi, dp)}</title></rect>`).join('')}
+      <line x1="8" x2="${W - 8}" y1="${y0}" y2="${y0}" stroke="#777" stroke-width="1"/>
+      ${lab.map(l => `<line x1="${X(l.a.px)}" x2="${X(l.a.px)}" y1="${y0 - 6}" y2="${y0 + 8 + l.r * 16}" stroke="${COL[l.a.kind]}" stroke-width="${l.r ? 0.8 : 1.6}" opacity="${l.r ? 0.55 : 1}"/>`).join('')}
+      ${lab.map(l => `<text x="${l.x}" y="${y0 + 19 + l.r * 16}" text-anchor="middle" font-size="11.5" fill="${COL[l.a.kind]}" stroke="rgba(255,255,255,.75)" stroke-width="3" paint-order="stroke">${esc(l.t)}</text>`).join('')}
+      <line x1="${X(px)}" x2="${X(px)}" y1="${y0 - 14}" y2="${y0 + 9}" stroke="#111" stroke-width="2.5"/><text x="${Math.max(30, Math.min(W - 30, X(px)))}" y="13" text-anchor="middle" font-size="13" font-weight="700">${f(px, dp)}</text></svg>
+      <div class="note" style="font-size:11px"><span style="color:#7a4b00">■ fundamental</span> · <span style="color:#6a2c91">■ fund triggers</span> · <span style="color:#2c5a8a">■ technical</span> · grey: one-month 1σ move${near.some(a => a.kind === 'band') ? ' · gold: ' + near.filter(a => a.kind === 'band').map(a => esc(a.name.toLowerCase())).join(', ') : ''}${m.levels && m.levels.lo52 != null ? ` · 52-week range ${f(m.levels.lo52, dp)}–${f(m.levels.hi52, dp)}` : ''}</div>`;
+  }
+
   function sec(t, body) { return body ? `<div class="ov-sec"><h4>${t}</h4>${body}</div>` : ''; }
 
   function tile(m) {
     if (m.error) return `<div class="ov-tile na"><div class="ov-hd"><h2>${esc(m.name)}</h2></div><p class="note">Not available this run.</p></div>`;
     const p = m.price;
     const parts = Object.entries(m.parts || {}).map(([k, v]) => `<span class="${v == null ? '' : v >= 0.07 ? 'p' : v <= -0.07 ? 'n' : ''}" title="score ${v ?? 'n/a'}">${LAB[k]} ${v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(2)}</span>`).join('');
-    const ev = [...(m.events || []).map(e => `<li>${esc(e.text)}</li>`), ...(m.headlines || []).map(h => `<li><a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.title)}</a> <span class="note">${esc(h.source)} · ${esc(h.date)}</span></li>`)];
+    const ev = [...(m.events || []).map(e => `<li>${esc(e.text)}</li>`), ...(m.headlines || []).filter(h => !(m.events || []).some(e => e.text.includes(h.title))).map(h => `<li><a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.title)}</a> <span class="note">${esc(h.source)} · ${esc(h.date)}</span></li>`)];
     const fv = m.fair ? esc(m.fair.text) + (m.fair.gap_pct != null ? ` <b>${m.fair.gap_pct > 0 ? 'Below' : 'Above'} fair by ${Math.abs(m.fair.gap_pct).toFixed(1)}%.</b>` : '') : '<span class="note">No fundamental fair-value model for the outright yet.</span>';
     const fund = esc(m.fundamental?.text || '');
     const short = fund.length > 520 ? fund.slice(0, 500).replace(/\s\S*$/, '') + '…' : null;
@@ -74,16 +95,47 @@ const Overview = (() => {
       ${m.live ? `<div class="ov-live">Intraday ${f(m.live.last, p?.dp)} (${pc(m.live.vs_close_pct, 2)} vs the close the levels use) · ${esc(m.live.time)}, delayed</div>` : ''}
       ${(m.alerts || []).map(a => `<div class="ov-alert ${a.side}">${a.new ? '<b>NEW</b>' : ''}${esc(a.text)}</div>`).join('')}
       <div class="ov-parts">${parts}</div>
+      ${m.anchors && m.anchors.length ? sec('Price map', priceMap(m)) : ''}
       ${sec('Fundamental outlook', short ? `<span class="ov-f">${short}</span> <button class="ov-more" data-full="${fund.replace(/"/g, '&quot;')}">more</button>` : fund)}
       ${sec('Fair value (fundamentals, outright)', fv)}
       ${sec('Recent events & news flow' + (m.notes_date ? ` <span class="note" style="text-transform:none">${m.notes_by === 'bot' ? 'auto read (GitHub backup)' : 'desk read'} ${esc(m.notes_date)}</span>` : ''), ev.length ? `<ul>${ev.slice(0, 7).join('')}</ul>` : '<span class="note">Nothing new picked up.</span>')}
-      ${sec('Technicals & key levels', (m.technical ? esc(m.technical.text) : '<span class="note">No price data.</span>') + levels(m))}
+      ${sec('Technicals & key levels', (m.technical ? esc(m.technical.text) : '<span class="note">No price data.</span>') + (m.anchors && m.anchors.length ? '' : levels(m)))}
       ${sec(m.vol && m.vol.kind === 'realized' ? 'Volatility (realized)' : 'Implied volatility', m.vol ? esc(m.vol.text) : '<span class="note">Not available.</span>')}
       ${sec('Seasonality', m.seasonal ? esc(m.seasonal.text) : '<span class="note">Not available.</span>')}
-      ${m.support ? sec('Support test (200-day average)', `<b class="${m.support.state === 'fired' ? 'up' : m.support.state === 'stopped' ? 'dn' : ''}">${esc({ fired: 'long setup live', watch: 'watch only', unconfirmed: 'tested, not confirmed', approaching: 'approaching', stopped: 'stopped out' }[m.support.state] || m.support.state)}</b>${m.support.idea && m.support.state !== 'stopped' ? `: ${esc(m.support.idea.side)} ${esc(m.support.idea.instrument)} from ${esc(m.support.idea.entry)}, stop ${esc(m.support.idea.stop)}, target ${esc(m.support.idea.target)}${m.support.options ? `; options: ${esc(m.support.options)}` : ''}` : ''}${m.support.why && m.support.why.length ? ` <span class="note">(${m.support.why.slice(0, 2).map(esc).join('; ')})</span>` : ''}`) : ''}
-      ${m.optsig ? sec('Options & open interest idea', `<b class="${m.optsig.lean === 'bullish' ? 'up' : m.optsig.lean === 'bearish' ? 'dn' : ''}">${esc(m.optsig.lean)}</b>: ${esc(m.optsig.structure)}${m.optsig.signals && m.optsig.signals.length ? ` <span class="note">(${m.optsig.signals.map(esc).join('; ')})</span>` : ''} <span class="note">data to ${esc(m.optsig.asof)}</span>`) : ''}
+      ${m.support ? sec('Support test (200-day average)', `<b class="${m.support.state === 'fired' ? 'up' : m.support.state === 'stopped' ? 'dn' : ''}">${esc({ fired: 'long setup live', watch: 'watch only', unconfirmed: 'tested, not confirmed', approaching: 'approaching', stopped: 'stopped out' }[m.support.state] || m.support.state)}</b>${m.support.idea && m.support.state !== 'stopped' ? `: ${esc(m.support.idea.side)} ${esc(m.support.idea.instrument)} from ${esc(m.support.idea.entry)}, stop ${esc(m.support.idea.stop)}, target ${esc(m.support.idea.target)}${m.support.options && !(m.optsig && optStale(m.optsig.asof)) ? `; options: ${esc(m.support.options)}` : ''}` : ''}${m.support.why && m.support.why.length ? ` <span class="note">(${m.support.why.slice(0, 2).map(esc).join('; ')})</span>` : ''}`) : ''}
+      ${m.optsig && !optStale(m.optsig.asof) ? sec('Options & open interest idea', `<b class="${m.optsig.lean === 'bullish' ? 'up' : m.optsig.lean === 'bearish' ? 'dn' : ''}">${esc(m.optsig.lean)}</b>: ${esc(m.optsig.structure)}${m.optsig.signals && m.optsig.signals.length ? ` <span class="note">(${m.optsig.signals.map(esc).join('; ')})</span>` : ''} <span class="note">data to ${esc(m.optsig.asof)}</span>`) : ''}
       ${sec('COT', m.cot ? esc(m.cot.text) + (m.cot.date ? ` <span class="note">(${esc(m.cot.date)})</span>` : '') : '<span class="note">Not available.</span>')}
     </div>`;
+  }
+
+  // At a glance: one row per market with the four scores as a heat strip, then the catalysts of the next five weeks
+  const heat = v => v == null ? '#ececea' : v >= 0 ? `rgba(46,139,62,${(0.12 + 0.6 * Math.min(1, v)).toFixed(2)})` : `rgba(192,57,43,${(0.12 + 0.6 * Math.min(1, -v)).toFixed(2)})`;
+  function glance(ms, C, R) {
+    const today = new Date().toISOString().slice(0, 10), DAYS = 35, t0 = new Date(today + 'T00:00:00Z'), end = new Date(+t0 + DAYS * 864e5).toISOString().slice(0, 10);
+    const ev = ((C && C.events) || []).filter(e => e.date >= today && e.date <= end && e.importance >= 2 && e.cat !== 'Holiday' && !/weekly export sales|on-call/.test(e.event));
+    const short = e => e.event.replace(/\s*\(.*$/, '').replace(/:.*$/, m => /notice|trading/.test(m) ? m : '');
+    const next = s => ev.find(e => e.importance >= 3 && e.markets.includes(s));
+    const day = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    const cell = v => `<td style="background:${heat(v)};text-align:center;min-width:52px">${v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(2)}</td>`;
+    const rows = ms.filter(m => m.price).map(m => { const p = m.price, L = m.levels || {}, x = L.hi52 > L.lo52 ? Math.max(0, Math.min(100, 100 * (p.last - L.lo52) / (L.hi52 - L.lo52))) : null, n = next(m.sym);
+      return `<tr><td class="l"><a href="#ov-${m.key}" data-ov="${m.key}"><b>${esc(m.name)}</b></a> <span class="note">${esc(p.contract)}</span></td><td><b>${f(p.last, p.dp)}</b></td><td>${pc(p.chg_1w)}</td><td>${pc(p.chg_1m)}</td>
+        <td>${x == null ? '' : `<span class="ov-rng" style="display:inline-block;width:80px;margin:0" title="52-week range ${f(L.lo52, p.dp)}–${f(L.hi52, p.dp)}"><i style="left:calc(${x}% - 1px)"></i></span>`}</td>
+        ${['fundamental', 'technical', 'cot', 'seasonal'].map(k => cell((m.parts || {})[k])).join('')}<td style="background:${heat(m.score)};text-align:center"><b>${esc(m.view)}</b></td>
+        <td class="l">${n ? `${day(n.date)}: ${esc(short(n))}` : '–'}</td></tr>`; }).join('');
+    // timeline: one lane per market
+    const W = 1000, X0 = 96, X = d => X0 + (W - X0 - 12) * ((new Date(d + 'T00:00:00Z') - t0) / 864e5) / DAYS, lanes = ms.map(m => m.sym), COL = { 3: '#c0392b', 2: '#2c5a8a' };
+    let y = 24; const parts = [], ticks = [];
+    for (let i = 0; i <= DAYS; i += 7) { const d = new Date(+t0 + i * 864e5).toISOString().slice(0, 10); ticks.push([X(d), day(d)]); }
+    lanes.forEach(s => { const es = ev.filter(e => e.markets.includes(s)), used = [], top = y; let maxr = 0;
+      const marks = es.map(e => { const t = short(e).slice(0, 44), w = t.length * 5.6 + 14, x = X(e.date), left = x + w > W ? x - w : x; let r = 0; while (used[r] != null && used[r] > left) r++; used[r] = left + w; maxr = Math.max(maxr, r); return { e, t, x, r, flip: left !== x }; });
+      parts.push(`<text x="4" y="${top + 14}" font-size="12.5" font-weight="700" fill="currentColor">${esc((ms.find(m => m.sym === s) || {}).name || s)}</text>` + marks.map(k => `<g><title>${esc(k.e.date)} · ${esc(k.e.event)}${k.e.estimated ? ' (estimated date)' : ''}</title><circle cx="${k.x}" cy="${top + 10 + k.r * 16}" r="${k.e.importance >= 3 ? 5 : 3.5}" fill="${k.e.estimated ? '#fff' : COL[k.e.importance]}" stroke="${COL[k.e.importance]}" stroke-width="2"/><text x="${k.x + (k.flip ? -8 : 8)}" y="${top + 14 + k.r * 16}" font-size="11" text-anchor="${k.flip ? 'end' : 'start'}" fill="currentColor">${esc(k.t)}</text></g>`).join(''));
+      y = top + 16 * (maxr + 1) + 12; parts.push(`<line x1="0" x2="${W}" y1="${y - 5}" y2="${y - 5}" stroke="#e2e2dc"/>`); });
+    const tl = ev.length ? `<h3 style="margin:12px 0 2px">Catalysts, next five weeks</h3><div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${y}" style="width:100%;min-width:760px;height:auto;display:block" role="img" aria-label="Catalyst timeline">${ticks.map(([x, l]) => `<line x1="${x}" x2="${x}" y1="18" y2="${y - 5}" stroke="#eceae4"/><text x="${x}" y="12" font-size="11" text-anchor="middle" fill="#777">${l}</text>`).join('')}${parts.join('')}</svg></div>
+      <p class="note">Red: market-moving; blue: worth watching; hollow: estimated date. Weekly export sales, on-call and COT are left out.</p>` : '';
+    const rb = R && R.rows && today <= R.window[1] ? `<h3 style="margin:12px 0 2px">Index rebalance, ${day(R.window[0])}–${day(R.window[1])}</h3><div class="tbl"><table><tr><th class="l">Market</th><th>Weight now (est.)</th><th>2027 target</th><th>Lots per $10bn tracking the index</th><th>% of open interest</th></tr>
+      ${R.rows.map(r => `<tr><td class="l">${esc(r.name)}</td><td>${f(r.weight_now, 2)}%</td><td>${f(r.target, 2)}%</td><td class="${r.lots_per_10bn > 0 ? 'up' : 'dn'}"><b>${r.lots_per_10bn > 0 ? 'buy' : 'sell'} ${f(Math.abs(r.lots_per_10bn), 0)}</b></td><td>${r.pct_oi > 0 ? '+' : ''}${f(r.pct_oi, 2)}%</td></tr>`).join('')}</table></div>
+      <p class="note">Funds tracking the ${esc(R.index)} reset to the 2027 weights over five days, after contract weights are fixed on 7 January. Weights now are estimated from prices to ${esc(R.rows[0].asof)}; the size scales with how much money tracks the index. <a href="${esc(R.source)}" target="_blank" rel="noopener">Target weights</a>.</p>` : '';
+    return `<div class="card" id="ov-glance"><h2>At a glance</h2><div class="tbl"><table><tr><th class="l">Market</th><th>Price</th><th>1 week</th><th>1 month</th><th>52-week range</th><th>Fundamental</th><th>Technical</th><th>COT</th><th>Seasonal</th><th>Read</th><th class="l">Next big date</th></tr>${rows}</table></div>${tl}${rb}</div>`;
   }
 
   async function show() {
@@ -96,12 +148,15 @@ const Overview = (() => {
     }
     if (!D) { el.innerHTML = '<div class="card"><p class="note">Overview not built yet.</p></div>'; return; }
     const big = D.desk === 'softs';
+    const [C, R] = await Promise.all([getJSON('data/calendar/calendar.json').catch(() => null), getJSON('data/overview/index_rebal.json').catch(() => null)]);
     const W = D.weights || {};
     el.innerHTML = `<div style="max-width:1400px;margin:0 auto;padding:12px 16px">
+      ${glance(D.markets, C, R)}
       <div class="card"><b>Overview</b> — one tile per market. Colour = overall read, a weighted blend of fundamentals (${(100 * (W.fundamental || 0)).toFixed(0)}%), technicals (${(100 * (W.technical || 0)).toFixed(0)}%), COT positioning (${(100 * (W.cot || 0)).toFixed(0)}%) and seasonality (${(100 * (W.seasonal || 0)).toFixed(0)}%), each scored −1 to +1 by the desk's own models; missing parts are left out of the blend.
         ${legend()}<p class="note">Rule-based read built ${esc(D.generated)} from the desk's data; recent events from the whole news feed (major outlets, trade press, broker and bank research); intraday quotes and key-level alerts refresh hourly in trading hours. Research only, not investment advice.</p></div>
       ${D.groups.map(g => { const ms = D.markets.filter(m => m.group === g); return ms.length ? `${D.groups.length > 1 ? `<div class="ov-grp">${esc(g)}</div>` : ''}<div class="ov-grid ${big ? 'big' : ''}">${ms.map(tile).join('')}</div>` : ''; }).join('')}
     </div>`;
+    el.querySelectorAll('[data-ov]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById('ov-' + a.dataset.ov)?.scrollIntoView({ behavior: 'smooth' }); });
     el.querySelectorAll('.ov-more').forEach(b => b.onclick = () => { b.previousElementSibling.textContent = b.dataset.full; b.remove(); });
   }
   function tileInto(el, m) {
@@ -109,5 +164,5 @@ const Overview = (() => {
     el.innerHTML = `<div class="ov-grid big">${tile(m)}</div>`;
     el.querySelectorAll('.ov-more').forEach(b => b.onclick = () => { b.previousElementSibling.textContent = b.dataset.full; b.remove(); });
   }
-  return { show, tileInto };
+  return { priceMap, show, tileInto };
 })();

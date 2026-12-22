@@ -97,7 +97,7 @@ NEG = {
 }
 
 
-NEG_ALL = (r"stock price & latest news|company profile|\bprofile\b|share price|\bltd\b|\(\w+\.(bo|ns)\)|digital edition|food banks?|donat|coupon|"
+NEG_ALL = (r"\bcontracts$|\|.*\bcontracts\b|law firm|price-fixing (suit|defen)|traceability platform|sustainab|let.s talk coffee|luckin|consumer staples stocks|reflect on a wild|stock price & latest news|company profile|\bprofile\b|share price|\bltd\b|\(\w+\.(bo|ns)\)|digital edition|food banks?|donat|coupon|"
            r"scholarship|recipe|obituar|\baward|festival|county fair|pageant|queen|podcast episode|webinar|hall of fame|4-h|ffa\b")
 
 
@@ -215,6 +215,8 @@ def main():
     df["tags"] = df.apply(lambda r: relevant_tags(f"{r.title} {r.teaser if isinstance(r.teaser, str) else ''}"), axis=1)
     df = df[df.tags.str.len() > 0].sort_values("time", ascending=False)
     df["tier"] = df.tier.astype(int)
+    # softs desk: only the four softs (plus stories that move them: crude and natural gas are on the com desk)
+    df = df[df.tags.apply(lambda t: bool({"cotton", "sugar", "coffee", "cocoa"} & set(t)))]
     rows = [{k: v for k, v in r.items() if not (k == "teaser" and not isinstance(v, str))} for r in df.drop(columns=["key"]).to_dict("records")]
     p.write_text(json.dumps({"generated": pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M UTC"), "items": sorted([x for x in rows if x["source"] not in ("ADMIS", "Rabobank", "Czapp")][:600] + [x for x in rows if x["source"] in ("ADMIS", "Rabobank", "Czapp")], key=lambda x: x["time"], reverse=True)}, ensure_ascii=False, indent=0))
     print("kept", len(rows), "items;", df.source.value_counts().head(12).to_dict())

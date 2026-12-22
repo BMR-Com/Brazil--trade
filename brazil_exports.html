@@ -2626,39 +2626,21 @@ function loadCSV() {
   // Data is split into two files to stay under GitHub's 25 MB limit:
   //   exports_pre2015.csv  — 1997-2014  (static, never changes)
   //   exports_2015on.csv   — 2015+      (updated weekly by GitHub Actions)
-  setProgress(5, 'Fetching historical data (1997-2014)…');
-
-  Papa.parse('./data/exports_pre2015.csv', {
-    download: true, header: true, skipEmptyLines: true, dynamicTyping: true,
-    dynamicTyping: false, worker: false,
-    complete(res1) {
-      setProgress(40, 'Fetching recent data (2015-present)…');
-
-      Papa.parse('./data/exports_2015on.csv', {
-        download: true, header: true, skipEmptyLines: true, dynamicTyping: true,
-        dynamicTyping: false, worker: false,
-        complete(res2) {
-          setProgress(60, 'Processing data…');
-          setProgress(65, 'Parsing rows…');
-          setTimeout(() => {
-            try {
-              RAW = parseRows([...res1.data, ...res2.data]);
-              finaliseData();
-            } catch(e) {
-              document.getElementById('load-msg').textContent = 'PARSE ERROR: '+e.message;
-              console.error(e);
-            }
-          }, 0);
-        },
-        error(err) {
-          document.getElementById('load-msg').textContent = 'Error loading exports_2015on.csv: '+err.message;
-        }
-      });
-    },
-    error(err) {
-      document.getElementById('load-msg').textContent = 'Error loading exports_pre2015.csv: '+err.message;
-    }
-  });
+  // both download at the same time
+  setProgress(5, 'Fetching export data (1997 to now)…');
+  let got = 0;
+  const get = f => new Promise((ok, no) => Papa.parse('./data/' + f, {
+    download: true, header: true, skipEmptyLines: true, dynamicTyping: false, worker: false,
+    complete(r) { got++; setProgress(got * 28, 'Fetching export data (1997 to now)…'); ok(r.data); },
+    error(e) { no(new Error('loading ' + f + ': ' + e.message)); }
+  }));
+  Promise.all([get('exports_pre2015.csv'), get('exports_2015on.csv')]).then(([a, b]) => {
+    setProgress(65, 'Parsing rows…');
+    setTimeout(() => {
+      try { RAW = parseRows(a.concat(b)); finaliseData(); }
+      catch (e) { document.getElementById('load-msg').textContent = 'PARSE ERROR: ' + e.message; console.error(e); }
+    }, 0);
+  }).catch(e => { document.getElementById('load-msg').textContent = 'Error ' + e.message; console.error(e); });
 }
 
 // ── Boot ──────────────────────────────────────────────────────────────────────

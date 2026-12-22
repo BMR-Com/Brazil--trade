@@ -30,7 +30,7 @@ const Intel = (() => {
     const byDay = {}; ev.forEach(e => (byDay[e.date] = byDay[e.date] || []).push(e));
     const dname = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
     el.innerHTML = `<div class="tbl"><table class="cal">${Object.entries(byDay).map(([d, es]) => `<tr><td class="cal-d">${dname(d)}</td><td class="l">${es.map(e => `<div class="cal-e imp${e.importance}">${e.time ? `<span class="note">${e.time}</span> ` : ''}${e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.event)}</a>` : esc(e.event)}${e.estimated ? ' <span class="note">(est.)</span>' : ''} <span class="note">${e.markets.includes('ALL') ? '' : e.markets.join(' ')}</span></div>`).join('')}</td></tr>`).join('') || '<tr><td class="note">No events in range.</td></tr>'}</table></div>
-      <p class="note">Bold = market-moving (WASDE, Crop Production, Grain Stocks, Hogs and Pigs, Cattle on Feed, class prices, first notice). NASS dates from the NASS calendar; WASDE 2026 dates official; contract dates rule-based (est.). Times US Central.</p>`;
+      <p class="note">Bold = market-moving. Dates marked (est.) are not confirmed by the publisher yet. Times US Central.</p>`;
   }
 
   async function weather(el, { countries = null, markets = null } = {}) {

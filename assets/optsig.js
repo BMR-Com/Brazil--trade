@@ -23,6 +23,8 @@ const OptSig = (() => {
     if (!V) return '';
     const ids = V.ideas.filter(i => !syms || syms.includes(i.sym));
     const R = V.readings, rows = (syms || Object.keys(R)).filter(s => R[s]);
+    const vd = rows.map(s => R[s].date).sort().at(-1);
+    if (optStale(vd)) return `<div class="card" style="margin-top:12px"><h2>Vol-structure trade ideas</h2>${rollRows(syms)}${optNote(vd, 'Vol trade ideas')}</div>`;
     return `<div class="card" style="margin-top:12px"><h2>Vol-structure trade ideas <span class="note">term structure, skew and seasonality; options data ${esc((ids[0] || {}).data_date || '')}</span></h2>
       ${rollRows(syms)}${ids.length ? ids.map(i => { const [bg, bd] = CONV[i.conviction] || CONV.low; return `<div style="border:1px solid var(--line);border-left:6px solid ${bd};background:${bg};border-radius:8px;padding:8px 12px;margin:6px 0">
         <b>${esc(i.name)}: ${esc(i.title)}</b> <span class="note">(${i.conviction} conviction · ${esc(i.kind)})</span>
@@ -45,7 +47,7 @@ const OptSig = (() => {
       return `<div style="border:1px solid var(--line);border-left:6px solid ${bd};background:${bg};border-radius:8px;padding:8px 12px;margin:6px 0">
         <b>${esc(m.name)} ${esc(m.contract)}: ${esc(word)}</b>${m.fired ? ` <span class="note">(since ${esc(m.fired)}; data to ${esc(m.asof)})</span>` : ''}
         ${I && m.state !== 'stopped' ? `<p style="margin:4px 0 0"><b>${esc(I.side)} ${esc(I.instrument)}</b>: entry ${n(I.entry, 2)}, now ${n(I.now, 2)}, stop ${n(I.stop, 2)} (close under the 200-day average less 3%), target ${n(I.target, 2)}, ${esc(I.horizon)}.</p>` : ''}
-        ${O && m.state !== 'stopped' ? `<p style="margin:4px 0 0"><b>Options:</b> ${esc(O.structure)}: ${O.debit != null ? `about ${n(O.debit, 2)} debit ($${Number(O.usd_debit_per_lot).toLocaleString()}/lot), up to ${n(O.max_gain, 2)} gain` : `about ${n(O.credit, 2)} credit ($${Number(O.usd_credit_per_lot).toLocaleString()}/lot), up to ${n(O.max_loss, 2)} loss`}; ${esc(O.why)}. <span class="note">Model values from ${esc(O.vol_date)} settlement vols; check live prices.</span></p>` : ''}
+        ${O && optStale(O.vol_date) && m.state !== 'stopped' ? `<p class="note" style="margin:4px 0 0">Options version not priced: settlement vols are from ${esc(O.vol_date)}.</p>` : O && m.state !== 'stopped' ? `<p style="margin:4px 0 0"><b>Options:</b> ${esc(O.structure)}: ${O.debit != null ? `about ${n(O.debit, 2)} debit ($${Number(O.usd_debit_per_lot).toLocaleString()}/lot), up to ${n(O.max_gain, 2)} gain` : `about ${n(O.credit, 2)} credit ($${Number(O.usd_credit_per_lot).toLocaleString()}/lot), up to ${n(O.max_loss, 2)} loss`}; ${esc(O.why)}. <span class="note">Model values from ${esc(O.vol_date)} settlement vols; check live prices.</span></p>` : ''}
         <ul style="margin:4px 0 0 18px;padding:0">${(m.why || []).map(w => `<li>${esc(w)}</li>`).join('')}</ul>
         ${m.evidence ? `<p class="note" style="margin:4px 0 0">${esc(m.evidence)}</p>` : ''}</div>`; }).join('') : '<p class="note">No market is testing its 200-day average after a selloff right now.</p>';
     return `<div class="card" style="margin-top:12px"><h2>Support tests in tight markets <span class="note">selloff to the 200-day average with the market still tight</span></h2>${body}<p class="note">${esc(S.note)} Updated ${esc(S.generated)}.</p></div>`;
@@ -78,7 +80,8 @@ const OptSig = (() => {
     const ms = syms.filter(s => d.markets[s]); if (!ms.length) return;
     const V = await loadVI(); await loadRO();
     const SUd = await loadSU();
-    el.innerHTML = `${supportCard(SUd, ms)}<div class="card"><h2>Options &amp; open interest: weekly read and trade idea</h2>${ms.map(s => block(s, d.markets[s])).join('')}<p class="note">${esc(d.note)} Updated ${esc(d.generated)}.</p></div>${volCard(V, ms)}`;
+    const last = ms.map(s => d.markets[s].asof).sort().at(-1);
+    el.innerHTML = optStale(last) ? `${supportCard(SUd, ms)}<div class="card">${'<h2>Options &amp; open interest: weekly read and trade idea</h2>'}${optNote(last, 'Options read')}</div>${rollRows(ms) ? volCard(V, ms) : ''}` : `${supportCard(SUd, ms)}<div class="card"><h2>Options &amp; open interest: weekly read and trade idea</h2>${ms.map(s => block(s, d.markets[s])).join('')}<p class="note">${esc(d.note)} Updated ${esc(d.generated)}.</p></div>${volCard(V, ms)}`;
   }
   async function show() {
     const el = document.getElementById('optsig'); history.replaceState(null, '', '#ideas');
@@ -86,6 +89,9 @@ const OptSig = (() => {
     const d = await load(); if (!d) { el.innerHTML = '<div class="card"><p class="note">Not built yet.</p></div>'; return; }
     const ks = Object.keys(d.markets), rank = { bullish: 0, bearish: 0, neutral: 1 };
     ks.sort((a, b) => rank[d.markets[a].idea.lean] - rank[d.markets[b].idea.lean] || Math.abs(d.markets[b].score) - Math.abs(d.markets[a].score));
+    const last = ks.map(k => d.markets[k].asof).sort().at(-1);
+    if (optStale(last)) { const ro = (await loadRO(), rollRows(null));
+      el.innerHTML = `<div style="max-width:1200px;margin:0 auto;padding:12px 16px">${supportCard(await loadSU(), null)}<div class="card" style="margin-top:12px"><h2>Trade ideas from options and open interest</h2>${optNote(last, 'Options, open-interest and vol ideas')}${ro}</div></div>`; return; }
     el.innerHTML = `<div style="max-width:1200px;margin:0 auto;padding:12px 16px"><div class="card"><h2>Trade ideas from options and open interest</h2>
       <div class="tbl"><table><tr><th class="l">Market</th><th class="l">Lean</th><th class="l">Idea</th><th class="l">Active signals</th><th>Data to</th></tr>
       ${ks.map(s => { const m = d.markets[s]; return `<tr><td class="l"><b>${esc(m.name)}</b></td><td class="l ${m.idea.lean === 'bullish' ? 'up' : m.idea.lean === 'bearish' ? 'dn' : ''}">${m.idea.lean}</td><td class="l">${esc(m.idea.structure)}</td><td class="l note">${m.active.map(a => esc(a.text.split(':')[0])).join('; ') || '–'}</td><td>${m.asof}</td></tr>`; }).join('')}</table></div>

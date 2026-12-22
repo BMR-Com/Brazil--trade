@@ -194,3 +194,4 @@ nav.comm a.navlink{color:#cfe3d2;padding:.55rem .9rem;font-size:13px;text-decora
 
 .bt-t td,.bt-t th{white-space:nowrap}.bt-row{cursor:pointer}.bt-row:hover td{background:#f7faf7}.bt-row.on td{background:#e8f2ea}
 .warn{color:var(--warn);font-weight:600}
+@media (max-width:700px){nav.comm{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}nav.comm button,nav.comm a.navlink{white-space:nowrap;flex:0 0 auto}}

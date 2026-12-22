@@ -6,6 +6,7 @@
 - WASDE: official 2026 dates (USDA schedule as published by CME Group); later dates estimated until USDA publishes them.
 - Weekly fixtures: export inspections (Mon), export sales (Thu), CFTC COT (Fri), NDPSR dairy prices (Wed),
   Buenos Aires Grain Exchange crop progress (Thu); CONAB monthly crop report (estimated).
+- Softs: CFTC twice-weekly COT, NASS ginnings, Cecafé, ICE contract dates and data/calendar/softs_events.csv (hand-kept).
 - CME contract dates for the live contracts in data/technicals: first notice / last trade (rule-based, approximate).
 All times US Central. Writes data/calendar/calendar.json.
 """
@@ -118,7 +119,7 @@ def rules(start, end):
             d += pd.Timedelta(days=1)
         if d >= start:
             ev.append({"date": str(d.date()), "time": "11:00 AM CT", "event": "USDA WASDE (date estimated; USDA has not published the 2027 schedule here)", "cat": "USDA",
-                       "markets": ["ZC", "ZS", "ZM", "ZL", "ZW", "KE"], "importance": 3, "estimated": True})
+                       "markets": ["ZC", "ZS", "ZM", "ZL", "ZW", "KE", "CT", "SB"], "importance": 3, "estimated": True})
     # CONAB (Brazil) monthly grain survey: usually mid-month (estimated)
     for m in pd.date_range(start - pd.Timedelta(days=31), end, freq="MS"):
         d = m + pd.Timedelta(days=11)
@@ -231,14 +232,67 @@ def contract_events(start, end):
     return ev
 
 
+SOFTS = ("CT", "SB", "KC", "CC")
+
+
+def softs_events(start, end):
+    """Softs-only dates: CFTC's twice-weekly COT schedule, NASS ginnings, monthly Cecafé exports, contract dates of all four
+    markets (data/specs/calendar.json) and the hand-kept list data/calendar/softs_events.csv."""
+    ev = []
+    try:
+        from cot_schedule import RELEASES
+        for d in RELEASES:
+            if start <= pd.Timestamp(d) <= end:
+                ev.append({"date": str(d), "time": "2:30 PM CT", "event": "CFTC Commitments of Traders (positions as of " + ("Monday" if d.weekday() == 2 else "Wednesday") + ")", "cat": "CFTC", "markets": ["ALL"], "importance": 1})
+    except Exception as e:
+        print("cot schedule skipped:", e)
+    try:
+        R = {r["id"]: r for r in json.loads((ROOT / "data" / "release_calendar.json").read_text())["reports"]}
+        for x in R["nass_ginnings"]["release"]["dates"]:
+            if start <= pd.Timestamp(x["release"]) <= end:
+                ev.append({"date": x["release"], "time": "11:00 AM CT", "event": f"NASS Cotton Ginnings (to {pd.Timestamp(x['data']):%-d %b})", "cat": "USDA", "markets": ["CT"], "importance": 3})
+    except Exception as e:
+        print("ginnings dates skipped:", e)
+    for m in pd.date_range(start - pd.Timedelta(days=31), end, freq="MS"):
+        d = m + pd.Timedelta(days=10)
+        while not bday(d):
+            d += pd.Timedelta(days=1)
+        if start <= d <= end:
+            ev.append({"date": str(d.date()), "time": "", "event": f"Cecafé Brazil coffee exports for {(m - pd.Timedelta(days=1)):%B}", "cat": "Brazil", "markets": ["KC"], "importance": 2, "estimated": True})
+    f = OUT / "softs_events.csv"
+    if f.exists():
+        for r in pd.read_csv(f).fillna("").itertuples():
+            ev.append({"date": r.date, "time": r.time, "event": r.event, "cat": "Softs", "markets": r.markets.split(), "importance": int(r.importance), "estimated": bool(int(r.estimated)), "link": r.link or None})
+    return ev
+
+
+def spec_events(start, end):
+    """First notice, last trade and the desk's out-by date for sugar, coffee and cocoa (cotton comes from contract_events)."""
+    f = ROOT / "data" / "specs" / "calendar.json"
+    if not f.exists():
+        return []
+    ev, M = [], json.loads(f.read_text())["markets"]
+    for sym in ("SB", "KC", "CC"):
+        for c in (M.get(sym) or {}).get("contracts", []):
+            lab = f"{M[sym]['name']} {pd.Timestamp(c['month'] + '-01'):%b %y}"
+            for k, what, imp in (("fnd", "first notice day", 2), ("ltd", "last trading day", 2 if sym == "SB" else 1)):
+                if c.get(k) and start <= pd.Timestamp(c[k]) <= end:
+                    ev.append({"date": c[k], "time": "", "event": f"{lab}: {what}", "cat": "ICE contract", "markets": [sym], "importance": imp})
+    return ev
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     start = pd.Timestamp.now().normalize() - pd.Timedelta(days=7)
     end = start + pd.Timedelta(days=97)
-    ev = nass_events() + rules(start, end) + contract_events(start, end)
+    ev = [e for e in nass_events() + rules(start, end) + contract_events(start, end) if e["event"] != "CFTC Commitments of Traders" and not (e["event"] == "NASS Cotton Ginnings")]
+    ev += softs_events(start, end) + spec_events(start, end)
+    # softs desk: keep what moves the four softs, tagged with softs only
+    ev = [dict(e, markets=e["markets"] if "ALL" in e["markets"] else [m for m in e["markets"] if m in SOFTS]) for e in ev]
+    ev = [e for e in ev if e["markets"]]
     df = pd.DataFrame(ev)
     df = df[(df.date >= str(start.date())) & (df.date <= str(end.date()))].drop_duplicates(["date", "event"])
-    hol = [{"date": h, "time": "", "event": "US exchange holiday (CME ags closed)", "cat": "Holiday", "markets": ["ALL"], "importance": 2} for h in HOLIDAYS if str(start.date()) <= h <= str(end.date())]
+    hol = [{"date": h, "time": "", "event": "US exchange holiday (ICE softs closed)", "cat": "Holiday", "markets": ["ALL"], "importance": 2} for h in HOLIDAYS if str(start.date()) <= h <= str(end.date())]
     df = pd.concat([df, pd.DataFrame(hol)]).sort_values(["date", "importance"], ascending=[True, False])
     df["estimated"] = df.get("estimated", False).fillna(False).astype(bool)
     rows = [{k: (None if (isinstance(v, float) and v != v) else v) for k, v in r.items()} for r in df.astype(object).to_dict("records")]

@@ -123,7 +123,7 @@ const DeskWatch = (() => {
     const host = document.getElementById('overview'); if (!host) return;
     const box = host.firstElementChild; if (!box || document.getElementById('dw-top')) return;
     const top = document.createElement('div'); top.id = 'dw-top'; top.innerHTML = '<div class="card"><p class="note">Loading what changed…</p></div>';
-    box.insertBefore(top, box.firstChild);
+    const gl = document.getElementById('ov-glance'); gl ? gl.after(top) : box.insertBefore(top, box.firstChild);
     const [W, A, S, X] = await Promise.all([get('data/overview/what_changed.json'), get('data/alerts/state.json'), get('data/scorecard/scorecard.json'), get('data/delivery/delivery.json')]);
     top.innerHTML = wcCard(W) + `<div class="dw-g2">${alCard(A)}${dvSummary(X)}</div><div class="dw-g2">${scCard(S)}</div>`;
     top.querySelectorAll('[data-dv]').forEach(a => a.onclick = e => { e.preventDefault(); history.replaceState(null, '', '#delivery/' + a.dataset.dv); document.querySelector('nav.comm button[data-c="delivery"]')?.click(); });

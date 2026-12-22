@@ -58,14 +58,19 @@ def parse(page):
     x = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x)))
     f = lambda p: (lambda m: m.groups() if m else None)(re.search(p, x, re.I))
     R = {}
-    cy = f(r"Cosecha (\d{4}/\d{4}) Cifras")
-    a = f(r"datos al (\d{1,2}) de (\w+),? (\d{4})")
-    e = f(r"pron[óo]stico preliminar de exportaciones es de ([\d.]+) millones de sacos.{0,80}?\), una (reducci[óo]n|aumento|incremento) interanual del ([\d.]+)%")
-    if not (cy and a and e):
-        raise ValueError("ADECAFEH: crop year, 'datos al' date or export forecast not found (page layout changed?)")
+    cy = f(r"Cosecha (\d{4}/\d{4}) Cifras") or f(r"Cosecha (\d{4}/\d{4})(?! \(cerrada\))")
+    a = f(r"datos al (\d{1,2}) de (\w+),? (?:de |del )?(\d{4})")
+    e = f(r"pron[óo]stico(?: preliminar)? de exportaciones es de ([\d.]+) millones de sacos.{0,120}?(reducci[óo]n|disminuci[óo]n|aumento|incremento) interanual del? ([\d.]+)%")
+    if not (cy and a):
+        k = x.lower().find("cosecha")
+        raise ValueError("ADECAFEH: crop year or 'datos al' date not found; page text: " + x[max(0, k - 200):k + 1200])
     R["crop_year"] = cy[0]
     R["as_of"] = date(int(a[2]), MESES.index(a[1].lower()) + 1, int(a[0])).isoformat()
-    R["export_forecast_m"] = num(e[0]); R["export_forecast_yoy_pct"] = -num(e[2]) if e[1].lower().startswith("reduc") else num(e[2])
+    if e:
+        R["export_forecast_m"] = num(e[0]); R["export_forecast_yoy_pct"] = num(e[2]) * (-1 if e[1].lower()[:2] in ("re", "di") else 1)
+    else:   # the forecast sentence is reworded now and then: say what is there and carry the last forecast of the same crop
+        k = x.lower().find("pron")
+        print("ADECAFEH: export forecast sentence not recognised:", x[max(0, k - 100):k + 500])
     p = f(r"producci[óo]n se estima[^0-9]*([\d.]+) millones de sacos")
     R["production_forecast_m"] = num(p[0]) if p else None
     s = f(r"ventas de caf[ée] suman ([\d.,]+) (mil|millones de) sacos \(([+-]?[\d.]+)% interanual")
@@ -97,6 +102,10 @@ def main():
     R = parse(get())
     p = OUT / "snapshots.csv"
     rows = {r["as_of"]: r for r in csv.DictReader(open(p))} if p.exists() else {}
+    last = next((rows[k] for k in sorted(rows, reverse=True) if rows[k]["crop_year"] == R["crop_year"] and rows[k]["export_forecast_m"]), None)
+    if R.get("export_forecast_m") is None and last:
+        R["export_forecast_m"], R["export_forecast_yoy_pct"] = float(last["export_forecast_m"]), float(last["export_forecast_yoy_pct"] or 0)
+        print("carried the last export forecast from", last["as_of"])
     rows[R["as_of"]] = {k: ("" if R.get(k) is None else R[k]) for k in COLS}
     with open(p, "w", newline="") as fh:
         w = csv.DictWriter(fh, COLS); w.writeheader(); [w.writerow(rows[k]) for k in sorted(rows)]

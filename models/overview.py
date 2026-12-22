@@ -177,6 +177,12 @@ def cot(sym, group):
 # ───────── vol ─────────
 def vol(sym):
     o = J(f"options/{sym}.json")
+    if o and o.get("expiries") and (datetime.now() - datetime.strptime(o["date"], "%Y-%m-%d")).days > 7:
+        v = (J("vol/vol.json") or {}).get("markets", {}).get(sym) or {}
+        cone = next((c for c in v.get("cone", []) if c["n"] == 20), None)
+        rv = cone.get("now") if cone else None
+        return {"kind": "realized", "atm": None, "rv20": rv, "pct": None, "rr25": None,
+                "text": (f"20-day realized {num(rv, 1)}%. " if rv is not None else "") + f"No current implied vol: the latest ICE options settlements are from {o['date']}."}
     if o and o.get("expiries"):
         e = o["expiries"][0]
         pct = None
@@ -236,11 +242,12 @@ def events(key, n=5, days=7):
     its = [i for i in NEWS if ((rx and re.search(rx, i["title"] + " " + (i.get("teaser") or ""), re.I)) or (not rx and tag in (i.get("tags") or [])))]
     its = [i for i in its if i.get("time") and datetime.strptime(i["time"][:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc).timestamp() >= cut]
     its.sort(key=lambda i: (i.get("tier") or 3, -datetime.strptime(i["time"][:16], "%Y-%m-%dT%H:%M").timestamp()))
-    seen, out = set(), []
-    for i in its:
-        k = re.sub(r"[^a-z]", "", i["title"].lower())[:50]
-        if k not in seen:
-            seen.add(k); out.append(i)
+    out, words = [], []
+    for i in its:                               # same story twice (another outlet's rewrite) counts once
+        w = {x for x in re.findall(r"[a-z]{3,}", i["title"].lower()) if x not in ("the", "and", "for", "prices", "price", "futures")}
+        if any(len(w & v) >= 0.6 * min(len(w), len(v)) for v in words if v and w):
+            continue
+        words.append(w); out.append(i)
     return [{"title": i["title"], "link": i["link"], "source": i["source"], "date": i["time"][:10]} for i in out[:n]]
 
 
@@ -395,10 +402,77 @@ def sugar_fund():
         sc += clip((2.5 - p) / 3) * 0.6
     if n.get("brl_t") is not None:
         bits.append(f"Sugar in BRL at R${n['brl_t']:,.0f}/t ({ordn(n['brl_t_pctile_5y'])} pct of 5 yrs).")
+    W_ = (J("sugar/world.json") or {}).get("india") or {}
+    G, NX = W_.get("signals") or {}, W_.get("next_crop") or {}
+    pr, g, br = G.get("production") or {}, (G.get("policy") or {}).get("govt") or {}, G.get("brazil") or {}
+    if pr.get("yoy_lfl_pct") is not None:
+        bits.append(f"India's crush is {pr['yoy_lfl_pct']:+.0f}% on the year like for like, pointing to about {pr['crush_implied'] / 10:.1f} Mt"
+                    + (f"; the government wants {g['import_target_lo'] / 10:.0f}–{g['import_target_hi'] / 10:.0f} Mt of imports" if g.get("import_target_lo") else "")
+                    + (f", and drought-cut planting leaves 2027/28 near {NX['central'] / 10:.0f} Mt" if NX.get("central") else "") + ".")
+        sc += clip(-pr["yoy_lfl_pct"] / 15) * 0.25
+    if br.get("sugar_mt"):
+        bits.append(f"Centre-South has made {br['sugar_mt']:.1f} Mt to {br['to']}, with industry estimates of {br['range_lo']}–{br['range_hi']} Mt for the season.")
     th = z.get("themes") or []
     if th:
         bits.append(th[0])
+    a = [f"{x['name']} {x['px']:.2f}¢" for x in anchors("SB", None) if x["kind"] == "fund"]
+    fair = {"value": None, "unit": None, "gap_pct": None, "score": None, "text": "No single fair value; price anchors: " + "; ".join(a) + "."} if a else None
+    return (clip(sc) if bits else None), " ".join(bits) or None, fair
+
+
+def cocoa_fund():
+    bits, sc, n = [], 0.0, 0
+    o = [x for x in (J("cocoa/icco.json") or {}).get("others", []) if x.get("surplus") is not None and x.get("season")]
+    if o:
+        s = max(x["season"] for x in o); v = list({x["source"]: x for x in o if x["season"] == s}.values())     # latest per source
+        m = sum(x["surplus"] for x in v) / len(v)
+        bits.append(f"Outside estimates put the {s} world balance at a {abs(m):,.0f} kt {'surplus' if m > 0 else 'deficit'} on average ({', '.join(x['source'] + ' ' + format(x['surplus'], '+,.0f') for x in v)}).")
+        sc += clip(-m / 250) * 0.5
+    try:
+        P = J("cocoa/certs_profile.json"); C, h = P["current"], P["history"]["daily"]
+        tot = [sum((v[i] or 0) for v in h["series"].values()) for i in range(len(h["dates"]))]
+        i0 = max(0, len(tot) - 22); ch = 100 * (tot[-1] / tot[i0] - 1)
+        bits.append(f"ICE certified stock {C['tonnes'] / 1000:.1f} kt ({sgn(ch, 0, '%')} over ~1 month)" + (", building" if ch > 3 else ", drawing" if ch < -3 else "") + ".")
+        sc += clip(-ch / 20) * 0.5
+    except Exception:
+        pass
     return (clip(sc) if bits else None), " ".join(bits) or None, None
+
+
+# ───────── price map: the levels that matter around today's price ─────────
+def anchors(sym, T, cot_=None):
+    """[{name, px, kind, hi?}] kind: fund (fundamental), flow (fund triggers), tech. Bands carry px (low) and hi."""
+    A = []
+    add = lambda name, px, kind, hi=None: A.append({"name": name, "px": round(float(px), 4), "kind": kind, **({"hi": round(float(hi), 4)} if hi is not None else {})}) if px is not None else None
+    if sym == "SB":
+        e = (J("sugar/parity_read.json") or {}).get("now") or {}
+        add("Ethanol parity (spot)", e.get("parity"), "fund"); add("Ethanol parity (B3 futures)", e.get("b3_parity"), "fund")
+        p = (((J("sugar/world.json") or {}).get("india") or {}).get("signals") or {}).get("prices") or {}
+        add("India import break-even", p.get("breakeven_c"), "fund")
+        if p.get("fair_lo"):
+            add("Industry range", p["fair_lo"], "band", p.get("fair_hi"))
+    if sym == "CT":
+        o = J("derived/ct_price_outlook.json") or {}
+        P, sc = o.get("prices") or {}, o.get("scenarios") or {}
+        if P.get("H") and P.get("K"):              # May values moved to March at today's spread
+            d = P["H"] - P["K"]
+            if sc.get("base"):
+                add("Desk fair range", sc["base"]["may_lo"] + d, "band", sc["base"]["may_hi"] + d); add("Desk fair", sc["base"]["may"] + d, "fund")
+            if sc.get("usda"):
+                add("Fair on USDA's balance", sc["usda"]["may"] + d, "fund")
+    c = ((J(f"cot_desk/{sym}.json") or {}).get("cta") or {})
+    for t in c.get("triggers") or []:
+        if t.get("k") == "s200":
+            add("200-day average", t.get("lvl"), "tech")
+        if t.get("k") == "d55":
+            add("55-day high", t.get("up"), "tech"); add("55-day low", t.get("dn"), "tech")
+    for k, nm in (("up", "Funds buy above"), ("dn", "Funds sell below")):
+        x = (c.get("next") or {}).get(k)
+        if x and x.get("name") != "200-day average":
+            add(nm, x["lvl"], "flow")
+    if T:
+        add("Support", (T["levels"].get("support") or [None])[0], "tech"); add("Resistance", (T["levels"].get("resistance") or [None])[0], "tech")
+    return A
 
 
 def coffee_fund():
@@ -436,6 +510,8 @@ def fundamental(key, sym, T):
         score, txt, fair = sugar_fund()
     elif key == "coffee":
         score, txt, fair = coffee_fund()
+    elif key == "cocoa":
+        score, txt, fair = cocoa_fund()
     elif sm:
         score = (sm.get("scores") or {}).get("fundamental")
         txt = sentences(sm["paras"].get("fundamental"), 3)
@@ -447,7 +523,7 @@ def fundamental(key, sym, T):
     elif key in ("corn", "soybeans", "meal", "oil", "wheat", "kc") and T:
         fair = grains_fair(key, {"kc": "wheat"}.get(key, key), T)
     # the daily research reading adds an own-words read; for markets without a model it is the fundamental read
-    if n.get("fundamental"):
+    if n.get("fundamental") and not (n.get("by") == "bot" and "no clear supply or demand signal" in n["fundamental"]):
         txt = (txt + " " if txt else "") + ("Auto read (GitHub backup, no analyst): " if n.get("by") == "bot" else "Desk read: ") + n["fundamental"]
         if score is None and n.get("fund_score") is not None:
             score = clip(float(n["fund_score"]))
@@ -492,7 +568,7 @@ def build(key, sym, name, group):
             "parts": parts, "price": T and {k: T[k] for k in ("contract", "last", "unit", "dp", "chg_1w", "chg_1m")},
             "fundamental": F, "fair": fair, "events": ev, "headlines": events(key), "notes_date": n.get("date"), "notes_by": n.get("by") or "claude",
             "technical": T and {"text": T["text"], "score": T["score"]}, "levels": T and T["levels"],
-            "vol": V, "seasonal": S, "cot": C, "live": live, "alerts": alerts,
+            "anchors": anchors(sym, T), "vol": V, "seasonal": S, "cot": C, "live": live, "alerts": alerts,
             "support": sup,
             "optsig": (lambda o: o and {"lean": o["idea"]["lean"], "structure": o["idea"]["structure"], "asof": o["asof"], "signals": [a["text"].split(":")[0] for a in o["active"]]})(OPTSIG.get(sym))}
 

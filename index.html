@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Softs Desk · BMR-Com</title>
 <meta name="description" content="BMR-Com research desk for ICE softs: cotton, sugar and coffee, with USDA balance sheets, origin data, COT positioning, options, spreads and seasonality. Research use only.">
-<link rel="stylesheet" href="assets/style.css?v=20261101a">
-<link rel="stylesheet" href="assets/esr.css?v=20261101a">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261222a">
+<link rel="stylesheet" href="assets/esr.css?v=20261222a">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
 </head>
 <body>
 <header>
@@ -17,9 +17,9 @@
   <div class="meta" id="meta">Cotton, sugar, coffee and cocoa · USDA / CFTC / ICE / UNICA / Cecafé / ICO / ICCO data</div>
 </header>
 <nav class="comm">
+  <button class="on" data-c="overview" title="One coloured tile per market: overall read, fundamentals, fair value, recent events, technicals and levels, vol, seasonality, COT">Overview</button>
   <button data-c="optsig" title="Weekly trade ideas from options and open interest">Trade ideas</button>
-  <button data-c="overview" title="One coloured tile per market: overall read, fundamentals, fair value, recent events, technicals and levels, vol, seasonality, COT">Overview</button>
-  <button class="on" data-c="cotton">Cotton</button>
+  <button data-c="cotton">Cotton</button>
   <button data-c="sugar">Sugar</button>
   <button data-c="coffee">Coffee</button>
   <button data-c="cocoa">Cocoa</button>
@@ -35,9 +35,9 @@
 </nav>
 <div id="statusStrip" class="note" style="padding:4px 16px"></div>
 
-<section id="overview" style="display:none;padding:0"></section>
+<section id="overview" style="padding:0"></section>
 <section id="optsig" style="display:none;padding:0"></section>
-<section id="cotton"></section>
+<section id="cotton" style="display:none"></section>
 <section id="sugar" style="display:none"></section>
 <section id="coffee" style="display:none"></section>
 <section id="cocoa" style="display:none"></section>
@@ -51,43 +51,24 @@
 <section id="status" style="display:none"></section>
 <section id="brexp" style="display:none;padding:0"><iframe id="brexp-frame" title="Brazil exports" style="display:block;width:100%;height:calc(100vh - 92px);min-height:640px;border:0"></iframe></section>
 <footer>Data: USDA (WASDE, PSD, FAS, NASS, AMS, FSA), CFTC, ICE, UNICA, Cecafé, ICO, MDIC/SECEX. Prices and positions as of the dates shown. Research use only; not investment advice.</footer>
-<script src="assets/lib.js?v=20261117a"></script>
-<script src="assets/specs.js?v=20261117a"></script>
-<script src="assets/playbook.js?v=20261101a"></script>
-<script src="assets/tech.js?v=20261111c"></script>
-<script src="assets/cotdesk.js?v=20261117a"></script>
-<script src="assets/intel.js?v=20261111n"></script>
-<script src="assets/esr.js?v=20261101a"></script>
-<script src="assets/wasde.js?v=20261101a"></script>
-<script src="assets/rv.js?v=20261101a"></script>
-<script src="assets/markets.js?v=20261101a"></script>
-<script src="assets/geo.js?v=20261118h"></script>
-<script src="assets/options.js?v=20261201t"></script>
-<script src="assets/trade_idea.js?v=20261201h"></script>
-<script src="assets/balance.js?v=20261101a"></script>
-<script src="assets/seasonal.js?v=20261117a"></script>
-<script src="assets/basis.js?v=20261101a"></script>
-<script src="assets/china.js?v=20261117a"></script>
-<script src="assets/price_outlook.js?v=20261117a"></script>
-<script src="assets/enso.js?v=20261207b"></script>
-<script src="assets/india.js?v=20261207h"></script>
-<script src="assets/australia.js?v=20261111a"></script>
-<script src="assets/cotton_loan.js?v=20261101a"></script>
-<script src="assets/ams_review.js?v=20261101a"></script>
-<script src="assets/cert_econ.js?v=20261121a"></script>
-<script src="assets/cotton.js?v=20261207a"></script>
-<script src="assets/reports_tab.js?v=20261118u"></script>
-<script src="assets/deliveries.js?v=20261126a"></script>
-<script src="assets/sugar_world.js?v=20261221b"></script>
-<script src="assets/sugar.js?v=20261221b"></script>
-<script src="assets/consumers.js?v=20261126c"></script>
-<script src="assets/coffee.js?v=20261207a"></script>
-<script src="assets/softs.js?v=20261103a"></script>
-<script src="assets/optsig.js?v=20261126s"></script>
-<script src="assets/overview.js?v=20261126s"></script>
-<script src="assets/cocoa.js?v=20261207a"></script>
-<script src="assets/status.js?v=20261118b"></script>
-<script src="assets/desk_watch.js?v=20261117b"></script>
+<script>
+// Script loader: each section pulls in only what it needs; the rest is fetched when the browser is idle.
+// Bump VER on any change to a file in assets/ (one version for all of them).
+const VER='20261222c';
+const CHART = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js', LWC = 'https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js';
+const COMMON = [CHART, LWC, 'specs', 'playbook', 'tech', 'cotdesk', 'intel', 'rv', 'geo', 'seasonal', 'enso', 'cert_econ', 'reports_tab', 'deliveries', 'consumers', 'optsig', 'overview', 'desk_watch'];
+const PARTS = {
+  overview: ['overview', 'desk_watch'], optsig: ['optsig'], delivery: ['overview', 'desk_watch'], status: ['status'],
+  cotton: [...COMMON, 'esr', 'wasde', 'balance', 'basis', 'china', 'price_outlook', 'india', 'australia', 'cotton_loan', 'ams_review', 'cotton'],
+  sugar: [...COMMON, 'sugar_world', 'sugar', 'softs'], coffee: [...COMMON, 'coffee', 'softs'], cocoa: [...COMMON, 'cocoa'],
+  markets: [CHART, 'markets'], options: [CHART, 'optsig', 'trade_idea', 'options'], seasonal: [CHART, LWC, 'optsig', 'tech', 'seasonal'], enso: [CHART, 'enso'],
+  primer: [], cotfull: [], brexp: []
+};
+const loaded = {};
+const script = f => loaded[f] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.async = false; s.src = f.startsWith('http') ? f : `assets/${f}.js?v=${VER}`; s.onload = ok; s.onerror = () => f.startsWith('http') ? ok() : no(new Error(f)); document.head.appendChild(s); });
+const need = c => Promise.all((PARTS[c] || []).map(script));
+</script>
+<script src="assets/lib.js?v=20261222a"></script>
 <script>
 const SECTIONS = ['overview', 'optsig', 'cotton', 'sugar', 'coffee', 'cocoa', 'markets', 'options', 'primer', 'seasonal', 'enso', 'cotfull', 'brexp', 'delivery', 'status'];
 // Options primer: standalone page primer/options.html in a frame; #primer/<tab> deep-links
@@ -111,11 +92,14 @@ const CotFull = {
     window.scrollTo(0, 0);
   }
 };
-$$('nav.comm button[data-c]').forEach(b => b.onclick = () => {
+$$('nav.comm button[data-c]').forEach(b => b.onclick = async () => {
   $$('nav.comm button').forEach(x => x.classList.toggle('on', x === b));
   SECTIONS.forEach(id => $('#' + id).style.display = id === b.dataset.c ? '' : 'none');
-  const c = b.dataset.c;
+  const c = b.dataset.c, el = $('#' + c);
+  if (!el.innerHTML.trim()) el.innerHTML = '<div class="card"><p class="note">Loading…</p></div>';
   try {
+    await need(c);
+    if (!b.classList.contains('on')) return;                     // another section was opened meanwhile
     if (c === 'overview') Overview.show();
     else if (c === 'optsig') OptSig.show();
     else if (c === 'cotton') Cotton.show();
@@ -135,9 +119,11 @@ $$('nav.comm button[data-c]').forEach(b => b.onclick = () => {
 });
 const h = location.hash;
 const pick = h === '#overview' ? 'overview' : h.startsWith('#delivery') ? 'delivery' : h === '#ideas' ? 'optsig' : h.startsWith('#su') ? 'sugar' : h.startsWith('#kc') ? 'coffee' : h.startsWith('#cc-') ? 'cocoa' : h.startsWith('#cot') ? 'cotfull' : h === '#markets' ? 'markets'
-  : h.startsWith('#primer') ? 'primer' : h.startsWith('#options') ? 'options' : h.startsWith('#seasonal') ? 'seasonal' : h.startsWith('#enso') ? 'enso' : h === '#brexp' ? 'brexp' : h === '#status' ? 'status' : 'cotton';
+  : h.startsWith('#ct') || h.startsWith('#basis') ? 'cotton' : h.startsWith('#primer') ? 'primer' : h.startsWith('#options') ? 'options' : h.startsWith('#seasonal') ? 'seasonal' : h.startsWith('#enso') ? 'enso' : h === '#brexp' ? 'brexp' : h === '#status' ? 'status' : 'overview';
 $('nav.comm button[data-c="' + pick + '"]').click();
-Status.strip($('#statusStrip'));
+script('status').then(() => Status.strip($('#statusStrip')));
+const rest = () => [...new Set(Object.values(PARTS).flat())].forEach(script);
+window.addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || setTimeout)(rest), 4000));
 </script>
 </body>
 </html>
