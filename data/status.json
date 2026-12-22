@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22 01:35 UTC",
+ "generated": "2026-12-22 01:48 UTC",
  "today": "2026-12-21",
  "sources": [
   {
@@ -1085,7 +1085,7 @@
   {
    "group": "Desk watch",
    "source": "Alerts check",
-   "latest": "2026-12-21",
+   "latest": "2026-12-22",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -1169,7 +1169,7 @@
   {
    "group": "Macro",
    "source": "News",
-   "latest": "2026-12-21",
+   "latest": "2026-12-22",
    "cadence": "every few hours",
    "age": 0,
    "age_unit": "business days",
