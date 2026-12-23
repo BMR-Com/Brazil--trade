@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23 02:51 UTC",
+ "generated": "2026-12-23 02:53 UTC",
  "today": "2026-12-22",
  "sources": [
   {
@@ -1253,12 +1253,12 @@
   {
    "group": "Embedded dashboards",
    "source": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update",
-   "latest": null,
+   "latest": "2026-12-22",
    "cadence": "monthly",
-   "age": null,
+   "age": 0,
    "age_unit": "days",
    "limit": 40,
-   "state": "missing",
+   "state": "ok",
    "manual": false,
    "used_in": "Cotton: WASDE tab (full dashboard)"
   },
@@ -1287,7 +1287,7 @@
    "used_in": "options terminal"
   }
  ],
- "late": 11,
+ "late": 10,
  "inbox": {
   "updated": "2026-12-22 23:45 UTC",
   "last": [
