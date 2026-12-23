@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23 19:37 UTC",
+ "generated": "2026-12-23 19:47 UTC",
  "today": "2026-12-23",
  "sources": [
   {
@@ -917,9 +917,9 @@
   {
    "group": "Cocoa",
    "source": "ICE cocoa certs and grading (upload)",
-   "latest": "2026-12-22",
+   "latest": "2026-12-23",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -941,9 +941,9 @@
   {
    "group": "Cocoa",
    "source": "Certs profile and delivery value (built from the ICE files)",
-   "latest": "2026-12-22",
+   "latest": "2026-12-23",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1313,7 +1313,7 @@
  ],
  "late": 12,
  "inbox": {
-  "updated": "2026-12-23 13:44 UTC",
+  "updated": "2026-12-23 19:46 UTC",
   "last": [
    {
     "type": "CT_options",
@@ -1461,10 +1461,10 @@
    },
    {
     "type": "cc_certs",
-    "received": "2026-12-22 19:43 UTC",
-    "file": "cocoa_cert_stock_20261222.xls",
+    "received": "2026-12-23 19:46 UTC",
+    "file": "cocoa_cert_stock_20261223.xls",
     "label": "Cocoa certs: certified stock and grading (daily)",
-    "report_date": "2026-12-22",
+    "report_date": "2026-12-23",
     "stored": "data/cocoa/ice_certs_daily.csv"
    },
    {
