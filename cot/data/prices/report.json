@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-23 19:49 UTC",
+ "fetched_at": "2026-12-23 20:45 UTC",
  "source": "Yahoo Finance via yfinance (front-month continuous)",
  "markets": {
   "CO": {
@@ -134,41 +134,41 @@
   "CO": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 90.65,
+   "p_front": 90.63,
    "p_deferred": 75.7,
-   "carry_ann": 0.1802,
+   "carry_ann": 0.18,
    "date": "2026-12-23"
   },
   "NG": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 3.175,
-   "p_deferred": 4.086,
-   "carry_ann": -0.2523,
+   "p_front": 3.192,
+   "p_deferred": 4.093,
+   "carry_ann": -0.2486,
    "date": "2026-12-23"
   },
   "CL": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 81.32,
+   "p_front": 81.45,
    "p_deferred": 70.34,
-   "carry_ann": 0.1451,
+   "carry_ann": 0.1466,
    "date": "2026-12-23"
   },
   "HO": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 3.2926,
-   "p_deferred": 2.91,
-   "carry_ann": 0.1235,
+   "p_front": 3.306,
+   "p_deferred": 2.905,
+   "carry_ann": 0.1293,
    "date": "2026-12-23"
   },
   "XB": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 2.4749,
+   "p_front": 2.4811,
    "p_deferred": 2.1605,
-   "carry_ann": 0.1359,
+   "carry_ann": 0.1384,
    "date": "2026-12-23"
   },
   "C": {
@@ -222,9 +222,9 @@
   "HG": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 5.476,
+   "p_front": 5.49,
    "p_deferred": 5.79,
-   "carry_ann": -0.0558,
+   "carry_ann": -0.0532,
    "date": "2026-12-23"
   },
   "ALI": {
@@ -236,17 +236,17 @@
   "GC": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 3622.6001,
+   "p_front": 3635.8,
    "p_deferred": 3795.2,
-   "carry_ann": -0.0465,
+   "carry_ann": -0.0429,
    "date": "2026-12-23"
   },
   "SI": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 41.86,
+   "p_front": 42.135,
    "p_deferred": 43.75,
-   "carry_ann": -0.0442,
+   "carry_ann": -0.0376,
    "date": "2026-12-23"
   },
   "SB": {
@@ -299,10 +299,10 @@
   }
  },
  "regime": {
-  "spx": 7358.1,
-  "spx_200d": 7387.95,
+  "spx": 7366.37,
+  "spx_200d": 7388.0,
   "spx_above_200d": false,
-  "vix": 15.86,
+  "vix": 15.88,
   "date": "2026-12-23",
   "risk_off": false
  },
