@@ -1,45 +1,35 @@
 {
- "generated": "2026-12-23 09:00 UTC",
- "asof": "2026-12-22",
+ "generated": "2026-12-23 23:55 UTC",
+ "asof": "2026-12-23",
  "today": "2026-12-23",
  "active": [
   {
    "id": "CT_mm_hi",
    "market": "Cotton",
-   "text": "Managed money net +85,814 lots (2026-12-16) above its 3-year 90th percentile (+72,083)",
+   "text": "Managed money net +87,739 lots (2026-12-21) above its 3-year 90th percentile (+73,559)",
    "on": true,
-   "level": "+72,083",
-   "date": "2026-12-16",
+   "level": "+73,559",
+   "date": "2026-12-21",
    "new": false,
    "since": "2026-12-16"
   },
   {
    "id": "KC_mm_lo",
    "market": "Coffee C",
-   "text": "Managed money net +507 lots (2026-12-16) below its 3-year 10th percentile (+13,973)",
+   "text": "Managed money net +6,048 lots (2026-12-21) below its 3-year 10th percentile (+13,508)",
    "on": true,
-   "level": "+13,973",
-   "date": "2026-12-16",
+   "level": "+13,508",
+   "date": "2026-12-21",
    "new": false,
    "since": "2026-11-17"
   },
   {
-   "id": "CC_mm_lo",
-   "market": "Cocoa",
-   "text": "Managed money net -19,335 lots (2026-12-16) below its 3-year 10th percentile (-16,510)",
-   "on": true,
-   "level": "-16,510",
-   "date": "2026-12-16",
-   "new": false,
-   "since": "2026-12-16"
-  },
-  {
    "id": "wx_br_es_dry",
    "market": "Coffee C",
-   "text": "Linhares, Espírito Santo: next-15-day ensemble read dry (2026-12-22 to 2027-01-05; ECMWF ENS + AIFS)",
+   "text": "Linhares, Espírito Santo: next-15-day ensemble read dry (2026-12-23 to 2027-01-06; ECMWF ENS + AIFS)",
    "on": true,
    "level": null,
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "new": false,
    "since": "2026-12-14"
   },
@@ -182,22 +172,12 @@
    "date": "2026-12-23",
    "new": false,
    "since": "2026-12-09"
-  },
-  {
-   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
-   "market": "Data",
-   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-23",
-   "new": true,
-   "since": "2026-12-23"
   }
  ],
  "watch": [
   {
    "market": "Cotton",
-   "text": "Mar 27/May 27 80% of full carry at 3.33¢ May 27 over Mar 27 (now +0.99¢, 2026-12-22)"
+   "text": "Mar 27/May 27 80% of full carry at 3.32¢ May 27 over Mar 27 (now +1.10¢, 2026-12-23)"
   },
   {
    "market": "Cotton",
@@ -205,39 +185,39 @@
   },
   {
    "market": "Coffee C",
-   "text": "Certs weekly change beyond ±40,000 bags (latest +9,488, 2026-12-22)"
+   "text": "Certs weekly change beyond ±40,000 bags (latest −1,866, 2026-12-23)"
   },
   {
    "market": "Cotton",
-   "text": "Mar 27: 55-day high 92.39, 55-day low 78.88 ¢/lb (settle 90.10 on 2026-12-22)"
+   "text": "Mar 27: 55-day high 92.39, 55-day low 78.88 ¢/lb (settle 89.44 on 2026-12-23)"
   },
   {
    "market": "Sugar No. 11",
-   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 17.41 on 2026-12-22)"
+   "text": "Mar 27: 55-day high 21.13, 55-day low 17.03 ¢/lb (settle 17.69 on 2026-12-23)"
   },
   {
    "market": "Coffee C",
-   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 282.05 on 2026-12-22)"
+   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 293.80 on 2026-12-23)"
   },
   {
    "market": "Cocoa",
-   "text": "Mar 27: 55-day high 5,954, 55-day low 4,871 $/t (settle 5,737 on 2026-12-22)"
+   "text": "Mar 27: 55-day high 5,954, 55-day low 4,871 $/t (settle 5,743 on 2026-12-23)"
   },
   {
    "market": "Cotton",
-   "text": "Managed money net +85,814 lots (2026-12-16); 3-year band -66,475 to +72,083"
+   "text": "Managed money net +87,739 lots (2026-12-21); 3-year band -66,475 to +73,559"
   },
   {
    "market": "Sugar No. 11",
-   "text": "Managed money net +121,140 lots (2026-12-16); 3-year band -172,123 to +143,546"
+   "text": "Managed money net +124,027 lots (2026-12-21); 3-year band -172,123 to +143,546"
   },
   {
    "market": "Coffee C",
-   "text": "Managed money net +507 lots (2026-12-16); 3-year band +13,973 to +60,564"
+   "text": "Managed money net +6,048 lots (2026-12-21); 3-year band +13,508 to +60,564"
   },
   {
    "market": "Cocoa",
-   "text": "Managed money net -19,335 lots (2026-12-16); 3-year band -16,510 to +37,697"
+   "text": "Managed money net -11,023 lots (2026-12-21); 3-year band -16,510 to +37,359"
   },
   {
    "market": "Coffee C",
@@ -245,7 +225,7 @@
   },
   {
    "market": "Sugar No. 11",
-   "text": "Ethanol parity 16.10¢/lb: No. 11 Mar 27 now 17.41¢ (2026-12-22)"
+   "text": "Ethanol parity 16.41¢/lb: No. 11 Mar 27 now 17.69¢ (2026-12-23)"
   }
  ],
  "rules_checked": 182,
@@ -401,16 +381,6 @@
    "since": "2026-12-16"
   },
   {
-   "id": "CC_mm_lo",
-   "market": "Cocoa",
-   "text": "Managed money net -16,765 lots (2026-12-14) below its 3-year 10th percentile (-16,510)",
-   "on": true,
-   "level": "-16,510",
-   "date": "2026-12-14",
-   "new": true,
-   "since": "2026-12-16"
-  },
-  {
    "id": "data_ICE_options_settlements__uploaded_ICE_files_",
    "market": "Data",
    "text": "ICE options settlements (uploaded ICE files): late (latest 2026-12-18, limit 2 business days)",
@@ -424,16 +394,6 @@
    "id": "data_ICE_certs__stock_by_delivery_point__upload_",
    "market": "Data",
    "text": "ICE certs: stock by delivery point (upload): late (latest 2026-12-18, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-23",
-   "new": true,
-   "since": "2026-12-23"
-  },
-  {
-   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
-   "market": "Data",
-   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
    "on": true,
    "level": null,
    "date": "2026-12-23",
