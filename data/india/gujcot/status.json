@@ -1,5 +1,5 @@
 {
- "run": "2026-12-22 11:37 UTC",
+ "run": "2026-12-23 11:39 UTC",
  "http": {
   "200": 127
  },
@@ -29,7 +29,7 @@
    "updated": 14
   },
   "spot_daily": {
-   "rows": 2086,
+   "rows": 2087,
    "updated": 2073,
    "pdftotext": true
   },
@@ -39,5 +39,5 @@
  },
  "robots_disallowed": 0,
  "mode": "incremental",
- "secs": 404
+ "secs": 399
 }
