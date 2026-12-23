@@ -132,6 +132,30 @@
    "season": null
   },
   {
+   "id": "index_flows_positions",
+   "status_source": "Index flows: CFTC index trader positions",
+   "age_limit": 10,
+   "age_unit": "days",
+   "tab": "Index flows",
+   "report": "CFTC index trader positions (supplemental report) for the Index flows tab",
+   "publisher": "CFTC",
+   "release_et": "Fri 15:30 (federal holiday in the week: following Monday)",
+   "release": {
+    "type": "weekly",
+    "weekday": 4,
+    "time": "15:30",
+    "data_offset_days": -3,
+    "shift": "week_to_monday"
+   },
+   "late_after_hours": 6,
+   "workflow": {
+    "repo": "BMR-Com/Brazil--trade",
+    "file": "index_flows.yml"
+   },
+   "manual": false,
+   "season": null
+  },
+  {
    "id": "cot_dashboard",
    "status_source": "COT positioning dashboard (BMR-Com/cftc-cot-full), positions date",
    "age_limit": 10,

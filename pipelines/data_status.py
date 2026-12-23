@@ -124,6 +124,8 @@ SOURCES = [
     ("Prices", "ICE options settlements (uploaded ICE files)", "daily", 2, B, True, lambda: J("data/options/CT.json")["date"], "options pricer, vol, trade ideas"),
     ("Positions", "CFTC COT, positions date", "twice weekly (Mon out Wed, Wed out Fri)", 9, C, False, lambda: J("data/cot_desk/CT.json")["date"], "COT sections, overview"),
     ("Positions", "COT (full) tab, positions date", "twice weekly (Mon out Wed, Wed out Fri)", 9, C, False, lambda: J("cot/data/latest_summary.json")["report_date"], "COT (full) tab"),
+    ("Positions", "Index flows: CFTC index trader positions", "twice weekly (Mon out Wed, Wed out Fri)", 9, C, False, lambda: max_csv_date("data/index_flows/positions.csv"), "Index flows tab"),
+    ("Prices", "Index flows: closes of the contracts the indices hold", "daily", 3, B, False, lambda: J("data/index_flows/index_flows.json")["prices"], "Index flows tab"),
     ("Positions", "CFTC cotton on-call (as of Fri, out next Thu)", "weekly", 13, C, False, oncall, "on-call tab, WASDE brief"),
     ("Cotton", "ICE quality grid (AMS daily spot quotes)", "daily", 2, B, False, lambda: J("data/cotton/ice_diffs.json")["date"], "certs tab"),
     ("Cotton", "ICE certs: stock by warehouse (upload)", "weekly (Mon)", 9, C, True, lambda: J("data/cotton/ice/latest.json").get("warehouse_date"), "certs tab"),

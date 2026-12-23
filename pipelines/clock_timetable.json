@@ -703,6 +703,18 @@
    "cron": "20 21 * * 1,4",
    "tz": "UTC",
    "input": true
+  },
+  {
+   "wf": "index_flows.yml",
+   "cron": "50 15 * * 3,5",
+   "tz": "America/New_York",
+   "input": true
+  },
+  {
+   "wf": "index_flows.yml",
+   "cron": "56 19 * * 1-5",
+   "tz": "America/New_York",
+   "input": true
   }
  ]
 }

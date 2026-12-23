@@ -53,3 +53,9 @@ data/dairy
 data/cocoa/model/wx/
 data/cocoa/model/tamsat_daily.csv.gz
 data/cocoa/model/chirps_daily.csv.gz
+# Index flows inputs (the page reads index_flows.json)
+data/index_flows/index_defs.json
+data/index_flows/positions.csv
+data/index_flows/closes.csv
+data/index_flows/volume.csv
+data/index_flows/money.csv
