@@ -5,7 +5,7 @@
     "cotton": {
       "date": "2026-12-23",
       "by": "bot",
-      "time": "13:49 CT",
+      "time": "16:46 CT",
       "claude_date": "2026-12-17",
       "fundamental": "1 headline in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 1 down by keyword).",
       "events": [
@@ -15,7 +15,7 @@
     "sugar": {
       "date": "2026-12-23",
       "by": "bot",
-      "time": "13:49 CT",
+      "time": "16:46 CT",
       "claude_date": "2026-12-17",
       "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 1 down by keyword).",
       "events": [
@@ -28,29 +28,29 @@
     "coffee": {
       "date": "2026-12-23",
       "by": "bot",
-      "time": "13:49 CT",
+      "time": "16:46 CT",
       "claude_date": "2026-12-16",
-      "fundamental": "2 headlines in the last 30 hours; the news flow leans bearish (bigger supplies or weaker demand outnumber supply risks), prices mostly reported higher (0 supply-tight, 1 supply-loose, 1 up, 0 down by keyword).",
+      "fundamental": "2 headlines in the last 30 hours; the news flow is mixed on supply and demand, prices mostly reported higher (1 supply-tight, 1 supply-loose, 1 up, 0 down by keyword).",
       "events": [
-        "Coffee Rally Hits Resistance (ADMIS, 2026-12-22)",
+        "Coffee Prices Rally on Dry Brazil Weather (Barchart.com, 2026-12-23)",
         "Ample ICE Inventories Undercut Arabica Coffee Prices (Nasdaq, 2026-12-22)"
       ],
       "claude_fund_score": -0.45,
-      "fund_score": -0.38
+      "fund_score": -0.23
     },
     "cocoa": {
       "date": "2026-12-23",
       "by": "bot",
-      "time": "13:49 CT",
+      "time": "16:46 CT",
       "claude_date": "2026-12-16",
       "fundamental": "2 headlines in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), prices mostly reported higher (1 supply-tight, 0 supply-loose, 2 up, 0 down by keyword).",
       "events": [
-        "West African Weather Concerns Push Cocoa Prices Higher (Barchart.com, 2026-12-22)",
+        "Cocoa Prices Mixed on West African Weather and Higher Nigerian Cocoa Exports (Nasdaq, 2026-12-23)",
         "Cocoa Prices Climb on Dry Conditions in West Africa (Nasdaq, 2026-12-22)"
       ],
       "claude_fund_score": -0.1,
       "fund_score": 0.1
     }
   },
-  "bot_note": "Automatic backup read (GitHub Actions) at 2026-12-23 13:49 CT: Claude's desk read had not run for 5+ hours."
+  "bot_note": "Automatic backup read (GitHub Actions) at 2026-12-23 16:46 CT: Claude's desk read had not run for 5+ hours."
 }
