@@ -212,3 +212,4 @@ date,id,market,event,text
 2026-12-22,data_ICE_certs__grade___staple__upload_,Data,cleared,"ICE certs: grade / staple (upload): late (latest 2026-11-16, limit 9 days)"
 2026-12-22,data_ICE_certs__year_of_growth__upload_,Data,cleared,"ICE certs: year of growth (upload): late (latest 2026-11-16, limit 9 days)"
 2026-12-22,data_ICE_certs__stock_by_delivery_point__upload_,Data,cleared,"ICE certs: stock by delivery point (upload): late (latest 2026-11-27, limit 2 business days)"
+2026-12-22,data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat,Data,cleared,"WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)"
