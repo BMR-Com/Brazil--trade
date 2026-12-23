@@ -712,7 +712,7 @@
   },
   {
    "wf": "index_flows.yml",
-   "cron": "56 19 * * 1-5",
+   "cron": "50 15 * * 1",
    "tz": "America/New_York",
    "input": true
   }
