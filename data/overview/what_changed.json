@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 05:21 UTC",
+ "generated": "2026-12-24 05:25 UTC",
  "asof": "2026-12-23",
  "rule": "A move is flagged when it is larger than the 80th percentile of the same series' absolute changes over the past year (same horizon: one business day or one week).",
  "weather": {
@@ -15,9 +15,9 @@
      "item": "Flat price (Mar 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 89.44,
-     "d1": -0.66,
-     "d5": 0.06,
+     "now": 89.45,
+     "d1": -0.65,
+     "d5": 0.07,
      "norm1": 1.23,
      "norm5": 3.47,
      "flag1": false,
@@ -192,9 +192,9 @@
      "item": "Flat price (Mar 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 17.69,
-     "d1": 0.27,
-     "d5": 0.14,
+     "now": 17.67,
+     "d1": 0.25,
+     "d5": 0.12,
      "norm1": 0.34,
      "norm5": 0.84,
      "flag1": false,
@@ -207,9 +207,9 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 0.53,
-     "d1": 0.01,
-     "d5": -0.11,
+     "now": 0.52,
+     "d1": 0.0,
+     "d5": -0.12,
      "norm1": 0.05,
      "norm5": 0.09,
      "flag1": false,
@@ -266,7 +266,7 @@
     }
    ],
    "flags": [
-    "Front spread (Mar 27/May 27) −0.11 ¢/lb on the week (normal within ±0.09)"
+    "Front spread (Mar 27/May 27) −0.12 ¢/lb on the week (normal within ±0.09)"
    ],
    "errors": [],
    "weather": [
@@ -343,7 +343,7 @@
      "window": "2026-12-24 to 2027-01-06"
     }
    ],
-   "summary": "Front spread (Mar 27/May 27) −0.11 ¢/lb on the week (normal within ±0.09)"
+   "summary": "Front spread (Mar 27/May 27) −0.12 ¢/lb on the week (normal within ±0.09)"
   },
   {
    "sym": "KC",
@@ -353,9 +353,9 @@
      "item": "Flat price (Mar 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 293.8,
-     "d1": 13.4,
-     "d5": 21.3,
+     "now": 295.45,
+     "d1": 15.05,
+     "d5": 22.95,
      "norm1": 8.0,
      "norm5": 18.3,
      "flag1": true,
@@ -368,9 +368,9 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 9.9,
-     "d1": 1.75,
-     "d5": 1.25,
+     "now": 9.75,
+     "d1": 1.6,
+     "d5": 1.1,
      "norm1": 1.45,
      "norm5": 3.7,
      "flag1": true,
@@ -427,9 +427,9 @@
     }
    ],
    "flags": [
-    "Flat price (Mar 27) +13.40 ¢/lb on the day (normal within ±8.00)",
-    "Flat price (Mar 27) +21.30 ¢/lb on the week (normal within ±18.30)",
-    "Front spread (Mar 27/May 27) +1.75 ¢/lb on the day (normal within ±1.45)",
+    "Flat price (Mar 27) +15.05 ¢/lb on the day (normal within ±8.00)",
+    "Flat price (Mar 27) +22.95 ¢/lb on the week (normal within ±18.30)",
+    "Front spread (Mar 27/May 27) +1.60 ¢/lb on the day (normal within ±1.45)",
     "Managed money net +5,541 lots in the week to 2026-12-21 (normal within ±5,320)"
    ],
    "errors": [],
@@ -495,7 +495,7 @@
      "window": "2026-12-24 to 2027-01-06"
     }
    ],
-   "summary": "Flat price (Mar 27) +13.40 ¢/lb on the day (normal within ±8.00); Flat price (Mar 27) +21.30 ¢/lb on the week (normal within ±18.30); Front spread (Mar 27/May 27) +1.75 ¢/lb on the day (normal within ±1.45); Managed money net +5,541 lots in the week to 2026-12-21 (normal within ±5,320)"
+   "summary": "Flat price (Mar 27) +15.05 ¢/lb on the day (normal within ±8.00); Flat price (Mar 27) +22.95 ¢/lb on the week (normal within ±18.30); Front spread (Mar 27/May 27) +1.60 ¢/lb on the day (normal within ±1.45); Managed money net +5,541 lots in the week to 2026-12-21 (normal within ±5,320)"
   },
   {
    "sym": "CC",
@@ -505,13 +505,13 @@
      "item": "Flat price (Mar 27)",
      "unit": "$/t",
      "dp": 0,
-     "now": 5743.0,
-     "d1": -9.0,
-     "d5": 548.0,
+     "now": 5730.0,
+     "d1": -22.0,
+     "d5": 535.0,
      "norm1": 203.0,
-     "norm5": 546.0,
+     "norm5": 535.0,
      "flag1": false,
-     "flag5": true,
+     "flag5": false,
      "date": "2026-12-23",
      "note": "",
      "kind": "daily"
@@ -520,9 +520,9 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "$/t",
      "dp": 0,
-     "now": -69.0,
-     "d1": -2.0,
-     "d5": -21.0,
+     "now": -70.0,
+     "d1": -3.0,
+     "d5": -22.0,
      "norm1": 8.0,
      "norm5": 18.0,
      "flag1": false,
@@ -579,8 +579,7 @@
     }
    ],
    "flags": [
-    "Flat price (Mar 27) +548 $/t on the week (normal within ±546)",
-    "Front spread (Mar 27/May 27) −21 $/t on the week (normal within ±18)",
+    "Front spread (Mar 27/May 27) −22 $/t on the week (normal within ±18)",
     "Managed money net +8,312 lots in the week to 2026-12-21 (normal within ±3,965)"
    ],
    "errors": [],
@@ -622,7 +621,7 @@
      "window": "2026-12-23 to 2027-01-06"
     }
    ],
-   "summary": "Flat price (Mar 27) +548 $/t on the week (normal within ±546); Front spread (Mar 27/May 27) −21 $/t on the week (normal within ±18); Managed money net +8,312 lots in the week to 2026-12-21 (normal within ±3,965)"
+   "summary": "Front spread (Mar 27/May 27) −22 $/t on the week (normal within ±18); Managed money net +8,312 lots in the week to 2026-12-21 (normal within ±3,965)"
   }
  ]
 }

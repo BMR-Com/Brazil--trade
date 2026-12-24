@@ -1034,7 +1034,7 @@ asof,sym,item,value,d1,d5,flag
 2026-12-22,CC,wx:ci_dl,near normal,,,0
 2026-12-22,CC,wx:gh_ku,near normal,,,0
 2026-12-22,CC,cot_date,2026-12-16,,,0
-2026-12-23,CT,Flat price (Mar 27),89.44,-0.66,0.06,0
+2026-12-23,CT,Flat price (Mar 27),89.45,-0.65,0.07,0
 2026-12-23,CT,Front spread (Mar 27/May 27),-1.1,-0.12,-0.25,0
 2026-12-23,CT,ICE certificated cotton,49263.0,,0.0,0
 2026-12-23,CT,Spot basis (US average),-403.0,0.0,0.0,0
@@ -1047,8 +1047,8 @@ asof,sym,item,value,d1,d5,flag
 2026-12-23,CT,wx:in_gj,near normal,,,0
 2026-12-23,CT,wx:au_nsw,near normal,,,0
 2026-12-23,CT,cot_date,2026-12-21,,,0
-2026-12-23,SB,Flat price (Mar 27),17.69,0.27,0.14,0
-2026-12-23,SB,Front spread (Mar 27/May 27),0.53,0.01,-0.11,1
+2026-12-23,SB,Flat price (Mar 27),17.67,0.25,0.12,0
+2026-12-23,SB,Front spread (Mar 27/May 27),0.52,0.0,-0.12,1
 2026-12-23,SB,Certified stocks,,,,0
 2026-12-23,SB,Managed money net,124027.0,,2887.0,0
 2026-12-23,SB,Front implied vol (MAR27),24.9,,,0
@@ -1059,8 +1059,8 @@ asof,sym,item,value,d1,d5,flag
 2026-12-23,SB,wx:in_sl,near normal,,,0
 2026-12-23,SB,wx:th_kk,near normal,,,0
 2026-12-23,SB,cot_date,2026-12-21,,,0
-2026-12-23,KC,Flat price (Mar 27),293.8,13.4,21.3,1
-2026-12-23,KC,Front spread (Mar 27/May 27),9.9,1.75,1.25,1
+2026-12-23,KC,Flat price (Mar 27),295.45,15.05,22.95,1
+2026-12-23,KC,Front spread (Mar 27/May 27),9.75,1.6,1.1,1
 2026-12-23,KC,ICE certified arabica,450415.0,-292.0,-1866.0,0
 2026-12-23,KC,Managed money net,6048.0,,5541.0,1
 2026-12-23,KC,Front implied vol (MAR27),37.4,,,0
@@ -1070,8 +1070,8 @@ asof,sym,item,value,d1,d5,flag
 2026-12-23,KC,wx:br_es,dry,,,0
 2026-12-23,KC,wx:vn_dl,near normal,,,0
 2026-12-23,KC,cot_date,2026-12-21,,,0
-2026-12-23,CC,Flat price (Mar 27),5743.0,-9.0,548.0,1
-2026-12-23,CC,Front spread (Mar 27/May 27),-69.0,-2.0,-21.0,1
+2026-12-23,CC,Flat price (Mar 27),5730.0,-22.0,535.0,0
+2026-12-23,CC,Front spread (Mar 27/May 27),-70.0,-3.0,-22.0,1
 2026-12-23,CC,Certified stocks,,,,0
 2026-12-23,CC,Managed money net,-11023.0,,8312.0,1
 2026-12-23,CC,Front implied vol (FEB27),41.0,,,0

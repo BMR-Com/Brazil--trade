@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 05:21 UTC",
+ "generated": "2026-12-24 05:25 UTC",
  "asof": "2026-12-23",
  "markets": [
   {
@@ -41,8 +41,8 @@
     "now": -1.1,
     "date": "2026-12-23",
     "chg_1w": -0.25,
-    "front": 89.44,
-    "next": 90.54,
+    "front": 89.45,
+    "next": 90.55,
     "unit": "¢/lb",
     "sign": "front minus next; negative = carry",
     "carry": {
@@ -199,11 +199,11 @@
    },
    "spread": {
     "pair": "Mar 27/May 27",
-    "now": 9.9,
+    "now": 9.75,
     "date": "2026-12-23",
-    "chg_1w": 1.25,
-    "front": 293.8,
-    "next": 283.9,
+    "chg_1w": 1.1,
+    "front": 295.45,
+    "next": 285.7,
     "unit": "¢/lb",
     "sign": "front minus next; negative = carry"
    },
@@ -297,7 +297,7 @@
    },
    "index_roll_past": false,
    "read": [
-    "Mar 27/May 27 +9.90¢ (inverted) on 2026-12-23; certified stock 450,415 bags on 2026-12-23, -1,866 on the week.",
+    "Mar 27/May 27 +9.75¢ (inverted) on 2026-12-23; certified stock 450,415 bags on 2026-12-23, -1,866 on the week.",
     "Read: deliverable stock is falling while the front holds a premium: shorts without certs must buy back or roll, which supports Mar 27 against May 27 into notice."
    ]
   },
@@ -337,11 +337,11 @@
    },
    "spread": {
     "pair": "Mar 27/May 27",
-    "now": -69.0,
+    "now": -70.0,
     "date": "2026-12-23",
-    "chg_1w": -21.0,
-    "front": 5743.0,
-    "next": 5812.0,
+    "chg_1w": -22.0,
+    "front": 5730.0,
+    "next": 5800.0,
     "unit": "$/t",
     "sign": "front minus next; negative = carry"
    },
@@ -428,7 +428,7 @@
    },
    "index_roll_past": false,
    "read": [
-    "Mar 27/May 27 -69 $/t on 2026-12-23 (carry). Certified stock 69.5 kt (6,953 lots) on 2026-12-23, against 2,854 lots on 2026-10-02. Rising certs with the front in carry: sellers have cocoa to deliver, so the front needs new buying to gain on May."
+    "Mar 27/May 27 -70 $/t on 2026-12-23 (carry). Certified stock 69.5 kt (6,953 lots) on 2026-12-23, against 2,854 lots on 2026-10-02. Rising certs with the front in carry: sellers have cocoa to deliver, so the front needs new buying to gain on May."
    ]
   },
   {
@@ -457,11 +457,11 @@
    },
    "spread": {
     "pair": "Mar 27/May 27",
-    "now": 0.53,
+    "now": 0.52,
     "date": "2026-12-23",
-    "chg_1w": -0.11,
-    "front": 17.69,
-    "next": 17.16,
+    "chg_1w": -0.12,
+    "front": 17.67,
+    "next": 17.15,
     "unit": "¢/lb",
     "sign": "front minus next; negative = carry"
    },
@@ -548,7 +548,7 @@
    },
    "index_roll_past": false,
    "read": [
-    "Mar 27 expires 2027-02-26 (43 business days); No. 11 has no notice period and delivers FOB origin. Mar 27/May 27 +0.53¢ on 2026-12-23 (front premium). Index roll out of Mar 27: GSCI 2027-02-05 to 2027-02-11."
+    "Mar 27 expires 2027-02-26 (43 business days); No. 11 has no notice period and delivers FOB origin. Mar 27/May 27 +0.52¢ on 2026-12-23 (front premium). Index roll out of Mar 27: GSCI 2027-02-05 to 2027-02-11."
    ]
   }
  ]
