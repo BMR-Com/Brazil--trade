@@ -218,3 +218,8 @@ date,id,market,event,text
 2026-12-23,data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat,Data,triggered,"WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)"
 2026-12-23,CC_mm_lo,Cocoa,cleared,"Managed money net -19,335 lots (2026-12-16) below its 3-year 10th percentile (-16,510)"
 2026-12-23,data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat,Data,cleared,"WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)"
+2026-12-24,data_Cotton_loan__FSA_,Data,triggered,"Cotton loan (FSA): late (latest 2026-12-14, limit 9 days)"
+2026-12-24,data_ICE_certs_detail__pending__transition__passed_failed__rebagg,Data,triggered,"ICE certs detail: pending, transition, passed/failed, rebagging (upload): late (latest 2026-12-21, limit 2 business days)"
+2026-12-24,data_Certs_profile_and_delivery_economics__built_from_the_ICE_fil,Data,triggered,"Certs profile and delivery economics (built from the ICE files): late (latest 2026-12-21, limit 2 business days)"
+2026-12-24,data_Options_terminal__cotton__BMR_Com_softs__options__,Data,triggered,"Options terminal, cotton (BMR-Com/softs--options-): late (latest 2026-12-18, limit 3 business days)"
+2026-12-24,data_Options_terminal__coffee__BMR_Com_softs__options__,Data,triggered,"Options terminal, coffee (BMR-Com/softs--options-): late (latest 2026-12-18, limit 3 business days)"
