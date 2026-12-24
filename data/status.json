@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 05:26 UTC",
+ "generated": "2026-12-24 05:35 UTC",
  "today": "2026-12-23",
  "sources": [
   {
@@ -17,7 +17,7 @@
   {
    "group": "Prices",
    "source": "Per-contract settlements (TradingView)",
-   "latest": "2026-12-23",
+   "latest": "2026-12-24",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
