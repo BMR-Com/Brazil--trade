@@ -6,16 +6,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Softs Desk · BMR-Com</title>
 <meta name="description" content="BMR-Com research desk for ICE softs: cotton, sugar and coffee, with USDA balance sheets, origin data, COT positioning, options, spreads and seasonality. Research use only.">
-<link rel="stylesheet" href="assets/style.css?v=20261222a">
-<link rel="stylesheet" href="assets/esr.css?v=20261222a">
+<link rel="stylesheet" href="assets/style.css?v=20261224c">
+<link rel="stylesheet" href="assets/esr.css?v=20261224c">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 </head>
-<body>
-<header>
-  <h1>BMR-Com · Softs Desk</h1>
-  <div class="meta" id="meta">Cotton, sugar, coffee and cocoa · USDA / CFTC / ICE / UNICA / Cecafé / ICO / ICCO data</div>
-</header>
+<body class="desk">
+<div class="topbar"><button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="side">☰</button><b>Softs Desk</b></div>
+<div id="scrim"></div>
+<aside class="side" id="side">
+<div class="brand"><span>BMR-Com</span><b>Softs Desk</b></div>
 <nav class="comm">
   <button class="on" data-c="overview" title="One coloured tile per market: overall read, fundamentals, fair value, recent events, technicals and levels, vol, seasonality, COT">Overview</button>
   <button data-c="optsig" title="Weekly trade ideas from options and open interest">Trade ideas</button>
@@ -34,7 +34,10 @@
   <button data-c="delivery" title="Delivery period: notice dates, open interest left, spread vs carry, certs, on-call, options by strike">Delivery</button>
   <button data-c="status" title="Latest date of every data source and whether it is late">Data status</button>
 </nav>
-<div id="statusStrip" class="note" style="padding:4px 16px"></div>
+<div class="side-ft"><a href="https://bmr-com.github.io/US-commodity-desk/">US Commodity Desk</a>Research use only, not investment advice.</div>
+</aside>
+<div class="content">
+<div id="pagehead"></div>
 
 <section id="overview" style="padding:0"></section>
 <section id="optsig" style="display:none;padding:0"></section>
@@ -44,19 +47,20 @@
 <section id="cocoa" style="display:none"></section>
 <section id="markets" style="display:none"></section>
 <section id="options" style="display:none"></section>
-<section id="primer" style="display:none;padding:0"><iframe id="primer-frame" title="Options primer" style="display:block;width:100%;height:calc(100vh - 92px);min-height:640px;border:0;background:#f5f5f3"></iframe></section>
+<section id="primer" style="display:none;padding:0"><iframe id="primer-frame" title="Options primer" class="frame"></iframe></section>
 <section id="seasonal" style="display:none"></section>
 <section id="enso" style="display:none"></section>
 <section id="flows" style="display:none;padding:0"></section>
-<section id="cotfull" style="display:none;padding:0"><iframe id="cot-frame" title="COT positioning desk" style="display:block;width:100%;height:calc(100vh - 92px);min-height:640px;border:0;background:#1e3c72"></iframe></section>
+<section id="cotfull" style="display:none;padding:0"><iframe id="cot-frame" title="COT positioning desk" class="frame"></iframe></section>
 <section id="delivery" style="display:none;padding:0"></section>
 <section id="status" style="display:none"></section>
-<section id="brexp" style="display:none;padding:0"><iframe id="brexp-frame" title="Brazil exports" style="display:block;width:100%;height:calc(100vh - 92px);min-height:640px;border:0"></iframe></section>
+<section id="brexp" style="display:none;padding:0"><iframe id="brexp-frame" title="Brazil exports" class="frame"></iframe></section>
 <footer>Data: USDA (WASDE, PSD, FAS, NASS, AMS, FSA), CFTC, ICE, UNICA, Cecafé, ICO, MDIC/SECEX. Prices and positions as of the dates shown. Research use only; not investment advice.</footer>
+</div>
 <script>
 // Script loader: each section pulls in only what it needs; the rest is fetched when the browser is idle.
 // Bump VER on any change to a file in assets/ (one version for all of them).
-const VER='20261223e';
+const VER='20261224c';
 const CHART = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js', LWC = 'https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js';
 const COMMON = [CHART, LWC, 'specs', 'playbook', 'tech', 'cotdesk', 'intel', 'rv', 'geo', 'seasonal', 'enso', 'cert_econ', 'reports_tab', 'deliveries', 'consumers', 'optsig', 'overview', 'desk_watch'];
 const PARTS = {
@@ -67,10 +71,22 @@ const PARTS = {
   primer: [], cotfull: [], brexp: []
 };
 const loaded = {};
-const script = f => loaded[f] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.async = false; s.src = f.startsWith('http') ? f : `assets/${f}.js?v=${VER}`; s.onload = ok; s.onerror = () => f.startsWith('http') ? ok() : no(new Error(f)); document.head.appendChild(s); });
+const script = f => loaded[f] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.async = false; s.src = f.startsWith('http') ? f : `assets/${f}.js?v=${VER}`; s.onload = () => { if (f === CHART) chartLook(); ok(); }; s.onerror = () => f.startsWith('http') ? ok() : no(new Error(f)); document.head.appendChild(s); });
 const need = c => Promise.all((PARTS[c] || []).map(script));
 </script>
-<script src="assets/lib.js?v=20261222a"></script>
+<script>
+window.DESK = { name: 'Softs Desk',
+  groups: [['Today', ['overview', 'optsig']], ['Markets', ['cotton', 'sugar', 'coffee', 'cocoa']], ['Across markets', ['markets', 'enso', 'cotfull', 'flows', 'seasonal', 'delivery', 'brexp']], ['Tools', ['options', 'primer', 'status']]],
+  sym: { cotton: ['CT'], sugar: ['SB'], coffee: ['KC'], cocoa: ['CC'] }, short: { markets: 'Markets and macro', cotfull: 'Fund positions (COT)', enso: 'El Niño and La Niña' },
+  lower: { SB: 'sugar', KC: 'coffee' },
+  route: h => h === '#overview' ? 'overview' : h.startsWith('#delivery') ? 'delivery' : h === '#ideas' ? 'optsig' : /^#(su-|sugar)/.test(h) ? 'sugar' : /^#(kc-|coffee)/.test(h) ? 'coffee' : /^#(cc-|cocoa)/.test(h) ? 'cocoa' : h.startsWith('#cot/') || h === '#cot' ? 'cotfull' : h === '#markets' ? 'markets'
+    : /^#(ct|basis|cotton)/.test(h) ? 'cotton' : (h.match(/^#(primer|options|seasonal|enso|flows|brexp|status)/) || [])[1],
+  pages: { overview: ['Softs today', ''], optsig: ['Trade ideas', 'Weekly ideas from options and open interest.'], markets: ['Markets and macro', 'Rates, the dollar, energy and world equities, and what each means for softs.'], options: ['Options pricer', 'Black-76 prices, greeks and payoff for any structure on the desk’s markets.'],
+    seasonal: ['Seasonality', 'What each market and spread has done at this time of year since 2006.'], enso: ['El Niño and La Niña', 'Where the event stands, where it is heading, and what it does to each crop.'], flows: ['Index flows', 'What index money has to buy and sell in the January rebalance, and what it did in past years.'],
+    delivery: ['Delivery', 'The contract nearest first notice in each market: open interest, spread against carry, stocks and on-call.'], status: ['Data status', 'The latest date of every source and what is late.'], brexp: ['Brazil exports', ''] } };
+</script>
+<script src="assets/lib.js?v=20261224c"></script>
+<script src="assets/shell.js?v=20261224c"></script>
 <script>
 const SECTIONS = ['overview', 'optsig', 'cotton', 'sugar', 'coffee', 'cocoa', 'markets', 'options', 'primer', 'seasonal', 'enso', 'flows', 'cotfull', 'brexp', 'delivery', 'status'];
 // Options primer: standalone page primer/options.html in a frame; #primer/<tab> deep-links
@@ -120,11 +136,10 @@ $$('nav.comm button[data-c]').forEach(b => b.onclick = async () => {
     else if (c === 'brexp') { const f = $('#brexp-frame'); if (!f.src) f.src = 'brazil_exports.html'; history.replaceState(null, '', '#brexp'); }
   } catch (e) { $('#' + c).innerHTML = '<div class="card"><p class="note">This section failed to load.</p></div>'; console.error(e); }
 });
-const h = location.hash;
-const pick = h === '#overview' ? 'overview' : h.startsWith('#delivery') ? 'delivery' : h === '#ideas' ? 'optsig' : h.startsWith('#su') ? 'sugar' : h.startsWith('#kc') ? 'coffee' : h.startsWith('#cc-') ? 'cocoa' : h.startsWith('#cot') ? 'cotfull' : h === '#markets' ? 'markets'
-  : h.startsWith('#ct') || h.startsWith('#basis') ? 'cotton' : h.startsWith('#primer') ? 'primer' : h.startsWith('#options') ? 'options' : h.startsWith('#seasonal') ? 'seasonal' : h.startsWith('#enso') ? 'enso' : h.startsWith('#flows') ? 'flows' : h === '#brexp' ? 'brexp' : h === '#status' ? 'status' : 'overview';
+const pick = DESK.route(location.hash) || 'overview';
+Shell.start();
 $('nav.comm button[data-c="' + pick + '"]').click();
-script('status').then(() => Status.strip($('#statusStrip')));
+script('status').then(() => Status.count(n => { const e = $('#lateN'); if (e && n) { e.textContent = n + ' late'; e.className = 'late'; } }));
 const rest = () => [...new Set(Object.values(PARTS).flat())].forEach(script);
 window.addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || setTimeout)(rest), 4000));
 </script>

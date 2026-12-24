@@ -8,7 +8,7 @@
   const st = document.createElement('style'); st.id = 'szCss';
   st.textContent = `
     .sz .sz-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
-    .sz .sz-chips .lab{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-right:4px}
+    .sz .sz-chips .lab{font-size:11px;color:var(--muted);margin-right:4px}
     .sz .sz-chip{font:inherit;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#444;cursor:pointer}
     .sz .sz-chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
     .sz .sz-grp{font-size:11px;color:var(--muted);margin:0 2px 0 8px}
@@ -256,12 +256,12 @@ const MktStudy = (() => {
     const p = 'ms' + (++uid);
     let sym = syms[0];
     el.innerHTML = `<div class="sz">${syms.length > 1 ? `<div class="card"><div class="sz-chips" id="${p}Pk"></div></div>` : ''}
-      <h2 class="sz-sec">Seasonality</h2><div id="${p}S"></div>
+      <h2 class="sz-sec">Seasonality</h2><div id="${p}S"></div><div id="${p}P" style="margin-top:14px"></div>
       <h2 class="sz-sec">Technical studies</h2><div id="${p}T"></div>
-      <p class="note">Seasonal trades for every market side by side: the Seasonality tab at the top. Live price chart with indicators: the Outlook tab.</p></div>`;
+    </div>`;
     const S = SeasonView(el.querySelector('#' + p + 'S'), { prefix: p + 's', sym });
     const T = TechStudyView(el.querySelector('#' + p + 'T'), p + 't');
-    const go = k => { sym = k; if (syms.length > 1) szChips(el.querySelector('#' + p + 'Pk'), syms.map(s => [s, NAMES[s] || s]), sym, go, 'Market'); S.go(sym); T.go(sym); };
+    const go = k => { sym = k; if (syms.length > 1) szChips(el.querySelector('#' + p + 'Pk'), syms.map(s => [s, NAMES[s] || s]), sym, go, 'Market'); S.go(sym); T.go(sym); if (typeof Tech !== 'undefined') Tech.mount(el.querySelector('#' + p + 'P'), [sym], { part: 'seas' }); };
     go(sym);
   }
   // Outlook card: seasonal windows opening within 90 days (or open now) and the best tested technical pattern, per symbol.

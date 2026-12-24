@@ -10,7 +10,12 @@ const PriceOutlook = (() => {
     const S = D.scenarios, M = D.mc, Hd = D.hedge, P = D.prices, SP = D.spreads;
     const lab = { bull: 'Bullish', base: 'Base', bear: 'Bearish', usda: 'USDA' };
     const pr = o => `${f(o[10])} / ${f(o[50])} / ${f(o[90])}`;
-    el.innerHTML = `<div class="card"><h2>Price and spread outlook to May expiry <span class="note">as of ${D.asof} · built ${D.built}</span></h2>
+    const O_ = D.options && !optStale(D.options.date) ? D.options : null, Fv = D.fair;
+    el.innerHTML = `<div class="card"><h2>What May is worth if the desk is right about stocks</h2>
+      ${Fv ? `<p>At ${f(P.K, 2)}¢, May fits US stocks near ${f(Fv.implied_su.px.ex_2010, 0)}% of use, close to USDA's ${f(D.usda_su)}%. If USDA's March number moved to the desk's ${f(Fv.scen.base.su)}%, past seasons put May at ${f(Fv.scen.base.px.ex_short, 0)} to ${f(Fv.scen.base.px.ex_2010, 0)}¢.${O_ ? ` Options give a ${f(O_.p_above_100_rn, 0)}% chance of May above 100 at expiry; the desk's full simulation gives ${f(O_.p_above_100_desk, 0)}%, and ${f(O_.p_above_100_cons, 0)}% if stocks never fall below past lows.` : ''}</p>` : ''}
+      <div class="grid g2">${Fv ? `<div><h3>May in February and March, by where US stocks end up</h3>${worth(D, lab)}</div>` : ''}
+        ${O_ ? `<div><h3>May at option expiry: chance of each price range, %</h3><div class="chart short"><canvas id="ctPxOdds"></canvas></div></div>` : ''}</div>
+      <details class="dw-det"><summary>The simulation, spreads, option values and past seasons in numbers</summary>
       <p>May settled <b>${f(P.K, 2)}</b> (Mar ${f(P.H, 2)}, Jul ${f(P.N, 2)}, Dec ${f(P.Z_old, 2)}, new-crop Dec ${f(P.Z_new, 2)}). Spreads: Dec/Mar ${s(SP.ZH)}, Mar/May ${s(SP.HK)}, May/Jul ${s(SP.KN)}, Jul/Dec ${s(SP.NZ)}.</p>
       <div class="grid g2">
         <div><h3>Simulation to mid-March (${fmt(M.n, 0)} balance-sheet outcomes, ${fmt(M.paths, 0)} price paths)</h3>
@@ -54,7 +59,17 @@ const PriceOutlook = (() => {
           ${D.analog.map(a => `<tr><td class="l">${a.my}${['2010/11', '2021/22'].includes(a.my) ? '*' : ''}</td><td>${f(a.su_oct)}%</td><td>${f(a.su_fin)}%</td><td>${s(a.may_chg, 1)}%</td><td>${f(a.pm_short_pct, 0)}%</td><td>${s(a.jul_dec_june, 1)}</td></tr>`).join('')}</table></div>
           <p class="note">* World-shortage seasons, when old-crop spreads inverted (Mar/May ${Object.entries(D.typical.shortage).map(([k, v]) => `${k} ${s(v.hk, 1)}`).join(', ')}); in other seasons Mar/May ended near ${s(D.typical.hk_feb)} and May/Jul near ${s(D.typical.kn_apr)}.</p></div>
       </div>
-      <p class="note"><b>Variables used:</b> ${D.vars.join('; ')}. A guide to likely ranges, not a forecast or advice.</p></div>`;
+      <p class="note"><b>Variables used:</b> ${D.vars.join('; ')}. A guide to likely ranges, not a forecast or advice.</p></details></div>`;
+    if (O_) { const b = Object.keys(O_.rn), nm = b.map(x => x.replace('0-70', 'under 70').replace('140-999', 'over 140').replace('-', '–')), ds = (label, k, c) => ({ label, data: b.map(x => O_[k][x]), backgroundColor: c });
+      chart('ctPxOdds', { type: 'bar', data: { labels: nm, datasets: [ds('Options market', 'rn', '#9aa39b'), ds('Desk, stocks never below past lows', 'desk_cons', '#7fa3cc'), ds('Desk, every outcome', 'desk', '#3f6ea8')] } }); }
+  }
+  // range bars: fair May at each stocks-to-use case against today's price
+  function worth(D, lab) {
+    const R = [['bull', 'Desk bullish'], ['base', 'Desk base'], ['usda', 'USDA today'], ['bear', 'Desk bearish']].map(([k, n]) => { const F = D.fair.scen[k], a = F.px.ex_short, b = F.px.ex_2010; return { n, su: F.su, a: Math.min(a, b), b: Math.max(a, b), k }; });
+    const px = D.prices.K, lo = Math.min(px, ...R.map(r => r.a)) - 14, hi = Math.max(px, ...R.map(r => r.b)) + 14, W = 520, L = 150, H = 40 + R.length * 38, x = v => L + (W - L - 10) * (v - lo) / (hi - lo), tk = []; for (let v = Math.ceil(lo / 20) * 20; v < hi; v += 20) tk.push(v);
+    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Fair May price by US stocks to use">${tk.map(v => `<line x1="${x(v)}" x2="${x(v)}" y1="20" y2="${H - 18}" stroke="#eeece4"/><text x="${x(v)}" y="${H - 4}" font-size="11.5" text-anchor="middle" fill="#7a847c">${v}</text>`).join('')}
+      ${R.map((r, i) => { const y = 34 + i * 38; return `<text x="0" y="${y + 3}" font-size="13" font-weight="${r.k === 'base' ? 700 : 400}" fill="#18211b">${r.n}</text><text x="0" y="${y + 18}" font-size="11.5" fill="#657068">stocks ${f(r.su)}% of use</text><rect x="${x(r.a)}" y="${y - 6}" width="${Math.max(5, x(r.b) - x(r.a))}" height="16" rx="4" fill="${r.k === 'usda' ? '#9aa39b' : r.k === 'bear' ? '#c98a80' : r.k === 'base' ? '#3f6ea8' : '#9dbbdc'}"/>${(() => { const hit = x(r.b) < x(px) && x(r.b) + 52 > x(px); return `<text x="${hit ? x(r.a) - 6 : x(r.b) + 6}" y="${y + 6}" font-size="12" text-anchor="${hit ? 'end' : 'start'}" fill="#3d4841">${f(r.a, 0)}–${f(r.b, 0)}</text>`; })()}`; }).join('')}
+      <line x1="${x(px)}" x2="${x(px)}" y1="16" y2="${H - 18}" stroke="#18211b" stroke-width="1.6" stroke-dasharray="4 3"/><text x="${x(px)}" y="11" font-size="12" font-weight="700" text-anchor="middle" fill="#18211b">now ${f(px, 2)}</text></svg>`;
   }
   return { mount };
 })();

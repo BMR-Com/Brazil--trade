@@ -15,12 +15,7 @@ const Status = (() => {
       <p class="note">Age in business days (bd) for daily sources, calendar days (d) for the rest. Weekly reports carry their own reference date: COT is Monday's or Wednesday's positions (twice weekly from 16 Dec 2026), on-call Friday's, export sales the week ending Thursday, so their limits are longer. Manual uploads go in via the repo (ICE certs, EWR, CFR quotes, ICE options files).</p></div></main>`;
     history.replaceState(null, '', '#status');
   }
-  // one-line strip for the footer of every page
-  async function strip(el) {
-    const D = await load(); if (!D || !el) return;
-    const late = D.sources.filter(r => r.state !== 'ok' && r.state !== 'off season');
-    el.innerHTML = late.length ? `<a href="#status" class="dn" data-status>Data status: ${late.length} source${late.length > 1 ? 's' : ''} late (${late.slice(0, 3).map(r => r.source.replace(/ \(.*\)$/, '')).join(', ')}${late.length > 3 ? ', …' : ''})</a>` : `<a href="#status" data-status>Data status: all sources current</a>`;
-    el.querySelector('[data-status]').onclick = e => { e.preventDefault(); $('nav.comm button[data-c="status"]').click(); };
-  }
-  return { show, strip };
+  // number of late sources, for the badge beside "Data status" in the sidebar
+  async function count(cb) { const D = await load(); if (D) cb(D.sources.filter(r => r.state !== 'ok' && r.state !== 'off season').length); }
+  return { show, count };
 })();

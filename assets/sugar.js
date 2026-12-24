@@ -2,7 +2,7 @@
 // Brazil exports (SECEX) and the world balance come from sugar/data/sugar.json (built by sugar/scripts/build.py);
 // COT, spreads/vol, seasonality and technicals use the desk modules with SB.
 const Sugar = (() => {
-  let built = false, tab = 'su-primer', S = null;
+  let built = false, tab = 'su-outlook', S = null;
   const TABS = [['su-primer', 'Primer'], ['su-geo', "Where it's grown, trade &amp; weather"], ['su-bal', 'World balance'], ['su-cs', 'Brazil Centre-South crush'], ['su-wx', 'Brazil cane weather &amp; season range'],
     ['su-eth', 'Ethanol parity &amp; mix'], ['su-white', 'White premium'], ['su-exp', 'Brazil exports'], ['su-hedge', 'Mill hedge books'], ['su-asia', 'India &amp; Thailand'], ['su-india', 'India detail'], ['su-eu', 'Europe'], ['su-deliv', 'Deliveries &amp; revisions'],
     ['su-flows', 'Futures, options &amp; COT'], ['su-rv', 'Spreads &amp; vol'], ['su-outlook', 'Outlook'], ['su-reports', 'Reports'], ['su-seas', 'Seasonality &amp; technicals']];
@@ -24,7 +24,7 @@ const Sugar = (() => {
     body().innerHTML = '<div class="card"><p class="note">Loading…</p></div>';
     if (typeof Enso !== 'undefined') Enso.strip(body(), tab);
     ({ 'su-primer': primer, 'su-geo': () => Geo.mount(body(), 'sugar'), 'su-bal': guard(balance), 'su-cs': guard(crush), 'su-eth': guard(ethanol),
-      'su-white': guard(white), 'su-exp': guard(exportsTab), 'su-asia': guard(asia), 'su-wx': guard(() => SugarWorld.mount(body(), 'cane')), 'su-india': guard(() => SugarWorld.mount(body(), 'india')), 'su-eu': guard(() => SugarWorld.mount(body(), 'europe')), 'su-deliv': guard(() => SugarWorld.mount(body(), 'deliveries')), 'su-flows': flows, 'su-rv': guard(async () => { body().innerHTML = '<div id="suSA"></div><div id="suRV" style="margin-top:12px"></div>'; await SpreadTables.mount($('#suSA'), 'sugar'); await RVView.mount($('#suRV'), 'SB'); }), 'su-reports': guard(() => ReportsView.mount(body(), 'sugar')),
+      'su-white': guard(white), 'su-exp': guard(exportsTab), 'su-asia': guard(asia), 'su-wx': guard(() => SugarWorld.mount(body(), 'cane')), 'su-india': guard(() => SugarWorld.mount(body(), 'india')), 'su-eu': guard(() => SugarWorld.mount(body(), 'europe')), 'su-deliv': guard(() => SugarWorld.mount(body(), 'deliveries')), 'su-flows': flows, 'su-rv': guard(async () => { body().innerHTML = '<div id="suSA"></div><div id="suRV" style="margin-top:12px"></div>'; await SpreadTables.mount($('#suSA'), 'sugar'); await RVView.mount($('#suRV'), 'SB'); }), 'su-reports': guard(async () => { body().innerHTML = '<div class="stack"><div id="suCz"></div><div id="suRep"></div></div>'; czapp(); await ReportsView.mount($('#suRep'), 'sugar'); }),
       'su-outlook': guard(outlook), 'su-hedge': () => Consumers.mount(body(), 'sugar'), 'su-seas': () => MktStudy.mount(body(), ['SB']) })[tab]();
   }
   const kpi = (lab, v, sub) => `<div class="kpi card" style="padding:10px"><div class="lbl">${lab}</div><div class="val" style="font-size:19px">${v}</div>${sub ? `<div class="sub">${sub}</div>` : ''}</div>`;
@@ -256,30 +256,23 @@ const Sugar = (() => {
     const Pa = S.parity, nw = Pa.now, Pu = S.pump, m = Pu.ratio.length - 1;
     const yrs = 5, cut = new Date(); cut.setFullYear(cut.getFullYear() - yrs); const c0 = cut.toISOString().slice(0, 10);
     const k0 = Pa.dates.findIndex(d => d >= c0);
-    body().innerHTML = `<div id="suParRead"></div><div class="grid g4">
-        ${kpi('Hydrous ethanol parity (B3 futures)', f2(nw.parity) + ' ¢/lb', `B3 ethanol R$${fmt(nw.eth, 0)}/m³ at R$${fmt(nw.fx, 4)}/US$ (${nw.date})`)}
-        ${kpi('Sugar No. 11 front', f2(nw.sb) + ' ¢/lb', `ethanol − sugar ${sgn(nw.eth_minus_sugar, 2)} ¢/lb`)}
-        ${kpi('Parity vs last 5 years', ordn(nw.pct_rank_5y) + ' percentile', nw.eth_minus_sugar < 0 ? 'sugar pays more than ethanol: mills max sugar' : 'ethanol pays more: mills shift cane to ethanol')}
-        ${kpi('Pump ratio hydrous/gasoline', f1(Pu.ratio[m]) + '%', `São Paulo, week to ${Pu.dates[m]}; under ~70% drivers choose ethanol`)}</div>
-      <div class="grid g2" style="margin-top:12px">
-        <div class="card"><h2>Sugar against hydrous ethanol parity</h2><div style="position:relative;height:300px"><canvas id="suPar"></canvas></div>
+    body().innerHTML = `<div class="stack"><div id="suParRead"></div>
+      <div class="grid g2">
+        <div class="card"><h2>Sugar against hydrous ethanol parity</h2><p>On B3 ethanol futures parity is ${f2(nw.parity)}¢, the ${ordn(nw.pct_rank_5y)} percentile of five years.</p><div class="chart"><canvas id="suPar"></canvas></div>
           <p class="note">Ethanol parity = the B3 hydrous ethanol price converted to the raw-sugar ¢/lb a mill would need to be indifferent, after ATR conversion, the real and FOB logistics. When No. 11 trades well above parity, mills make as much sugar as their equipment allows (the mix runs near its maximum); below it, the mix falls and Brazil exports less.</p></div>
-        <div class="card"><h2>Pump prices, São Paulo</h2><div style="position:relative;height:300px"><canvas id="suPump"></canvas></div>
-          <p class="note">ANP weekly retail prices, R$/litre. Hydrous demand rises when the ratio is below ~70% (ethanol has ~70% of gasoline's energy).</p></div></div>
-      <div class="grid g2" style="margin-top:12px">
-        <div class="card"><h2>Sugar mix by fortnight</h2><div style="position:relative;height:240px"><canvas id="suMix"></canvas></div>
+        <div class="card"><h2>What the mills see: raw sugar in reais</h2><p id="suRt"></p><div class="chart"><canvas id="suSigR"></canvas></div><p class="note">Weekly, ICE No. 11 at USD/BRL.</p></div>
+        <div class="card"><h2>Hydrous as a share of the gasoline price, São Paulo pumps</h2><p>${f1(Pu.ratio[m])}% in the week to ${Pu.dates[m]}: hydrous R$${f2(Pu.hydrous[m])} against gasoline R$${f2(Pu.gasoline[m])} a litre. Drivers choose ethanol below about 70%.</p><div class="chart short"><canvas id="suPump"></canvas></div><p class="note">ANP weekly retail prices.</p></div>
+        <div class="card"><h2>Share of cane made into sugar, by fortnight</h2><div class="chart short"><canvas id="suMix"></canvas></div>
           <p class="note">Share of cane ATR made into sugar, implied from MAPA fortnightly sugar and ethanol (corn ethanol removed where estimated).</p></div>
-        <div class="card"><h2>Brent in reais</h2><div style="position:relative;height:240px"><canvas id="suBrl"></canvas></div>
-          <p class="note">Brent × USD/BRL: what Petrobras' import parity for gasoline follows. Higher gasoline lets ethanol price higher and pulls cane away from sugar.</p></div></div>${asof()}`;
+        <div class="card"><h2>Brent in reais</h2><div class="chart short"><canvas id="suBrl"></canvas></div>
+          <p class="note">Brent × USD/BRL: what Petrobras' import parity for gasoline follows. Higher gasoline lets ethanol price higher and pulls cane away from sugar.</p></div></div>${asof()}</div>`;
+    reais();
     if (typeof DeskWatch !== 'undefined') DeskWatch.sugarCard(document.getElementById('suParRead')).catch(e => console.error(e));
     const sl = a => a.slice(k0);
     chart('suPar', { type: 'line', data: { labels: sl(Pa.dates), datasets: [
       { label: 'Sugar No. 11 front', data: sl(Pa.sb), borderColor: '#2f6b3a', pointRadius: 0, borderWidth: 1.6 },
       { label: 'Hydrous ethanol parity', data: sl(Pa.par), borderColor: '#d68910', pointRadius: 0, borderWidth: 1.6 }] } });
-    chart('suPump', { type: 'line', data: { labels: Pu.dates, datasets: [
-      { label: 'Hydrous', data: Pu.hydrous, borderColor: '#2f6b3a', pointRadius: 0, yAxisID: 'y' }, { label: 'Gasoline', data: Pu.gasoline, borderColor: '#c0392b', pointRadius: 0, yAxisID: 'y' },
-      { label: 'Ratio %', data: Pu.ratio, borderColor: '#2c6fbb', borderDash: [4, 3], pointRadius: 0, yAxisID: 'y1' }] },
-      options: { scales: { y1: { position: 'right', grid: { display: false } } } } });
+    chart('suPump', { type: 'line', data: { labels: Pu.dates, datasets: [{ label: 'Hydrous / gasoline, %', data: Pu.ratio, borderColor: '#2c6fbb', pointRadius: 0 }, { label: '70%', data: Pu.ratio.map(() => 70), borderColor: '#b5382c', borderDash: [4, 3], borderWidth: 1.2, pointRadius: 0 }] } });
     const IM = S.unica.implied_mix || [];
     chart('suMix', { type: 'bar', data: { labels: IM.map(x => x.end), datasets: [{ label: 'Sugar mix %', data: IM.map(x => x.mix), backgroundColor: IM.map(x => x.corn_est ? '#9cb89f' : '#2f6b3a') }] }, options: { scales: { y: { min: 30 } } } });
     const B = Pa.brent_brl || { dates: [], v: [] };
@@ -371,48 +364,19 @@ const Sugar = (() => {
     CotDesk.mount($('#suCot'), ['SB']);
   }
 
-  async function outlook() {
-    await load();
-    const Pj = S.crush.projection, Pa = S.parity.now, wp = S.white.curve[0], W = S.psd.World, n = W.years.length - 1, B = S.balance;
-    const LY = (Pj.history || []).at(-1);   // last finished Centre-South season (MAPA final)
-    const tilt = (v, t) => v > t ? '<span class="up">supportive</span>' : v < -t ? '<span class="dn">bearish</span>' : 'neutral';
-    const PR = await getJSON('data/sugar/parity_read.json').then(d => d.now).catch(() => null);
-    const F = [
-      ['World balance', tilt(-(W.prod[n] - W.cons[n]), 1.5), `USDA has world production ${f1(W.prod[n])} mt against consumption ${f1(W.cons[n])} mt, a ${W.prod[n] >= W.cons[n] ? 'surplus' : 'deficit'} of ${f1(Math.abs(W.prod[n] - W.cons[n]))} mt; stocks/use ${f1(W.stu[n])}%.`],
-      ['Centre-South crop', LY ? tilt(LY.sugar - Pj.sugar.mid, 0.5) : 'neutral', `At past-season pace the Centre-South makes ${f2(Pj.sugar.mid)} mt of sugar this season (middle range ${f1(Pj.sugar.lo)}–${f1(Pj.sugar.hi)}), from ${f1(Pj.cane.mid)} mt of cane${LY ? `, against ${f2(LY.sugar)} mt last season (${LY.safra}): ${Pj.sugar.mid < LY.sugar ? 'less Brazilian sugar to export, which supports prices' : 'more Brazilian sugar to export, which weighs on prices'}` : ''}.`],
-      ['Ethanol parity', tilt(Pa.eth_minus_sugar, 1), `Sugar ${f2(Pa.sb)} ¢/lb against hydrous parity ${f2(Pa.parity)} ¢/lb on B3 ethanol futures${PR && PR.parity ? ` and ${f2(PR.parity)} on São Paulo mill prices (CEPEA)` : ''}: ${Pa.eth_minus_sugar < 0 ? 'sugar pays more than ethanol, so mills keep the sugar mix high and Brazil makes more sugar (bearish), and the ethanol floor sits below today’s price. When sugar falls to parity, mills shift cane to ethanol, but that changes the mix over a season, not the price week to week' : 'ethanol pays more, so mills cut the sugar mix and Brazil makes less sugar (supportive); parity acts as a floor under No. 11'}.`],
-      ['Refining demand', tilt((wp?.prem || 90) - 90, 10), wp ? `Front white premium $${f1(wp.prem)}/t (${wp.pair}), ${ordn(wp.pct_vs_hist)} percentile of past years.` : 'No white premium data.'],
-    ];
-    const WI = await getJSON('data/sugar/world.json').then(w => w.india).catch(() => null), IG = WI && WI.signals, NX = WI && WI.next_crop;
-    if (IG && IG.production) {
-      const d = IG.production, p = IG.prices, g = (IG.policy || {}).govt, b = IG.brazil;
-      F.push(['India crop and imports', d.yoy_lfl_pct < -5 ? '<span class="up">supportive</span>' : 'neutral',
-        `Headline crush ${sgn(d.yoy_headline_pct, 0, '%')} on the year, but ${sgn(d.yoy_lfl_pct, 0, '%')} like for like (early Maharashtra start and last year's ethanol diversion removed), pointing to about ${f0(d.crush_implied)} lakh t; ${d.slowdown ? 'crush pace: ' + d.slowdown.flag + '. ' : ''}${g ? `The government sees ${f1(g.production / 10)} Mt against ${f1(g.consumption / 10)} Mt use and wants ${f0(g.import_target_lo / 10)}–${f0(g.import_target_hi / 10)} Mt of imports. ` : ''}A slower crush lifts the odds of imports above 2 Mt.`]);
-      if (NX) F.push(['India 2027/28 crop', '<span class="up">supportive</span>', `The 2026 drought has already cut next season's planting in Maharashtra and Karnataka: central case ${f1(NX.central / 10)} Mt (range ${f1(NX.worst / 10)}–${f1(NX.best / 10)}, the top needing the best weather), about ${f1(NX.locked / 10)} Mt already lost. That needs about ${f1(NX.balance.rows[2].need / 10)} Mt of imports in 2027/28 and keeps India buying through 2027; the 2027 monsoon decides yields, not the area.`]);
-      if (p) F.push(['India import parity', p.read === 'shut' ? '<span class="up">supportive</span>' : 'neutral',
-        `Maharashtra S-grade Rs ${f0(p.mh_s_mid * 10)}/t makes imports pay below about ${f2(p.breakeven_c)}¢ against No. 11 at ${f2(p.sb)}¢ (window ${p.read}). Indian buying should absorb dips toward the break-even; S-grade near Rs 52,000/t would let No. 11 reach about 18.5¢ with imports still working. Domestic sugar is ${f2(p.gap_sb_c)}¢ over No. 11, ${ordn(p.gap_sb_pctile)} percentile of the desk's history.`]);
-      if (b) F.push(['Centre-South endgame', 'neutral', `${f2(b.sugar_mt)} Mt to ${b.to}; industry estimates 37.5–38.4 Mt with nothing above 38.5 after early mill closures. First-half December at 0.5 Mt or more points to about 38.0 Mt; 0.3 Mt or less to 37.5–37.9.`]);
-    }
-    body().innerHTML = `<div class="card"><h2>Sugar outlook factors</h2><div class="tbl"><table>${F.map(([a, t, x]) => `<tr><td class="l"><b>${a}</b></td><td>${t}</td><td class="l sv-w">${x}</td></tr>`).join('')}</table></div>
-        <p class="note">Rule-of-thumb read of the data on these tabs, for the price of raw sugar: supportive = points to higher prices, bearish = lower. Not a forecast.</p></div>
-      <div id="suSig" style="margin-top:12px"></div>
-      <div id="suCz" style="margin-top:12px"></div>
-      <div id="suTech" style="margin-top:12px"></div>
-      <div class="grid g2" style="margin-top:12px"><div class="card"><h2>Next events</h2><div id="suCal"></div></div>
-        <div class="card"><h2>Sugar headlines</h2><div id="suNews"></div></div></div>
-      <div id="suSzUp" style="margin-top:12px"></div>`;
+  function outlook() { Overview.page(body(), { sym: 'SB', tech: ['SB'], tags: ['sugar'] }); }
+
+  // sugar in reais, weekly (Ethanol parity tab)
+  function reais() {
     getJSON('data/sugar/signals.json').then(G => {
-      const N = G.now, H = G.history, k = v => v == null ? '–' : fmt(v, 0);
-      $('#suSig').innerHTML = `<div class="card"><h2>Positioning, reais and parity <span class="note">CFTC ${G.cot_date}</span></h2>
-        <div class="grid g4">${kpi('Managed money net (futures only)', sgn(N.mm_net, 0) + ' lots', `${f1(N.mm_pct_oi)}% of open interest; ${ordn(N.mm_pctile_3y)} percentile of 3 years; ${sgn(N.mm_chg_1w, 0)} on the week`)}
-        ${kpi('Sugar in reais', 'R$ ' + k(N.brl_t) + '/t', `${ordn(N.brl_t_pctile_5y)} percentile of 5 years: the price mills see when they fix`)}
-        ${kpi('Over hydrous parity (B3 ethanol futures)', sgn(N.parity_premium, 2) + ' ¢/lb', N.parity_premium > 0 ? 'sugar pays more than ethanol: mix stays at maximum sugar' : 'ethanol pays more: mills shift cane to ethanol')}
-        ${kpi('Market depth', k(N.lots_per_point_last) + ' lots/pt', `fund lots per point of price last week; median ${k(N.lots_per_point_median)} since 2021`)}</div>
-        <div style="position:relative;height:220px;margin-top:8px"><canvas id="suSigC"></canvas></div>
-        <p class="note">Managed money net as % of open interest (left) and sugar in R$ per tonne (right), weekly. Sources: CFTC, ICE, USD/BRL, B3 ethanol.</p></div>`;
-      chart('suSigC', { type: 'line', data: { labels: H.dates, datasets: [{ label: 'Managed money net, % OI', data: H.mm_pct_oi, borderColor: '#2c6fbb', pointRadius: 0, spanGaps: true, yAxisID: 'y' },
-        { label: 'R$/t', data: H.brl_t, borderColor: '#d68910', pointRadius: 0, spanGaps: true, yAxisID: 'y1' }] }, options: { scales: { y1: { position: 'right', grid: { display: false } } } } });
-    }).catch(() => { $('#suSig').innerHTML = ''; });
+      const N = G.now, H = G.history; if (!$('#suRt')) return;
+      $('#suRt').textContent = `R$${fmt(N.brl_t, 0)} a tonne, the ${ordn(N.brl_t_pctile_5y)} percentile of five years. This is the price a mill fixes, so rallies in reais bring Brazilian selling.`;
+      chart('suSigR', { type: 'line', data: { labels: H.dates, datasets: [{ label: 'R$ a tonne', data: H.brl_t, borderColor: '#3c8d5a', pointRadius: 0, spanGaps: true }] }, options: { plugins: { legend: { display: false } } } });
+    }).catch(() => {});
+  }
+
+  // Czapp's free articles, one line each (Research reports tab)
+  function czapp() {
     getJSON('data/sugar/czapp_digest.json').then(Z => {
       if (!Z || !(Z.items || []).length || !$('#suCz')) return;
       $('#suCz').innerHTML = `<div class="card"><h2>Industry reading this week <span class="note">Czapp (Czarnikow) free insights, week to ${Z.week_ending}</span></h2>
@@ -421,10 +385,6 @@ const Sugar = (() => {
         ${Z.items.map(i => `<tr><td class="l">${i.date}</td><td class="l"><a href="${i.url}" target="_blank" rel="noopener">${i.title}</a></td><td class="l">${i.takeaway}</td></tr>`).join('')}</table></div>
         <p class="note">Our own one-line reading of each free article; follow the link for the original. Updated weekly.</p></div>`;
     }).catch(() => {});
-    Tech.mount($('#suTech'), ['SB']);
-    try { MktStudy.upcoming($('#suSzUp'), ['SB'], () => $('#suTabs button[data-t="su-seas"]').click()); } catch (e) { /* no seasonal data yet */ }
-    try { Intel.calendar($('#suCal'), { markets: ['SB'], days: 30, minImp: 1 }); } catch (e) { $('#suCal').innerHTML = '<p class="note">Calendar not available.</p>'; }
-    try { Intel.news($('#suNews'), { tags: ['sugar'], n: 20, chips: false }); } catch (e) { $('#suNews').innerHTML = '<p class="note">No headlines.</p>'; }
   }
   return { show };
 })();

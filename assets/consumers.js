@@ -230,7 +230,7 @@ const Consumers = (() => {
         ['Inditex, H&M, Fast Retailing, ABF (Primark), Next, Shenzhou, Crystal results releases', 'https://www.inditex.com/itxcomweb/en/investors'], ['Company fundamentals: Yahoo Finance', 'https://finance.yahoo.com/'],
         ['SLC Agrícola and BrasilAgro quarterly results releases', 'https://ri.slcagricola.com.br/']], C.built)}`;
     if (Z && !inv.stale) {
-      const cut = Math.max(0, inv.months.length - 72), ms = inv.months.slice(cut);
+      const cut = Math.max(0, inv.months.length - 48), ms = inv.months.slice(cut);     // four years: the 2021 rebound (+800%) would flatten everything else
       chart('ct_cen', { type: 'line', data: { labels: ms.map(mlab), datasets: [
         { label: 'Sales y/y', data: sal.yoy.slice(cut), borderColor: '#2c6fbb', pointRadius: 0 }, { label: 'Inventory y/y', data: inv.yoy.slice(cut), borderColor: '#c0392b', pointRadius: 0 }] },
         options: { scales: { y: { suggestedMin: -15, suggestedMax: 25 } } } });

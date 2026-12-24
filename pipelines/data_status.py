@@ -210,6 +210,7 @@ SOURCES = [
     ("Cotton", "Reports: USDA attaché (GAIN), World Markets and Trade, ERS outlook (last full check)", "daily", 3, B, False, lambda: d10(J("data/research/usda_reports_state.json").get("last_ok")), "Cotton, coffee and sugar Reports tabs"),
     ("Coffee", "KC calendar-spread history (per-contract closes)", "daily", 3, B, False, lambda: max_csv_date("data/coffee/kc_spreads_history.csv"), "Certs profile tab"),
     ("Cocoa", "ICCO balance", "monthly", 40, C, False, lambda: J("data/cocoa/icco.json")["updated"], "cocoa balance tab"),
+    ("Desk watch", "The case for each market (front page, Outlook tabs)", "every two hours on weekdays", 2, B, False, lambda: d10(J("data/insight/insight.json")["generated"]), "front page, Outlook tabs, first line of each tab"),
     ("Desk watch", "What changed strip (settlement date)", "daily", 2, B, False, lambda: J("data/overview/what_changed.json")["asof"], "overview what-changed strip"),
     ("Desk watch", "Delivery-period dashboard (settlement date)", "daily", 2, B, False, lambda: J("data/delivery/delivery.json")["asof"], "delivery tab"),
     ("Desk watch", "Alerts check", "daily", 2, B, False, lambda: J("data/alerts/state.json")["generated"], "overview alerts card, email"),

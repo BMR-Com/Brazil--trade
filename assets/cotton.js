@@ -1,7 +1,7 @@
 // Cotton section: built from the BMR-Com cotton repos (WASDE analytics, export sales, crop progress, on-call, COT)
 // plus the desk's own COT desk, technicals, news and calendar.
 const Cotton = (() => {
-  let built = false, tab = 'ct-primer';
+  let built = false, tab = 'ct-outlook';
   const ORG = location.hostname === 'bmr-com.github.io' ? '' : 'https://bmr-com.github.io';   // sibling Pages sites (same origin when live)
   const SITE = { wasde: ORG + '/wasde-analytics/', esr: ORG + '/usd-export-sales-email/', crop: ORG + '/cotton-crop-progress/', oncall: 'cotton_oncall.html',
     cot: ORG + '/cftc-cot-full/', opts: ORG + '/softs--options-/' };
@@ -22,7 +22,7 @@ const Cotton = (() => {
     history.replaceState(null, '', '#' + tab);
     if (typeof Enso !== 'undefined') Enso.strip(body(), tab);
     ({ 'ct-primer': primer, 'ct-geo': () => Geo.mount(body(), 'cotton'), 'ct-wasde': wasde, 'ct-esr': esr, 'ct-crop': cropTab,
-      'ct-china': () => { try { typeof ChinaCotton !== 'undefined' ? ChinaCotton.mount(body()) : body().innerHTML = '<div class="card"><p class="note">China module not loaded.</p></div>'; } catch (e) { body().innerHTML = '<div class="card"><p class="note">China tab failed to load.</p></div>'; } }, 'ct-india': () => { try { typeof IndiaCotton !== 'undefined' ? IndiaCotton.mount(body()) : body().innerHTML = '<div class="card"><p class="note">India module not loaded.</p></div>'; } catch (e) { body().innerHTML = '<div class="card"><p class="note">India tab failed to load.</p></div>'; } }, 'ct-aus': () => { try { typeof AusCotton !== 'undefined' ? AusCotton.mount(body()) : body().innerHTML = '<div class="card"><p class="note">Australia module not loaded.</p></div>'; } catch (e) { body().innerHTML = '<div class="card"><p class="note">Australia tab failed to load.</p></div>'; } }, 'ct-loan': () => { try { typeof CottonLoan !== 'undefined' ? CottonLoan.mount(body()) : body().innerHTML = '<div class="card"><p class="note">Loan module not loaded.</p></div>'; } catch (e) { body().innerHTML = '<div class="card"><p class="note">Loan tab failed to load.</p></div>'; } },
+      'ct-china': () => { try { typeof ChinaCotton !== 'undefined' ? ChinaCotton.mount(body()) : body().innerHTML = '<div class="card"><p class="note">China module not loaded.</p></div>'; } catch (e) { body().innerHTML = '<div class="card"><p class="note">China tab failed to load.</p></div>'; } }, 'ct-india': () => { try { typeof IndiaCotton !== 'undefined' ? IndiaCotton.mount(body()) : body().innerHTML = '<div class="card"><p class="note">India module not loaded.</p></div>'; } catch (e) { body().innerHTML = '<div class="card"><p class="note">India tab failed to load.</p></div>'; } }, 'ct-aus': () => { try { typeof AusCotton !== 'undefined' ? (body().innerHTML = '<div class="stack"><div id="ctConab"></div><div id="ctAusB"></div></div>', AusCotton.mount($('#ctAusB')), getJSON('data/brazil/conab_crops.json').then(J => conabCotton($('#ctConab'), J)).catch(() => {})) : body().innerHTML = '<div class="card"><p class="note">Australia module not loaded.</p></div>'; } catch (e) { body().innerHTML = '<div class="card"><p class="note">Australia tab failed to load.</p></div>'; } }, 'ct-loan': () => { try { typeof CottonLoan !== 'undefined' ? CottonLoan.mount(body()) : body().innerHTML = '<div class="card"><p class="note">Loan module not loaded.</p></div>'; } catch (e) { body().innerHTML = '<div class="card"><p class="note">Loan tab failed to load.</p></div>'; } },
       'ct-oncall': () => frame(SITE.oncall, 'Cotton on-call', 'CFTC weekly cotton on-call: unfixed call sales and purchases by contract month, mill fixation pace and what it means for futures.'),
       'ct-basis': () => frame(SITE.crop + 'basis.html', 'Spot basis &amp; trade ideas', 'USDA spot cotton (41-4-34) minus nearby futures: seasonal pattern, current reading, what followed, and the rule-based trade ideas.'),
       'ct-ams': () => { try { AmsReview.mount(body()); } catch (e) { body().innerHTML = '<div class="card"><p class="note">AMS review failed to load.</p></div>'; } }, 'ct-deliv': () => Deliveries.mount(body(), 'CT'), 'ct-flows': flows, 'ct-rv': () => RVView.mount(body(), 'CT'), 'ct-outlook': outlook, 'ct-retail': () => Consumers.mount(body(), 'cotton'), 'ct-reports': () => ReportsView.mount(body(), 'cotton'), 'ct-certs': certs, 'ct-seas': () => MktStudy.mount(body(), ['CT']) })[tab]();
@@ -78,7 +78,8 @@ const Cotton = (() => {
     body().innerHTML = '<div class="card"><p class="note">Loading WASDE analysis…</p></div>';
     const idx = await getJSON('data/grains/derived/wasde_brief/index.json').catch(() => null);
     if (!idx) { body().innerHTML = '<div class="card"><p class="note">WASDE analysis not built yet.</p></div>'; return; }
-    WasdeView.mount(body(), { base: 'data/grains/derived/wasde_brief/', index: idx, key: 'cotton' });
+    body().innerHTML = '<div class="stack"><div id="ctBal"></div><div id="ctWv"></div></div>'; BalanceSheet.mount($('#ctBal'), 'cotton');
+    WasdeView.mount($('#ctWv'), { base: 'data/grains/derived/wasde_brief/', index: idx, key: 'cotton' });
     body().insertAdjacentHTML('beforeend', `<p class="note">Cotton brief, factor read and month-history from ${src(SITE.wasde, 'BMR-Com WASDE analytics')} (crop ratings, Texas drought, export sales, Brazil, on-call, COT); balance sheets and revision paths built here.</p>`);
   }
   async function esr() {
@@ -472,22 +473,9 @@ const Cotton = (() => {
       ${[['Lint, thousand t', 'lint_kt', 0], ['Area, thousand ha', 'area_kha', 0], ['Mato Grosso lint, thousand t', 'mt_kt', 0], ['Bahia lint, thousand t', 'ba_kt', 0]].map(([n, k]) => `<tr><td class="l">${n}</td><td class="n"><b>${Math.round(c[k]).toLocaleString('en-US')}</b></td><td class="n">${b ? Math.round(b[k]).toLocaleString('en-US') : '–'}</td><td class="n">${Math.round(l[k]).toLocaleString('en-US')}</td><td class="n">${pc(c[k], l[k])}</td></tr>`).join('')}</table></div>
       <p class="note">Conab starts from trend yields, so early surveys move: ${l.season} went from ${Math.round(L1.lint_kt).toLocaleString('en-US')} at survey ${L1.survey} to ${Math.round(l.lint_kt).toLocaleString('en-US')} at survey ${l.survey}. Bales of 480 lb.</p></div>`;
   }
-  async function outlook() {
-    body().innerHTML = `<div id="ctOb" style="margin-bottom:12px"></div><div id="ctBal" style="margin-bottom:12px"></div><div id="ctConab" style="margin-bottom:12px"></div><div id="ctPx" style="margin-bottom:12px"></div><div id="ctTech"></div>
-      <div class="grid g2" style="margin-top:12px"><div class="card"><h2>WASDE outlook factors</h2><div id="ctFac"><p class="note">Loading…</p></div></div>
-      <div class="card"><h2>Next events</h2><div id="ctCal"></div></div></div>
-      <div id="ctSzUp" style="margin-top:12px"></div>
-      <div class="card" style="margin-top:12px"><h2>Cotton headlines</h2><div id="ctNews"></div></div>`;
-    OutlookBrief.mount($('#ctOb'), 'cotton'); BalanceSheet.mount($('#ctBal'), 'cotton'); if (typeof PriceOutlook !== 'undefined') PriceOutlook.mount($('#ctPx'));
-    getJSON('data/brazil/conab_crops.json').then(J => conabCotton($('#ctConab'), J)).catch(() => {});
-    Tech.mount($('#ctTech'), ['CT']);
-    MktStudy.upcoming($('#ctSzUp'), ['CT'], () => $('#ctTabs button[data-t="ct-seas"]').click());
-    Intel.calendar($('#ctCal'), { markets: ['CT'], days: 30, minImp: 2 });
-    Intel.news($('#ctNews'), { tags: ['cotton'], n: 20, chips: false });
-    const idx = await getJSON('data/grains/derived/wasde_brief/index.json').catch(() => null);
-    const R = idx && await getJSON('data/grains/derived/wasde_brief/' + idx.reports[0].report + '.json').catch(() => null);
-    const C = R?.commodities?.cotton;
-    $('#ctFac').innerHTML = C ? `<p>${R.label} report, ${C.my}: <b>${C.outlook}</b> (score ${C.score > 0 ? '+' : ''}${C.score}).</p><div class="tbl"><table>${(C.factors || []).map(f => `<tr><td class="l"><b>${f.factor}</b></td><td>${f.tilt}</td><td class="l sv-w">${String(f.text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</td></tr>`).join('')}</table></div>` : '<p class="note">Not available.</p>';
+  function outlook() {
+    Overview.page(body(), { sym: 'CT', tech: ['CT'], tags: ['cotton'], slot: '<div id="ctPx"></div>', more: ['The longer read, item by item', el => OutlookBrief.mount(el, 'cotton')] });
+    if (typeof PriceOutlook !== 'undefined') PriceOutlook.mount($('#ctPx'));
   }
   return { show };
 })();

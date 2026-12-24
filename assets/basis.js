@@ -10,14 +10,14 @@ const Basis = (() => {
   const col = (v, s) => { if (v == null || isNaN(v)) return ''; const a = Math.min(1, Math.abs(v) / s) * 0.5; return `background:rgba(${v >= 0 ? '31,122,58' : '179,38,30'},${a.toFixed(3)})`; };
   const css = `<style>
     .bs .sz-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
-    .bs .sz-chips .lab{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-right:4px}
+    .bs .sz-chips .lab{font-size:11px;color:var(--muted);margin-right:4px}
     .bs .sz-chip{font:inherit;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#444;cursor:pointer}
     .bs .sz-chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
     .bs .card{margin-bottom:12px}
     .bs .kp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:8px 0}
     @media(max-width:900px){.bs .kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .bs .kp>div{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-    .bs .kp .l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.bs .kp .v{font-size:19px;font-weight:600}.bs .kp .s{font-size:11px;color:var(--muted)}
+    .bs .kp .l{font-size:10px;color:var(--muted)}.bs .kp .v{font-size:19px;font-weight:600}.bs .kp .s{font-size:11px;color:var(--muted)}
     .bs .st{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:6px;background:#eee;color:#555}
     .bs .st.Weak{background:#fbe9e7;color:var(--dn)}.bs .st.Firm{background:#e6f4ea;color:var(--up)}
     .bs .idea{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:10px 12px;background:#fafaf7}

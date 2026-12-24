@@ -1,7 +1,7 @@
 // Cocoa section (basic): primer, ICCO world balance, West Africa and Ecuador weather, futures/options & COT,
 // seasonality & technicals, news flow and the outlook tile. Uses the desk modules with symbol CC.
 const Cocoa = (() => {
-  let built = false, tab = 'cc-primer', I = null;
+  let built = false, tab = 'cc-outlook', I = null;
   const TABS = [['cc-primer', 'Primer'], ['cc-prod', 'Production'], ['cc-tree', 'The tree &amp; farm prices'], ['cc-bal', 'World balance (ICCO)'], ['cc-grind', 'Grinds &amp; chocolate makers'], ['cc-wx', 'West Africa &amp; Ecuador weather'],
     ['cc-certs', 'Certs profile &amp; delivery value'], ['cc-flows', 'Futures, options &amp; COT'], ['cc-seas', 'Seasonality &amp; technicals'], ['cc-news', 'News'], ['cc-outlook', 'Outlook']];
   const body = () => $('#ccBody');
@@ -254,15 +254,6 @@ const Cocoa = (() => {
     Intel.news($('#ccNews'), { tags: ['cocoa'], n: 40, chips: false });
   }
 
-  async function outlook() {
-    const O = await getJSON('data/overview/overview.json').catch(() => null);
-    const m = O?.markets?.find(x => x.key === 'cocoa');
-    body().innerHTML = `<div id="ccOv"></div><p class="note">Same read as the Overview tab; refreshed hourly in trading hours.</p>`;
-    if (!m) { $('#ccOv').innerHTML = '<div class="card"><p class="note">Outlook not built yet.</p></div>'; return; }
-    // reuse the Overview tile renderer
-    const host = document.createElement('div');
-    $('#ccOv').appendChild(host);
-    Overview.tileInto(host, m);
-  }
+  function outlook() { Overview.page(body(), { sym: 'CC', tech: ['CC'], tags: ['cocoa'] }); }
   return { show };
 })();

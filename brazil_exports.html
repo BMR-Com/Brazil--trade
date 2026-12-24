@@ -10,24 +10,24 @@
 /* ── Reset & Base ─────────────────────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --bg:#0c0e15;--bg2:#12151f;--bg3:#181c2a;--bg4:#1e2334;
-  --border:#232840;--border2:#2d3355;
-  --text:#e8e6df;--dim:#8a8d9e;--dim2:#5a5d6e;
-  --coffee:#c8773a;--coffee2:#e89a5a;--coffee-bg:rgba(200,119,58,.12);
-  --cotton:#4ab8d8;--cotton2:#72d4f0;--cotton-bg:rgba(74,184,216,.12);
-  --sugar:#e8c84a;--sugar2:#f5dd78;--sugar-bg:rgba(232,200,74,.12);
-  --soy:#6ec86a;--soy2:#92e88e;--soy-bg:rgba(110,200,106,.12);
-  --corn:#e8a84a;--corn2:#f5c472;--corn-bg:rgba(232,168,74,.12);
-  --accent:#e84a2e;--green:#3fc87a;--red:#e85a5a;
-  --r:10px;--r2:6px;
-  --shadow:0 4px 24px rgba(0,0,0,.4);
+  --bg:#f4f3ee;--bg2:#ffffff;--bg3:#f7f6f1;--bg4:#efeee6;
+  --border:#e6e4db;--border2:#d2d0c4;
+  --text:#18211b;--dim:#657068;--dim2:#7a847c;
+  --coffee:#8a5a33;--coffee2:#a9744a;--coffee-bg:rgba(138,90,51,.1);
+  --cotton:#3f6ea8;--cotton2:#6b93c4;--cotton-bg:rgba(63,110,168,.1);
+  --sugar:#3c8d5a;--sugar2:#6bb088;--sugar-bg:rgba(60,141,90,.1);
+  --soy:#7d8f2f;--soy2:#a3b25c;--soy-bg:rgba(125,143,47,.12);
+  --corn:#b8860b;--corn2:#d0a746;--corn-bg:rgba(184,134,11,.12);
+  --accent:#1f6b45;--green:#187a47;--red:#b5382c;
+  --r:10px;--r2:7px;
+  --shadow:none;
 }
 html{scroll-behavior:smooth;}
 body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;font-size:14px;line-height:1.55;}
 
 /* ── Header ───────────────────────────────────────────────────── */
 header{
-  background:linear-gradient(135deg,#0c0e15 0%,#14182a 100%);
+  background:var(--bg2);
   border-bottom:1px solid var(--border);
   padding:0 32px;
   position:sticky;top:0;z-index:100;
@@ -181,8 +181,9 @@ select:hover{border-color:var(--border2);}
 @media(max-width:600px){.g4,.g3,.g5{grid-template-columns:1fr;}header{padding:0 16px;}nav{padding:0 16px;}}
 ::-webkit-scrollbar{width:5px;height:5px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
 </style>
+<link rel="stylesheet" href="assets/frame.css?v=20261224b">
 </head>
-<body>
+<body class="fr fr-exp">
 
 <!-- ── Loading ───────────────────────────────────────────────────────────── -->
 <div id="loading">
@@ -195,7 +196,7 @@ select:hover{border-color:var(--border2);}
 <header>
   <div class="header-inner">
     <div class="brand">
-      <span class="brand-flag">🇧🇷</span>
+      <span class="brand-flag"></span>
       <div>
         <div class="brand-title">Brazil Agricultural Trade Analytics</div>
         <div class="brand-sub">MDIC · SECEX · Dados Abertos · 1997–present</div>
@@ -214,15 +215,15 @@ select:hover{border-color:var(--border2);}
 <!-- ── Navigation ────────────────────────────────────────────────────────── -->
 <nav>
   <button class="nav-btn active" onclick="showPage('overview')">Overview</button>
-  <button class="nav-btn" onclick="showPage('coffee')">☕ Coffee</button>
-  <a class="nav-btn" href="coffee.html" style="text-decoration:none">☕ Coffee desk</a>
-  <button class="nav-btn" onclick="showPage('cotton')">🌾 Cotton</button>
-  <button class="nav-btn" onclick="showPage('sugar')">🍬 Sugar</button>
-  <a class="nav-btn" href="sugar.html" style="text-decoration:none">🍬 Sugar desk</a>
-  <button class="nav-btn" onclick="showPage('soy')">🫘 Soybeans</button>
-  <button class="nav-btn" onclick="showPage('corn')">🌽 Corn</button>
-  <button class="nav-btn" onclick="showPage('seasonality')">📈 Seasonality</button>
-  <button class="nav-btn" onclick="showPage('destinations')">🌍 Destinations</button>
+  <button class="nav-btn" onclick="showPage('coffee')">Coffee</button>
+  <a class="nav-btn" href="coffee.html" style="text-decoration:none">Coffee desk</a>
+  <button class="nav-btn" onclick="showPage('cotton')">Cotton</button>
+  <button class="nav-btn" onclick="showPage('sugar')">Sugar</button>
+  <a class="nav-btn" href="sugar.html" style="text-decoration:none">Sugar desk</a>
+  <button class="nav-btn" onclick="showPage('soy')">Soybeans</button>
+  <button class="nav-btn" onclick="showPage('corn')">Corn</button>
+  <button class="nav-btn" onclick="showPage('seasonality')">Seasonality</button>
+  <button class="nav-btn" onclick="showPage('destinations')">Destinations</button>
 </nav>
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
@@ -234,7 +235,7 @@ select:hover{border-color:var(--border2);}
   <div class="g5 mb24" id="kpi-row"></div>
 
   <div class="insight-box mb24">
-    <div class="ins-head">⚡ Key Insights</div>
+    <div class="ins-head">Key Insights</div>
     <div class="ins-grid" id="insight-grid"></div>
   </div>
 
@@ -277,7 +278,7 @@ select:hover{border-color:var(--border2);}
      COFFEE PAGE
 ═══════════════════════════════════════════════════════════════════════════ -->
 <div class="page" id="page-coffee">
-  <div class="sec mb16"><span class="sec-title">☕ Coffee — Export Analytics</span><div class="sec-line"></div></div>
+  <div class="sec mb16"><span class="sec-title">Coffee — Export Analytics</span><div class="sec-line"></div></div>
 
   <div class="g3 mb24" id="coffee-kpis"></div>
 
@@ -294,7 +295,7 @@ select:hover{border-color:var(--border2);}
       <div class="chart-sub">Arabica green · Soluble/Instant</div>
       <div class="chart-wrap h300"><canvas id="coffeeAnnualSub"></canvas></div>
       <div class="legend">
-        <div class="leg-item"><div class="leg-dot" style="background:#c8773a"></div>Arabica green</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#8a5a33"></div>Arabica green</div>
         <div class="leg-item"><div class="leg-dot" style="background:#f5c890"></div>Soluble/Instant</div>
       </div>
     </div>
@@ -370,7 +371,7 @@ select:hover{border-color:var(--border2);}
 
 
   <!-- Marketing Year Section -->
-  <div class="sec mb16"><span class="sec-title">📅 Marketing Year Analysis (Jul–Jun)</span><div class="sec-line"></div></div>
+  <div class="sec mb16"><span class="sec-title">Marketing Year Analysis (Jul–Jun)</span><div class="sec-line"></div></div>
   <div class="g2 mb16">
     <div class="chart-card">
       <div class="chart-title">Annual Totals by Marketing Year</div>
@@ -399,7 +400,7 @@ select:hover{border-color:var(--border2);}
     </div>
   </div>
   <!-- Intelligent Summary -->
-  <div class="sec mb16"><span class="sec-title">🧠 Trading Desk Summary</span><div class="sec-line"></div></div>
+  <div class="sec mb16"><span class="sec-title">Trading Desk Summary</span><div class="sec-line"></div></div>
   <div id="cofSummary" style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--r);padding:20px 24px;font-size:13px;line-height:1.7;color:var(--text);margin-bottom:24px;">
     <span style="color:var(--dim);font-size:11px;">Loading analysis...</span>
   </div>
@@ -421,7 +422,7 @@ select:hover{border-color:var(--border2);}
      COTTON PAGE
 ═══════════════════════════════════════════════════════════════════════════ -->
 <div class="page" id="page-cotton">
-  <div class="sec mb16"><span class="sec-title">🌾 Cotton — Export Analytics</span><div class="sec-line"></div></div>
+  <div class="sec mb16"><span class="sec-title">Cotton — Export Analytics</span><div class="sec-line"></div></div>
   <div class="g4 mb24" id="cotton-kpis"></div>
 
   <div class="ctrl-row">
@@ -508,7 +509,7 @@ select:hover{border-color:var(--border2);}
 
 
   <!-- Marketing Year Section -->
-  <div class="sec mb16"><span class="sec-title">📅 Marketing Year Analysis (Aug–Jul)</span><div class="sec-line"></div></div>
+  <div class="sec mb16"><span class="sec-title">Marketing Year Analysis (Aug–Jul)</span><div class="sec-line"></div></div>
   <div class="g2 mb16">
     <div class="chart-card">
       <div class="chart-title">Annual Totals by Marketing Year</div>
@@ -537,7 +538,7 @@ select:hover{border-color:var(--border2);}
     </div>
   </div>
   <!-- Intelligent Summary -->
-  <div class="sec mb16"><span class="sec-title">🧠 Trading Desk Summary</span><div class="sec-line"></div></div>
+  <div class="sec mb16"><span class="sec-title">Trading Desk Summary</span><div class="sec-line"></div></div>
   <div id="cotSummary" style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--r);padding:20px 24px;font-size:13px;line-height:1.7;color:var(--text);margin-bottom:24px;">
     <span style="color:var(--dim);font-size:11px;">Loading analysis...</span>
   </div>
@@ -557,7 +558,7 @@ select:hover{border-color:var(--border2);}
      SUGAR PAGE
 ═══════════════════════════════════════════════════════════════════════════ -->
 <div class="page" id="page-sugar">
-  <div class="sec mb16"><span class="sec-title">🍬 Sugar — Export Analytics</span><div class="sec-line"></div></div>
+  <div class="sec mb16"><span class="sec-title">Sugar — Export Analytics</span><div class="sec-line"></div></div>
   <div class="g4 mb24" id="sugar-kpis"></div>
 
   <div class="ctrl-row">
@@ -589,7 +590,7 @@ select:hover{border-color:var(--border2);}
       <div class="chart-sub">Raw cane · Raw beet · Refined white (stacked)</div>
       <div class="chart-wrap h300"><canvas id="sugarAnnual"></canvas></div>
       <div class="legend">
-        <div class="leg-item"><div class="leg-dot" style="background:#e8c84a"></div>Raw cane</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#3c8d5a"></div>Raw cane</div>
         <div class="leg-item"><div class="leg-dot" style="background:#f5dd78"></div>Raw beet</div>
         <div class="leg-item"><div class="leg-dot" style="background:#faeeb8"></div>Refined white</div>
       </div>
@@ -644,7 +645,7 @@ select:hover{border-color:var(--border2);}
 
 
   <!-- Marketing Year Section -->
-  <div class="sec mb16"><span class="sec-title">📅 Marketing Year Analysis (Apr–Mar)</span><div class="sec-line"></div></div>
+  <div class="sec mb16"><span class="sec-title">Marketing Year Analysis (Apr–Mar)</span><div class="sec-line"></div></div>
   <div class="g2 mb16">
     <div class="chart-card">
       <div class="chart-title">Annual Totals by Marketing Year</div>
@@ -673,7 +674,7 @@ select:hover{border-color:var(--border2);}
     </div>
   </div>
   <!-- Intelligent Summary -->
-  <div class="sec mb16"><span class="sec-title">🧠 Trading Desk Summary</span><div class="sec-line"></div></div>
+  <div class="sec mb16"><span class="sec-title">Trading Desk Summary</span><div class="sec-line"></div></div>
   <div id="sugSummary" style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--r);padding:20px 24px;font-size:13px;line-height:1.7;color:var(--text);margin-bottom:24px;">
     <span style="color:var(--dim);font-size:11px;">Loading analysis...</span>
   </div>
@@ -693,7 +694,7 @@ select:hover{border-color:var(--border2);}
      SOYBEANS PAGE
 ═══════════════════════════════════════════════════════════════════════════ -->
 <div class="page" id="page-soy">
-  <div class="sec mb16"><span class="sec-title">🫘 Soybeans — Export Analytics</span><div class="sec-line"></div></div>
+  <div class="sec mb16"><span class="sec-title">Soybeans — Export Analytics</span><div class="sec-line"></div></div>
   <div class="g4 mb24" id="soy-kpis"></div>
 
   <div class="ctrl-row">
@@ -738,7 +739,7 @@ select:hover{border-color:var(--border2);}
       <div class="chart-sub">Raw beans · Meal/cake · Crude oil (stacked)</div>
       <div class="chart-wrap h300"><canvas id="soyAnnual"></canvas></div>
       <div class="legend">
-        <div class="leg-item"><div class="leg-dot" style="background:#6ec86a"></div>Raw soybeans</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#7d8f2f"></div>Raw soybeans</div>
         <div class="leg-item"><div class="leg-dot" style="background:#92e88e"></div>Soybean meal</div>
         <div class="leg-item"><div class="leg-dot" style="background:#c0f5be"></div>Soybean oil</div>
       </div>
@@ -793,7 +794,7 @@ select:hover{border-color:var(--border2);}
 
 
   <!-- Marketing Year Section -->
-  <div class="sec mb16"><span class="sec-title">📅 Marketing Year Analysis (Feb–Jan)</span><div class="sec-line"></div></div>
+  <div class="sec mb16"><span class="sec-title">Marketing Year Analysis (Feb–Jan)</span><div class="sec-line"></div></div>
   <div class="g2 mb16">
     <div class="chart-card">
       <div class="chart-title">Annual Totals by Marketing Year</div>
@@ -822,7 +823,7 @@ select:hover{border-color:var(--border2);}
     </div>
   </div>
   <!-- Intelligent Summary -->
-  <div class="sec mb16"><span class="sec-title">🧠 Trading Desk Summary</span><div class="sec-line"></div></div>
+  <div class="sec mb16"><span class="sec-title">Trading Desk Summary</span><div class="sec-line"></div></div>
   <div id="soySummary" style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--r);padding:20px 24px;font-size:13px;line-height:1.7;color:var(--text);margin-bottom:24px;">
     <span style="color:var(--dim);font-size:11px;">Loading analysis...</span>
   </div>
@@ -842,7 +843,7 @@ select:hover{border-color:var(--border2);}
      CORN PAGE
 ═══════════════════════════════════════════════════════════════════════════ -->
 <div class="page" id="page-corn">
-  <div class="sec mb16"><span class="sec-title">🌽 Corn — Export Analytics</span><div class="sec-line"></div></div>
+  <div class="sec mb16"><span class="sec-title">Corn — Export Analytics</span><div class="sec-line"></div></div>
   <div class="g4 mb24" id="corn-kpis"></div>
 
   <div class="ctrl-row">
@@ -924,7 +925,7 @@ select:hover{border-color:var(--border2);}
 
 
   <!-- Marketing Year Section -->
-  <div class="sec mb16"><span class="sec-title">📅 Marketing Year Analysis (Mar–Feb)</span><div class="sec-line"></div></div>
+  <div class="sec mb16"><span class="sec-title">Marketing Year Analysis (Mar–Feb)</span><div class="sec-line"></div></div>
   <div class="g2 mb16">
     <div class="chart-card">
       <div class="chart-title">Annual Totals by Marketing Year</div>
@@ -953,7 +954,7 @@ select:hover{border-color:var(--border2);}
     </div>
   </div>
   <!-- Intelligent Summary -->
-  <div class="sec mb16"><span class="sec-title">🧠 Trading Desk Summary</span><div class="sec-line"></div></div>
+  <div class="sec mb16"><span class="sec-title">Trading Desk Summary</span><div class="sec-line"></div></div>
   <div id="corSummary" style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--r);padding:20px 24px;font-size:13px;line-height:1.7;color:var(--text);margin-bottom:24px;">
     <span style="color:var(--dim);font-size:11px;">Loading analysis...</span>
   </div>
@@ -973,7 +974,7 @@ select:hover{border-color:var(--border2);}
      SEASONALITY PAGE (interactive)
 ═══════════════════════════════════════════════════════════════════════════ -->
 <div class="page" id="page-seasonality">
-  <div class="sec mb16"><span class="sec-title">📈 Seasonality &amp; Country Flow Explorer</span><div class="sec-line"></div></div>
+  <div class="sec mb16"><span class="sec-title">Seasonality &amp; Country Flow Explorer</span><div class="sec-line"></div></div>
 
   <div class="ctrl-row mb16">
     <span class="ctrl-label">Commodity:</span>
@@ -1075,7 +1076,7 @@ select:hover{border-color:var(--border2);}
      DESTINATIONS PAGE (interactive)
 ═══════════════════════════════════════════════════════════════════════════ -->
 <div class="page" id="page-destinations">
-  <div class="sec mb16"><span class="sec-title">🌍 Destination Country Explorer</span><div class="sec-line"></div></div>
+  <div class="sec mb16"><span class="sec-title">Destination Country Explorer</span><div class="sec-line"></div></div>
 
   <div class="ctrl-row mb16">
     <span class="ctrl-label">Commodity:</span>
@@ -1142,17 +1143,17 @@ window.onerror = function(msg, src, line, col, err) {
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const BALE_KG = 217.724;
 const BAG_KG  = 60;          // kg per 60kg coffee bag
-const GC  = 'rgba(255,255,255,0.06)';  // dark theme grid
-const TC  = '#5a5d6e';                  // dark theme ticks
+const GC  = 'rgba(0,0,0,0.07)';  // dark theme grid
+const TC  = '#5d685f';                  // dark theme ticks
 const GCL = 'rgba(0,0,0,0.07)';        // light theme grid
 const TCL = '#374151';                  // light theme ticks
 
 const COM_COLORS = {
-  coffee:'#c8773a', cotton:'#4ab8d8', sugar:'#e8c84a',
-  soybeans:'#6ec86a', corn:'#e8a84a'
+  coffee:'#8a5a33', cotton:'#3f6ea8', sugar:'#3c8d5a',
+  soybeans:'#7d8f2f', corn:'#b8860b'
 };
 const PALETTE = [
-  '#c8773a','#4ab8d8','#e8c84a','#6ec86a','#e8a84a',
+  '#8a5a33','#3f6ea8','#3c8d5a','#7d8f2f','#b8860b',
   '#a870c8','#e85a5a','#3fc87a','#e870a0','#5a78e8',
   '#f0a050','#50c8d8','#d8c850','#88c850','#c8a850',
   '#e87878','#78c8e8','#f0d878','#a8e878','#f0b878',
@@ -1334,7 +1335,7 @@ function renderOverview() {
     const prevFOB  = prevRows.reduce((s,r)=>s+r.fob_usd, 0);
     const pct = prevFOB>0 ? ((curFOB-prevFOB)/prevFOB*100).toFixed(1) : null;
     const up  = pct >= 0;
-    const labels = {coffee:'☕ Coffee',cotton:'🌾 Cotton',sugar:'🍬 Sugar',soybeans:'🫘 Soybeans',corn:'🌽 Corn'};
+    const labels = {coffee:'Coffee',cotton:'Cotton',sugar:'Sugar',soybeans:'Soybeans',corn:'Corn'};
     const div = document.createElement('div');
     div.className = 'kpi '+com;
     div.innerHTML = `
@@ -1394,7 +1395,7 @@ function renderOverview() {
   const pieData = commodities.map(com => filterRows({commodity:com,yearFrom:latestYear,yearTo:latestYear}).reduce((s,r)=>s+r.fob_usd,0));
   mkChart('overviewPieChart', {
     type:'doughnut',
-    data: { labels:['Coffee','Cotton','Sugar','Soybeans','Corn'], datasets:[{ data:pieData, backgroundColor:commodities.map(c=>COM_COLORS[c]), borderColor:'#12151f', borderWidth:2, hoverOffset:8 }] },
+    data: { labels:['Coffee','Cotton','Sugar','Soybeans','Corn'], datasets:[{ data:pieData, backgroundColor:commodities.map(c=>COM_COLORS[c]), borderColor:'#ffffff', borderWidth:2, hoverOffset:8 }] },
     options: { responsive:true, maintainAspectRatio:false, cutout:'60%',
       plugins: { legend:{ position:'right', labels:{ color:TC, boxWidth:10, padding:10, font:{size:11} } },
         tooltip:{ callbacks:{ label: c => ` ${c.label}: ${fmtB(c.raw)} (${(c.raw/pieData.reduce((a,b)=>a+b)*100).toFixed(1)}%)` } } } }
@@ -1855,7 +1856,7 @@ function buildTradingDeskSummary(elId, commodity, rows, volFn, fobFn, volUnit) {
   if (projectedVol!==null) {
     const projFOB = projectedVol*(latestFOB/latestVol||0);
     parts.push('<div style="font-size:11px;color:var(--dim2);margin-top:6px">Full-year projection:</div>');
-    parts.push('<div style="font-size:13px;font-weight:600;color:#4ab8d8">~'+fmtShort(projectedVol)+' '+volUnit+' &middot; ~'+fmtB(projFOB)+'</div>');
+    parts.push('<div style="font-size:13px;font-weight:600;color:#3f6ea8">~'+fmtShort(projectedVol)+' '+volUnit+' &middot; ~'+fmtB(projFOB)+'</div>');
     parts.push('<div style="font-size:10px;color:var(--dim2)">Based on '+nMonths+'-month pace + 10yr seasonal ratio</div>');
   }
   parts.push('</div>');
@@ -1995,7 +1996,7 @@ function renderCoffee() {
   mkChart('coffeeAnnualTotal',{
     type:'bar',
     data:{ labels:YEARS, datasets:[
-      {type:'bar', label:'Volume (bags)',data:annVol.map(d=>d.val),backgroundColor:'rgba(200,119,58,.3)',borderColor:'#c8773a',borderWidth:1.5,borderRadius:3,yAxisID:'y'},
+      {type:'bar', label:'Volume (bags)',data:annVol.map(d=>d.val),backgroundColor:'rgba(200,119,58,.3)',borderColor:'#8a5a33',borderWidth:1.5,borderRadius:3,yAxisID:'y'},
       {type:'line',label:'FOB (USD)',   data:annFOB.map(d=>d.val/1e9),borderColor:'#f5c890',borderWidth:2,tension:.35,pointRadius:2,yAxisID:'y2'},
     ]},
     options:{responsive:true,maintainAspectRatio:false,animation:{duration:300},interaction:{mode:'index',intersect:false},
@@ -2008,7 +2009,7 @@ function renderCoffee() {
   });
 
   // Annual subtypes stacked
-  const subtypes = [{k:'arabica_green',c:'#c8773a'},{k:'soluble',c:'#f5c890'}];
+  const subtypes = [{k:'arabica_green',c:'#8a5a33'},{k:'soluble',c:'#f5c890'}];
   const subLabels = {arabica_green:'Arabica green',soluble:'Soluble/Instant'};
   mkChart('coffeeAnnualSub',{
     type:'bar',
@@ -2022,7 +2023,7 @@ function renderCoffee() {
       scales:{x:{grid:{color:GC},stacked:true,ticks:{color:TC,font:{size:10}}},y:{grid:{color:GC},stacked:true,ticks:{color:TC,font:{size:10},callback:v=>fmtShort(v)}}}}
   });
 
-  buildYearToggles('coffee-yr-toggles','renderCoffeeSeason()','#c8773a');
+  buildYearToggles('coffee-yr-toggles','renderCoffeeSeason()','#8a5a33');
   renderCoffeeSeason();
   // ── Marketing Year charts — deferred so page paints first ──────────────
   setTimeout(() => {
@@ -2047,26 +2048,26 @@ function renderCoffeeSeason() {
                     .filter(r => _cofActiveYrs.includes(r.year));
   buildCumulativeSeasonChart('cofCumVol',   _cofRows, r=>r.bags, 'cofCumLeg');
   buildCumulativeSeasonChart('cofCumFob',   _cofRows, r=>r.fob_usd, 'cofCumFobLeg');
-  buildSeasonChart('cofMonVol', _cofRows, '#c8773a', r=>r.bags, 'cofMonLeg');
-  buildSeasonChart('cofMonFob', _cofRows, '#c8773a', r=>r.fob_usd, 'cofMonFobLeg');
-  buildCountryStackedBar('cofCtryVol', _cofRows, r=>r.bags, '#c8773a');
-  buildCountryStackedBar('cofCtryFob', _cofRows, r=>r.fob_usd, '#c8773a');
+  buildSeasonChart('cofMonVol', _cofRows, '#8a5a33', r=>r.bags, 'cofMonLeg');
+  buildSeasonChart('cofMonFob', _cofRows, '#8a5a33', r=>r.fob_usd, 'cofMonFobLeg');
+  buildCountryStackedBar('cofCtryVol', _cofRows, r=>r.bags, '#8a5a33');
+  buildCountryStackedBar('cofCtryFob', _cofRows, r=>r.fob_usd, '#8a5a33');
   // Seasonal index
   (()=>{ const byYM=aggByMonth(_cofRows,r=>r.bags); const ys=Object.keys(byYM).map(Number).sort();
     const avg=Array(12).fill(0).map((_,m)=>{ const v=ys.map(y=>byYM[y][m]).filter(v=>v>0); return v.length?v.reduce((a,b)=>a+b)/v.length:0; });
     const grand=avg.reduce((a,b)=>a+b,0)/12||1;
-    mkChart('cofSeasonIdx',{type:'line',data:{labels:MONTHS,datasets:[{label:'Index',data:avg.map(v=>+((v/grand)*100).toFixed(1)),borderColor:'#c8773a',backgroundColor:'#c8773a28',fill:true,borderWidth:2.5,tension:.35,pointRadius:5,pointBackgroundColor:'#c8773a',pointBorderColor:'#fff',pointBorderWidth:2,pointHoverRadius:7}]},options:{...lightLineOpts({scales:{x:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'}},y:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'},title:{display:true,text:'Index (avg=100)',color:TCL,font:{size:11}}}}})}});
+    mkChart('cofSeasonIdx',{type:'line',data:{labels:MONTHS,datasets:[{label:'Index',data:avg.map(v=>+((v/grand)*100).toFixed(1)),borderColor:'#8a5a33',backgroundColor:'#8a5a3328',fill:true,borderWidth:2.5,tension:.35,pointRadius:5,pointBackgroundColor:'#8a5a33',pointBorderColor:'#fff',pointBorderWidth:2,pointHoverRadius:7}]},options:{...lightLineOpts({scales:{x:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'}},y:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'},title:{display:true,text:'Index (avg=100)',color:TCL,font:{size:11}}}}})}});
   })();
   // Subtype annual bars
-  const _cofSts=[{k:'arabica_green',c:'#c8773a',l:'Arabica'},{k:'soluble',c:'#f5c890',l:'Soluble/Instant'}];
+  const _cofSts=[{k:'arabica_green',c:'#8a5a33',l:'Arabica'},{k:'soluble',c:'#f5c890',l:'Soluble/Instant'}];
   mkChart('cofSubtypeAnn',{type:'bar',data:{labels:YEARS.filter(y=>y>=yf&&y<=yt),datasets:_cofSts.map(st=>({label:st.l,data:aggByYear(filterRows({commodity:'coffee',subtype:st.k,yearFrom:yf,yearTo:yt}),r=>r.bags).map(d=>d.val),backgroundColor:st.c+'66',borderColor:st.c,borderWidth:1.5,borderRadius:3,stack:'s'}))},options:{responsive:true,maintainAspectRatio:false,animation:{duration:300},interaction:{mode:'index',intersect:false},plugins:{legend:{display:true,position:'top',labels:{color:TC,boxWidth:10,padding:10,font:{size:10}}}},scales:{x:{grid:{color:GC},stacked:true,ticks:{color:TC,font:{size:10}}},y:{grid:{color:GC},stacked:true,ticks:{color:TC,font:{size:10},callback:v=>fmtShort(v)}}}}});
 }
 function renderCoffeeDestTable() {
   const latestYear = YEARS[YEARS.length-1];
   document.getElementById('coffee-dest-period').textContent = latestYear;
   const rows = filterRows({commodity:'coffee',yearFrom:latestYear,yearTo:latestYear});
-  renderDestTable('coffee-tbl-vol', aggByCountry(rows,r=>r.bags), 'Volume (60kg bags)', '#c8773a');
-  renderDestTable('coffee-tbl-fob', aggByCountry(rows,r=>r.fob_usd), 'FOB USD', '#c8773a');
+  renderDestTable('coffee-tbl-vol', aggByCountry(rows,r=>r.bags), 'Volume (60kg bags)', '#8a5a33');
+  renderDestTable('coffee-tbl-fob', aggByCountry(rows,r=>r.fob_usd), 'FOB USD', '#8a5a33');
 }
 
 // ── Cotton page ───────────────────────────────────────────────────────────────
@@ -2113,27 +2114,27 @@ function renderCotton() {
   const annFOB = aggByYear(filterRows({commodity:'cotton',yearFrom:yf,yearTo:yt}), r=>r.fob_usd);
   const annYrs = YEARS.filter(y=>y>=yf&&y<=yt);
   mkChart('cottonAnnual',{type:'bar',data:{labels:annYrs,datasets:[
-    {type:'bar',label:'Volume',data:annVol.filter(d=>d.year>=yf&&d.year<=yt).map(d=>d.val),backgroundColor:'rgba(74,184,216,.3)',borderColor:'#4ab8d8',borderWidth:1.5,borderRadius:3,yAxisID:'y'},
+    {type:'bar',label:'Volume',data:annVol.filter(d=>d.year>=yf&&d.year<=yt).map(d=>d.val),backgroundColor:'rgba(74,184,216,.3)',borderColor:'#3f6ea8',borderWidth:1.5,borderRadius:3,yAxisID:'y'},
     {type:'line',label:'FOB',data:annFOB.filter(d=>d.year>=yf&&d.year<=yt).map(d=>d.val/1e9),borderColor:'#a0e0f8',borderWidth:2,tension:.35,pointRadius:2,yAxisID:'y2'},
   ]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:300},interaction:{mode:'index',intersect:false},plugins:{legend:{display:false}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:10}}},y:{grid:{color:GC},ticks:{color:TC,font:{size:10},callback:v=>fmtShort(v)}},y2:{position:'right',grid:{display:false},ticks:{color:TC,font:{size:10},callback:v=>v+'B'}}}}});
 
 
   // ── Analyst seasonality charts ──────────────────────────────────────
-  buildYearToggles('cotton-yr-toggles','renderCotton()','#4ab8d8');
+  buildYearToggles('cotton-yr-toggles','renderCotton()','#3f6ea8');
   const _cotActiveYrs = getActiveYears('cotton-yr-toggles');
   const _cotRows  = filterRows({commodity:'cotton',yearFrom:yf,yearTo:yt})
                      .filter(r => _cotActiveYrs.includes(r.year));
   buildCumulativeSeasonChart('cotCumVol',   _cotRows, r=>(unit==='bales'?r.bales_480lb:r.mt), 'cotCumLeg');
   buildCumulativeSeasonChart('cotCumFob',   _cotRows, r=>r.fob_usd, 'cotCumFobLeg');
-  buildSeasonChart('cotMonVol', _cotRows, '#4ab8d8', r=>(unit==='bales'?r.bales_480lb:r.mt), 'cotMonLeg');
-  buildSeasonChart('cotMonFob', _cotRows, '#4ab8d8', r=>r.fob_usd, 'cotMonFobLeg');
-  buildCountryStackedBar('cotCtryVol', _cotRows, r=>(unit==='bales'?r.bales_480lb:r.mt), '#4ab8d8');
-  buildCountryStackedBar('cotCtryFob', _cotRows, r=>r.fob_usd, '#4ab8d8');
+  buildSeasonChart('cotMonVol', _cotRows, '#3f6ea8', r=>(unit==='bales'?r.bales_480lb:r.mt), 'cotMonLeg');
+  buildSeasonChart('cotMonFob', _cotRows, '#3f6ea8', r=>r.fob_usd, 'cotMonFobLeg');
+  buildCountryStackedBar('cotCtryVol', _cotRows, r=>(unit==='bales'?r.bales_480lb:r.mt), '#3f6ea8');
+  buildCountryStackedBar('cotCtryFob', _cotRows, r=>r.fob_usd, '#3f6ea8');
   // Seasonal index
   (()=>{ const byYM=aggByMonth(_cotRows,r=>(unit==='bales'?r.bales_480lb:r.mt)); const ys=Object.keys(byYM).map(Number).sort();
     const avg=Array(12).fill(0).map((_,m)=>{ const v=ys.map(y=>byYM[y][m]).filter(v=>v>0); return v.length?v.reduce((a,b)=>a+b)/v.length:0; });
     const grand=avg.reduce((a,b)=>a+b,0)/12||1;
-    mkChart('cottonSeasonIdx',{type:'line',data:{labels:MONTHS,datasets:[{label:'Index',data:avg.map(v=>+((v/grand)*100).toFixed(1)),borderColor:'#4ab8d8',backgroundColor:'#4ab8d828',fill:true,borderWidth:2.5,tension:.35,pointRadius:5,pointBackgroundColor:'#4ab8d8',pointBorderColor:'#fff',pointBorderWidth:2,pointHoverRadius:7}]},options:{...lightLineOpts({scales:{x:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'}},y:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'},title:{display:true,text:'Index (avg=100)',color:TCL,font:{size:11}}}}})}});
+    mkChart('cottonSeasonIdx',{type:'line',data:{labels:MONTHS,datasets:[{label:'Index',data:avg.map(v=>+((v/grand)*100).toFixed(1)),borderColor:'#3f6ea8',backgroundColor:'#3f6ea828',fill:true,borderWidth:2.5,tension:.35,pointRadius:5,pointBackgroundColor:'#3f6ea8',pointBorderColor:'#fff',pointBorderWidth:2,pointHoverRadius:7}]},options:{...lightLineOpts({scales:{x:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'}},y:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'},title:{display:true,text:'Index (avg=100)',color:TCL,font:{size:11}}}}})}});
   })();
 
   // ── Marketing Year charts — deferred so page paints first ──────────────
@@ -2145,8 +2146,8 @@ function renderCotton() {
     buildMYMonthlyChart('cotMYMonFob', _cotMYRows, 'cotton', COM_COLORS['cotton'], r=>r.fob_usd, 'cotMYMonFobLeg');
     buildTradingDeskSummary('cotSummary', 'cotton', _cotMYRows, r=>r.mt, r=>r.fob_usd, 'MT');
   }, 50);
-  renderDestTable('cotton-tbl-vol', aggByCountry(filterRows({commodity:'cotton',yearFrom:latestYear,yearTo:latestYear}),volFn), unitLabel, '#4ab8d8');
-  renderDestTable('cotton-tbl-fob', aggByCountry(filterRows({commodity:'cotton',yearFrom:latestYear,yearTo:latestYear}),r=>r.fob_usd), 'FOB USD', '#4ab8d8');
+  renderDestTable('cotton-tbl-vol', aggByCountry(filterRows({commodity:'cotton',yearFrom:latestYear,yearTo:latestYear}),volFn), unitLabel, '#3f6ea8');
+  renderDestTable('cotton-tbl-fob', aggByCountry(filterRows({commodity:'cotton',yearFrom:latestYear,yearTo:latestYear}),r=>r.fob_usd), 'FOB USD', '#3f6ea8');
 }
 
 // ── Sugar page ────────────────────────────────────────────────────────────────
@@ -2175,7 +2176,7 @@ function renderSugar() {
   });
 
   // Stacked annual
-  const subtypes=[{k:'raw_cane',c:'#e8c84a'},{k:'raw_beet',c:'#f5dd78'},{k:'refined',c:'#faeeb8'}];
+  const subtypes=[{k:'raw_cane',c:'#3c8d5a'},{k:'raw_beet',c:'#f5dd78'},{k:'refined',c:'#faeeb8'}];
   const sLabels={raw_cane:'Raw cane',raw_beet:'Raw beet',refined:'Refined white'};
   mkChart('sugarAnnual',{type:'bar',data:{labels:annYrs,datasets:subtypes.map(st=>({
     label:sLabels[st.k],
@@ -2185,21 +2186,21 @@ function renderSugar() {
 
 
   // ── Analyst seasonality charts ──────────────────────────────────────
-  buildYearToggles('sugar-yr-toggles','renderSugar()','#e8c84a');
+  buildYearToggles('sugar-yr-toggles','renderSugar()','#3c8d5a');
   const _sugActiveYrs = getActiveYears('sugar-yr-toggles');
   const _sugRows  = filterRows({commodity:'sugar',yearFrom:yf,yearTo:yt})
                      .filter(r => _sugActiveYrs.includes(r.year));
   buildCumulativeSeasonChart('sugCumVol',   _sugRows, r=>r.mt, 'sugCumLeg');
   buildCumulativeSeasonChart('sugCumFob',   _sugRows, r=>r.fob_usd, 'sugCumFobLeg');
-  buildSeasonChart('sugMonVol', _sugRows, '#e8c84a', r=>r.mt, 'sugMonLeg');
-  buildSeasonChart('sugMonFob', _sugRows, '#e8c84a', r=>r.fob_usd, 'sugMonFobLeg');
-  buildCountryStackedBar('sugCtryVol', _sugRows, r=>r.mt, '#e8c84a');
-  buildCountryStackedBar('sugCtryFob', _sugRows, r=>r.fob_usd, '#e8c84a');
+  buildSeasonChart('sugMonVol', _sugRows, '#3c8d5a', r=>r.mt, 'sugMonLeg');
+  buildSeasonChart('sugMonFob', _sugRows, '#3c8d5a', r=>r.fob_usd, 'sugMonFobLeg');
+  buildCountryStackedBar('sugCtryVol', _sugRows, r=>r.mt, '#3c8d5a');
+  buildCountryStackedBar('sugCtryFob', _sugRows, r=>r.fob_usd, '#3c8d5a');
   // Seasonal index
   (()=>{ const byYM=aggByMonth(_sugRows,r=>r.mt); const ys=Object.keys(byYM).map(Number).sort();
     const avg=Array(12).fill(0).map((_,m)=>{ const v=ys.map(y=>byYM[y][m]).filter(v=>v>0); return v.length?v.reduce((a,b)=>a+b)/v.length:0; });
     const grand=avg.reduce((a,b)=>a+b,0)/12||1;
-    mkChart('sugarSeasonIdx',{type:'line',data:{labels:MONTHS,datasets:[{label:'Index',data:avg.map(v=>+((v/grand)*100).toFixed(1)),borderColor:'#e8c84a',backgroundColor:'#e8c84a28',fill:true,borderWidth:2.5,tension:.35,pointRadius:5,pointBackgroundColor:'#e8c84a',pointBorderColor:'#fff',pointBorderWidth:2,pointHoverRadius:7}]},options:{...lightLineOpts({scales:{x:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'}},y:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'},title:{display:true,text:'Index (avg=100)',color:TCL,font:{size:11}}}}})}});
+    mkChart('sugarSeasonIdx',{type:'line',data:{labels:MONTHS,datasets:[{label:'Index',data:avg.map(v=>+((v/grand)*100).toFixed(1)),borderColor:'#3c8d5a',backgroundColor:'#3c8d5a28',fill:true,borderWidth:2.5,tension:.35,pointRadius:5,pointBackgroundColor:'#3c8d5a',pointBorderColor:'#fff',pointBorderWidth:2,pointHoverRadius:7}]},options:{...lightLineOpts({scales:{x:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'}},y:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'},title:{display:true,text:'Index (avg=100)',color:TCL,font:{size:11}}}}})}});
   })();
 
   // ── Marketing Year charts — deferred so page paints first ──────────────
@@ -2211,8 +2212,8 @@ function renderSugar() {
     buildMYMonthlyChart('sugMYMonFob', _sugMYRows, 'sugar', COM_COLORS['sugar'], r=>r.fob_usd, 'sugMYMonFobLeg');
     buildTradingDeskSummary('sugSummary', 'sugar', _sugMYRows, r=>r.mt, r=>r.fob_usd, 'MT');
   }, 50);
-  renderDestTable('sugar-tbl-vol', aggByCountry(filterRows({commodity:'sugar',yearFrom:latestYear,yearTo:latestYear}),r=>r.mt), 'MT', '#e8c84a');
-  renderDestTable('sugar-tbl-fob', aggByCountry(filterRows({commodity:'sugar',yearFrom:latestYear,yearTo:latestYear}),r=>r.fob_usd), 'FOB USD', '#e8c84a');
+  renderDestTable('sugar-tbl-vol', aggByCountry(filterRows({commodity:'sugar',yearFrom:latestYear,yearTo:latestYear}),r=>r.mt), 'MT', '#3c8d5a');
+  renderDestTable('sugar-tbl-fob', aggByCountry(filterRows({commodity:'sugar',yearFrom:latestYear,yearTo:latestYear}),r=>r.fob_usd), 'FOB USD', '#3c8d5a');
 }
 
 // ── Soybeans page ─────────────────────────────────────────────────────────────
@@ -2243,7 +2244,7 @@ function renderSoy() {
     kpiEl.appendChild(d);
   });
 
-  const allSoyTypes=[{k:'raw_soybeans',c:'#6ec86a'},{k:'soybean_meal',c:'#92e88e'},{k:'soybean_oil',c:'#c0f5be'}];
+  const allSoyTypes=[{k:'raw_soybeans',c:'#7d8f2f'},{k:'soybean_meal',c:'#92e88e'},{k:'soybean_oil',c:'#c0f5be'}];
   const activeSoyTypes = subtype ? allSoyTypes.filter(s=>s.k===subtype) : allSoyTypes;
   const sLbls={raw_soybeans:'Raw soybeans',soybean_meal:'Soybean meal',soybean_oil:'Soybean oil'};
   mkChart('soyAnnual',{type:'bar',data:{labels:annYrs,datasets:activeSoyTypes.map(st=>({
@@ -2254,7 +2255,7 @@ function renderSoy() {
 
 
   // Analyst seasonality charts
-  buildYearToggles('soy-yr-toggles','renderSoy()','#6ec86a');
+  buildYearToggles('soy-yr-toggles','renderSoy()','#7d8f2f');
   const _soyActiveYrs = getActiveYears('soy-yr-toggles');
   const _soyRows  = filterRows({commodity:'soybeans',yearFrom:yf,yearTo:yt})
                      .filter(r => _soyActiveYrs.includes(r.year));
@@ -2262,16 +2263,16 @@ function renderSoy() {
   const _soyFobFn = r=>r.fob_usd;
   buildCumulativeSeasonChart('soyCumVol',   _soyRows, _soyVolFn, 'soyCumLeg');
   buildCumulativeSeasonChart('soyCumFob',   _soyRows, _soyFobFn, 'soyCumFobLeg');
-  buildSeasonChart('soyMonVol', _soyRows, '#6ec86a', _soyVolFn, 'soyMonLeg');
-  buildSeasonChart('soyMonFob', _soyRows, '#6ec86a', _soyFobFn, 'soyMonFobLeg');
-  buildCountryStackedBar('soyCtryVol', _soyRows, _soyVolFn, '#6ec86a');
-  buildCountryStackedBar('soyCtryFob', _soyRows, _soyFobFn, '#6ec86a');
+  buildSeasonChart('soyMonVol', _soyRows, '#7d8f2f', _soyVolFn, 'soyMonLeg');
+  buildSeasonChart('soyMonFob', _soyRows, '#7d8f2f', _soyFobFn, 'soyMonFobLeg');
+  buildCountryStackedBar('soyCtryVol', _soyRows, _soyVolFn, '#7d8f2f');
+  buildCountryStackedBar('soyCtryFob', _soyRows, _soyFobFn, '#7d8f2f');
   const _soyByYM  = aggByMonth(_soyRows, _soyVolFn);
   const _soyYs    = Object.keys(_soyByYM).map(Number).sort();
   const _soyAvg   = Array(12).fill(0).map((_,m)=>{ const v=_soyYs.map(y=>_soyByYM[y][m]).filter(v=>v>0); return v.length?v.reduce((a,b)=>a+b)/v.length:0; });
   const _soyGrand = _soyAvg.reduce((a,b)=>a+b,0)/12||1;
   const _soyIdx   = _soyAvg.map(v=>+((v/_soyGrand)*100).toFixed(1));
-  mkChart('soySeasonIdx',{type:'line',data:{labels:MONTHS,datasets:[{label:'Index',data:_soyIdx,borderColor:'#6ec86a',backgroundColor:'#6ec86a28',fill:true,borderWidth:2.5,tension:.35,pointRadius:5,pointBackgroundColor:'#6ec86a',pointBorderColor:'#fff',pointBorderWidth:2,pointHoverRadius:7}]},options:{...lightLineOpts({scales:{x:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'}},y:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'},title:{display:true,text:'Index (avg=100)',color:TCL,font:{size:11}}}}})}});
+  mkChart('soySeasonIdx',{type:'line',data:{labels:MONTHS,datasets:[{label:'Index',data:_soyIdx,borderColor:'#7d8f2f',backgroundColor:'#7d8f2f28',fill:true,borderWidth:2.5,tension:.35,pointRadius:5,pointBackgroundColor:'#7d8f2f',pointBorderColor:'#fff',pointBorderWidth:2,pointHoverRadius:7}]},options:{...lightLineOpts({scales:{x:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'}},y:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'},title:{display:true,text:'Index (avg=100)',color:TCL,font:{size:11}}}}})}});
 
 
   // ── Marketing Year charts — deferred so page paints first ──────────────
@@ -2283,8 +2284,8 @@ function renderSoy() {
     buildMYMonthlyChart('soyMYMonFob', _soyMYRows, 'soybeans', COM_COLORS['soybeans'], r=>r.fob_usd, 'soyMYMonFobLeg');
     buildTradingDeskSummary('soySummary', 'soybeans', _soyMYRows, r=>r.mt, r=>r.fob_usd, 'MT');
   }, 50);
-  renderDestTable('soy-tbl-vol',aggByCountry(filterRows({commodity:'soybeans',yearFrom:latestYear,yearTo:latestYear}),r=>r.mt),'MT','#6ec86a');
-  renderDestTable('soy-tbl-fob',aggByCountry(filterRows({commodity:'soybeans',yearFrom:latestYear,yearTo:latestYear}),r=>r.fob_usd),'FOB USD','#6ec86a');
+  renderDestTable('soy-tbl-vol',aggByCountry(filterRows({commodity:'soybeans',yearFrom:latestYear,yearTo:latestYear}),r=>r.mt),'MT','#7d8f2f');
+  renderDestTable('soy-tbl-fob',aggByCountry(filterRows({commodity:'soybeans',yearFrom:latestYear,yearTo:latestYear}),r=>r.fob_usd),'FOB USD','#7d8f2f');
 }
 
 // ── Corn page ─────────────────────────────────────────────────────────────────
@@ -2314,13 +2315,13 @@ function renderCorn() {
   });
 
   mkChart('cornAnnual',{type:'bar',data:{labels:annYrs,datasets:[
-    {type:'bar',label:'Volume MT',data:aggByYear(filterRows({commodity:'corn',yearFrom:yf,yearTo:yt}),r=>r.mt).filter(d=>d.year>=yf&&d.year<=yt).map(d=>d.val),backgroundColor:'rgba(232,168,74,.3)',borderColor:'#e8a84a',borderWidth:1.5,borderRadius:3,yAxisID:'y'},
+    {type:'bar',label:'Volume MT',data:aggByYear(filterRows({commodity:'corn',yearFrom:yf,yearTo:yt}),r=>r.mt).filter(d=>d.year>=yf&&d.year<=yt).map(d=>d.val),backgroundColor:'rgba(232,168,74,.3)',borderColor:'#b8860b',borderWidth:1.5,borderRadius:3,yAxisID:'y'},
     {type:'line',label:'FOB $B',data:aggByYear(filterRows({commodity:'corn',yearFrom:yf,yearTo:yt}),r=>r.fob_usd).filter(d=>d.year>=yf&&d.year<=yt).map(d=>d.val/1e9),borderColor:'#f5c472',borderWidth:2,tension:.35,pointRadius:2,yAxisID:'y2'},
   ]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:300},interaction:{mode:'index',intersect:false},plugins:{legend:{display:false}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:10}}},y:{grid:{color:GC},ticks:{color:TC,font:{size:10},callback:v=>fmtShort(v)}},y2:{position:'right',grid:{display:false},ticks:{color:TC,font:{size:10},callback:v=>v+'B'}}}}});
 
 
   // Analyst seasonality charts
-  buildYearToggles('corn-yr-toggles','renderCorn()','#e8a84a');
+  buildYearToggles('corn-yr-toggles','renderCorn()','#b8860b');
   const _corActiveYrs = getActiveYears('corn-yr-toggles');
   const _corRows  = filterRows({commodity:'corn',yearFrom:yf,yearTo:yt})
                      .filter(r => _corActiveYrs.includes(r.year));
@@ -2328,16 +2329,16 @@ function renderCorn() {
   const _corFobFn = r=>r.fob_usd;
   buildCumulativeSeasonChart('corCumVol',   _corRows, _corVolFn, 'corCumLeg');
   buildCumulativeSeasonChart('corCumFob',   _corRows, _corFobFn, 'corCumFobLeg');
-  buildSeasonChart('corMonVol', _corRows, '#e8a84a', _corVolFn, 'corMonLeg');
-  buildSeasonChart('corMonFob', _corRows, '#e8a84a', _corFobFn, 'corMonFobLeg');
-  buildCountryStackedBar('corCtryVol', _corRows, _corVolFn, '#e8a84a');
-  buildCountryStackedBar('corCtryFob', _corRows, _corFobFn, '#e8a84a');
+  buildSeasonChart('corMonVol', _corRows, '#b8860b', _corVolFn, 'corMonLeg');
+  buildSeasonChart('corMonFob', _corRows, '#b8860b', _corFobFn, 'corMonFobLeg');
+  buildCountryStackedBar('corCtryVol', _corRows, _corVolFn, '#b8860b');
+  buildCountryStackedBar('corCtryFob', _corRows, _corFobFn, '#b8860b');
   const _corByYM  = aggByMonth(_corRows, _corVolFn);
   const _corYs    = Object.keys(_corByYM).map(Number).sort();
   const _corAvg   = Array(12).fill(0).map((_,m)=>{ const v=_corYs.map(y=>_corByYM[y][m]).filter(v=>v>0); return v.length?v.reduce((a,b)=>a+b)/v.length:0; });
   const _corGrand = _corAvg.reduce((a,b)=>a+b,0)/12||1;
   const _corIdx   = _corAvg.map(v=>+((v/_corGrand)*100).toFixed(1));
-  mkChart('cornSeasonIdx',{type:'line',data:{labels:MONTHS,datasets:[{label:'Index',data:_corIdx,borderColor:'#e8a84a',backgroundColor:'#e8a84a28',fill:true,borderWidth:2.5,tension:.35,pointRadius:5,pointBackgroundColor:'#e8a84a',pointBorderColor:'#fff',pointBorderWidth:2,pointHoverRadius:7}]},options:{...lightLineOpts({scales:{x:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'}},y:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'},title:{display:true,text:'Index (avg=100)',color:TCL,font:{size:11}}}}})}});
+  mkChart('cornSeasonIdx',{type:'line',data:{labels:MONTHS,datasets:[{label:'Index',data:_corIdx,borderColor:'#b8860b',backgroundColor:'#b8860b28',fill:true,borderWidth:2.5,tension:.35,pointRadius:5,pointBackgroundColor:'#b8860b',pointBorderColor:'#fff',pointBorderWidth:2,pointHoverRadius:7}]},options:{...lightLineOpts({scales:{x:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'}},y:{grid:{color:GCL},ticks:{color:TCL,font:{size:11}},border:{color:'#d1d5db'},title:{display:true,text:'Index (avg=100)',color:TCL,font:{size:11}}}}})}});
 
 
   // ── Marketing Year charts — deferred so page paints first ──────────────
@@ -2349,8 +2350,8 @@ function renderCorn() {
     buildMYMonthlyChart('corMYMonFob', _corMYRows, 'corn', COM_COLORS['corn'], r=>r.fob_usd, 'corMYMonFobLeg');
     buildTradingDeskSummary('corSummary', 'corn', _corMYRows, r=>r.mt, r=>r.fob_usd, 'MT');
   }, 50);
-  renderDestTable('corn-tbl-vol',aggByCountry(filterRows({commodity:'corn',yearFrom:latestYear,yearTo:latestYear}),r=>r.mt),'MT','#e8a84a');
-  renderDestTable('corn-tbl-fob',aggByCountry(filterRows({commodity:'corn',yearFrom:latestYear,yearTo:latestYear}),r=>r.fob_usd),'FOB USD','#e8a84a');
+  renderDestTable('corn-tbl-vol',aggByCountry(filterRows({commodity:'corn',yearFrom:latestYear,yearTo:latestYear}),r=>r.mt),'MT','#b8860b');
+  renderDestTable('corn-tbl-fob',aggByCountry(filterRows({commodity:'corn',yearFrom:latestYear,yearTo:latestYear}),r=>r.fob_usd),'FOB USD','#b8860b');
 }
 
 // ── Shared destination table ───────────────────────────────────────────────────
@@ -2519,7 +2520,7 @@ function renderDestinations() {
     options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:{duration:300},plugins:{legend:{display:false}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:10},callback:v=>fmtShort(v)}},y:{grid:{display:false},ticks:{color:TC,font:{size:10}}}}}});
 
   // Pie
-  mkChart('destPieChart',{type:'doughnut',data:{labels:top10.map(x=>x[0]),datasets:[{data:top10.map(x=>x[1]),backgroundColor:PALETTE.slice(0,10),borderColor:'#12151f',borderWidth:2,hoverOffset:6}]},
+  mkChart('destPieChart',{type:'doughnut',data:{labels:top10.map(x=>x[0]),datasets:[{data:top10.map(x=>x[1]),backgroundColor:PALETTE.slice(0,10),borderColor:'#ffffff',borderWidth:2,hoverOffset:6}]},
     options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{position:'right',labels:{color:TC,boxWidth:9,padding:8,font:{size:10}}},tooltip:{callbacks:{label:c=>` ${c.label}: ${fmtFull(c.raw)} (${(c.raw/tot*100).toFixed(1)}%)`}}}}});
 
   // Populate country multi-select

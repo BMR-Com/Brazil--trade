@@ -2,7 +2,7 @@
 // signal, the arabica/robusta arb, Colombia, Vietnam, ICO and the world balance come from coffee/data/coffee.json
 // (built by coffee/scripts/build.py); COT, spreads/vol, seasonality and technicals use the desk modules with KC.
 const Coffee = (() => {
-  let built = false, tab = 'kc-primer', K = null;
+  let built = false, tab = 'kc-outlook', K = null;
   const TABS = [['kc-primer', 'Primer'], ['kc-geo', "Where it's grown, trade &amp; weather"], ['kc-bal', 'World balance'], ['kc-br', 'Brazil: basis ladder &amp; exports'], ['kc-cecafe', 'Cecafé daily registrations'], ['kc-wx', 'Brazil weather by production'],
     ['kc-certs', 'Certified stocks &amp; structure'], ['kc-cprof', 'Certs profile &amp; delivery economics'], ['kc-deliv', 'Deliveries'], ['kc-newc', 'KC contract: old vs new'], ['kc-arb', 'Arabica / robusta'], ['kc-orig', 'Colombia, Vietnam &amp; ICO'], ['kc-cons', 'Consumer stocks &amp; roasters'], ['kc-col', 'Centrals &amp; Col'], ['kc-diffs', 'Differentials'],
     ['kc-flows', 'Futures, options &amp; COT'], ['kc-rv', 'Spreads &amp; vol'], ['kc-outlook', 'Outlook'], ['kc-reports', 'Reports'], ['kc-seas', 'Seasonality &amp; technicals']];
@@ -840,28 +840,6 @@ const Coffee = (() => {
       { label: 'Managed money net', data: C.mm_net.slice(i0), borderColor: '#c0392b', pointRadius: 0 }] } });
   }
 
-  async function outlook() {
-    await load();
-    const W = K.psd.World, n = W.years.length - 1, St = K.structure.now, A = K.arb.now, L = K.brazil.ladder, BE = K.br_exports.belgium.now, C = K.cot.now;
-    const tilt = (v, t) => v > t ? '<span class="up">supportive</span>' : v < -t ? '<span class="dn">bearish</span>' : 'neutral';
-    const t6 = L.find(x => x.key === 't6') || L[0];
-    const F = [
-      ['World balance', tilt(-(W.prod[n] - W.cons[n]), 2), `USDA: production ${f1(W.prod[n])}m bags against consumption ${f1(W.cons[n])}m (${W.prod[n] >= W.cons[n] ? 'surplus' : 'deficit'} ${f1(Math.abs(W.prod[n] - W.cons[n]))}m); ending stocks ${f1(W.end[n])}m.`],
-      ['Curve and certs', tilt(St.spread, 3), `Front spread ${sgn(St.spread, 1, '¢')} (${ord(St.pct_regime ?? St.pct5y)} since Dec 2023, when re-grading old certs was barred)${K.certs_ice ? `; ICE certs ${f0(K.certs_ice.now.total / 1000)}k bags, ${f0(K.certs_ice.now.pending / 1000)}k pending grading` : ''}: ${St.spread > 0 ? 'the market still pays for nearby coffee' : 'the curve is in carry, nearby supply is comfortable'}.`],
-      ['Brazil physical', tilt((t6.pct ?? 50) - 50, 25), `${t6.name} at ${sgn(t6.basis, 1, '¢')} under KC, ${ord(t6.pct)} of 5 years: ${(t6.pct ?? 50) < 30 ? 'Brazil is offering coffee at a deep discount' : (t6.pct ?? 50) > 70 ? 'origin is holding coffee back' : 'normal selling'}.`],
-      ['Certification flow', tilt(-(BE.vs_avg || 0), 30), `Brazil green to Belgium ${sgn(BE.vs_avg, 0, '%')} vs normal over ${BE.months}${BE.vs_avg > 30 ? ': more coffee heading for ICE grading, which would rebuild certs and ease the inversion' : ''}.`],
-      ['Robusta substitution', tilt(-(A.pct5y - 50), 30), `Arabica − robusta ${f0(A.arb)} $/t (${ord(A.pct5y)} of 5 years)${A.pct5y > 70 ? ': roasters have reason to blend more robusta' : ''}.`],
-      ['Funds', tilt(-(C.pct5y - 50), 30), `Managed money net ${sgn(C.mm_net, 0)} contracts (${ord(C.pct5y)} of 5 years) on ${C.date}.`],
-    ];
-    body().innerHTML = `<div class="card"><h2>Coffee outlook factors</h2><div class="tbl"><table>${F.map(([a, t, x]) => `<tr><td class="l"><b>${a}</b></td><td>${t}</td><td class="l sv-w">${x}</td></tr>`).join('')}</table></div>
-        <p class="note">Rule-of-thumb read of the data on these tabs; not a forecast.</p></div>
-      <div id="kcTech" style="margin-top:12px"></div>
-      <div class="grid g2" style="margin-top:12px"><div class="card"><h2>Next events</h2><div id="kcCal"></div></div><div class="card"><h2>Coffee headlines</h2><div id="kcNews"></div></div></div>
-      <div id="kcSzUp" style="margin-top:12px"></div>`;
-    Tech.mount($('#kcTech'), ['KC']);
-    try { MktStudy.upcoming($('#kcSzUp'), ['KC'], () => $('#kcTabs button[data-t="kc-seas"]').click()); } catch (e) { /* no seasonal data yet */ }
-    try { Intel.calendar($('#kcCal'), { markets: ['KC'], days: 30, minImp: 1 }); } catch (e) { $('#kcCal').innerHTML = '<p class="note">Calendar not available.</p>'; }
-    try { Intel.news($('#kcNews'), { tags: ['coffee'], n: 20, chips: false }); } catch (e) { $('#kcNews').innerHTML = '<p class="note">No headlines.</p>'; }
-  }
+  function outlook() { Overview.page(body(), { sym: 'KC', tech: ['KC'], tags: ['coffee'] }); }
   return { show };
 })();

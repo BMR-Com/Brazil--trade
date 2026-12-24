@@ -214,8 +214,9 @@ header p{font-size:.75rem;opacity:.8;margin-top:2px}
 #siteFooter{max-width:1800px;margin:0 auto 24px;padding:12px 14px;font-size:.72rem;color:#666;border-top:1px solid #d5dbe3}
 @media(max-width:900px){.icharts{grid-template-columns:1fr}.ibrief{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="assets/frame.css?v=20261224b">
 </head>
-<body>
+<body class="fr fr-oncall">
 <div id="loading"><div class="spin"></div><h2>Loading Cotton On-Call Data</h2><p id="lmsg" style="font-size:.82rem;color:#555">Fetching CSV...</p></div>
 <header>
   <div><h1><span style="color:#ffe066">BMR-Com</span> · Cotton On-Call Intelligence</h1><p>CFTC unfixed call sales &amp; purchases &middot; linked to COT, WASDE and USDA export sales &middot; ICE Cotton No. 2</p></div>
@@ -226,12 +227,12 @@ header p{font-size:.75rem;opacity:.8;margin-top:2px}
 <div class="page">
   <div id="err"></div>
   <div class="isec" id="intelSec">
-    <div class="ihdr"><div><h2>&#129517; Weekly On-Call Brief</h2><p id="intelSub">Loading…</p></div></div>
+    <div class="ihdr"><div><h2>Weekly On-Call Brief</h2><p id="intelSub">Loading…</p></div></div>
     <div class="ikpis" id="intelKpis"></div>
     <div class="ibrief" id="intelBrief"></div>
     <div class="inote">BMR-Com weekly read of the CFTC Cotton On-Call report alongside COT positioning, USDA trade forecasts and export sales. Commentary for research and discussion — not investment advice.</div>
   </div>
-  <div class="trader-summary"><h3>&#128202; Market Summary</h3><p id="summary-text">Loading analysis...</p></div>
+  <div class="trader-summary"><h3>Market Summary</h3><p id="summary-text">Loading analysis...</p></div>
   <div class="cw">
     <h2>Current Week Report</h2>
     <div class="cw-meta" id="cw-meta"></div>
