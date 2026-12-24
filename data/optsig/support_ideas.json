@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 19:30 UTC",
+ "generated": "2026-12-24 21:31 UTC",
  "note": "Support tests in tight markets: a selloff down to the active contract's own 200-day average while the market still looks tight. Research only, not investment advice; option prices are model values from settlement vols, check live prices.",
  "markets": {
   "SB": {
@@ -57,7 +57,7 @@
      "credit": 0.3,
      "max_loss": 0.95,
      "usd_credit_per_lot": 336,
-     "why": "implied vol 24.9% is at or above 20-day realized 24.4%, so selling the downside under support collects the premium",
+     "why": "implied vol 24.9% is at or above 20-day realized 20.2%, so selling the downside under support collects the premium",
      "vol_date": "2026-12-18",
      "dte": 60
     }
@@ -75,24 +75,24 @@
   "CT": {
    "name": "Cotton",
    "unit": "¢/lb",
-   "asof": "2026-12-23",
+   "asof": "2026-12-24",
    "contract": "Mar 27",
    "ticker": "CTH2027",
-   "px": 89.45,
-   "ma200": 82.91,
-   "dist_pct": 7.9,
-   "off_60d_high_pct": -3.2,
+   "px": 89.12,
+   "ma200": 83.0,
+   "dist_pct": 7.4,
+   "off_60d_high_pct": -3.5,
    "spread": {
     "label": "Mar 27/May 27",
-    "now": -1.1,
-    "pct_1y": 88.0,
-    "chg_5d": -0.25
+    "now": -1.02,
+    "pct_1y": 89.0,
+    "chg_5d": -0.16
    },
    "confirm_kind": "spread",
    "state": "none",
    "why": [
-    "200-day average 82.91 (+7.9% from price)",
-    "Mar 27/May 27 spread -1.10 (88th percentile of the past year, -0.25 over 5 sessions)"
+    "200-day average 83.00 (+7.4% from price)",
+    "Mar 27/May 27 spread -1.02 (89th percentile of the past year, -0.16 over 5 sessions)"
    ]
   },
   "KC": {
@@ -140,7 +140,7 @@
      "credit": 7.164,
      "max_loss": 25.336,
      "usd_credit_per_lot": 2687,
-     "why": "implied vol 37.4% is at or above 20-day realized 31.0%, so selling the downside under support collects the premium",
+     "why": "implied vol 37.4% is at or above 20-day realized 30.2%, so selling the downside under support collects the premium",
      "vol_date": "2026-12-18",
      "dte": 54
     }
@@ -197,7 +197,7 @@
      "credit": 96.3,
      "max_loss": 603.7,
      "usd_credit_per_lot": 963,
-     "why": "implied vol 44.0% is at or above 20-day realized 39.4%, so selling the downside under support collects the premium",
+     "why": "implied vol 44.0% is at or above 20-day realized 39.5%, so selling the downside under support collects the premium",
      "vol_date": "2026-12-18",
      "dte": 56
     }
@@ -215,26 +215,26 @@
    "structure": "Sell the May 27 87/79 put spread",
    "sell": true,
    "value": 2.37,
-   "value_now": 2.76,
-   "F_now": 90.55,
-   "date_now": "2026-12-23",
-   "most_lost": 5.24,
-   "usd": 1379,
-   "usd_lost": 2621,
-   "breakeven": 84.24,
+   "value_now": 3.04,
+   "F_now": 89.27,
+   "date_now": "2026-12-24",
+   "most_lost": 4.96,
+   "usd": 1519,
+   "usd_lost": 2481,
+   "breakeven": 83.96,
    "vol_date": "2026-12-18"
   },
   "KC": {
    "structure": "Sell the Mar 27 262.5/230 put spread",
    "sell": true,
    "value": 5.05,
-   "value_now": 3.22,
-   "F_now": 295.45,
-   "date_now": "2026-12-23",
-   "most_lost": 29.28,
-   "usd": 1207,
-   "usd_lost": 10980,
-   "breakeven": 259.28,
+   "value_now": 3.47,
+   "F_now": 293.15,
+   "date_now": "2026-12-24",
+   "most_lost": 29.03,
+   "usd": 1303,
+   "usd_lost": 10884,
+   "breakeven": 259.03,
    "vol_date": "2026-12-18"
   }
  }
