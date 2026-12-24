@@ -1,14 +1,25 @@
 {
-"generated": "2026-12-24 20:19 UTC",
+"generated": "2026-12-24 23:20 UTC",
 "items": [
 {
 "title": "Cocoa Prices Mixed on West African Weather and Larger Global Supplies",
-"link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQSkwyZzlRX3JrbGFEYWx5MUk4WmNnbklkdHREc0dYOE5vSXFPVnBsb2I4clBSd3VVSEpqUzMzWFFicGZWLVhNbDRYS3Z5ckJETWZhVHFsSHpfM1NOVWhHd25LY01nVUozYTdraXIweXpKaTAzdUFsYjgyWjVJVk1aNzlBelFQOEI3VGlzQ0xTTzZhQV93ZlQwaFFSQU5TVFVqMGxoNlVrYnFSWDhhVmIzNTdhMA?oc=5",
-"source": "Barchart.com",
-"time": "2026-12-24T19:23Z",
+"link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQaE40eHFOYnM4TTUyb3MtRG1FcHU2bDJ6RGZtTi1yenN2VVh2UDg2cnJ2ME1CSld2RjRJWXAtX1N3NFJKYkN6ZlFLdmVpd2VyOEdCNG1reWZHSVZEbExXWWhSWmU5Q2NBbzBJV0JLRW5aOWR6WEZFTU83U2tNSGZCS2FyaHk5M3lBa0ZBNFlhd2l5UzhTY1dIT01mZENxVkk?oc=5",
+"source": "Nasdaq",
+"time": "2026-12-24T20:59Z",
 "topic": "outlet:nationalhogfarmer.com",
 "tags": [
 "cocoa"
+],
+"tier": 3
+},
+{
+"title": "Sugar Prices Settle Lower in Thin Holiday Trade",
+"link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQZFlCV3VIZzk2anl0amhSbzRuV2lJaVhKRFppckhxcGh1OTg0dmluYVV3c0FKeUY2NVh2ZjhOSjNfcGwxZEI0UzNUOF9ObWdIU0JHelFBdVdEYlJnSEppTm1fNkFDOXBFbHJZVmlFMzlRMEppN0FteHBGNkJCdFQ3dTBR?oc=5",
+"source": "Nasdaq",
+"time": "2026-12-24T20:59Z",
+"topic": "outlet:nationalhogfarmer.com",
+"tags": [
+"sugar"
 ],
 "tier": 3
 },
@@ -17,7 +28,7 @@
 "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPMHN6WnREVzU0NFp0YUx0dXFrQ3pTMW1BUUJCNjJSQzhqTklrRHR4NEd6Q3pJWk9NTE9FT0FxZGpoT2hLNDFGMGhTN3BBZlVCWUVKZzJDSDNuTGxCRG5YWmtVcWZDeVNzYjFhU1JTWGp5aUJ4WDhhZUJhRmcyMHk0Tw?oc=5",
 "source": "Nasdaq",
 "time": "2026-12-24T18:50Z",
-"topic": "outlet:barrons.com",
+"topic": "outlet:nationalhogfarmer.com",
 "tags": [
 "sugar"
 ],
@@ -31,17 +42,6 @@
 "topic": "outlet:drovers.com",
 "tags": [
 "cotton"
-],
-"tier": 3
-},
-{
-"title": "Cocoa Prices Supported by West African Crop Concerns",
-"link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOMk5hNUZwS0RraXNGbU9LTWQzWVZ6aGZINWU4a3VDbUNwYkxUb05VRW5nUGJkbFlkUFNsMXB5NnEyd1JueXpULTZpdG1raEd2THk2VFBnbWVkN2FjVWozTGRFWmhudkkyRHRkdm5hbWRKV1VOcGwxemZHZ2tKM0ZiR28wVUlIbW4yTndPVGdWaTlaTURxbF9hcFl2Z0Q?oc=5",
-"source": "Barchart.com",
-"time": "2026-12-24T16:51Z",
-"topic": "outlet:farmprogress.com",
-"tags": [
-"cocoa"
 ],
 "tier": 3
 },
@@ -902,6 +902,17 @@
 "tier": 1
 },
 {
+"title": "Cocoa Pressured by Rising ICE Inventories",
+"link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBWTG1pOGJBVnhxSWs0U21KNFRnTXdfYXRZN0I0MEI0ZWhjZWNuQkQxNXZSOS1oVEVoRlFkejNUcWhkS2doMkVndGVMeWtDRDdOR01UWGQxOC16S2Y4VWlYNW5Nb2FvMmQyblN3aURnZ0FvUFI1bXMzZlZB?oc=5",
+"source": "Nasdaq",
+"time": "2026-12-11T21:54Z",
+"topic": "outlet:barrons.com",
+"tags": [
+"cocoa"
+],
+"tier": 3
+},
+{
 "title": "Sugar Prices Close Higher Despite the Plunge in Crude Oil Prices",
 "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNOG11d2hiM015X1pTV2l2NTk2NkZaNi12NDRHblE1VGZnVG9kdlZsS3owODhXZVB6b29iNEF0WlFRdUw0dHBPQ2tKREE2eGxDeFJvTnF5TGxXVFpZczl5S0U2akh4aFFHN0ZvakROQzFuaWlKTVJBN2stOVExLUF2UWhSN29BS0VadEFGdG5LYlBNWms?oc=5",
 "source": "Nasdaq",
@@ -910,17 +921,6 @@
 "tags": [
 "sugar",
 "crude"
-],
-"tier": 3
-},
-{
-"title": "Cocoa Pressured by Rising ICE Inventories",
-"link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBWTG1pOGJBVnhxSWs0U21KNFRnTXdfYXRZN0I0MEI0ZWhjZWNuQkQxNXZSOS1oVEVoRlFkejNUcWhkS2doMkVndGVMeWtDRDdOR01UWGQxOC16S2Y4VWlYNW5Nb2FvMmQyblN3aURnZ0FvUFI1bXMzZlZB?oc=5",
-"source": "Nasdaq",
-"time": "2026-12-11T21:54Z",
-"topic": "outlet:barrons.com",
-"tags": [
-"cocoa"
 ],
 "tier": 3
 },
