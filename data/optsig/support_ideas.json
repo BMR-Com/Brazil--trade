@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 05:39 UTC",
+ "generated": "2026-12-24 05:41 UTC",
  "note": "Support tests in tight markets: a selloff down to the active contract's own 200-day average while the market still looks tight. Research only, not investment advice; option prices are model values from settlement vols, check live prices.",
  "markets": {
   "SB": {
@@ -57,7 +57,7 @@
      "credit": 0.3,
      "max_loss": 0.95,
      "usd_credit_per_lot": 336,
-     "why": "implied vol 24.9% is at or above 20-day realized 24.5%, so selling the downside under support collects the premium",
+     "why": "implied vol 24.9% is at or above 20-day realized 24.4%, so selling the downside under support collects the premium",
      "vol_date": "2026-12-18",
      "dte": 60
     }
@@ -140,7 +140,7 @@
      "credit": 7.164,
      "max_loss": 25.336,
      "usd_credit_per_lot": 2687,
-     "why": "implied vol 37.4% is at or above 20-day realized 29.9%, so selling the downside under support collects the premium",
+     "why": "implied vol 37.4% is at or above 20-day realized 31.0%, so selling the downside under support collects the premium",
      "vol_date": "2026-12-18",
      "dte": 54
     }
@@ -197,7 +197,7 @@
      "credit": 96.3,
      "max_loss": 603.7,
      "usd_credit_per_lot": 963,
-     "why": "implied vol 44.0% is at or above 20-day realized 39.3%, so selling the downside under support collects the premium",
+     "why": "implied vol 44.0% is at or above 20-day realized 39.4%, so selling the downside under support collects the premium",
      "vol_date": "2026-12-18",
      "dte": 56
     }
