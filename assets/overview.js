@@ -11,16 +11,18 @@ const Overview = (() => {
   const get = u => getJSON(u).catch(() => null), cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
   const home = s => (D.home || {})[s] || Object.entries(D.sym || {}).map(([c, a]) => a.includes(s) ? c : null).filter(Boolean)[0];
 
+  const link = s => { const h = home(s) || ''; return /^http/.test(h) ? h : '#' + h; };       // cotton on the US desk opens the softs desk
+
   // ---------- evidence: one bar per factor, right = supports a higher price, left = points lower ----------
   const force = x => x.d * x.w;
   function evidence(X, o = {}) {
     const F = (X.factors || []).filter(x => !x.risk && Math.abs(force(x)) >= 0.06).sort((a, b) => force(b) - force(a)), mx = Math.max(0.01, ...F.map(x => Math.abs(force(x))));
     if (!F.length) return '<p class="note">No clear evidence either way.</p>';
-    const row = x => { const v = 50 * force(x) / mx; return `<a class="${v > 0 ? 'u' : 'd'}" href="#${x.tab}" title="${esc(x.t)}"><span>${esc(x.name)}</span><b><u style="${v > 0 ? 'left:50%' : 'right:50%'};width:${Math.max(2, Math.abs(v)).toFixed(1)}%"></u></b>${o.full ? `<em>${esc(x.t)}</em>` : ''}</a>`; };
+    const row = x => { const v = 50 * force(x) / mx; return `<a class="${v > 0 ? 'u' : 'd'}" href="${/^http/.test(x.tab) ? x.tab : '#' + x.tab}" title="${esc(x.t)}"><span>${esc(x.name)}</span><b><u style="${v > 0 ? 'left:50%' : 'right:50%'};width:${Math.max(2, Math.abs(v)).toFixed(1)}%"></u></b>${o.full ? `<em>${esc(x.t)}</em>` : ''}</a>`; };
     return `<div class="tor${o.full ? ' full' : ''}"><div class="tor-h"><span></span><b><i>lower</i><i>higher</i></b>${o.full ? '<em></em>' : ''}</div>${F.map(row).join('')}</div>`;
   }
   const risk = X => (X.factors || []).find(x => x.risk);
-  const flips = X => (X.flips || []).length ? `<ul class="flip">${X.flips.map(w => `<li class="${w.k}"${w.full ? ` title="${esc(w.full)}"` : ''}><span>${esc(w.t)}</span> <b>${esc(w.sub)}</b></li>`).join('')}</ul>` : '';
+  const flips = X => (X.flips || []).length ? `<ul class="flip">${X.flips.map(w => `<li class="${w.k}"${w.full ? ` title="${esc(w.full)}"` : ''}><span>${esc(w.t)}${w.move ? ` <i>${esc(w.move)}</i>` : ''}</span> <b>${esc(w.sub)}</b></li>`).join('')}</ul>` : '';
 
   // ---------- price path with the levels that matter ----------
   const COL = { fund: '#7a4b00', flow: '#6a2c91', tech: '#2c5a8a' };
@@ -36,7 +38,7 @@ const Overview = (() => {
     const p = m.price, P = X && X.px; if (!p) return '';
     const L = levelsFor(m), dp = p.dp ?? 2, c = P && P.c && P.c.length > 20 ? P.c : null;
     if (!c && !L.length) return '';
-    const W = 410, H = 236, R = 166, T = 10, B = 20, all = (c || []).concat(L.map(l => l.px), p.last); let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * 0.05 || 1; lo -= pad; hi += pad;
+    const nl = Math.max(3, ...L.map(l => l.name.length)), pl = Math.max(...L.map(l => f(l.px, dp).length), f(p.last, dp).length), W = 410, H = 236, R = Math.round(Math.max(150, 27 + nl * 6 + pl * 6.9)), T = 10, B = 20, all = (c || []).concat(L.map(l => l.px), p.last); let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * 0.05 || 1; lo -= pad; hi += pad;
     const x = i => 2 + (W - R - 8) * i / Math.max(1, (c || [1]).length - 1), y = v => T + (H - T - B) * (hi - v) / (hi - lo);
     const band = (m.anchors || []).find(a => a.kind === 'band' && a.hi > lo && a.px < hi && /fair/i.test(a.name));
     const lab = [...L.map(l => ({ ...l, y: y(l.px) })), { name: 'Now', px: p.last, y: y(p.last), kind: 'now' }].sort((a, b) => a.y - b.y); const gap = 14.5;
@@ -59,15 +61,15 @@ const Overview = (() => {
   const recurring = /weekly export sales|on-call|Commitments of Traders|Index rebalance|BCOM weights/;
   function next(C, s) { const t = new Date().toISOString().slice(0, 10), e = ((C && C.events) || []).filter(e => e.date >= t && e.importance >= 3 && e.markets.includes(s) && !recurring.test(e.event)).sort((a, b) => a.date < b.date ? -1 : 1)[0]; return e ? `<b>${day(e.date)}</b> ${esc(e.event.replace(/\s*\(.*$/, ''))}` : '–'; }
   function board(ms, I, C) {
-    const G = [...new Set(ms.map(m => m.group))], row = m => { const p = m.price, X = I && I.markets[m.sym], L = m.levels || {}, big = X && X.week_x >= 1.5;
-      return `<tr><td class="l mk"><a href="#${home(m.sym)}">${Shell.tick(m.sym)}${esc(m.name)}</a></td><td><b>${f(p.last, p.dp)}</b><span class="note"> ${esc(p.unit || '')}</span></td><td>${sg(p.chg_1w)}${big ? `<span class="xn" title="This week's move against a normal week at 20-day realized volatility">${f(X.week_x, 1)}× normal</span>` : ''}</td><td>${sg(p.chg_1m)}</td><td>${Shell.range(m)}</td><td>${bar(X)}</td><td>${dot(m)}</td><td><span class="vb ${m.shade}">${esc(cap(m.view))}</span></td><td class="l nx">${next(C, m.sym)}</td></tr>`; };
-    return `<div class="card fp-board"><div class="tbl"><table><thead><tr><th class="l">Market</th><th>Price</th><th>Week</th><th>Month</th><th>52-week range</th><th>Evidence</th><th>Funds, 3-year<br>percentile</th><th>Desk read</th><th class="l">Next big date</th></tr></thead><tbody>${G.map(g => (G.length > 1 ? `<tr class="gr"><td colspan="9" class="l">${esc(g)}</td></tr>` : '') + ms.filter(m => m.group === g).map(row).join('')).join('')}</tbody></table></div></div>`;
+    const gn = m => (D.board || {})[m.group] || m.group, G = [...new Set(ms.map(gn))], long = ms.length > 8, row = m => { const p = m.price, X = I && I.markets[m.sym], L = m.levels || {}, big = X && X.week_x >= 1.5;
+      return `<tr><td class="l mk"><a href="${link(m.sym)}">${Shell.tick(m.sym)}${esc(m.name)}</a></td><td><b>${f(p.last, p.dp)}</b><span class="note"> ${esc(p.unit || '')}</span></td><td>${sg(p.chg_1w)}${big ? `<span class="xn" title="This week's move against a normal week at 20-day realized volatility">${f(X.week_x, 1)}× normal</span>` : ''}</td><td>${sg(p.chg_1m)}</td><td>${Shell.range(m)}</td><td>${bar(X)}</td><td>${dot(m)}</td><td><span class="vb ${m.shade}">${esc(cap(m.view))}</span></td>${long ? '' : `<td class="l nx">${next(C, m.sym)}</td>`}</tr>`; };
+    return `<div class="card fp-board${long ? ' long' : ''}"><div class="tbl"><table><thead><tr><th class="l">Market</th><th>Price</th><th>Week</th><th>Month</th><th>52-week range</th><th>Evidence</th><th>Funds, 3-year<br>percentile</th><th>Desk read</th>${long ? '' : '<th class="l">Next big date</th>'}</tr></thead><tbody>${G.map(g => (G.length > 1 ? `<tr class="gr"><td colspan="${long ? 8 : 9}" class="l">${esc(g)}</td></tr>` : '') + ms.filter(m => gn(m) === g).map(row).join('')).join('')}</tbody></table></div></div>`;
   }
 
   // ---------- one card per market: the case, the evidence, the levels ----------
   function caseCard(m, X, o = {}) {
     const p = m.price, r = risk(X);
-    return `<article class="card mc" id="ov-${m.key}" style="--mk:${Shell.color(m.sym)}"><div class="mc-a"><h2><a href="#${home(m.sym)}">${Shell.tick(m.sym)}${esc(m.name)}</a> <span class="note">${esc(p.contract)}</span> <span class="vb ${m.shade}">${esc(cap(m.view))}</span></h2>
+    return `<article class="card mc" id="ov-${m.key}" style="--mk:${Shell.color(m.sym)}"><div class="mc-a"><h2><a href="${link(m.sym)}">${Shell.tick(m.sym)}${esc(m.name)}</a> <span class="note">${esc(p.contract)}</span> <span class="vb ${m.shade}">${esc(cap(m.view))}</span></h2>
         <p class="hl">${esc(X.headline || 'The evidence is balanced.')}</p>${r ? `<p class="pos"><b>Positioning:</b> ${esc(r.s)}.</p>` : ''}
         ${(m.alerts || []).map(a => `<p class="pos"><b>${a.new ? 'New today' : 'Alert'}:</b> ${esc(a.text)}</p>`).join('')}
         ${X.flips && X.flips.length ? `<h3>What would change it</h3>${flips(X)}` : ''}</div>
@@ -92,10 +94,13 @@ const Overview = (() => {
   // ---------- dates that matter ----------
   function agenda(ms, C, days = 35, max = 14) {
     const t = new Date(), a = t.toISOString().slice(0, 10), b = new Date(+t + days * 864e5).toISOString().slice(0, 10), S = new Set(ms.map(m => m.sym)), by = {};
-    ((C && C.events) || []).filter(e => e.date >= a && e.date <= b && e.importance >= 2 && e.cat !== 'Holiday' && !/weekly export sales|on-call|BCOM weights|Commitments/.test(e.event) && e.markets.some(s => S.has(s))).forEach(e => { const k = e.date + e.event, o = by[k] ||= { ...e, markets: [] }; o.markets.push(...e.markets.filter(s => S.has(s) && !o.markets.includes(s))); });
+    ((C && C.events) || []).filter(e => e.date >= a && e.date <= b && e.importance >= 2 && e.cat !== 'Holiday' && !/weekly export sales|on-call|BCOM weights|Commitments|rig count|last trading day/.test(e.event) && e.markets.some(s => S.has(s))).forEach(e => { const k = e.date + e.event, o = by[k] ||= { ...e, markets: [] }; o.markets.push(...e.markets.filter(s => S.has(s) && !o.markets.includes(s))); });
+    const wkly = new Set(); Object.keys(by).sort().forEach(k => { const o = by[k], n = o.event.replace(/\s*\(.*$/, ''); if (/\bweekly\b/i.test(o.event)) { if (wkly.has(n)) delete by[k]; wkly.add(n); } });
+    const us = {}; Object.keys(by).forEach(k => { const o = by[k]; if (!/^(USDA|NASS|Winter wheat seedings)/.test(o.event)) return; const h = us[o.date]; if (!h) { us[o.date] = o; return; } h.also = [...(h.also || []), o.event]; o.markets.forEach(s => h.markets.includes(s) || h.markets.push(s)); h.importance = Math.max(h.importance, o.importance); delete by[k]; });
+    Object.values(us).forEach(o => { if (o.also) { const N = [o.event, ...o.also].map(e => e.replace(/^(NASS|USDA) /, '').replace(/\s*\(.*$/, '')); o.event = `USDA: ${N.join(', ')}`; o.estimated = false; } });
     let E = Object.values(by).sort((x, y) => x.date < y.date ? -1 : x.date > y.date ? 1 : y.importance - x.importance); if (E.length > max) E = E.filter(e => e.importance >= 3).slice(0, max);
     if (!E.length) return '';
-    return `<div class="card"><h2>Dates that matter <span class="note">next five weeks</span></h2><ul class="ag">${E.map(e => { const m = e.event.match(/^(.*?)\s*\((.*)\)\s*$/), n = m ? m[1] : e.event, note = m && !/^tentative/.test(m[2]) ? m[2] : ''; return `<li class="${e.importance >= 3 ? 'big' : ''}"><time>${day(e.date)}${e.estimated ? '<i title="Estimated date">est.</i>' : ''}</time><div><span>${esc(n)}</span>${note ? `<p>${esc(note)}</p>` : ''}</div><span class="tks">${e.markets.slice(0, 6).map(Shell.tick).join('')}${e.markets.length > 6 ? `<i class="note">+${e.markets.length - 6}</i>` : ''}</span></li>`; }).join('')}</ul></div>`;
+    return `<div class="card"><h2>Dates that matter <span class="note">next five weeks</span></h2><ul class="ag">${E.map(e => { const m = e.event.match(/^(.*?)\s*\((.*)\)\s*$/), n = m ? m[1] : e.event, note = m && !/^(tentative|date estimated)/.test(m[2]) ? m[2] : ''; return `<li class="${e.importance >= 3 ? 'big' : ''}"><time>${day(e.date)}${e.estimated ? '<i title="Estimated date">est.</i>' : ''}</time><div><span>${esc(n)}</span>${note ? `<p>${esc(note)}</p>` : ''}</div><span class="tks">${e.markets.slice(0, 6).map(Shell.tick).join('')}${e.markets.length > 6 ? `<i class="note">+${e.markets.length - 6}</i>` : ''}</span></li>`; }).join('')}</ul></div>`;
   }
 
   async function show() {
@@ -108,7 +113,7 @@ const Overview = (() => {
       ${pick.length ? `${rest.length ? '<h2 class="sec">Where the evidence is strongest</h2>' : ''}<div class="cases">${pick.map(m => caseCard(m, X(m.sym))).join('')}</div>` : ''}
       ${rest.length ? `<details class="card more"><summary>The case for the other ${rest.length} markets</summary><div class="cases">${rest.map(m => caseCard(m, X(m.sym))).join('')}</div></details>` : ''}
       <div class="cols"><div>${crowdMap(has, I)}<div id="fpA"></div></div><div>${agenda(ms, C)}<div id="fpB"></div></div></div>
-      <details class="nt"><summary>How the evidence is scored</summary><p class="note">Each factor is scored from the desk's own data and models, from −1 (points to a lower price) to +1 (supports a higher price), and weighted by how much it usually matters. Fund positioning is shown but not scored: in the desk's tests, betting against crowded funds has not paid. The desk read blends fundamentals (40%), technicals (30%), fund flows (20%) and season (10%). Built ${esc((I && I.generated) || O.generated)}. Research use only, not investment advice.</p></details></div>`;
+      <details class="nt"><summary>How the evidence is scored</summary><p class="note">Each factor is scored from the desk's own data and models, from −1 (points to a lower price) to +1 (supports a higher price), and weighted by how much it usually matters. Fund positioning is shown but not scored: in the desk's tests, betting against crowded funds has not paid. The desk read blends fundamentals (40%), technicals (30%), fund flows (20%) and season (10%). Built ${esc((I && I.generated) || O.generated)}. It sums up the evidence and is not itself a tested trading signal${D.mk ? '; rules that held up in tests are under Trade ideas' : ''}. Research use only, not investment advice.</p></details></div>`;
     if (typeof DeskWatch !== 'undefined' && DeskWatch.frontPage) DeskWatch.frontPage(document.getElementById('fpA'), document.getElementById('fpB')).catch(e => console.error(e));
   }
 
@@ -125,10 +130,17 @@ const Overview = (() => {
     const lv = X ? (X.flips || []).filter(w => w.k !== 'date') : [], ag = m ? agenda([m], C, 45, 8) : '';
     box.innerHTML = `${X ? `<div class="card"><h2>The case for ${esc(nm)}</h2><p class="hl">${esc(X.headline || 'The evidence is balanced.')}</p>${evidence(X, { full: true })}${r ? `<p class="pos"><b>Positioning (shown, not scored):</b> ${esc(r.t)}</p>` : ''}</div>` : ''}
       ${m ? `<div class="grid g2"><div class="card"><h2>Price and the levels that matter</h2>${priceMap(m, X)}${m.vol && m.vol.text ? `<p>${esc(m.vol.text)}</p>` : ''}${m.support && m.support.idea && m.support.state === 'fired' ? `<p><b>Live setup at the 200-day average:</b> ${esc(m.support.idea.side)} ${esc(m.support.idea.instrument)} from ${esc(m.support.idea.entry)}, stop ${esc(m.support.idea.stop)}, target ${esc(m.support.idea.target)}.</p>` : ''}</div>
-      <div class="card"><h2>What would change the view</h2>${lv.length ? flips({ flips: lv }) : ''}${ag.replace('<div class="card"><h2>Dates that matter <span class="note">next five weeks</span></h2>', '<h3>Dates</h3>').replace(/<\/div>$/, '')}${W.length ? `<p class="note">Also this week: ${W.slice(0, 4).map(e => `${esc(e.event)}, ${day(e.date)}`).join('; ')}.</p>` : ''}</div></div>` : ''}`;
+      <div class="card"><h2>What would change the view</h2>${lv.length ? flips({ flips: lv }) : ''}${ag.replace('<div class="card"><h2>Dates that matter <span class="note">next five weeks</span></h2>', '<h3>Dates</h3>').replace(/<\/div>$/, '')}${W.length ? `<p class="note keep">Also this week: ${W.filter((e, i) => W.findIndex(x => x.event.replace(/\s*\(.*$/, '') === e.event.replace(/\s*\(.*$/, '')) === i).slice(0, 4).map(e => `${esc(e.event.replace(/\s*\(.*$/, ''))}, ${day(e.date)}`).join('; ')}.</p>` : ''}</div></div>` : ''}`;
     if (o.tech && typeof Tech !== 'undefined') Tech.mount(q('tech'), o.tech, { part: 'chart' });
     if (o.tags && typeof Intel !== 'undefined') Intel.news(q('news'), { tags: o.tags, n: 8, chips: false });
     if (o.more) { const d = el.querySelector('details.more'); d.addEventListener('toggle', () => { if (d.open && !d.dataset.on) { d.dataset.on = 1; o.more[1](q('more')); } }); }
   }
-  return { show, page, evidence, priceMap, flips, crowdMap, agenda };
+  // sections that hold two markets (cattle, milk): a switch above the page
+  function pages(el, L) {
+    if (!el) return; const k = '_ov_' + L.map(o => o.sym).join(''); let cur = L.find(o => o.sym === pages[k]) || L[0];
+    const draw = () => { el.innerHTML = `<div class="tbar" style="margin:0 0 10px"><div class="grp">${L.map(o => `<button class="chip ${o === cur ? 'on' : ''}" data-s="${o.sym}">${esc(o.label)}</button>`).join('')}</div></div><div></div>`;
+      el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { cur = L.find(o => o.sym === b.dataset.s); pages[k] = cur.sym; draw(); }); page(el.lastElementChild, cur); };
+    draw();
+  }
+  return { show, page, pages, evidence, priceMap, flips, crowdMap, agenda };
 })();

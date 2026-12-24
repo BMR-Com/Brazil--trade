@@ -119,8 +119,8 @@ const CotDesk = (() => {
         ...yrs.map((y, i) => ({ label: y, data: Z.years[y].map(p => ({ x: p[0], y: p[1] })), borderColor: i === yrs.length - 1 ? '#c0392b' : PAL[i % PAL.length], borderWidth: i === yrs.length - 1 ? 2.6 : 1, pointRadius: 0 }))] },
         options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { labels: { boxWidth: 10, filter: i => i.text !== '5-yr max' } } }, scales: { x: { type: 'linear', min: 1, max: 53, title: { display: true, text: 'week of year' } }, y: { title: { display: true, text: 'MM net, lots' } } } } });
       // group monitor
-      const g = GROUP[st.sym], M = SUM.p?.markets || {}, list = (SUM.p?.groups?.[g] || []).filter(s => M[s]);
-      R('grp-h').textContent = `Group monitor: ${g}`;
+      const GS = SUM.p?.groups || {}, g = Object.keys(GS).find(k => GS[k].includes(st.sym)) || GROUP[st.sym], M = SUM.p?.markets || {}, list = (GS[g] || []).filter(s => M[s]);
+      R('grp-h').textContent = `Funds across ${g}`;
       R('grp').innerHTML = `<table><tr><th>Market</th><th>MM net</th><th>w/w</th><th>Driver</th><th>z</th><th>3y pct</th><th>10y pct</th><th>All pct</th><th>COT idx</th><th>Net $</th><th>Longs u/w</th><th>Shorts u/w</th><th>Trend</th><th>Next trigger up</th><th>Next trigger down</th></tr>
         ${list.map(s => { const x = M[s], nx = x.next || {}; return `<tr style="${s === st.sym ? 'font-weight:600' : ''}"><td>${x.name}</td><td>${k(x.N)}</td><td>${sk(x.dN)}</td><td>${x.driver || ''}</td><td>${x.z ?? '–'}</td><td style="${heat(x.pct3)}">${ord(x.pct3)}</td><td style="${heat(x.pct10)}">${ord(x.pct10)}</td><td style="${heat(x.pct_all)}">${ord(x.pct_all)}</td><td>${x.cot3 ?? '–'}</td><td>${usd(x.usdN)}</td><td>${pc(x.long_uw, 0)}</td><td>${pc(x.short_uw, 0)}</td><td>${x.cta_score == null ? '–' : (x.cta_score > 0 ? '+' : '') + x.cta_score.toFixed(2)}</td>
           <td>${nx.up ? `${px(nx.up.lvl, DP[s])} <span class="note">${pc(nx.up.pct)}</span>` : '–'}</td><td>${nx.dn ? `${px(nx.dn.lvl, DP[s])} <span class="note">${pc(nx.dn.pct)}</span>` : '–'}</td></tr>`; }).join('')}</table>`;

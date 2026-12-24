@@ -148,6 +148,32 @@ def archive(sym, out):
     a.to_csv(p, index=False)
 
 
+def settled(d, old):
+    """From 6 pm New York Yahoo serves the evening session (cotton trades from 9 pm) under today's or tomorrow's date and drops the day
+    that has just settled. Keep the settled bar stored earlier in the day, and leave overnight bars out until 8 am."""
+    now = pd.Timestamp.now(tz="America/New_York"); today = now.date()
+    d = d[[x.weekday() < 5 for x in pd.to_datetime(d.index)]]
+    if now.hour < 8:
+        return d[[x < today for x in d.index]]
+    if now.hour >= 18:
+        d = d[[x <= today for x in d.index]]
+        o = old[old.index == today] if old is not None else None
+        if o is not None and len(o) and (today not in d.index or float(o.volume.iloc[-1] or 0) > float(d.volume[today] or 0)):
+            d = pd.concat([d[[x != today for x in d.index]], o.tail(1)])
+        elif today in d.index and len(d) > 11 and float(d.volume[today] or 0) < 0.1 * d.volume.iloc[-11:-1].median():
+            d = d[[x != today for x in d.index]]
+    return d
+
+
+def stored(sym):
+    """bars already in the archive, by series"""
+    p = ARCHIVE / f"{sym}.csv"
+    if not p.exists():
+        return {}
+    a = pd.read_csv(p); a = a[a.date >= str((pd.Timestamp.now() - pd.Timedelta(days=12)).date())]
+    return {s: g.assign(date=pd.to_datetime(g.date).dt.date).set_index("date")[["open", "high", "low", "close", "volume"]] for s, g in a.groupby("series")}
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     tv = None
@@ -155,7 +181,7 @@ def main():
     src = {"yahoo": 0, "tradingview": 0}
     for sym in (sys.argv[1:] or [k for k in SPEC if '_pre' not in k]):   # pre-2006 back-history files are not active contracts
         ex, root, months = SPEC[sym][:3]
-        frames = []
+        frames, old = [], stored(sym)
         for series, symbol, n in [("cont", f"{root}1!", 2700)] + [(c, c, 800) for c in active(sym, today)]:
             # range=max makes Yahoo return weekly bars for some contracts; 2y (contracts) / 10y (front) stay daily
             d = yahoo(yahoo_symbol(series, root, ex), "10y" if series == "cont" else "2y")
@@ -163,6 +189,7 @@ def main():
             daily = d is not None and len(d) >= 20 and pd.Series(pd.to_datetime(d.index)).diff().dt.days.tail(60).median() <= 3
             if daily:
                 src["yahoo"] += 1
+                d = settled(d, old.get(series))
             else:
                 if tv is None:
                     from tvDatafeed import TvDatafeed, Interval  # noqa: F401  (fallback only)

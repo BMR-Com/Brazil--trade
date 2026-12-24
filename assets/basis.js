@@ -34,7 +34,7 @@ const Basis = (() => {
   function overview() {
     if (!S) return '';
     return `<div class="tbl"><table><tr><th class="l">Market</th><th class="l">Cash series</th><th>Basis</th><th>Vs normal</th><th>State</th><th class="l">Lean</th><th>History</th></tr>
-      <tr><td class="l"><a href="#basis/CT" data-s="CT">Cotton</a></td><td class="l">AMS spot 41-4-34, designated markets</td><td colspan="4" class="l note">See the cotton page (Cotton → Basis &amp; ideas)</td><td>2000–</td></tr>
+      ${window.DESK && DESK.mk ? '<tr><td class="l"><a href="https://bmr-com.github.io/Brazil--trade/#ct-basis">Cotton</a></td><td class="l">AMS spot 41-4-34, designated markets</td><td colspan="6" class="l note">On the softs desk</td></tr>' : `<tr><td class="l"><a href="#basis/CT" data-s="CT">Cotton</a></td><td class="l">AMS spot 41-4-34, designated markets</td><td colspan="4" class="l note">See the cotton page (Cotton → Basis &amp; ideas)</td><td>2000–</td></tr>`}
       ${S.markets.map(m => `<tr><td class="l"><a href="#basis/${m.sym}" data-s="${m.sym}">${m.name}</a></td><td class="l">${m.location}</td><td>${f(m.basis)} <span class="note">${m.unit}</span></td><td>${f(m.anom)}</td>
         <td><span class="st ${m.state || ''}">${m.state || '–'}</span>${m.pct != null ? ` <span class="note">${nth(m.pct)} pct</span>` : ''}</td>
         <td class="l">${m.idea ? `<b>${m.idea.side}</b>, next ${m.idea.horizon} weeks${m.idea.in_window ? '' : ' (outside its window)'}` : '<span class="note">no lean</span>'}</td><td>${m.since.slice(0, 4)}–</td></tr>`).join('')}</table></div>`;

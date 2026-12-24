@@ -276,9 +276,9 @@ def live_alerts(sym, T, C):
         if side == "up" and px > lvl:
             al.append({"kind": "break", "side": "up", "text": f"{'Broke' if prev <= lvl else 'Holding'} above {name} {lvl:,.{dp}f}", "new": prev <= lvl})
     for i, v in enumerate(L.get("support") or []):
-        chk(f"S{i + 1}", v, "dn")
+        chk("support at", v, "dn")
     for i, v in enumerate(L.get("resistance") or []):
-        chk(f"R{i + 1}", v, "up")
+        chk("resistance at", v, "up")
     chk("the 52-wk low", L.get("lo52"), "dn")
     chk("the 52-wk high", L.get("hi52"), "up")
     tr = (C or {}).get("triggers") or {}

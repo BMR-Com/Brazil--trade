@@ -28,8 +28,8 @@ const Shell = (() => {
   function syms(c) {
     const h = location.hash;
     if (c === 'grains') { const k = (h.match(/^#g\/(\w+)/) || [])[1]; return COM[k] ? [COM[k]] : []; }
-    if (c === 'energy') { const k = (h.match(/^#energy\/(\w+)/) || [])[1]; return k ? [k.toUpperCase()] : ['NG']; }
-    if (c === 'metals') { const k = (h.match(/^#metals\/(\w+)/) || [])[1]; return k ? [k.toUpperCase()] : ['GC']; }
+    if (c === 'energy') { const k = (h.match(/^#energy\/(ng|cl|ho|rb)\b/i) || [])[1]; return k ? [k.toUpperCase()] : ['NG']; }
+    if (c === 'metals') { const k = (h.match(/^#metals\/(gc|si|hg|ali|pl|pa)\b/i) || [])[1]; return k ? [k.toUpperCase()] : ['GC']; }
     return (D.sym || {})[c] || [];
   }
   const tabId = () => { const h = location.hash.slice(1); const m = h.match(/(?:^|\/)([a-z]{1,2}-[a-z]+)$/); return m ? m[1] : (h.match(/^(?:energy|metals)\/\w+\/(\w+)/) || [])[1] || ''; };
@@ -49,12 +49,12 @@ const Shell = (() => {
   let headKey = '';
   async function head() {
     const c = current(), S = syms(c), host = $('#pagehead'), t = tabId(); if (!host) return;
-    const key = [c, S.join(), t].join('|'); if (key === headKey) return; headKey = key;
-    const P = (D.pages || {})[c];
+    const key = [c, S.join(), t, S.length ? '' : location.hash].join('|'); if (key === headKey) return; headKey = key;
+    const P = (D.pages || {})[location.hash] || (D.pages || {})[c];
     if (!S.length) {
-      const L = c === 'overview' ? await insight() : null, O = L && await overview(); if (key !== headKey) return;
-      const px = O && (O.markets || []).map(m => L.markets[m.sym]?.px?.d.slice(-1)[0]).filter(Boolean).sort().pop();
-      host.innerHTML = P ? `<div class="ph"><h1>${esc(P[0])}</h1>${px ? `<p>Settlements of ${nice(px)}</p>` : ''}${L && L.lead ? `<p class="lead">${esc(L.lead)}</p>` : P[1] ? `<p>${esc(P[1])}</p>` : ''}</div>` : ''; document.title = `${P ? P[0] + ' · ' : ''}${D.name}`; return; }
+      const I = await insight(), L = c === 'overview' ? I : null, T1 = ((I && I.pages) || {})[location.hash]; if (key !== headKey) return;
+      const px = L && L.asof;
+      host.innerHTML = P ? `<div class="ph"><h1>${esc(P[0])}</h1>${px ? `<p>Settlements of ${nice(px)}</p>` : ''}${(L && L.lead) || T1 ? `<p class="lead">${esc((L && L.lead) || T1)}</p>` : P[1] ? `<p>${esc(P[1])}</p>` : ''}</div>` : ''; document.title = `${P ? P[0] + ' · ' : ''}${D.name}`; return; }
     const [O, I] = await Promise.all([overview(), insight()]); if (key !== headKey) return;
     const ms = S.map(s => (O?.markets || []).find(m => m.sym === s && !m.error)).filter(Boolean);
     document.title = `${(ms[0] || {}).name || (P || [''])[0]} · ${D.name}`;
@@ -68,19 +68,27 @@ const Shell = (() => {
   // ---------- navigation ----------
   const current = () => $('nav.comm button.on')?.dataset.c || '';
   function side() {
+    const open = v => { document.body.classList.toggle('nav-open', v); $('#menuBtn').setAttribute('aria-expanded', v); };
     const nav = $('nav.comm'), B = Object.fromEntries($$('button[data-c]', nav).map(b => [b.dataset.c, b]));
     (D.groups || []).forEach(([g, ids]) => {
       const h = document.createElement('div'); h.className = 'gl'; h.textContent = g; nav.append(h);
-      ids.forEach(i => { const b = B[i]; if (!b) return; const s = (D.sym || {})[i];
+      ids.forEach(i => { const b = B[i], k = (D.mk || {})[i];
+        if (k) { const a = document.createElement('a'); a.className = 'nl'; a.href = k.url || k.base + k.t; a.dataset.k = i; a.innerHTML = `${k.plain ? '' : tick(i)}<span>${esc(k.n)}</span>${k.plain ? '' : `<em data-s="${i}"></em>`}${k.url ? '<i class="ext" title="Opens the softs desk">↗</i>' : ''}`;
+          // stay on the same kind of tab when moving between markets of one section
+          if (!k.url) a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(false); const t = current() === k.c && k.base.length > 1 && !k.plain ? tabId() : ''; go(k.base + (t || k.t)); };
+          nav.append(a); return; }
+        if (!b) return; const s = (D.sym || {})[i];
         b.innerHTML = `${s ? tick(s[0]) : ''}<span>${esc((D.short || {})[i] || b.textContent)}</span>${s && s.length === 1 ? `<em data-s="${s[0]}"></em>` : i === 'status' ? '<em id="lateN"></em>' : ''}`; nav.append(b); });
     });
-    const open = v => { document.body.classList.toggle('nav-open', v); $('#menuBtn').setAttribute('aria-expanded', v); };
     $('#menuBtn').onclick = () => open(!document.body.classList.contains('nav-open'));
     $('#scrim').onclick = () => open(false);
+    if (D.mk) { const shown = new Set((D.groups || []).flatMap(g => g[1])); $$('button[data-c]', nav).forEach(b => { if (!shown.has(b.dataset.c)) b.hidden = true; }); marks(); addEventListener('desk:nav', marks); }
     addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
     nav.addEventListener('click', e => { if (e.target.closest('button[data-c]')) { open(false); scrollTo(0, 0); } });
     overview().then(O => (O?.markets || []).forEach(m => { const e = $(`em[data-s="${m.sym}"]`, nav), v = m.price && m.price.chg_1w; if (e && v != null) { e.textContent = (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%'; e.className = v > 0 ? 'u' : v < 0 ? 'd' : ''; e.title = 'Change on the week'; } }));
   }
+  // the market lines in the sidebar follow the page
+  function marks() { const c = current(), S = syms(c); $$('nav.comm .nl').forEach(a => { const k = D.mk[a.dataset.k], v = !k.url && k.c === c && (k.plain ? location.hash.startsWith(k.base + k.t) : S.includes(a.dataset.k)); a.classList.toggle('on', v); if (v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
   // module code writes the hash with history.replaceState, which fires no event: announce it
   ['replaceState', 'pushState'].forEach(k => { const f = history[k].bind(history); history[k] = (...a) => { const r = f(...a); queueMicrotask(() => dispatchEvent(new Event('desk:nav'))); return r; }; });
   addEventListener('hashchange', () => dispatchEvent(new Event('desk:nav')));

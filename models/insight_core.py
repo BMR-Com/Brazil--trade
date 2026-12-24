@@ -67,7 +67,7 @@ def market_factors(m, tabs):
         elif x <= 15 and net < 0: s, st = "funds are heavily short" + (f", so a break above {n(up['lvl'])} could bring fast buying" if up else ", so good news would hit harder than bad"), "crowded short"
         elif x <= 15: s, st = "funds hold almost no length" + (f" and their buying starts above {n(up['lvl'])}" if up else ", so they have room to buy"), "little length"
         elif x >= 85: s, st = "funds have covered most of their shorts, so that buying is done", "shorts covered"
-        else: s, st = f"funds are net {ls} {abs(net):,.0f} lots, near the middle of their three-year range", "middle of the range"
+        else: s, st = f"funds are net {ls} {abs(net):,.0f} lots, {'near the middle of' if 35 <= x <= 65 else 'in the lower part of' if x < 35 else 'in the upper part of'} their three-year range", "middle of the range"
         lv = " and ".join(v for v in (f"buying starts above {n(up['lvl'])}" if up else "", f"selling starts below {n(dn['lvl'])}" if dn else "") if v)
         F.append(dict(f("funds", "Funds", 0, 0, s, f"Managed money is net {ls} {abs(net):,.0f} lots, the {ordn(x)} percentile of three years." + (f" On the desk's trend model {lv}." if lv else ""), tabs["funds"]), risk=st, pct=round(x, 1)))
         return None
@@ -116,7 +116,7 @@ def headline(F):
     return cap(use[0]["s"]) + (", and " + use[1]["s"] if len(use) > 1 else "") + "." + (" Against that, " + b["s"] + "." if b else "")
 
 
-RECUR = re.compile(r"weekly export sales|on-call|Commitments|\bCOT\b|Index rebalance", re.I)
+RECUR = re.compile(r"weekly export sales|on-call|Commitments|\bCOT\b|Index rebalance|BCOM|rig count|first notice|last trading day|NDPSR", re.I)
 SHORT = {"SB": "sugar", "KC": "coffee", "ZC": "corn", "ZS": "soybeans", "ZM": "soybean meal", "ZL": "soybean oil", "ZW": "Chicago wheat", "KE": "Kansas wheat", "HE": "hogs", "LE": "live cattle", "GF": "feeder cattle", "DC": "Class III milk", "GDK": "Class IV milk",
          "FCPO": "palm oil", "NG": "natural gas", "CL": "crude oil", "HO": "ULSD", "RB": "gasoline", "GC": "gold", "SI": "silver", "HG": "copper", "ALI": "aluminum", "PL": "platinum", "PA": "palladium"}
 
@@ -126,9 +126,16 @@ def flips(m, sym):
     W, p = [], m.get("price") or {}; dp = p.get("dp", 2); T = (m.get("cot") or {}).get("triggers") or {}
     for k, w in (("up", "buy"), ("dn", "sell")):
         if k in T: W.append({"k": k, "t": f"Trend funds {w} {'above' if k == 'up' else 'below'} {T[k]['lvl']:,.{dp}f}", "sub": f"{abs(T[k]['pct']):.1f}% away"})
-    E = (J("data/calendar/calendar.json") or {}).get("events") or []; today = date.today().isoformat()
-    for e in sorted((e for e in E if sym in e.get("markets", []) and e["date"] >= today and e.get("importance", 0) >= 3 and not RECUR.search(e["event"])), key=lambda e: e["date"])[:2]:
-        W.append({"k": "date", "t": re.sub(r"\s*\(.*$", "", e["event"]), "sub": ("about " if e.get("estimated") else "") + day(e["date"]), "date": e["date"], "full": e["event"]})
+    E, today, seen, days = sorted((J("data/calendar/calendar.json") or {}).get("events") or [], key=lambda e: e["date"]), date.today().isoformat(), set(), {}
+    for imp in (3, 2):                                                                       # the biggest events first; lesser ones only when there are fewer than two dates
+        for e in E:
+            n = re.sub(r"\s*\(.*$", "", e["event"])
+            if sym not in e.get("markets", []) or e["date"] < today or e.get("importance", 0) != imp or RECUR.search(e["event"]) or n in seen: continue
+            seen.add(n); days.setdefault(e["date"], []).append((n, e))
+        if len(days) >= 2: break
+    for d in sorted(days)[:2]:
+        N = [n for n, _ in days[d]][:3]; t = N[0] if len(N) == 1 else ", ".join(N[:-1]) + " and " + N[-1]
+        W.append({"k": "date", "t": t, "sub": ("about " if all(e.get("estimated") for _, e in days[d]) else "") + day(d), "date": d, "full": "; ".join(e["event"] for _, e in days[d])})
     return W
 
 
@@ -155,6 +162,9 @@ def lead(M):
     if len(X) < 2: return None
     nm = lambda s: SHORT.get(s, M[s]["name"].lower()); join = lambda a: a[0] if len(a) == 1 else ", ".join(a[:-1]) + " and " + a[-1]
     s0, x0 = X[0]; t = f"The case is strongest in {nm(s0)}, where the evidence points {side(x0['net'], 'up', 'down')}."
+    if len(X) > 8:
+        U, W_ = [nm(s) for s, x in X if x["net"] >= .3][:3], [nm(s) for s, x in X if x["net"] <= -.3][:3]
+        if U and W_: t = f"The evidence points up most clearly in {join(U)}, and down in {join(W_)}."
     R = {s: next((q for q in x["factors"] if q.get("risk")), None) for s, x in X}
     crowd = [nm(s) for s, x in X if R[s] and R[s]["risk"] == "crowded long"]; short = [nm(s) for s, x in X if R[s] and R[s]["risk"] == "crowded short"]; room = [nm(s) for s, x in X if R[s] and R[s]["risk"] == "little length" and x["net"] > .1]
     if crowd: t += f" Funds are already heavily long {join(crowd[:4])}, so those markets could fall fast if the trend breaks."
@@ -174,12 +184,19 @@ def build(D):
         F = D.fund_factors(s) + market_factors(m, D.TABS[s]); F.sort(key=lambda x: -abs(x["d"]) * x["w"])
         if not F: continue
         p, v = m["price"], (m.get("vol") or {}).get("rv20"); wk = round(abs(p["chg_1w"]) / (v / 52 ** .5), 1) if p.get("chg_1w") is not None and v else None
-        up, dn = split(F); tabs = D.extra_tabs(s)
+        up, dn = split(F); own, _, last = D.TABS[s]["trend"].rpartition("/")                # first line of each tab: the last part of the link, for this market's own tabs only
+        tabs = {k.rpartition("/")[2]: v for k, v in D.extra_tabs(s).items()}
         for x in F:
-            if x["tab"] not in tabs: tabs[x["tab"]] = " ".join([y["t"] for y in F if y["tab"] == x["tab"]][:2])
-        tabs.pop(D.TABS[s]["trend"], None)                                                  # the outlook tab shows the whole evidence board
+            pre, _, k = x["tab"].rpartition("/")
+            if pre == own and k not in tabs: tabs[k] = " ".join([y["t"] for y in F if y["tab"] == x["tab"]][:2])
+        tabs.pop(last, None)                                                                # the outlook tab shows the whole evidence board
         out["markets"][s] = {"name": m["name"], "headline": headline(F), "net": fund_score(F), "up": len(up), "dn": len(dn), "factors": F, "week_x": wk, "chg_1w": p.get("chg_1w"), "flips": flips(m, s), "tabs": tabs, "px": path(s, p)}
+        for w in out["markets"][s]["flips"]:                                                # how much the report usually moves the market, where the desk has measured it
+            mv = w["k"] == "date" and hasattr(D, "event_move") and D.event_move(s, w["full"].split("; "))
+            if mv: w["move"] = mv
+    days = [x["px"]["d"][-1] for x in out["markets"].values() if x.get("px")]; out["asof"] = max(set(days), key=lambda d: (days.count(d), d)) if days else None      # the settlement day most markets are on
     out["lead"] = lead(out["markets"])
+    if hasattr(D, "extras"): out.update(D.extras(out["markets"]))
     (ROOT / "data/insight").mkdir(exist_ok=True); (ROOT / "data/insight/insight.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     print(out["lead"])
     for s, x in out["markets"].items():

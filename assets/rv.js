@@ -15,23 +15,20 @@ const RVView = (() => {
     const S = await getJSON('data/summary/sheet.json').catch(() => null);
     if (!S) { el.innerHTML = '<p class="note">Trader sheet not built yet.</p>'; return; }
     const R = S.rows;
+    const mv = r => { if (!r.event) return '–'; const n = r.event.replace(/^(NASS|USDA) /, '').replace(/\s*\(.*$/, ''), d = r.event_date || ''; return `<b>${d}</b> ${n}${r.event_move != null ? `<br><span class="note">±${f(r.event_move)} (${usd(r.event_move_usd)}); 1 in 10 ±${f(r.event_p90)}</span>` : ''}`; };
     el.innerHTML = `<div class="tbl"><table class="ts">
-      <tr><th class="l">Market</th><th>Last · 1d<br>1w · 1m</th><th>Technicals<br>support · resistance</th><th>Curve</th><th>Funds (MM) · 10y pct<br>CTA flip ▲ / ▼</th><th>Exports vs norm<br>WASDE read</th><th>Vol · 1σ day</th><th class="l">Next catalyst · typical move</th><th>View</th></tr>
+      <tr><th class="l">Market</th><th>Last</th><th>Nearest spread</th><th>Of full carry</th><th>Spread, percentile</th><th>Funds net<br>on the week</th><th>10-year<br>percentile</th><th>Export sales<br>against usual</th><th>A normal day</th><th>Volatility,<br>percentile</th><th class="l">Next report and its usual move</th></tr>
       ${R.map(r => `<tr><td class="l"><b>${r.name}</b><br><span class="note">${r.contract || ''}</span></td>
-        <td><b>${f(r.last, r.last > 100 ? 2 : 3)}</b> ${sg(r.chg, 2)}<br>${sg(r.r1w, 1, '%')} · ${sg(r.r1m, 1, '%')}</td>
-        <td>${r.rating || '–'} <span class="note">RSI ${f(r.rsi, 0)}</span><br><span class="note">${f(r.sup)} · ${f(r.res)}</span></td>
-        <td>${r.spread ? `${r.spread} <b>${f(r.spread_v)}</b><br><span class="note">${r.pct_full != null ? `${r.pct_full}% full carry · ` : ''}${r.spread_pct != null ? `${ord(r.spread_pct)} pct` : ''}</span>` : '–'}</td>
-        <td>${k(r.mm_net)} <span class="note">(${k(r.mm_dn)}) · ${ord(r.mm_pct10)}</span><br><span class="note">${r.cta_up ? `▲ ${f(r.cta_up)} / ▼ ${f(r.cta_dn)}` : r.driver || ''}</span></td>
-        <td>${r.esr_pace ? `${Math.round(r.esr_pace * 100)}% vs ${Math.round(r.esr_norm * 100)}%` : '–'}<br><span class="note">${r.wasde || ''}</span></td>
-        <td>${f(r.hv20, 0)}% <span class="note">${ord(r.hv_pct)}</span><br>±${f(r.day_move)} <span class="note">${usd(r.day_move_usd)}</span></td>
-        <td class="l">${r.event ? `<b>${r.event_date?.slice(5)}</b> ${r.event.replace('NASS ', '').replace('USDA ', '')}${r.event_move != null ? `<br><span class="note">±${f(r.event_move)} (${usd(r.event_move_usd)}/ct, ${f(r.event_ratio, 1)}× normal; 1-in-10 ±${f(r.event_p90)})</span>` : ''}` : '–'}</td>
-        <td>${r.view ? `<span class="${/bull/.test(r.view) ? 'up' : /bear/.test(r.view) ? 'dn' : ''}">${r.view}</span>` : '–'}</td></tr>
-        ${r.flags.length ? `<tr class="ts-f"><td></td><td colspan="8" class="l">${r.flags.map(x => `<span class="flag ${TIL[x.tilt]}">${x.text}</span>`).join('')}</td></tr>` : ''}`).join('')}</table></div>
-      <div class="grid g2" style="margin-top:10px"><div><h3>Cross-market</h3><div class="tbl"><table><tr><th class="l">Relationship</th><th>Now</th><th>10-yr median</th><th>10-yr pct</th><th>20-day chg</th></tr>
-        ${S.crush ? `<tr><td class="l">Board crush (front, $/bu)</td><td>${f(S.crush.crush)}</td><td>${f(S.crush.crush_med10)}</td><td>${ord(S.crush.crush_pct10)}</td><td>–</td></tr>
-        <tr><td class="l">Oil share of crush value (%)</td><td>${f(S.crush.oil_share, 1)}</td><td>${f(S.crush.share_med10, 1)}</td><td>${ord(S.crush.share_pct10)}</td><td>–</td></tr>` : ''}
-        ${S.ratios.map(x => `<tr><td class="l">${x.name} <span class="note">${x.unit}</span></td><td>${f(x.now, x.unit === 'ratio' ? 2 : 1)}</td><td>${f(x.med10, x.unit === 'ratio' ? 2 : 1)}</td><td>${ord(x.pct10)}</td><td>${sg(x.chg_20d, x.unit === 'ratio' ? 2 : 1)}</td></tr>`).join('')}</table></div></div>
-        <div><h3>How to read it</h3><p class="note">Curve: nearest spread with % of full carry (storage at the CBOT tariff 0.165¢/bu/day plus interest at the ${S.rate}% T-bill) and its percentile vs the same spread at the same point in the last 15 years. Near full carry = the market is paying to store (ample supply); inverted = nearby scarcity. Funds: managed-money net and weekly change (futures only), 10-year percentile. CTA triggers: price levels where trend-following signals flip. Vol: 20-day realized volatility (percentile vs 10 years) and the 1-σ daily move. Typical catalyst move: median absolute move on that report day since 2006, with the 90th percentile. Flags are rule-based prompts for a closer look, not trade calls. ${S.generated}.</p></div></div>`;
+        <td><b>${f(r.last, r.last > 100 ? 2 : 3)}</b><br>${sg(r.chg, 2)}</td>
+        <td>${r.spread ? `<b>${f(r.spread_v)}</b><br><span class="note">${r.spread}</span>` : '–'}</td><td>${r.pct_full != null ? `${r.pct_full}%` : '–'}</td><td>${r.spread_pct != null ? ord(r.spread_pct) : '–'}</td>
+        <td>${k(r.mm_net)}<br><span class="note">${k(r.mm_dn)}</span></td><td>${ord(r.mm_pct10)}</td>
+        <td>${r.esr_pace ? `${Math.round(r.esr_pace * 100)}% / ${Math.round(r.esr_norm * 100)}%` : '–'}</td>
+        <td>${r.day_move != null ? `±${f(r.day_move)}<br><span class="note">${usd(r.day_move_usd)}</span>` : '–'}</td><td>${r.hv20 != null ? `${f(r.hv20, 0)}%, ${ord(r.hv_pct)}` : '–'}</td><td class="l" data-w="x"><span class="nw">${mv(r)}</span></td></tr>`).join('')}</table></div>
+      <h3 style="margin-top:18px">Between markets</h3><div class="tbl"><table class="plain" style="max-width:760px"><tr><th class="l">Relationship</th><th>Now</th><th>10-year median</th><th>10-year percentile</th><th>20-day change</th></tr>
+        ${S.crush ? `<tr><td class="l">Board crush, nearest months ($/bu)</td><td>${f(S.crush.crush)}</td><td>${f(S.crush.crush_med10)}</td><td>${ord(S.crush.crush_pct10)}</td><td>–</td></tr>
+        <tr><td class="l">Oil's share of crush value (%)</td><td>${f(S.crush.oil_share, 1)}</td><td>${f(S.crush.share_med10, 1)}</td><td>${ord(S.crush.share_pct10)}</td><td>–</td></tr>` : ''}
+        ${S.ratios.map(x => `<tr><td class="l">${x.name} <span class="note">${x.unit}</span></td><td>${f(x.now, x.unit === 'ratio' ? 2 : 1)}</td><td>${f(x.med10, x.unit === 'ratio' ? 2 : 1)}</td><td>${ord(x.pct10)}</td><td>${sg(x.chg_20d, x.unit === 'ratio' ? 2 : 1)}</td></tr>`).join('')}</table></div>
+      <p class="note">Curve: nearest spread with % of full carry (storage at the CBOT tariff 0.165¢/bu/day plus interest at the ${S.rate}% T-bill) and its percentile vs the same spread at the same point in the last 15 years. Near full carry = the market is paying to store (ample supply); inverted = nearby scarcity. Funds: managed-money net and weekly change (futures only), 10-year percentile. CTA triggers: price levels where trend-following signals flip. Vol: 20-day realized volatility (percentile vs 10 years) and the 1-σ daily move. Typical catalyst move: median absolute move on that report day since 2006, with the 90th percentile. Flags are rule-based prompts for a closer look, not trade calls. ${S.generated}.</p>`;
   }
 
   // ── per-market view ──
