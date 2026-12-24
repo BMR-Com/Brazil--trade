@@ -171,7 +171,7 @@ def lead(M):
     if short: t += f" They are heavily short {join(short[:4])}."
     if room: t += f" They hold almost no {join(room[:3])}, so buying there has room to grow."
     big = [f"{nm(s)} ({'+' if (x.get('chg_1w') or 0) > 0 else '−'}{abs(x.get('chg_1w') or 0):.1f}%)" for s, x in X if (x.get("week_x") or 0) >= 1.5]
-    if big: t += f" The week's moves in {join(big[:3])} were {'both ' if len(big) == 2 else ''}far larger than normal."
+    if big: t += f" The week's {'moves' if len(big) > 1 else 'move'} in {join(big[:3])} {'were both' if len(big) == 2 else 'were' if len(big) > 1 else 'was'} far larger than normal."
     return t
 
 
