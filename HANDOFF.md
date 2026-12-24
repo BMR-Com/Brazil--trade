@@ -9,7 +9,7 @@ Both desks share one frame. **These files must stay identical in Brazil--trade a
 - `assets/rv.js` "Spreads and vol" tab: spreads against past years, realized volatility, the options ideas (`OptSig.card`), and what reports usually do. Coffee spreads count only years after the May 2019 grading rules.
 - `assets/optsig.js`: `data/optsig/optsig.json` (weekly Claude run); softs also `vol_ideas.json` and `support_ideas.json`. Ideas whose settlements are more than 5 business days old are hidden.
 - `assets/seasonal.js`: the Seasonality page is one table of every market by month plus the tested trades that open next (`summary.json` → `markets[].months`, `mtd`). The full study is on each market's own tab; `#seasonal/<SYM>` goes there.
-- Daily bars (`pipelines/ohlc.py`): from 6 pm New York Yahoo serves the evening session under the next date and drops the day that just settled. `settled()` keeps the settled bar and leaves overnight bars out until 8 am.
+- Daily bars (`pipelines/ohlc.py`): from 6 pm New York Yahoo serves the evening session under the next date and drops the day that just settled. `settled()` keeps the settled bar and leaves overnight bars out until 8 am. The newest close from Yahoo is the last trade until it is corrected overnight: `settle()` puts the CME settlement in from the contract history the same evening; ICE closes are corrected by the 06:40 UTC run on the softs desk (`clock_timetable.json`).
 - Trade ideas page = `OptSig.show()` (`DESK.volIdeas`). `models/support_test.py` now closes a setup when the target is reached as well as when the stop is hit.
 - `data/grains/derived/report_reaction.json` (what reports do to cotton) is copied daily from the US desk by `australia_sync.yml`; the release texts it needs are kept only there.
 

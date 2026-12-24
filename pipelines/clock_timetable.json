@@ -428,6 +428,12 @@
    "input": true
   },
   {
+   "wf": "softs_contracts.yml",
+   "cron": "20 6 * * 2-6",
+   "tz": "UTC",
+   "input": true
+  },
+  {
    "wf": "softs_data.yml",
    "cron": "41 20 * * 1-5",
    "tz": "UTC",
@@ -466,6 +472,12 @@
   {
    "wf": "softs_data.yml",
    "cron": "11 2 * * 2-6",
+   "tz": "UTC",
+   "input": true
+  },
+  {
+   "wf": "softs_data.yml",
+   "cron": "40 6 * * 2-6",
    "tz": "UTC",
    "input": true
   },
