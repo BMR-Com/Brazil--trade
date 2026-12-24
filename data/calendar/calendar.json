@@ -1,18 +1,6 @@
 {
-"generated": "2026-12-23 23:19 UTC",
+"generated": "2026-12-24 12:22 UTC",
 "events": [
-{
-"date": "2026-12-16",
-"time": "2:30 PM CT",
-"event": "CFTC Commitments of Traders (positions as of Monday)",
-"cat": "CFTC",
-"markets": [
-"ALL"
-],
-"importance": 1,
-"link": null,
-"estimated": false
-},
 {
 "date": "2026-12-17",
 "time": "7:30 AM CT",
@@ -996,6 +984,18 @@
 "date": "2027-03-19",
 "time": "2:30 PM CT",
 "event": "CFTC Commitments of Traders (positions as of Wednesday)",
+"cat": "CFTC",
+"markets": [
+"ALL"
+],
+"importance": 1,
+"link": null,
+"estimated": false
+},
+{
+"date": "2027-03-24",
+"time": "2:30 PM CT",
+"event": "CFTC Commitments of Traders (positions as of Monday)",
 "cat": "CFTC",
 "markets": [
 "ALL"
