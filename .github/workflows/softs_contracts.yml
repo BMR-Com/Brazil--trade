@@ -29,6 +29,9 @@ jobs:
         continue-on-error: true
       - run: python pipelines/contracts.py AC KC_pre2006 CC_pre2006
         continue-on-error: true
+      - name: the evening's settlements into the daily bars (Yahoo's newest bar closes on the last trade), then technicals
+        continue-on-error: true
+        run: python pipelines/ohlc.py --settle && python -W ignore models/technicals.py
       - name: coffee and cocoa spread history, certs profiles
         run: |
           python -W ignore models/softs_spreads_history.py
