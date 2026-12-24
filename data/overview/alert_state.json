@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-23 22:46 UTC",
+ "updated": "2026-12-24 13:49 UTC",
  "by": "bot",
  "views": {
   "cotton": {
    "view": "strongly bullish",
    "shade": "bull3",
-   "score": 0.71
+   "score": 0.7
   },
   "sugar": {
    "view": "bullish",
    "shade": "bull2",
-   "score": 0.39
+   "score": 0.32
   },
   "coffee": {
-   "view": "mildly bullish",
-   "shade": "bull1",
-   "score": 0.15
+   "view": "strongly bullish",
+   "shade": "bull3",
+   "score": 0.45
   },
   "cocoa": {
-   "view": "mildly bullish",
-   "shade": "bull1",
-   "score": 0.13
+   "view": "strongly bullish",
+   "shade": "bull3",
+   "score": 0.5
   }
  },
  "alerts": {
