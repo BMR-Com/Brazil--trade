@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 04:48 UTC",
+ "generated": "2026-12-24 05:17 UTC",
  "today": "2026-12-23",
  "sources": [
   {
@@ -245,9 +245,9 @@
   {
    "group": "Cotton",
    "source": "US export sales (week ending)",
-   "latest": "2026-12-10",
+   "latest": "2026-12-17",
    "cadence": "weekly (Thu)",
-   "age": 13,
+   "age": 6,
    "age_unit": "days",
    "limit": 15,
    "state": "ok",
