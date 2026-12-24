@@ -477,7 +477,7 @@ def build(key, sym, name, group):
     V = vol(sym)
     SP = SUPPORT.get(sym) or {}
     sup = None
-    if SP.get("state") in ("fired", "watch", "unconfirmed", "approaching", "stopped"):
+    if SP.get("state") in ("fired", "watch", "unconfirmed", "approaching", "stopped", "target"):
         I = SP.get("idea") or {}
         sup = {"state": SP["state"], "fired": SP.get("fired"), "why": SP.get("why", [])[:4], "evidence": SP.get("evidence"),
                "idea": I and {k: I.get(k) for k in ("side", "instrument", "entry", "now", "stop", "target", "horizon")},

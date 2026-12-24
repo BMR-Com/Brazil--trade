@@ -9,6 +9,12 @@ from insight_core import J, P_, build, clip, date, day, f, fund_score, fund_text
 
 
 # ---------------------------------------------------------------- cotton
+def years_text(q, n):
+    """'tighter than at this point in 14 of the last 15 years' from a percentile over n past years"""
+    k = round((q if q > 50 else 100 - q) * n / 100)
+    return f"{'tighter' if q > 50 else 'looser'} than at this point in {'each' if k >= n else k} of the last {n} years"
+
+
 def cotton():
     F, B = [], ((J("data/derived/balance_sheets.json") or {}).get("markets") or {}).get("cotton") or {}
 
@@ -227,11 +233,11 @@ def extra_tabs(sym):
         m = D[sym]; s, fn = m["spread"], m["calendar"][0]
         return f"{m['label']} {'expires' if 'xpir' in fn['event'] or 'trading' in fn['event'].lower() else 'goes to first notice'} on {day(fn['date'])}, {fn['bd']} business days from now. It trades {'$' + format(abs(s['now']), ',.0f') if sym == 'CC' else format(abs(s['now']), '.2f') + '¢'} {side(s['now'], 'over', 'under')} the next month."
     put({"CT": "ct-deliv", "SB": "su-deliv", "KC": "kc-deliv", "CC": "cc-deliv"}[sym], deliv)
-    if sym in ("CT", "SB"):             # coffee uses the front-spread factor: its history before the 2023 grading rules is not comparable
+    if sym in ("CT", "SB", "CC"):       # coffee uses the front-spread factor: its history before the 2023 grading rules is not comparable
         def rv():
             L = [x for x in J("data/grains/derived/rv.json")["markets"][sym]["spreads"] if x.get("pctile") is not None]; x = max(L, key=lambda x: abs(x["pctile"] - 50)); q = x["pctile"]
-            a, b = re.sub(r"\s*\(.*", "", x["pair"]).split(" / "); return f"{a} trades {abs(x['spread']):.2f}¢ {side(x['spread'], 'over', 'under')} {b}, " + (f"{'tighter' if q > 50 else 'looser'} than in {round(q if q > 50 else 100 - q)} of 100 past years at this point: the spread furthest from normal." if abs(q - 50) > 25 else "and no calendar spread is far from its usual level.")
-        put({"CT": "ct-rv", "SB": "su-rv"}[sym], rv)
+            a, b = re.sub(r"\s*\(.*", "", x["pair"]).split(" / "); v = f"${abs(x['spread']):,.0f}" if sym == "CC" else f"{abs(x['spread']):.2f}¢"; return f"{a} trades {v} {side(x['spread'], 'over', 'under')} {b}, " + (years_text(q, x["hist_n"]) + ": the spread furthest from normal." if abs(q - 50) > 25 else "and no calendar spread is far from its usual level.")
+        put({"CT": "ct-rv", "SB": "su-rv", "CC": "cc-rv"}[sym], rv)
     if sym == "KC":
         put("kc-cprof", lambda: J("data/coffee/spread_model.json")["brief"][0])
         put("kc-diffs", lambda: re.sub(r" Colombian coffee is not expected.*", "", next(t for t in J("data/coffee/colombia/colombia.json")["brief"] if "differential" in t)))

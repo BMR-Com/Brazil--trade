@@ -3,7 +3,7 @@
 const Cocoa = (() => {
   let built = false, tab = 'cc-outlook', I = null;
   const TABS = [['cc-primer', 'Primer'], ['cc-prod', 'Production'], ['cc-tree', 'The tree &amp; farm prices'], ['cc-bal', 'World balance (ICCO)'], ['cc-grind', 'Grinds &amp; chocolate makers'], ['cc-wx', 'West Africa &amp; Ecuador weather'],
-    ['cc-certs', 'Certs profile &amp; delivery value'], ['cc-flows', 'Futures, options &amp; COT'], ['cc-seas', 'Seasonality &amp; technicals'], ['cc-news', 'News'], ['cc-outlook', 'Outlook']];
+    ['cc-certs', 'Certs profile &amp; delivery value'], ['cc-flows', 'Futures, options &amp; COT'], ['cc-rv', 'Spreads and vol'], ['cc-seas', 'Seasonality &amp; technicals'], ['cc-news', 'News'], ['cc-outlook', 'Outlook']];
   const body = () => $('#ccBody');
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const k = v => v == null ? '–' : Math.round(v).toLocaleString('en-US');
@@ -24,7 +24,7 @@ const Cocoa = (() => {
     history.replaceState(null, '', '#' + tab);
     body().innerHTML = '<div class="card"><p class="note">Loading…</p></div>';
     if (typeof Enso !== 'undefined') Enso.strip(body(), tab);
-    ({ 'cc-primer': guard(primer), 'cc-prod': guard(production), 'cc-tree': guard(tree), 'cc-bal': guard(balance), 'cc-wx': guard(weather), 'cc-certs': guard(certs), 'cc-flows': guard(flows),
+    ({ 'cc-primer': guard(primer), 'cc-prod': guard(production), 'cc-tree': guard(tree), 'cc-bal': guard(balance), 'cc-wx': guard(weather), 'cc-certs': guard(certs), 'cc-flows': guard(flows), 'cc-rv': () => RVView.mount(body(), 'CC'),
       'cc-seas': () => MktStudy.mount(body(), ['CC']), 'cc-news': guard(news), 'cc-grind': () => Consumers.mount(body(), 'cocoa'), 'cc-outlook': guard(outlook) })[tab]();
   }
 

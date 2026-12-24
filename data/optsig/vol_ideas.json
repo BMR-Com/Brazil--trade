@@ -1,42 +1,43 @@
 {
- "generated": "2026-12-19",
+ "generated": "2026-12-23",
  "ideas": [
+  {
+   "sym": "CT",
+   "kind": "calendar",
+   "conviction": "high",
+   "title": "Sell May 27 vol, buy Jul 27 vol (vega-neutral)",
+   "legs": [
+    "Sell 4 May 27 93 straddle(s)",
+    "Buy 3 Jul 27 92 straddle(s)",
+    "Delta-hedge with futures; hold about a month or until the 3m–6m gap normalises"
+   ],
+   "why": [
+    "3-month implied vol is +2.2 pts over 6-month: 80th percentile since 2005, front unusually rich",
+    "Legs: May 27 (119 days, on May 27 futures 92.68, ATM vol 29.1%) vs Jul 27 (175 days, on Jul 27 futures 91.97, ATM vol 28.1%)",
+    "Dec is in cotton's upside-tail window: if short anything, be short puts rather than calls"
+   ],
+   "risk": "A spike in front-month vol (weather, a squeeze, inversion) hurts the short leg first; keep it vega-neutral and delta-hedged.",
+   "data_date": "2026-12-18",
+   "name": "Cotton"
+  },
   {
    "sym": "KC",
    "kind": "calendar",
    "conviction": "high",
-   "title": "Sell Mar 27 vol, buy Jul 27 vol (vega-neutral)",
+   "title": "Sell May 27 vol, buy Jul 27 vol (vega-neutral)",
    "legs": [
-    "Sell 3 Mar 27 275 straddle(s)",
-    "Buy 2 Jul 27 265 straddle(s)",
+    "Sell 4 May 27 277.5 straddle(s)",
+    "Buy 3 Jul 27 272.5 straddle(s)",
     "Delta-hedge with futures; hold about a month or until the 3m–6m gap normalises"
    ],
    "why": [
-    "3-month implied vol is +2.2 pts over 6-month: 85th percentile since 2005, front unusually rich",
-    "Legs: Mar 27 (75 days, on Mar 27 futures 275.55, ATM vol 36.3%) vs Jul 27 (196 days, on Jul 27 futures 263.7, ATM vol 34.9%)",
+    "3-month implied vol is +2.4 pts over 6-month: 87th percentile since 2005, front unusually rich",
+    "Legs: May 27 (112 days, on May 27 futures 278.55, ATM vol 36.0%) vs Jul 27 (175 days, on Jul 27 futures 272.75, ATM vol 35.3%)",
     "Dec is in coffee's upside-tail window: if short anything, be short puts rather than calls"
    ],
    "risk": "A spike in front-month vol (weather, a squeeze, inversion) hurts the short leg first; keep it vega-neutral and delta-hedged.",
-   "data_date": "2026-11-27",
+   "data_date": "2026-12-18",
    "name": "Coffee"
-  },
-  {
-   "sym": "CT",
-   "kind": "calendar",
-   "conviction": "medium",
-   "title": "Buy Mar 27 vol, sell Jul 27 vol (vega-neutral)",
-   "legs": [
-    "Buy 5 Mar 27 84 straddle(s)",
-    "Sell 3 Jul 27 86 straddle(s)",
-    "Delta-hedge with futures"
-   ],
-   "why": [
-    "3-month implied vol is -0.6 pts vs 6-month: 5th percentile, front unusually cheap",
-    "Legs: Mar 27 (70 days, on Mar 27 futures 84.24, ATM vol 23.9%) vs Jul 27 (196 days, on Jul 27 futures 86.08, ATM vol 26.1%)"
-   ],
-   "risk": "Back-month vol can rise faster in a sustained rally; smaller payoff than the front-rich case.",
-   "data_date": "2026-11-27",
-   "name": "Cotton"
   },
   {
    "sym": "KC",
@@ -44,135 +45,135 @@
    "conviction": "medium",
    "title": "Seasonal short front vol: sell Mar 27 strangle, delta-hedged",
    "legs": [
-    "Sell Mar 27 250 put / 312.5 call (≈25-delta)",
+    "Sell Mar 27 262.5 put / 320 call (≈25-delta)",
     "Delta-hedge; cut if realized vol runs above the sold vol"
    ],
    "why": [
     "Dec has been one of the better months to sell one-month coffee options",
-    "Mar 27 (75 days, on Mar 27 futures 275.55, ATM vol 36.3%)"
+    "Mar 27 (54 days, on Mar 27 futures 286.3, ATM vol 37.4%)"
    ],
    "risk": "Short-vol tail risk; a report or weather shock can cost several months of premium.",
-   "data_date": "2026-11-27",
+   "data_date": "2026-12-18",
    "name": "Coffee"
-  },
-  {
-   "sym": "SB",
-   "kind": "calendar",
-   "conviction": "medium",
-   "title": "Sell Mar 27 vol, buy Jul 27 vol (vega-neutral)",
-   "legs": [
-    "Sell 3 Mar 27 18.75 straddle(s)",
-    "Buy 2 Jul 27 17.75 straddle(s)",
-    "Delta-hedge with futures; hold about a month or until the 3m–6m gap normalises"
-   ],
-   "why": [
-    "3-month implied vol is +3.2 pts over 6-month: 84th percentile since 2005, front unusually rich",
-    "Legs: Mar 27 (81 days, on Mar 27 futures 18.77, ATM vol 30.4%) vs Jul 27 (200 days, on Jul 27 futures 17.82, ATM vol 28.5%)"
-   ],
-   "risk": "A spike in front-month vol (weather, a squeeze, inversion) hurts the short leg first; keep it vega-neutral and delta-hedged.",
-   "data_date": "2026-11-27",
-   "name": "Sugar No. 11"
   },
   {
    "sym": "SB",
    "kind": "structural",
    "conviction": "medium",
-   "title": "Own long-dated vol: Jul 27 17.75 straddle, delta-hedged",
+   "title": "Own long-dated vol: Jul 27 17 straddle, delta-hedged",
    "legs": [
-    "Buy Jul 27 17.75 straddle",
+    "Buy Jul 27 17 straddle",
     "Delta-hedge weekly; fund part of the theta by selling the front month only when it is rich vs 3-month"
    ],
    "why": [
     "Long-dated sugar no. 11 options have usually been priced below the volatility that followed",
-    "Jul 27 (200 days, on Jul 27 futures 17.82, ATM vol 28.5%)"
+    "Jul 27 (179 days, on Jul 27 futures 16.95, ATM vol 25.2%)"
    ],
    "risk": "Bleeds theta in quiet markets; this is a position held through the season, not a quick trade.",
-   "data_date": "2026-11-27",
+   "data_date": "2026-12-18",
    "name": "Sugar No. 11"
+  },
+  {
+   "sym": "CT",
+   "kind": "skew",
+   "conviction": "low",
+   "title": "Sell rich call skew: sell May 27 107 calls, buy 85 puts",
+   "legs": [
+    "Sell May 27 107 call (≈25-delta, vol 33.2%)",
+    "Buy May 27 85 put (≈25-delta, vol 26.5%)",
+    "Delta-hedge with futures (it is a skew trade, not a bearish bet)"
+   ],
+   "why": [
+    "1-month 25-delta risk reversal +5.8: 98th percentile, calls very rich vs puts",
+    "Caution: Dec is in the window where cotton upside has paid in big years — keep it small"
+   ],
+   "risk": "A real upside breakout makes calls richer still; never run it un-hedged.",
+   "data_date": "2026-12-18",
+   "name": "Cotton"
   },
   {
    "sym": "CC",
    "kind": "skew",
    "conviction": "low",
-   "title": "Sell rich call skew: sell Mar 27 6,500 calls, buy 4,900 puts",
+   "title": "Sell rich call skew: sell May 27 7,000 calls, buy 5,000 puts",
    "legs": [
-    "Sell Mar 27 6,500 call (≈25-delta, vol 46.4%)",
-    "Buy Mar 27 4,900 put (≈25-delta, vol 39.7%)",
+    "Sell May 27 7,000 call (≈25-delta, vol 48.9%)",
+    "Buy May 27 5,000 put (≈25-delta, vol 41.2%)",
     "Delta-hedge with futures (it is a skew trade, not a bearish bet)"
    ],
    "why": [
-    "1-month 25-delta risk reversal +5.4: 98th percentile, calls very rich vs puts",
+    "1-month 25-delta risk reversal +5.0: 97th percentile, calls very rich vs puts",
     "Caution: Dec is in the window where cocoa upside has paid in big years — keep it small"
    ],
    "risk": "A real upside breakout makes calls richer still; never run it un-hedged.",
-   "data_date": "2026-11-27",
+   "data_date": "2026-12-18",
    "name": "Cocoa"
   }
  ],
  "readings": {
   "CT": {
-   "date": "2026-11-27",
-   "atm_1m": 23.67,
-   "atm_3m": 25.12,
-   "atm_6m": 25.76,
-   "atm_1m_pct": 51,
-   "atm_3m_pct": 62,
-   "rv20": 20.59,
-   "rr25": 2.12,
-   "rr_pct": 77,
-   "s13": -1.44,
-   "s13_pct": 11,
-   "s36": -0.64,
-   "s36_pct": 5,
-   "spr": -1.82
+   "date": "2026-12-18",
+   "atm_1m": 28.15,
+   "atm_3m": 28.62,
+   "atm_6m": 26.41,
+   "atm_1m_pct": 70,
+   "atm_3m_pct": 75,
+   "rv20": 21.77,
+   "rr25": 5.78,
+   "rr_pct": 98,
+   "s13": -0.47,
+   "s13_pct": 26,
+   "s36": 2.2,
+   "s36_pct": 80,
+   "spr": -0.93
   },
   "KC": {
-   "date": "2026-11-27",
-   "atm_1m": 36.34,
-   "atm_3m": 35.74,
-   "atm_6m": 33.51,
-   "atm_1m_pct": 65,
-   "atm_3m_pct": 63,
-   "rv20": 30.67,
-   "rr25": 1.3,
-   "rr_pct": 22,
-   "s13": 0.61,
-   "s13_pct": 58,
-   "s36": 2.23,
-   "s36_pct": 85,
-   "spr": 2.49
+   "date": "2026-12-18",
+   "atm_1m": 37.47,
+   "atm_3m": 36.14,
+   "atm_6m": 33.77,
+   "atm_1m_pct": 71,
+   "atm_3m_pct": 65,
+   "rv20": 27.64,
+   "rr25": 3.39,
+   "rr_pct": 46,
+   "s13": 1.33,
+   "s13_pct": 72,
+   "s36": 2.36,
+   "s36_pct": 87,
+   "spr": 2.78
   },
   "SB": {
-   "date": "2026-11-27",
-   "atm_1m": 30.14,
-   "atm_3m": 30.2,
-   "atm_6m": 27.0,
-   "atm_1m_pct": 65,
-   "atm_3m_pct": 71,
-   "rv20": 34.3,
-   "rr25": 2.81,
-   "rr_pct": 73,
-   "s13": -0.07,
-   "s13_pct": 23,
-   "s36": 3.21,
-   "s36_pct": 84,
-   "spr": 3.13
+   "date": "2026-12-18",
+   "atm_1m": 25.04,
+   "atm_3m": 25.5,
+   "atm_6m": 23.31,
+   "atm_1m_pct": 35,
+   "atm_3m_pct": 46,
+   "rv20": 26.56,
+   "rr25": 3.29,
+   "rr_pct": 79,
+   "s13": -0.46,
+   "s13_pct": 16,
+   "s36": 2.19,
+   "s36_pct": 67,
+   "spr": 3.2
   },
   "CC": {
-   "date": "2026-11-27",
-   "atm_1m": 40.62,
-   "atm_3m": 41.7,
-   "atm_6m": 40.94,
-   "atm_1m_pct": 82,
-   "atm_3m_pct": 85,
-   "rv20": 41.45,
-   "rr25": 5.44,
-   "rr_pct": 98,
-   "s13": -1.09,
-   "s13_pct": 15,
-   "s36": 0.77,
-   "s36_pct": 46,
-   "spr": -1.13
+   "date": "2026-12-18",
+   "atm_1m": 42.5,
+   "atm_3m": 43.8,
+   "atm_6m": 42.76,
+   "atm_1m_pct": 84,
+   "atm_3m_pct": 87,
+   "rv20": 39.12,
+   "rr25": 5.03,
+   "rr_pct": 97,
+   "s13": -1.31,
+   "s13_pct": 12,
+   "s36": 1.04,
+   "s36_pct": 56,
+   "spr": -1.06
   }
  },
  "note": "Vol-structure ideas from implied-vol term structure, skew and seasonality (constant-maturity vols since 2005, extended with ICE settlements). Strikes are listed strikes from the latest ICE settlement file; vega-neutral ratios use ATM vega ≈ futures × √days. Not advice; size for the tail risk of short options."

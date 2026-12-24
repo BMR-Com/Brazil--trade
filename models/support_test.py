@@ -13,7 +13,7 @@ Confirmation that has to hold as well:
         over No. 11 (sugar/data/cepea_sugar.csv) shown as context
   - CT: front spread (Dec/Mar/May/Jul, October ignored) in the top 30% of its past year and firmer over 5 sessions
   - KC, CC: no confirming input found; the setup is shown as a watch only, not as a trade
-A fired setup stays on the page for 15 business days or until the stop (a close 3% under the 200-day average) is hit.
+A fired setup stays on the page for 15 business days or until the stop (a close 3% under the 200-day average) or the target is hit.
 
 Public output: data/optsig/support_ideas.json (current reading and idea only).
 `python models/support_test.py --backtest` prints the history test to the console and writes nothing.
@@ -222,9 +222,12 @@ def live(sym):
         stop = r0.ma * (1 - STOP)
         cur = w[c].dropna()
         now = float(cur.iloc[-1])
-        hit = bool((cur[cur.index > d0] < stop).any())
         tgt = float(w[c].loc[:d0].tail(60).max())
-        state = "stopped" if hit else ("fired" if CONFIRM[sym] else "watch")
+        aim = r0.ma + 0.5 * (tgt - r0.ma)
+        after = cur[cur.index > d0]
+        out_, won = after[after < stop].index, after[after >= aim].index
+        # whichever came first closes the setup
+        state = ("target" if len(won) and (not len(out_) or won[0] < out_[0]) else "stopped" if len(out_) else "fired" if CONFIRM[sym] else "watch")
         at = {"px": rd(r0.px, dp), "ma200": rd(r0.ma, dp), "spread": rd(r0.sp, dp), "spread_pct_1y": rd(r0.sp_p1y, 0), "spread_chg_5d": rd(r0.sp_chg5, dp)}
         if sym == "SB":
             at["cushion"] = rd(r0.cushion, 2)
@@ -235,8 +238,8 @@ def live(sym):
                    + (f", São Paulo crystal premium {ordn(r0.sp_prem_p1y)} pct of the year" if sym == "SB" and not math.isnan(r0.sp_prem_p1y) else ""))
         out.update({"state": state, "fired": d0.strftime("%Y-%m-%d"), "at_fire": at,
                     "idea": {"side": "Long", "instrument": f"{label(c)} ({c})", "entry": rd(r0.px, dp), "now": rd(now, dp),
-                             "stop": rd(stop, dp), "target": rd(r0.ma + 0.5 * (tgt - r0.ma), dp), "horizon": "4 weeks",
-                             "rr": rd((r0.ma + 0.5 * (tgt - r0.ma) - r0.px) / max(r0.px - stop, 1e-9), 1),
+                             "stop": rd(stop, dp), "target": rd(aim, dp), "horizon": "4 weeks",
+                             "rr": rd((aim - r0.px) / max(r0.px - stop, 1e-9), 1),
                              "options": options_leg(sym, c, now, float(w[c].rolling(200).mean().iloc[-1]))}})
         if CONFIRM[sym] is None:
             out["evidence"] = "Watch only: no confirming input has separated good and bad 200-day tests in this market, so this is not a tested trade."

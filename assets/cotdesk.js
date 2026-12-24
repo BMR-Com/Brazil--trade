@@ -11,10 +11,10 @@ const CotDesk = (() => {
   const susd = v => v == null ? '–' : `<span class="${v > 0 ? 'up' : v < 0 ? 'dn' : ''}">${usd(v, true)}</span>`;
   const ord = v => { if (v == null) return '–'; const n = Math.round(v); return n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th')); };
   const pc = (v, d = 1) => v == null ? '–' : (+v).toFixed(d) + '%';
-  const px = (v, dp) => v == null ? '–' : (+v).toFixed(dp);
+  const px = (v, dp) => v == null ? '–' : (+v).toLocaleString('en-US', { minimumFractionDigits: dp ?? (Math.abs(v) < 10 ? 3 : Math.abs(v) < 1000 ? 2 : 0), maximumFractionDigits: dp ?? (Math.abs(v) < 10 ? 3 : Math.abs(v) < 1000 ? 2 : 0) }).replace('-', '−');
   const heat = v => v == null ? '' : v >= 90 ? 'background:#d8efdf' : v <= 10 ? 'background:#f8dcd8' : '';
   const chip = s => s === 1 ? '<span class="cd-chip cd-up">▲ long</span>' : s === -1 ? '<span class="cd-chip cd-dn">▼ short</span>' : '<span class="cd-chip">– flat</span>';
-  const DP = { ZC: 2, ZS: 2, ZW: 2, KE: 2, ZM: 1, ZL: 2, HE: 3, LE: 3, GF: 3, DC: 2, GDK: 2, CSC: 3, CB: 3, GNF: 3, DY: 3 };
+  const DP = { CT: 2, SB: 2, KC: 2, CC: 0, ZC: 2, ZS: 2, ZW: 2, KE: 2, ZM: 1, ZL: 2, HE: 3, LE: 3, GF: 3, DC: 2, GDK: 2, CSC: 3, CB: 2, GNF: 2, DY: 2, CL: 2, NG: 3, HO: 4, RB: 4, GC: 1, SI: 2, HG: 4, AUP: 4, PL: 1, PA: 1, FCPO: 0 };
 
   function mount(root, syms) {
     const st = { sym: syms[0], range: 156, chartMode: 'mm', charts: {} };
@@ -66,10 +66,10 @@ const CotDesk = (() => {
         plugins: { legend: { labels: { boxWidth: 10, font: { size: 11 } } } }, scales: { x: { stacked: true, ticks: { maxTicksLimit: 8 } }, y: { stacked: st.chartMode === 'mm', title: { display: true, text: 'lots' } }, y2: { position: 'right', grid: { display: false }, title: { display: true, text: 'price' } } } } });
       // categories table
       const C = D.cats;
-      R('t-cats').innerHTML = `<table><tr><th>Group</th><th>Net</th><th>w/w</th><th>4 wk</th><th>% OI</th><th>1y</th><th>3y</th><th>5y</th><th>10y</th><th>All</th><th>COT idx 3y</th><th>z</th><th>Traders L/S</th></tr>
-        ${Object.keys(C).map(c => { const x = C[c]; return `<tr><td>${D.cat_names[c]}</td><td>${k(x.N)}</td><td>${sk(x.dN)}</td><td>${sk(x.dN4)}</td><td>${pc(x.np_oi)}</td>${['y1', 'y3', 'y5', 'y10', 'all'].map(w => `<td style="${heat(x.pct[w])}">${ord(x.pct[w])}</td>`).join('')}<td>${x.cot.y3 ?? '–'}</td><td>${x.z ?? '–'}</td><td>${x.TL != null ? `${k(x.TL)} / ${k(x.TS)}` : '–'}</td></tr>`; }).join('')}</table>`;
+      R('t-cats').innerHTML = `<table><tr><th>Group</th><th>Net</th><th>Week</th><th>4 weeks</th><th>% of OI</th><th>3 years</th><th>10 years</th></tr>
+        ${Object.keys(C).map(c => { const x = C[c]; return `<tr><td>${D.cat_names[c]}</td><td>${k(x.N)}</td><td>${sk(x.dN)}</td><td>${sk(x.dN4)}</td><td>${pc(x.np_oi)}</td>${['y3', 'y10'].map(w => `<td style="${heat(x.pct[w])}">${ord(x.pct[w])}</td>`).join('')}</tr>`; }).join('')}</table>`;
       const cc = D.conc || {};
-      R('conc').innerHTML = `Percentiles of net position vs each window (green ≥ 90th, red ≤ 10th). Concentration, net share of OI held by the largest traders: top 4 long ${pc(cc.conc_net_le_4_tdr_long_all)}, short ${pc(cc.conc_net_le_4_tdr_short_all)}; top 8 long ${pc(cc.conc_net_le_8_tdr_long_all)}, short ${pc(cc.conc_net_le_8_tdr_short_all)}.`;
+      R('conc').innerHTML = `The 3 and 10 year columns are percentiles of the net position (green from the 90th, red to the 10th). Concentration, net share of OI held by the largest traders: top 4 long ${pc(cc.conc_net_le_4_tdr_long_all)}, short ${pc(cc.conc_net_le_4_tdr_short_all)}; top 8 long ${pc(cc.conc_net_le_8_tdr_long_all)}, short ${pc(cc.conc_net_le_8_tdr_short_all)}.`;
       // under water
       const W = D.underwater;
       if (W && (W.long || W.short)) {
@@ -90,16 +90,16 @@ const CotDesk = (() => {
       if (T) {
         const nx = T.next || {};
         R('cta').innerHTML = `<div class="grid g3" style="gap:6px">${kpi('Trend score', (T.score > 0 ? '+' : '') + T.score.toFixed(2), T.score >= 0.75 ? 'all signals long' : T.score <= -0.75 ? 'all signals short' : 'mixed signals')}
-          ${kpi('MM vs trend-implied', sk(T.gap_lots), `actual ${k(T.mm_now)} vs implied ${k(T.implied_mm)}`)}${kpi('Flow per signal flip', `${k(Math.abs(T.beta_lots) / 2)} lots`, `≈ ${usd(Math.abs(T.beta_lots) / 2 * T.front_close * ({ ZC: 50, ZS: 50, ZW: 50, KE: 50, ZM: 100, ZL: 600, HE: 400, LE: 400, GF: 500, DC: 2000, GDK: 2000, CSC: 20000, CB: 200, GNF: 440, DY: 440, CT: 500, SB: 1120, KC: 375, CC: 10, CL: 1000, NG: 10000, HO: 42000, RB: 42000 }[st.sym]))} within ~2 weeks`)}</div>
+          ${kpi('MM vs trend-implied', sk(T.gap_lots), `actual ${k(T.mm_now)} vs implied ${k(T.implied_mm)}`)}${kpi('Flow per signal flip', `${k(Math.abs(T.beta_lots) / 2)} lots`, `≈ ${usd(Math.abs(T.beta_lots) / 2 * T.front_close * ({ ZC: 50, ZS: 50, ZW: 50, KE: 50, ZM: 100, ZL: 600, HE: 400, LE: 400, GF: 500, DC: 2000, GDK: 2000, CSC: 20000, CB: 200, GNF: 440, DY: 440, CT: 500, SB: 1120, KC: 375, CC: 10, CL: 1000, NG: 10000, HO: 42000, RB: 42000, GC: 100, SI: 5000, HG: 25000, ALI: 25, AUP: 55116, PL: 50, PA: 100 }[st.sym]))} within ~2 weeks`)}</div>
           <p><b>Next trigger up:</b> ${nx.up ? `${px(nx.up.lvl, dp)} (${nx.up.name}, ${pc(nx.up.pct)} / ${nx.up.atr?.toFixed(1)} ATR)` : '–'} · <b>down:</b> ${nx.dn ? `${px(nx.dn.lvl, dp)} (${nx.dn.name}, ${pc(nx.dn.pct)} / ${Math.abs(nx.dn.atr ?? 0).toFixed(1)} ATR)` : '–'}</p>
           ${show ? '' : `<p class="note" style="color:#7a5000">Trend explains little of fund positioning here (R² ${T.r2.toFixed(2)}): treat the CTA levels as indicative only.</p>`}
           <p class="note">Score = average sign of 20/60/120/250-day returns on the roll-adjusted front month (+1 all up, −1 all down). Fit over the last 5 years: managed-money net vs score R² ${T.r2.toFixed(2)}; 2-week flow vs 2-week score change correlation ${T.r_flow?.toFixed(2) ?? '–'}. Managed money includes discretionary funds, so this is the trend-following component, not CTA books directly.</p>`;
         R('cta-sig').innerHTML = `<h3>Momentum signals and flip levels</h3><div class="tbl"><table><tr><th>Lookback</th><th>Signal</th><th>Flips at</th><th>Distance</th><th>ATR</th><th>Est. flow if flipped</th></tr>
           ${T.signals.map(s => `<tr><td>${s.lookback} days</td><td>${chip(s.state)}</td><td>${px(s.flip_price * T.front_close / T.price_now, dp)}</td><td>${pc(s.dist_pct)}</td><td>${s.dist_atr?.toFixed(1)}</td><td>${sk(s.flow_lots_if_flipped)} <span class="note">${usd(s.flow_usd_if_flipped, true)}</span></td></tr>`).join('')}</table></div>
           <p class="note">A signal flips when price crosses where it was 20/60/120/250 sessions ago; that reference moves daily, so the level drifts. Flow = fitted 2-week managed-money response to the score change.</p>`;
-        R('cta-scen').innerHTML = `<h3>Price scenarios</h3><div class="tbl"><table><tr><th>Move</th><th>Front price</th><th>Score</th><th>2-week flow</th><th>$</th><th>Trend-implied MM</th><th>Gap after</th></tr>
+        R('cta-scen').innerHTML = `<h3>Price scenarios</h3><div class="tbl"><table><tr><th>Move</th><th>Price</th><th>Score</th><th>2-week flow</th><th>Value</th><th>Trend level</th><th>Gap after</th></tr>
           ${T.scenarios.map(s => `<tr style="${s.move_pct === 0 ? 'font-weight:600' : ''}"><td>${s.move_pct > 0 ? '+' : ''}${s.move_pct}%</td><td>${px(s.price * T.front_close / T.price_now, dp)}</td><td>${s.score.toFixed(2)}</td><td>${sk(s.flow_lots)}</td><td>${susd(s.flow_usd)}</td><td>${k(s.implied_mm)}</td><td>${sk(T.mm_now + s.flow_lots - s.implied_mm)}</td></tr>`).join('')}</table></div>
-          <p class="note">2-week flow = fitted response to the change in score. Gap after = managed money (after that flow) minus the level the trend score implies: a large positive gap with all signals short means longs are still exposed if the downtrend persists; the reverse for shorts in an uptrend.</p>`;
+          <p class="note">2-week flow = fitted response to the change in score. Gap after = managed money (after that flow) minus the trend level, the net position the score implies: a large positive gap with all signals short means longs are still exposed if the downtrend persists; the reverse for shorts in an uptrend.</p>`;
         R('trig').innerHTML = `<h3>Breakout and moving-average triggers (tradable contract ${D.front || ''})</h3><div class="tbl"><table><tr>${T.triggers.map(t => `<th>${t.name}</th>`).join('')}</tr><tr>${T.triggers.map(t => `<td>${chip(t.state)}</td>`).join('')}</tr>
           <tr>${T.triggers.map(t => `<td>${t.lvl != null ? px(t.lvl, dp) : `${px(t.dn, dp)} – ${px(t.up, dp)}`}</td>`).join('')}</tr></table></div>
           <p class="note">Breakouts: state flips on a close above the prior N-day high or below the N-day low (range shown). Averages: close vs the N-day mean. These are the levels systematic funds watch; ATR ${px(T.atr, dp)}.</p>`;
