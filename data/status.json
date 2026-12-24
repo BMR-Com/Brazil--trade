@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 02:51 UTC",
+ "generated": "2026-12-24 04:17 UTC",
  "today": "2026-12-23",
  "sources": [
   {
@@ -1096,6 +1096,18 @@
   },
   {
    "group": "Desk watch",
+   "source": "The case for each market (front page, Outlook tabs)",
+   "latest": "2026-12-24",
+   "cadence": "every two hours on weekdays",
+   "age": 0,
+   "age_unit": "business days",
+   "limit": 2,
+   "state": "ok",
+   "manual": false,
+   "used_in": "front page, Outlook tabs, first line of each tab"
+  },
+  {
+   "group": "Desk watch",
    "source": "What changed strip (settlement date)",
    "latest": "2026-12-23",
    "cadence": "daily",
@@ -1121,7 +1133,7 @@
   {
    "group": "Desk watch",
    "source": "Alerts check",
-   "latest": "2026-12-23",
+   "latest": "2026-12-24",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
