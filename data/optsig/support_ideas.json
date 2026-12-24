@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 05:31 UTC",
+ "generated": "2026-12-24 05:39 UTC",
  "note": "Support tests in tight markets: a selloff down to the active contract's own 200-day average while the market still looks tight. Research only, not investment advice; option prices are model values from settlement vols, check live prices.",
  "markets": {
   "SB": {
@@ -208,6 +208,34 @@
     "200-day average 5,057 (+13.3% from price)",
     "Mar 27/May 27 spread -70 (78th percentile of the past year, -22 over 5 sessions)"
    ]
+  }
+ },
+ "prices": {
+  "CT": {
+   "structure": "Sell the May 27 87/79 put spread",
+   "sell": true,
+   "value": 2.37,
+   "value_now": 2.76,
+   "F_now": 90.55,
+   "date_now": "2026-12-23",
+   "most_lost": 5.24,
+   "usd": 1379,
+   "usd_lost": 2621,
+   "breakeven": 84.24,
+   "vol_date": "2026-12-18"
+  },
+  "KC": {
+   "structure": "Sell the Mar 27 262.5/230 put spread",
+   "sell": true,
+   "value": 5.05,
+   "value_now": 3.22,
+   "F_now": 295.45,
+   "date_now": "2026-12-23",
+   "most_lost": 29.28,
+   "usd": 1207,
+   "usd_lost": 10980,
+   "breakeven": 259.28,
+   "vol_date": "2026-12-18"
   }
  }
 }

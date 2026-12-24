@@ -18,6 +18,7 @@ A fired setup stays on the page for 15 business days or until the stop (a close 
 Public output: data/optsig/support_ideas.json (current reading and idea only).
 `python models/support_test.py --backtest` prints the history test to the console and writes nothing.
 """
+import re
 import json, math, sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -287,6 +288,36 @@ def backtest():
                 print(f"{sym} {lab:22s} n=0")
 
 
+def price_ideas():
+    """Value of the weekly option ideas (data/optsig/optsig.json) at the settlement vols, and at the latest futures close with those vols."""
+    try:
+        M = json.loads((D / "optsig" / "optsig.json").read_text())["markets"]
+    except Exception:
+        return {}
+    out = {}
+    for sym, m in M.items():
+        g = re.match(r"(Buy|Sell) the (\w{3} \d{2}) ([\d.,]+)/([\d.,]+) (put|call) spread", (m.get("idea") or {}).get("structure") or "")
+        if not g or sym not in LOT:
+            continue
+        try:
+            O = json.loads((D / "options" / f"{sym}.json").read_text())
+            e = next(x for x in O["expiries"] if x["label"] == g[2]); call = g[5] == "call"
+            a, b = float(g[3].replace(",", "")), float(g[4].replace(",", ""))
+            sm = {float(k): float(v) / 100 for k, v in e["smile"] if v}; ks = sorted(sm); iv = lambda k: sm[min(ks, key=lambda x: abs(x - k))]
+            code = f"{sym}{'FGHJKMNQUVXZ'['JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split().index(e['underlying'].split()[0])]}20{e['underlying'].split()[1]}"
+            px = pd.read_csv(D / "ohlc" / f"{sym}.csv"); px = px[px.series == code].iloc[-1]
+            gone = (pd.Timestamp(px.date) - pd.Timestamp(O["date"])).days
+            val = lambda F, d: b76(F, a, d / 365, iv(a), call) - b76(F, b, d / 365, iv(b), call)
+            v0, v1, dp = val(e["F"], e["dte"]), val(float(px.close), max(e["dte"] - max(gone, 0), 1)), MK[sym][2]
+            sell = g[1] == "Sell"; r = dict(structure=m["idea"]["structure"].split(":")[0], sell=sell, value=rd(v0, dp), value_now=rd(v1, dp), F_now=rd(float(px.close), dp), date_now=str(px.date),
+                                            most_lost=rd(abs(a - b) - v1 if sell else v1, dp), usd=round(v1 * LOT[sym]), usd_lost=round((abs(a - b) - v1 if sell else v1) * LOT[sym]),
+                                            breakeven=rd((a - v1) if not call else (a + v1), dp), vol_date=O["date"])
+            out[sym] = r
+        except Exception as x:
+            print("  idea not priced:", sym, type(x).__name__, x)
+    return out
+
+
 def main():
     if "--backtest" in sys.argv:
         backtest()
@@ -301,7 +332,7 @@ def main():
             traceback.print_exc()
     write_json(OUT, {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                      "note": "Support tests in tight markets: a selloff down to the active contract's own 200-day average while the market still looks tight. Research only, not investment advice; option prices are model values from settlement vols, check live prices.",
-                     "markets": res})
+                     "markets": res, "prices": price_ideas()})
 
 
 if __name__ == "__main__":
