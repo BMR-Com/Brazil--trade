@@ -224,3 +224,5 @@ date,id,market,event,text
 2026-12-24,data_Options_terminal__cotton__BMR_Com_softs__options__,Data,triggered,"Options terminal, cotton (BMR-Com/softs--options-): late (latest 2026-12-18, limit 3 business days)"
 2026-12-24,data_Options_terminal__coffee__BMR_Com_softs__options__,Data,triggered,"Options terminal, coffee (BMR-Com/softs--options-): late (latest 2026-12-18, limit 3 business days)"
 2026-12-24,data_Cotton_loan__FSA_,Data,cleared,"Cotton loan (FSA): late (latest 2026-12-14, limit 9 days)"
+2026-12-25,data_CFTC_cotton_on_call__as_of_Fri__out_next_Thu_,Data,triggered,"CFTC cotton on-call (as of Fri, out next Thu): late (latest 2026-12-11, limit 13 days)"
+2026-12-25,wx_br_es_dry,Coffee C,cleared,"Linhares, Espírito Santo: next-15-day ensemble read dry (2026-12-24 to 2027-01-07; ECMWF ENS + AIFS)"

@@ -1079,7 +1079,7 @@ asof,sym,item,value,d1,d5,flag
 2026-12-23,CC,wx:ci_dl,near normal,,,0
 2026-12-23,CC,wx:gh_ku,near normal,,,0
 2026-12-23,CC,cot_date,2026-12-21,,,0
-2026-12-24,CT,Flat price (Mar 27),88.28,-1.17,-1.37,0
+2026-12-24,CT,Flat price (Mar 27),88.19,-1.26,-1.46,1
 2026-12-24,CT,Front spread (Mar 27/May 27),-1.08,0.02,-0.22,0
 2026-12-24,CT,ICE certificated cotton,49263.0,,0.0,0
 2026-12-24,CT,Spot basis (US average),-403.0,0.0,0.0,0
@@ -1092,8 +1092,8 @@ asof,sym,item,value,d1,d5,flag
 2026-12-24,CT,wx:in_gj,near normal,,,0
 2026-12-24,CT,wx:au_nsw,near normal,,,0
 2026-12-24,CT,cot_date,2026-12-21,,,0
-2026-12-24,SB,Flat price (Mar 27),17.48,-0.19,-0.28,0
-2026-12-24,SB,Front spread (Mar 27/May 27),0.51,-0.01,-0.09,0
+2026-12-24,SB,Flat price (Mar 27),17.5,-0.17,-0.26,0
+2026-12-24,SB,Front spread (Mar 27/May 27),0.52,-0.0,-0.08,0
 2026-12-24,SB,Certified stocks,,,,0
 2026-12-24,SB,Managed money net,124027.0,,2887.0,0
 2026-12-24,SB,Front implied vol (MAR27),24.9,,,0
@@ -1104,19 +1104,19 @@ asof,sym,item,value,d1,d5,flag
 2026-12-24,SB,wx:in_sl,near normal,,,0
 2026-12-24,SB,wx:th_kk,near normal,,,0
 2026-12-24,SB,cot_date,2026-12-21,,,0
-2026-12-24,KC,Flat price (Mar 27),293.4,-2.05,14.3,0
-2026-12-24,KC,Front spread (Mar 27/May 27),8.4,-1.35,-0.5,0
+2026-12-24,KC,Flat price (Mar 27),293.15,-2.3,14.05,0
+2026-12-24,KC,Front spread (Mar 27/May 27),8.15,-1.6,-0.75,1
 2026-12-24,KC,ICE certified arabica,450415.0,0.0,-3531.0,0
 2026-12-24,KC,Managed money net,6048.0,,5541.0,1
 2026-12-24,KC,Front implied vol (MAR27),37.4,,,0
 2026-12-24,KC,wx:br_mg,dry,,,0
 2026-12-24,KC,wx:br_cer,dry,,,0
 2026-12-24,KC,wx:br_zm,dry,,,0
-2026-12-24,KC,wx:br_es,dry,,,0
-2026-12-24,KC,wx:vn_dl,near normal,,,0
+2026-12-24,KC,wx:br_es,near normal,,,0
+2026-12-24,KC,wx:vn_dl,dry,,,0
 2026-12-24,KC,cot_date,2026-12-21,,,0
-2026-12-24,CC,Flat price (Mar 27),5700.0,-30.0,302.0,0
-2026-12-24,CC,Front spread (Mar 27/May 27),-76.0,-6.0,-21.0,1
+2026-12-24,CC,Flat price (Mar 27),5692.0,-38.0,294.0,0
+2026-12-24,CC,Front spread (Mar 27/May 27),-74.0,-4.0,-19.0,1
 2026-12-24,CC,Certified stocks,,,,0
 2026-12-24,CC,Managed money net,-11023.0,,8312.0,1
 2026-12-24,CC,Front implied vol (FEB27),41.0,,,0
