@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25 23:43 UTC",
+ "generated": "2026-12-25 23:46 UTC",
  "today": "2026-12-25",
  "sources": [
   {
@@ -257,12 +257,12 @@
   {
    "group": "Cotton",
    "source": "Crop projection (cotton-crop-progress)",
-   "latest": "2026-12-25",
+   "latest": null,
    "cadence": "weekly, after crop progress / ginnings / drought",
-   "age": 0,
+   "age": null,
    "age_unit": "days",
    "limit": 9,
-   "state": "ok",
+   "state": "missing",
    "manual": false,
    "used_in": "Crop tab"
   },
@@ -1301,12 +1301,12 @@
   {
    "group": "Embedded dashboards",
    "source": "Options terminal, cotton (BMR-Com/softs--options-)",
-   "latest": "2026-12-18",
+   "latest": null,
    "cadence": "daily",
-   "age": 5,
+   "age": null,
    "age_unit": "business days",
    "limit": 3,
-   "state": "late",
+   "state": "missing",
    "manual": false,
    "used_in": "options terminal, Delivery tab options"
   },
@@ -1323,9 +1323,9 @@
    "used_in": "options terminal"
   }
  ],
- "late": 17,
+ "late": 18,
  "inbox": {
-  "updated": "2026-12-25 19:44 UTC",
+  "updated": "2026-12-25 23:45 UTC",
   "last": [
    {
     "type": "CT_options",
