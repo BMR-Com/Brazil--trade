@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25 14:19 UTC",
+ "generated": "2026-12-25 16:31 UTC",
  "today": "2026-12-25",
  "sources": [
   {
@@ -257,12 +257,12 @@
   {
    "group": "Cotton",
    "source": "Crop projection (cotton-crop-progress)",
-   "latest": null,
+   "latest": "2026-12-25",
    "cadence": "weekly, after crop progress / ginnings / drought",
-   "age": null,
+   "age": 0,
    "age_unit": "days",
    "limit": 9,
-   "state": "missing",
+   "state": "ok",
    "manual": false,
    "used_in": "Crop tab"
   },
@@ -425,9 +425,9 @@
   {
    "group": "Coffee",
    "source": "Japan green coffee stocks (JCA monthly)",
-   "latest": "2026-10-28",
+   "latest": "2026-11-28",
    "cadence": "monthly",
-   "age": 58,
+   "age": 27,
    "age_unit": "days",
    "limit": 75,
    "state": "ok",
@@ -1229,12 +1229,12 @@
   {
    "group": "Embedded dashboards",
    "source": "COT positioning dashboard (BMR-Com/cftc-cot-full), positions date",
-   "latest": null,
+   "latest": "2026-12-21",
    "cadence": "twice weekly (Mon out Wed, Wed out Fri)",
-   "age": null,
+   "age": 4,
    "age_unit": "days",
    "limit": 9,
-   "state": "missing",
+   "state": "ok",
    "manual": false,
    "used_in": "Cotton: Futures, options & COT (COT desk link)"
   },
@@ -1277,12 +1277,12 @@
   {
    "group": "Embedded dashboards",
    "source": "Spot basis dashboard (BMR-Com/cotton-crop-progress)",
-   "latest": null,
+   "latest": "2026-12-24",
    "cadence": "daily",
-   "age": null,
+   "age": 1,
    "age_unit": "business days",
    "limit": 3,
-   "state": "missing",
+   "state": "ok",
    "manual": false,
    "used_in": "Cotton: Basis & ideas tab"
   },
@@ -1313,17 +1313,17 @@
   {
    "group": "Embedded dashboards",
    "source": "Options terminal, coffee (BMR-Com/softs--options-)",
-   "latest": null,
+   "latest": "2026-12-18",
    "cadence": "daily",
-   "age": null,
+   "age": 5,
    "age_unit": "business days",
    "limit": 3,
-   "state": "missing",
+   "state": "late",
    "manual": false,
    "used_in": "options terminal"
   }
  ],
- "late": 20,
+ "late": 17,
  "inbox": {
   "updated": "2026-12-25 13:42 UTC",
   "last": [
