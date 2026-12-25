@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 23:54 UTC",
+ "generated": "2026-12-25 00:34 UTC",
  "today": "2026-12-24",
  "sources": [
   {
@@ -305,7 +305,7 @@
   {
    "group": "Cotton",
    "source": "WASDE brief, latest-data section",
-   "latest": "2026-12-24",
+   "latest": "2026-12-25",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -1109,9 +1109,9 @@
   {
    "group": "Desk watch",
    "source": "What changed strip (settlement date)",
-   "latest": "2026-12-23",
+   "latest": "2026-12-24",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1121,9 +1121,9 @@
   {
    "group": "Desk watch",
    "source": "Delivery-period dashboard (settlement date)",
-   "latest": "2026-12-23",
+   "latest": "2026-12-24",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1145,9 +1145,9 @@
   {
    "group": "Desk watch",
    "source": "Desk call log / track record",
-   "latest": "2026-12-23",
+   "latest": "2026-12-24",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
