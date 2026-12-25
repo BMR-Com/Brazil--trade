@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25 02:15 UTC",
+ "generated": "2026-12-25 02:27 UTC",
  "today": "2026-12-24",
  "sources": [
   {
@@ -1277,9 +1277,9 @@
   {
    "group": "Embedded dashboards",
    "source": "Spot basis dashboard (BMR-Com/cotton-crop-progress)",
-   "latest": null,
+   "latest": "2026-12-24",
    "cadence": "daily",
-   "age": null,
+   "age": 0,
    "age_unit": "business days",
    "limit": 3,
    "state": "missing",
