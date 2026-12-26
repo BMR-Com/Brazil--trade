@@ -4,7 +4,7 @@ Writes data/london/
   contracts_<RC|C|W>.csv   contract, date, close, volume (TradingView; expired contracts are kept, not fetched again)
   ohlc.csv                 front-month daily bars for the three and GBPUSD
   cot.csv                  ICE Europe commitments of traders, futures and options, weekly (ice.com public files, 2011 on)
-  certs.csv                London stocks named in daily market reports: robusta lots, cocoa tonnes with a valid grading
+  certs.csv                London stocks: robusta in lots, cocoa in tonnes with a valid grading
 Feeds models/london.py. Run: python pipelines/london.py [prices] [cot] [certs]
 """
 import html, io, re, sys, time
@@ -63,58 +63,41 @@ def prices():
 def cot():
     p = OUT / "cot.csv"; old = pd.read_csv(p) if p.exists() else pd.DataFrame(); y = date.today().year; F = [old]; ok = False
     for q in (range(2011, y + 1) if not len(old) else ([y - 1, y] if date.today().month == 1 else [y])):
-        r = requests.get(f"https://www.ice.com/publicdocs/futures/COTHist{q}.csv", headers=H, timeout=90)
-        if not r.ok: print("cot", q, r.status_code); continue
-        d = pd.read_csv(io.StringIO(r.content.decode("utf-8-sig", "ignore")), low_memory=False); d.columns = [re.sub("__", "_", c) for c in d.columns]
-        nm = d["Market_and_Exchange_Names"].astype(str); d["sym"] = nm.map(lambda s: "RC" if "Robusta" in s else "C" if "Cocoa" in s else "W" if "White Sugar" in s else None)
-        d = d[d.sym.notna() & nm.str.contains("Options")]
-        if not len(d): continue
-        x = pd.DataFrame({"sym": d.sym, "date": pd.to_datetime(d["As_of_Date_Form_MM/DD/YYYY"]).dt.strftime("%Y-%m-%d"), "oi": d.Open_Interest_All})
-        for a, b in (("prod", "Prod_Merc"), ("swap", "Swap"), ("mm", "M_Money"), ("oth", "Other_Rept"), ("nr", "NonRept")):
-            for l in ("Long", "Short"): x[f"{a}_{l[0].lower()}"] = d[f"{b}_Positions_{l}_All"]
-        F.append(x); ok = True; print("cot", q, len(x), x.date.max())
+        # ICE stopped updating the old address after 3 November 2026; the current year is at the second one
+        for u in ("futures", "cot_report/automated"):
+          r = requests.get(f"https://www.ice.com/publicdocs/{u}/COTHist{q}.csv", headers=H, timeout=90)
+          if not r.ok: print("cot", q, u, r.status_code); continue
+          d = pd.read_csv(io.StringIO(r.content.decode("utf-8-sig", "ignore")), low_memory=False); d.columns = [re.sub("__", "_", c) for c in d.columns]
+          nm = d["Market_and_Exchange_Names"].astype(str); d["sym"] = nm.map(lambda s: "RC" if "Robusta" in s else "C" if "Cocoa" in s else "W" if "White Sugar" in s else None)
+          d = d[d.sym.notna() & nm.str.contains("Options")]
+          if not len(d): continue
+          x = pd.DataFrame({"sym": d.sym, "date": pd.to_datetime(d["As_of_Date_Form_MM/DD/YYYY"]).dt.strftime("%Y-%m-%d"), "oi": d.Open_Interest_All})
+          for a, b in (("prod", "Prod_Merc"), ("swap", "Swap"), ("mm", "M_Money"), ("oth", "Other_Rept"), ("nr", "NonRept")):
+              for l in ("Long", "Short"): x[f"{a}_{l[0].lower()}"] = d[f"{b}_Positions_{l}_All"]
+          F.append(x); ok = True; print("cot", q, len(x), x.date.max())
     pd.concat(F).drop_duplicates(["sym", "date"], keep="last").sort_values(["sym", "date"]).to_csv(p, index=False)
-    return [] if ok else ["cot"]
-
-
-MONTHS = {m: i + 1 for i, m in enumerate("january february march april may june july august september october november december".split())}
-num = lambda s: float(s.replace(",", ""))
-
-
-def read(kind, txt, day):
-    """(value, as-of date) of the London stock in one report"""
-    if kind == "RC":
-        for s in re.split(r"(?<=[.!?])\s+", txt):
-            if re.search(r"robusta|london", s, re.I) and re.search(r"stock|inventor|certif", s, re.I):
-                v = [num(x) for x in re.findall(r"\b(\d{1,2},?\d{3})\s+lots", s)]; v = [x for x in v if 1500 <= x <= 20000]
-                if v and not re.search(r"\bfrom\b.*\bto\b", s): return v[0], s
-                if v: m = re.search(r"\bto\s+(?:a[^.]*?of\s+)?(\d{1,2},?\d{3})\s+lots", s); return (num(m[1]) if m else v[-1]), s
-        return None
-    for s in re.split(r"(?<=[.!?])\s+", txt):
-        if re.search(r"london|europe", s, re.I) and re.search(r"valid", s, re.I) and "onne" in s:
-            m = re.search(r"\bto\s+([\d,]{6,7})\s+(?:metric\s+)?tonnes", s) or re.search(r"(?:at|stood at|totall?ed|were)\s+([\d,]{6,7})\s+(?:metric\s+)?tonnes", s)
-            if m and 20000 <= num(m[1]) <= 400000: return num(m[1]), s
-    return None
+    z = pd.read_csv(p).date.max(); print("cot to", z)
+    return [] if ok and z > (pd.Timestamp.now() - pd.Timedelta(days=17)).strftime("%Y-%m-%d") else ["cot"]
 
 
 def certs():
-    """London stock figures quoted in CocoaIntel's daily reports (robots.txt allows the pages); newest first, each page read once"""
-    p = OUT / "certs.csv"; old = pd.read_csv(p) if p.exists() else pd.DataFrame(columns=["sym", "date", "value", "text", "url"]); seenf = OUT / "certs_read.txt"; seen = set(seenf.read_text().split()) if seenf.exists() else set()
-    urls = re.findall(r"<loc>(https://www\.cocoaintel\.com/[^<]+-20\d\d/)</loc>", requests.get("https://www.cocoaintel.com/sitemap-posts.xml", headers=H, timeout=60).text)
-    rss = requests.get("https://www.cocoaintel.com/rss/", headers=H, timeout=60).text; urls += re.findall(r"<link>(https://www\.cocoaintel\.com/[^<]{12,})</link>", rss)
-    urls = [u for u in dict.fromkeys(urls) if u not in seen][:260]; new = []; print("pages to read", len(urls))
-    for u in urls:
-        r = requests.get(u, headers=H, timeout=60); time.sleep(1.5)
-        if not r.ok: continue
-        seen.add(u); pub = re.search(r'article:published_time" content="(\d{4}-\d\d-\d\d)', r.text); m = re.search(r"-(\d{1,2})-([a-z]+)-(20\d\d)/?$", u)
-        day = f"{m[3]}-{MONTHS[m[2]]:02d}-{int(m[1]):02d}" if m and m[2] in MONTHS else (pub[1] if pub else None)
-        if not day: continue
-        t = re.search(r"<article.*?</article>", r.text, re.S); t = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style).*?</\1>", " ", t[0] if t else r.text, flags=re.S))))
-        for k in ("RC", "C"):
-            v = read(k, t, day)
-            if v: new.append({"sym": k, "date": day, "value": v[0], "text": v[1][:160], "url": u})
+    """Robusta certified stock in lots, as quoted in Comunicaffe's daily market report (its RSS feed, where robots.txt allows it).
+    London cocoa stocks have no free daily source: add rows to certs.csv from ICE's London files or published figures."""
+    from urllib import robotparser
+    p = OUT / "certs.csv"; old = pd.read_csv(p); base = "https://www.comunicaffe.com/"; rp = robotparser.RobotFileParser(); rp.parse(requests.get(base + "robots.txt", headers=H, timeout=60).text.splitlines())
+    first = not old.source.astype(str).str.contains("Comunicaffe feed").any(); new = []; n = 0
+    for k in range(1, 41 if first else 3):
+        u = f"{base}feed/" + (f"?paged={k}" if k > 1 else "")
+        if not rp.can_fetch(H["User-Agent"], u): print("robots.txt does not allow", u); break
+        r = requests.get(u, headers=H, timeout=60); time.sleep(3)
+        if not r.ok: print("feed", k, r.status_code); break
+        for it in re.findall(r"<item>(.*?)</item>", r.text, re.S):
+            n += 1; day = pd.to_datetime(re.search(r"<pubDate>(.*?)</pubDate>", it)[1]).strftime("%Y-%m-%d"); t = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(it))))
+            for s in re.split(r"(?<=[.!?])\s+", t):
+                m = re.search(r"(\d{1,2}[,.]\d{3})\s+lots of (?:10|ten) ton", s, re.I)
+                if m and re.search(r"certified", s, re.I): new.append({"sym": "RC", "date": (pd.Timestamp(day) - pd.offsets.BDay(1)).strftime("%Y-%m-%d"), "value": float(re.sub("[,.]", "", m[1])), "source": "Comunicaffe feed"}); break
     a = pd.concat([old, pd.DataFrame(new)]) if new else old
-    a.drop_duplicates(["sym", "date"], keep="last").sort_values(["sym", "date"]).to_csv(p, index=False); seenf.write_text("\n".join(sorted(seen))); print("certs", len(new), "new;", a.groupby("sym").size().to_dict())
+    a.drop_duplicates(["sym", "date"], keep="last").sort_values(["sym", "date"]).to_csv(p, index=False); print("certs: items", n, "found", len(new), new[:3])
     return []
 
 
