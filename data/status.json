@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26 14:34 UTC",
+ "generated": "2026-12-26 23:49 UTC",
  "today": "2026-12-26",
  "sources": [
   {
@@ -413,9 +413,9 @@
   {
    "group": "Cotton",
    "source": "Australia (synced from US desk)",
-   "latest": "2026-12-25",
+   "latest": "2026-12-26",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1217,9 +1217,9 @@
   {
    "group": "Macro",
    "source": "Events calendar",
-   "latest": "2026-12-25",
+   "latest": "2026-12-26",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1241,9 +1241,9 @@
   {
    "group": "Macro",
    "source": "News",
-   "latest": "2026-12-25",
+   "latest": "2026-12-26",
    "cadence": "every few hours",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 1,
    "state": "ok",
@@ -1265,21 +1265,21 @@
   {
    "group": "Embedded dashboards",
    "source": "Export sales dashboard (BMR-Com/usd-export-sales-email), week ending",
-   "latest": null,
+   "latest": "2026-12-17",
    "cadence": "weekly (Thu)",
-   "age": null,
+   "age": 9,
    "age_unit": "days",
    "limit": 15,
-   "state": "missing",
+   "state": "ok",
    "manual": false,
    "used_in": "Cotton: Export sales tab"
   },
   {
    "group": "Embedded dashboards",
    "source": "Crop progress dashboard: crop conditions (BMR-Com/cotton-crop-progress)",
-   "latest": null,
+   "latest": "2026-11-29",
    "cadence": "weekly (Mon, Apr-Nov)",
-   "age": null,
+   "age": 27,
    "age_unit": "days",
    "limit": 9,
    "state": "off season",
@@ -1347,7 +1347,7 @@
    "used_in": "options terminal"
   }
  ],
- "late": 19,
+ "late": 18,
  "inbox": {
   "updated": "2026-12-25 23:45 UTC",
   "last": [
