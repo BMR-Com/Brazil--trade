@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26 03:01 UTC",
+ "generated": "2026-12-26 03:02 UTC",
  "today": "2026-12-25",
  "sources": [
   {
@@ -401,7 +401,7 @@
   {
    "group": "Coffee",
    "source": "Coffee desk (ICE certs, basis, origins)",
-   "latest": "2026-12-25",
+   "latest": "2026-12-26",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -1289,12 +1289,12 @@
   {
    "group": "Embedded dashboards",
    "source": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update",
-   "latest": "2026-12-25",
+   "latest": null,
    "cadence": "monthly",
-   "age": 0,
+   "age": null,
    "age_unit": "days",
    "limit": 40,
-   "state": "ok",
+   "state": "missing",
    "manual": false,
    "used_in": "Cotton: WASDE tab (full dashboard)"
   },
@@ -1323,7 +1323,7 @@
    "used_in": "options terminal"
   }
  ],
- "late": 17,
+ "late": 18,
  "inbox": {
   "updated": "2026-12-25 23:45 UTC",
   "last": [
