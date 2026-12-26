@@ -104,8 +104,9 @@ def sugar():
 
     def white():
         w = S["white"]["curve"][0]; g = w["prem"]
-        return f("white", "Refiners' margin", (g - 90) / 45, .7, f"the white premium is {'high' if g > 105 else 'low' if g < 75 else 'normal'} at ${g:.0f} a tonne" + (", so refiners want raws" if g > 105 else ""),
-                 f"White sugar trades ${g:.0f} a tonne over raws, the {ordn(w['pct_vs_hist'])} percentile of past years and ${sg(g - w['prem_1w']).lstrip('+−')} {side(g - w['prem_1w'], 'more', 'less')} than a week ago.", "su-white")
+        k = (J("data/london/W.json") or {"arb": {}})["arb"].get("pct3")
+        return f("white", "Refiners' margin", (k - 50) / 50 if k is not None else (g - 90) / 45, .9, f"the white premium is {'high' if g > 105 else 'low' if g < 75 else 'normal'} at ${g:.0f} a tonne" + (", so refiners want raws" if g > 105 else ""),
+                 f"White sugar trades ${g:.0f} a tonne over raws, the {ordn(w['pct_vs_hist'])} percentile of past years and ${sg(g - w['prem_1w']).lstrip('+−')} {side(g - w['prem_1w'], 'more', 'less')} than a week ago." + (f" It ranks in the {ordn(k)} percentile of three years; raws have done better over the next three to six months after a high premium than after a low one." if k is not None else ""), "su-white")
 
     def brazil_next():
         z = W["next_season"]; b = next(x for x in z["rows"] if x["name"].startswith("Brazil"))
