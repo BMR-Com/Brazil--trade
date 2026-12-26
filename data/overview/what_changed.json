@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-26 03:25 UTC",
+ "generated": "2026-12-26 09:56 UTC",
  "asof": "2026-12-24",
  "rule": "A move is flagged when it is larger than the 80th percentile of the same series' absolute changes over the past year (same horizon: one business day or one week).",
  "weather": {
-  "generated": "2026-12-25 22:18 UTC",
-  "prev_generated": null
+  "generated": "2026-12-26 09:39 UTC",
+  "prev_generated": "2026-12-25 09:59 UTC"
  },
  "markets": [
   {
@@ -119,7 +119,8 @@
     }
    ],
    "flags": [
-    "Flat price (Mar 27) −1.26 ¢/lb on the day (normal within ±1.24)"
+    "Flat price (Mar 27) −1.26 ¢/lb on the day (normal within ±1.24)",
+    "Weather Moree, New South Wales: next-15-day read turned wet (was near normal)"
    ],
    "errors": [],
    "weather": [
@@ -127,64 +128,64 @@
      "region": "us_tx",
      "name": "Lubbock, West Texas",
      "read": "near normal",
-     "prev": null,
+     "prev": "near normal",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 2.4,
-     "rain_normal": 9.2,
+     "src": "ECMWF ENS only",
+     "rain_p50": 5.4,
+     "rain_normal": 11.3,
      "frost": 1.0,
-     "window": "2026-12-25 to 2027-01-08"
+     "window": "2026-12-26 to 2027-01-09"
     },
     {
      "region": "br_mt",
      "name": "Sorriso, Mato Grosso",
      "read": "dry",
-     "prev": null,
+     "prev": "dry",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 46.3,
-     "rain_normal": 100.9,
+     "src": "ECMWF ENS only",
+     "rain_p50": 39.6,
+     "rain_normal": 101.0,
      "frost": 0.0,
-     "window": "2026-12-25 to 2027-01-08"
+     "window": "2026-12-26 to 2027-01-09"
     },
     {
      "region": "br_ba",
      "name": "LEM, western Bahia",
      "read": "dry",
-     "prev": null,
+     "prev": "dry",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 47.9,
-     "rain_normal": 86.7,
+     "src": "ECMWF ENS only",
+     "rain_p50": 34.9,
+     "rain_normal": 92.0,
      "frost": 0.0,
-     "window": "2026-12-25 to 2027-01-08"
+     "window": "2026-12-26 to 2027-01-09"
     },
     {
      "region": "in_gj",
      "name": "Rajkot, Gujarat",
      "read": "near normal",
-     "prev": null,
+     "prev": "near normal",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
+     "src": "ECMWF ENS only",
      "rain_p50": 0.0,
      "rain_normal": 0.8,
      "frost": 0.0,
-     "window": "2026-12-26 to 2027-01-08"
+     "window": "2026-12-26 to 2027-01-09"
     },
     {
      "region": "au_nsw",
      "name": "Moree, New South Wales",
-     "read": "near normal",
-     "prev": null,
-     "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 19.8,
-     "rain_normal": 17.1,
+     "read": "wet",
+     "prev": "near normal",
+     "flip": true,
+     "src": "ECMWF ENS only",
+     "rain_p50": 27.3,
+     "rain_normal": 17.6,
      "frost": 0.0,
-     "window": "2026-12-26 to 2027-01-08"
+     "window": "2026-12-26 to 2027-01-09"
     }
    ],
-   "summary": "Flat price (Mar 27) −1.26 ¢/lb on the day (normal within ±1.24)"
+   "summary": "Flat price (Mar 27) −1.26 ¢/lb on the day (normal within ±1.24); Weather Moree, New South Wales: next-15-day read turned wet (was near normal)"
   },
   {
    "sym": "SB",
@@ -274,73 +275,73 @@
      "region": "br_sp",
      "name": "Ribeirão Preto, São Paulo",
      "read": "dry",
-     "prev": null,
+     "prev": "dry",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 61.0,
-     "rain_normal": 109.3,
+     "src": "ECMWF ENS only",
+     "rain_p50": 49.2,
+     "rain_normal": 112.4,
      "frost": 0.0,
-     "window": "2026-12-25 to 2027-01-08"
+     "window": "2026-12-26 to 2027-01-09"
     },
     {
      "region": "br_spw",
      "name": "Araçatuba, western São Paulo",
      "read": "dry",
-     "prev": null,
+     "prev": "dry",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 61.4,
-     "rain_normal": 98.5,
+     "src": "ECMWF ENS only",
+     "rain_p50": 51.2,
+     "rain_normal": 101.8,
      "frost": 0.0,
-     "window": "2026-12-25 to 2027-01-08"
+     "window": "2026-12-26 to 2027-01-09"
     },
     {
      "region": "br_gos",
      "name": "Rio Verde, Goiás (cane)",
-     "read": "near normal",
-     "prev": null,
+     "read": "dry",
+     "prev": "dry",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 68.6,
-     "rain_normal": 96.0,
+     "src": "ECMWF ENS only",
+     "rain_p50": 60.8,
+     "rain_normal": 100.1,
      "frost": 0.0,
-     "window": "2026-12-25 to 2027-01-08"
+     "window": "2026-12-26 to 2027-01-09"
     },
     {
      "region": "br_mgc",
      "name": "Uberaba, Triângulo Mineiro",
      "read": "dry",
-     "prev": null,
+     "prev": "dry",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 61.7,
-     "rain_normal": 133.9,
+     "src": "ECMWF ENS only",
+     "rain_p50": 46.3,
+     "rain_normal": 138.6,
      "frost": 0.0,
-     "window": "2026-12-25 to 2027-01-08"
+     "window": "2026-12-26 to 2027-01-09"
     },
     {
      "region": "in_sl",
      "name": "Solapur, Maharashtra",
-     "read": "near normal",
-     "prev": null,
+     "read": null,
+     "prev": "near normal",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 0.4,
-     "rain_normal": 1.2,
-     "frost": 0.0,
-     "window": "2026-12-26 to 2027-01-08"
+     "src": null,
+     "rain_p50": null,
+     "rain_normal": null,
+     "frost": null,
+     "window": null
     },
     {
      "region": "th_kk",
      "name": "Khon Kaen, upper Northeast Thailand",
-     "read": "near normal",
-     "prev": null,
+     "read": null,
+     "prev": "near normal",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 0.0,
-     "rain_normal": 1.9,
-     "frost": 0.0,
-     "window": "2026-12-26 to 2027-01-08"
+     "src": null,
+     "rain_p50": null,
+     "rain_normal": null,
+     "frost": null,
+     "window": null
     }
    ],
    "summary": "No notable change."
@@ -436,61 +437,61 @@
      "region": "br_mg",
      "name": "Varginha, Sul de Minas",
      "read": "dry",
-     "prev": null,
+     "prev": "dry",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 51.8,
-     "rain_normal": 124.3,
+     "src": "ECMWF ENS only",
+     "rain_p50": 37.8,
+     "rain_normal": 127.1,
      "frost": 0.0,
-     "window": "2026-12-25 to 2027-01-08"
+     "window": "2026-12-26 to 2027-01-09"
     },
     {
      "region": "br_cer",
      "name": "Patrocínio, Cerrado Mineiro",
      "read": "dry",
-     "prev": null,
+     "prev": "dry",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 44.3,
-     "rain_normal": 121.9,
+     "src": "ECMWF ENS only",
+     "rain_p50": 33.6,
+     "rain_normal": 125.6,
      "frost": 0.0,
-     "window": "2026-12-25 to 2027-01-08"
+     "window": "2026-12-26 to 2027-01-09"
     },
     {
      "region": "br_zm",
      "name": "Manhuaçu, Zona da Mata (MG)",
      "read": "dry",
-     "prev": null,
+     "prev": "dry",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 42.4,
-     "rain_normal": 85.4,
+     "src": "ECMWF ENS only",
+     "rain_p50": 32.8,
+     "rain_normal": 88.4,
      "frost": 0.0,
-     "window": "2026-12-25 to 2027-01-08"
+     "window": "2026-12-26 to 2027-01-09"
     },
     {
      "region": "br_es",
      "name": "Linhares, Espírito Santo",
-     "read": "near normal",
-     "prev": null,
+     "read": "dry",
+     "prev": "dry",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 28.6,
-     "rain_normal": 80.8,
+     "src": "ECMWF ENS only",
+     "rain_p50": 22.0,
+     "rain_normal": 81.5,
      "frost": 0.0,
-     "window": "2026-12-25 to 2027-01-08"
+     "window": "2026-12-26 to 2027-01-09"
     },
     {
      "region": "vn_dl",
      "name": "Buon Ma Thuot, Dak Lak",
      "read": "dry",
-     "prev": null,
+     "prev": "dry",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 0.8,
-     "rain_normal": 8.2,
+     "src": "ECMWF ENS only",
+     "rain_p50": 1.6,
+     "rain_normal": 8.3,
      "frost": 0.0,
-     "window": "2026-12-26 to 2027-01-08"
+     "window": "2026-12-26 to 2027-01-09"
     }
    ],
    "summary": "Front spread (Mar 27/May 27) −1.60 ¢/lb on the day (normal within ±1.45); Managed money net +5,541 lots in the week to 2026-12-21 (normal within ±5,320)"
@@ -585,38 +586,38 @@
     {
      "region": "ci_sb",
      "name": "Soubré, Nawa (Côte d'Ivoire)",
-     "read": "wet",
-     "prev": null,
+     "read": null,
+     "prev": "wet",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 6.2,
-     "rain_normal": 5.0,
-     "frost": 0.0,
-     "window": "2026-12-25 to 2027-01-08"
+     "src": null,
+     "rain_p50": null,
+     "rain_normal": null,
+     "frost": null,
+     "window": null
     },
     {
      "region": "ci_dl",
      "name": "Daloa, Haut-Sassandra (Côte d'Ivoire)",
-     "read": "near normal",
-     "prev": null,
+     "read": null,
+     "prev": "near normal",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 1.1,
-     "rain_normal": 1.8,
-     "frost": 0.0,
-     "window": "2026-12-25 to 2027-01-08"
+     "src": null,
+     "rain_p50": null,
+     "rain_normal": null,
+     "frost": null,
+     "window": null
     },
     {
      "region": "gh_ku",
      "name": "Kumasi, Ashanti (Ghana)",
-     "read": "near normal",
-     "prev": null,
+     "read": null,
+     "prev": "near normal",
      "flip": false,
-     "src": "ECMWF ENS + AIFS",
-     "rain_p50": 2.4,
-     "rain_normal": 3.2,
-     "frost": 0.0,
-     "window": "2026-12-25 to 2027-01-08"
+     "src": null,
+     "rain_p50": null,
+     "rain_normal": null,
+     "frost": null,
+     "window": null
     }
    ],
    "summary": "Front spread (Mar 27/May 27) −19 $/t on the week (normal within ±18); Managed money net +8,312 lots in the week to 2026-12-21 (normal within ±3,965)"
