@@ -1,18 +1,6 @@
 {
-"generated": "2026-12-25 23:22 UTC",
+"generated": "2026-12-26 15:21 UTC",
 "events": [
-{
-"date": "2026-12-18",
-"time": "2:30 PM CT",
-"event": "CFTC Commitments of Traders (positions as of Wednesday)",
-"cat": "CFTC",
-"markets": [
-"ALL"
-],
-"importance": 1,
-"link": null,
-"estimated": false
-},
 {
 "date": "2026-12-22",
 "time": "11:00 AM CT",
@@ -1001,6 +989,30 @@
 "CT"
 ],
 "importance": 2,
+"link": null,
+"estimated": false
+},
+{
+"date": "2027-03-26",
+"time": "",
+"event": "US exchange holiday (ICE softs closed)",
+"cat": "Holiday",
+"markets": [
+"ALL"
+],
+"importance": 2,
+"link": null,
+"estimated": false
+},
+{
+"date": "2027-03-26",
+"time": "2:30 PM CT",
+"event": "CFTC Commitments of Traders (positions as of Wednesday)",
+"cat": "CFTC",
+"markets": [
+"ALL"
+],
+"importance": 1,
 "link": null,
 "estimated": false
 }
