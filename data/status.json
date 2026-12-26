@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26 13:15 UTC",
+ "generated": "2026-12-26 13:29 UTC",
  "today": "2026-12-26",
  "sources": [
   {
@@ -1277,9 +1277,9 @@
   {
    "group": "Embedded dashboards",
    "source": "Crop progress dashboard: crop conditions (BMR-Com/cotton-crop-progress)",
-   "latest": null,
+   "latest": "2026-11-29",
    "cadence": "weekly (Mon, Apr-Nov)",
-   "age": null,
+   "age": 27,
    "age_unit": "days",
    "limit": 9,
    "state": "off season",
@@ -1289,36 +1289,36 @@
   {
    "group": "Embedded dashboards",
    "source": "US Drought Monitor, cotton area (BMR-Com/cotton-crop-progress)",
-   "latest": null,
+   "latest": "2026-12-22",
    "cadence": "weekly (Thu, as of Tue)",
-   "age": null,
+   "age": 4,
    "age_unit": "days",
    "limit": 10,
-   "state": "missing",
+   "state": "ok",
    "manual": false,
    "used_in": "Cotton: Crop progress tab"
   },
   {
    "group": "Embedded dashboards",
    "source": "Spot basis dashboard (BMR-Com/cotton-crop-progress)",
-   "latest": null,
+   "latest": "2026-12-24",
    "cadence": "daily",
-   "age": null,
+   "age": 2,
    "age_unit": "business days",
    "limit": 3,
-   "state": "missing",
+   "state": "ok",
    "manual": false,
    "used_in": "Cotton: Basis & ideas tab"
   },
   {
    "group": "Embedded dashboards",
    "source": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update",
-   "latest": "2026-12-25",
+   "latest": null,
    "cadence": "monthly",
-   "age": 1,
+   "age": null,
    "age_unit": "days",
    "limit": 40,
-   "state": "ok",
+   "state": "missing",
    "manual": false,
    "used_in": "Cotton: WASDE tab (full dashboard)"
   },
@@ -1347,7 +1347,7 @@
    "used_in": "options terminal"
   }
  ],
- "late": 20,
+ "late": 19,
  "inbox": {
   "updated": "2026-12-25 23:45 UTC",
   "last": [
