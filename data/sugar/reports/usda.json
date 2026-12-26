@@ -13,8 +13,13 @@
    "kind": "gain",
    "country": "Philippines",
    "tag": "FAS attaché",
-   "key_points": [],
-   "auto": true
+   "key_points": [
+    "Philippine SRA (Sugar Order 3, 11 Dec) authorised 85,000 t of refined sugar imports for MY 2026/27 (Oct–Sep), to arrive by 15 Jan 2027, to rebuild a two-month buffer (~171k t).",
+    "SRA sees 2026/27 raw output at 1.66m t, −10% y/y (El Niño, red-striped soft scale insects, input costs); refined output −6%. Post also forecasts lower output (no new Post numbers in this voluntary report).",
+    "All local sugar classed as domestic ('B') since 19 Oct; no 'A' (US quota) sugar classed as of 18 Dec against a FY2027 US TRQ of 154,386 t raw value — another shortfall on the US quota is likely.",
+    "Small for the world balance but a white-sugar import tender in Asia; adds to the El Niño damage list in Asian cane."
+   ],
+   "auto": false
   },
   {
    "date": "2026-12-16",
@@ -23,11 +28,12 @@
    "kind": "ers",
    "tag": "ERS outlook",
    "key_points": [
-    "U.S. fiscal year 2026/27 (October 2026–September 2027) sugar supply is reduced from last month by 45,000 short tons, raw value (STRV) to 14.104 million, the lowest since 2020/21.",
-    "Beginning stocks are raised 25,000 STRV to 2.224 million, mainly on 2025/26 updates to sugar production (particularly for Louisiana) in the USDA, Farm Service Agency Sweetener Market Data (SMD) report.",
-    "U.S. 2026/27 sugar imports from Mexico are lowered to 940,000 STRV, a level that will achieve a 13.5-percent stocks-to-use ratio (per the U.S.-Mexico Sugar Suspension Agreements)."
+    "US 2026/27 supply −45k STRV to 14.10m, lowest since 2020/21: imports from Mexico cut ~250k to 0.94m STRV (the US Needs volume for 13.5% stocks/use), partly offset by +25k beginning stocks (Louisiana 2025/26 revision), +50k Louisiana 2026/27 cane and more high-tier raws.",
+    "Use unchanged at 12.43m; ending stocks −45k to 1.68m, stocks/use 13.5% (−0.4 pt). US output 8.57m STRV, ~800k below last year (beet −524k, Florida −203k after the February freeze).",
+    "Mexico: 2026/27 exports to the US cut 213k t to 0.80m t while exports to other destinations raised 241k t to 0.32m t; ending stocks −28k t to 1.13m t. Mexico's Export Limit stays at 0.83m STRV; Commerce recalculates it in March 2027.",
+    "For No.11: the shift means roughly a quarter-million tonnes more Mexican sugar looking for world-market homes this season, a small bearish nudge."
    ],
-   "auto": true
+   "auto": false
   },
   {
    "date": "2026-11-17",
@@ -1599,5 +1605,5 @@
    }
   ]
  },
- "built": "2026-12-25 23:29 UTC"
+ "built": "2026-12-26 19:39 UTC"
 }

@@ -82,9 +82,12 @@
    "kind": "ers",
    "tag": "ERS outlook",
    "key_points": [
-    "Department of Agriculture (USDA) cotton projections for 2026/27 (August–July) indicate that global ending stocks are forecast to decline 9 percent (6.9 million bales) from the previous year to 67.7 million bales, the lowest in 15 years (figure 1)."
+    "US crop cut 0.53m bales (−4%) to 12.65m on the December Crop Production report; abandonment ~22% (16% last year), yield 743 lb/acre, lowest since 2003/04. Southwest upland 4.0m bales, about a third below last year (34% abandonment, 450 lb/acre).",
+    "US ending stocks −0.7m from November to 3.0m bales, smallest in a decade; stocks/use 21.7% vs 30% last season. Exports seen at 12.5m bales (27.5% of world trade).",
+    "World 2026/27: crop revised to 115.9m (October Outlook had 118.0m), mill use 122.9m, ending stocks 67.7m (−6.9m y/y), lowest since 2011/12; stocks/use 55%, lowest since 2010/11.",
+    "Brazil exports a record 16.5m bales (+1.0m y/y, 36% of trade) yet Brazil stocks fall 22% to 2.8m; Australia exports −1.1m to 4.5m. ERS expects the A-Index average at a 4-year high; US farm price 78¢ (62.2¢ last season)."
    ],
-   "auto": true
+   "auto": false
   },
   {
    "date": "2026-12-10",
@@ -2344,5 +2347,5 @@
    }
   ]
  },
- "built": "2026-12-25 23:29 UTC"
+ "built": "2026-12-26 19:39 UTC"
 }

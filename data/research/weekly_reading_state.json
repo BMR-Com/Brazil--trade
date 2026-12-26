@@ -1,5 +1,5 @@
 {
- "last_run_utc": "2026-12-20T13:26:24Z",
+ "last_run_utc": "2026-12-26T19:45:38Z",
  "urls": [
   "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Semi-Annual_Ho%20Chi%20Minh%20City_Vietnam_VM2026-0050.pdf",
   "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Cotton%20and%20Products%20Update_Ankara_Turkiye_TU2026-0031.pdf",
@@ -38,7 +38,10 @@
   "https://www.rabobank.com/knowledge/q011332980-brazilian-coffee-monthly-update-september-2026#2026-11",
   "https://www.edfmansugar.com/sugar-reports/",
   "https://www.edfmansugar.com/wp-content/uploads/2026/11/Monthly-Sugar-Note-Nov-2026.pdf",
-  "https://www.sucdenfinancial.com/en/market-insights/soft-commodities-outlook/soft-commodity-technical-charts/"
+  "https://www.sucdenfinancial.com/en/market-insights/soft-commodities-outlook/soft-commodity-technical-charts/",
+  "https://www.ers.usda.gov/publications/116025",
+  "https://www.ers.usda.gov/publications/116036",
+  "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Philippines%20Authorizes%20Imports%20of%20Refined%20Sugar%20for%20MY%202026-2027_Manila_Philippines_RP2026-0050.pdf"
  ],
  "last_monthly": "2026-12",
  "note": "2026-12-20 retry in a live session: all web sources read. New: StoneX 12/16-17 dailies + Brazil flowering piece, CIC 22 and 29 Nov (diffs added), Rabobank Nov monthly, Sucafina Ethiopia, ED&F Man Nov note. Sucden coffee: nothing newer than Grounds for Caution (Jun 2026). Sucden technicals page stale (nothing new beyond 18 Nov entry). December monthly done."
