@@ -1,8 +1,7 @@
 {
- "run": "2026-12-25 11:38 UTC",
+ "run": "2026-12-26 11:35 UTC",
  "http": {
-  "200": 121,
-  "err": 18
+  "200": 127
  },
  "sections": {
   "balance_sheet": {
@@ -30,8 +29,8 @@
    "updated": 14
   },
   "spot_daily": {
-   "rows": 2088,
-   "updated": 2069,
+   "rows": 2090,
+   "updated": 2074,
    "pdftotext": true
   },
   "pdf_index": {
@@ -40,5 +39,5 @@
  },
  "robots_disallowed": 0,
  "mode": "incremental",
- "secs": 1612
+ "secs": 376
 }
