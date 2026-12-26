@@ -3,7 +3,7 @@
 Inputs: weather/data (daily ERA5 since 1991 and the forecast), Conab coffee yields by region, FAOSTAT cane yields.
 Output: data/weather/brazil_heat.json. Active December to February; outside that the last file stays and the pages hide it.
 """
-import json, unicodedata
+import itertools, json, unicodedata
 from datetime import date
 from pathlib import Path
 import numpy as np
@@ -15,7 +15,7 @@ nf = lambda s: unicodedata.normalize("NFC", s)
 # region: (market, crop, [towns], rows of the Conab yield sheet)
 R = {"Sul de Minas": ("KC", "arabica", ["VarginhaMG", "TrêsPontasMG", "MachadoMG", "GuaxupéMG"], "Sul e Centro"), "Cerrado Mineiro": ("KC", "arabica", ["PatrocínioMG", "AraguariMG", "CarmodoParanaíbaMG"], "Tri"),
      "Zona da Mata": ("KC", "arabica", ["ManhuaçuMG", "ViçosaMG"], "Zona"), "Alta Mogiana": ("KC", "arabica", ["FrancaSP"], "SP"),
-     "Espírito Santo": ("KC", "conilon", ["LinharesES"], "ES"), "Rondônia": ("KC", "conilon", ["CacoalRO"], "RO"),
+     "Espírito Santo": ("KC", "conilon", ["LinharesES", "NovaVenéciaES"], "ES"), "Rondônia": ("KC", "conilon", ["CacoalRO"], "RO"),
      "São Paulo": ("SB", "cane", ["RibeirãoPretoSP", "PiracicabaSP"], None), "Triângulo Mineiro": ("SB", "cane", ["UberabaMG"], None), "Goiás": ("SB", "cane", ["RioVerdeGO"], None),
      "Mato Grosso do Sul and Paraná": ("SB", "cane", ["DouradosMS", "MaringáPR"], None),
      "Mato Grosso": ("CT", "cotton", ["SapezalMT", "SorrisoMT", "PrimaveradoLesteMT"], None), "Western Bahia": ("CT", "cotton", ["LuísEduardoMagalhãesBA"], None),
@@ -44,7 +44,7 @@ def words(o, end):
     V = [{"sym": "KC", "name": "Arabica", "grade": "real" if mid >= 8 else "watch" if mid >= 3 else "small", "num": f"−{mid:.0f}%" if mid > .5 else "none yet", "sub": "against a normal season",
           "t": f"Past crops lost yield when the rain stopped, not when it was only hot. Rain so far and in the forecast points to a loss of about {pc(mid)}. A dry finish to March would make it {pc(a['dry'])}; a wet one would erase it. The 2014 drought cost {pc(a['y2014'])}."},
          {"sym": "KC", "name": "Conilon (robusta)", "grade": "real" if c["chg"] <= -8 else "watch" if c["chg"] <= -3 else "small", "num": f"{'−' if c['chg'] < 0 else '+'}{pc(c['chg'])}", "sub": "Espírito Santo, on the year",
-          "t": f"The crop most exposed. Espírito Santo's yields have dropped about {pc(c['per_deg'])} for each extra degree from October on, and this season runs {c['t'] - c['t_ly']:.1f}°C hotter than last. That is about {abs(c['bags_m']):.1f} million bags off a {c['es_m']:.0f} million bag crop."},
+          "t": f"The crop most exposed. Northern and coastal Espírito Santo will have had {c['hotdry']} hot, dry days since 1 October, against a usual {c['hotdry_n']}. The two worst seasons on record had {' and '.join(f'{v} ({int(k) - 1}/{k[2:]})' for k, v in c['hotdry_top'].items())}. That points to about {abs(c['bags_m']):.1f} million bags off a {c['es_m']:.0f} million bag crop. Young trees coming into bearing would give a little of that back."},
          {"sym": "SB", "name": "Sugar cane", "grade": "watch" if k["loss"]["mid"] <= -2 else "small", "num": f"−{abs(k['loss']['mid']):.0f}%" if k["loss"]["mid"] <= -.5 else "none yet", "sub": "2027/28 cane yield",
           "t": f"Cane yields follow December to March rain and have shown no link to December heat. The south of the belt is wet, so the loss is {pc(k['loss']['mid'])} in the middle case and {pc(k['loss']['lo'])} if the rest of summer is dry."},
          {"sym": "CT", "name": "Cotton", "grade": "small", "num": "too early", "sub": "most is not planted yet",
@@ -52,6 +52,8 @@ def words(o, end):
     if ch: V.append({"sym": "CC", "name": "Cocoa", "grade": "watch" if ch["sofar_rank"] <= 6 else "small", "num": "dry", "sub": "southern Bahia",
           "t": f"Southern Bahia has had {ch['sofar']} mm since 1 December against a usual {ch['sofar_n']}. Brazil grows about 300 thousand tonnes, one twentieth of the world's cocoa. Its crop fell 23% in 2016 after the last great drought, and a repeat would take out about 70 thousand tonnes."})
     o["verdicts"] = V
+    o["limits"] = {"rows": E["limits"], "t": "Research puts permanent leaf damage at about 42°C, with stress building above 37°C; trees that have water keep working at 34°C. Yields fall well before that line. Espírito Santo lost much of its potential in 2023/24 without weeks at 40°C, because fruit in full sun scalds and small fruit drops when heat and dry soil come together.",
+        "n": "Temperatures are averages for a grid square; thermometers on farms in full sun read 2 to 4°C higher, so 34°C here is about 36 to 38°C on the farm."}
     o["miss"] = f"These readings come from past crops, and none was tested by heat like this. Arabica readings have typically missed by {a['miss']:.0f} points and conilon readings by {c['miss']:.0f}. Bahia's cotton and cocoa and Rondônia's coffee have no reliable link to test."
     o["vars"] = "Daily rain and maximum temperature in each growing area since 1992, the 16-day forecast, Conab yields and FAO cane yields."
 
@@ -89,15 +91,26 @@ def main():
     t14 = sum(prod[a] / sum(prod.values()) * 100 * b[1] * (Z[a][2014] - Z[a].mean()) for a in ar)
     out["arabica"] = {"loss": C.q(E.values()), **C.terciles(E, soak), "y2014": round(t14, 1), "miss": round(miss, 1), "base_m": round(float(row(Pa, "BRASIL")[ly]) / 1000, 1), "year": ly}
     # ---- conilon, Espírito Santo: change on the year against October to now maximum temperatures
-    k = R["Espírito Santo"][2][0]; tm = pd.Series({q: C.win(H[k], q, (10, 1), (end.month, end.day)).tmax.mean() for q in range(2007, y + 1)}); v = np.log(row(Yc, "ES")); i = [q for q in range(2009, y) if q in v]
-    g = C.fit(tm.diff()[i], v.diff()[i]); e = 100 * (C.loo(tm.diff()[i], v.diff()[i]) - v.diff()[i].values); es = float(row(Pc, "ES")[ly]); r2 = 1 - np.sum((e / 100) ** 2) / np.sum((v.diff()[i] - v.diff()[i].mean()) ** 2)
-    c = 100 * (np.exp(g[0] + g[1] * (tm[y] - tm[y - 1])) - 1); out["conilon"] = {"chg": round(float(c), 1), "miss": round(float(np.median(np.abs(e))), 1), "t": round(tm[y], 1), "t_ly": round(tm[y - 1], 1), "t_n": round(tm.drop(y).mean(), 1),
+    # two versions that test about equally well, averaged: mean maximum, and days of 32 C or more with under 20 mm in ten days (reanalysis grid; stations read 2-4 C higher)
+    ks = [k for k in R["Espírito Santo"][2] if k in H]; W = {q: [C.win(H[k], q, (10, 1), (end.month, end.day)) for k in ks] for q in range(2007, y + 1)}; m = lambda fn: pd.Series({q: np.mean([fn(x) for x in w]) for q, w in W.items()})
+    tm = m(lambda x: x.tmax.mean()); hd = m(lambda x: ((x.tmax >= 32) & (x.p.rolling(10, min_periods=1).sum() < 20)).sum()); v = np.log(row(Yc, "ES")); i = [q for q in range(2009, y) if q in v]
+    g, g2 = C.fit(tm.diff()[i], v.diff()[i]), C.fit(hd.diff()[i], v.diff()[i]); e = 100 * ((C.loo(tm.diff()[i], v.diff()[i]) + C.loo(hd.diff()[i], v.diff()[i])) / 2 - v.diff()[i].values); es = float(row(Pc, "ES")[ly]); r2 = 1 - np.sum((e / 100) ** 2) / np.sum((v.diff()[i] - v.diff()[i].mean()) ** 2)
+    c1, c2 = 100 * (np.exp(g[0] + g[1] * (tm[y] - tm[y - 1])) - 1), 100 * (np.exp(g2[0] + g2[1] * (hd[y] - hd[y - 1])) - 1); c = (c1 + c2) / 2; print("conilon", round(c1, 1), round(c2, 1), "hot dry days", hd.round(0).to_dict())
+    A_, F_ = coffee_sheet("conilon", "Área em produção"), coffee_sheet("conilon", "Área em formação")
+    out["conilon"] = {"chg": round(float(c), 1), "hotdry": round(hd[y]), "hotdry_n": round(hd.drop(y).mean()), "hotdry_top": {str(q): round(h) for q, h in hd.drop(y).nlargest(2).items()}, "young_pct": round(100 * float(row(F_, "ES")[ly] / row(A_, "ES")[ly]), 0), "area_chg": round(100 * (float(row(A_, "ES")[ly] / row(A_, "ES")[ly - 1]) - 1), 1), "miss": round(float(np.median(np.abs(e))), 1), "t": round(tm[y], 1), "t_ly": round(tm[y - 1], 1), "t_n": round(tm.drop(y).mean(), 1),
         "per_deg": round(100 * (np.exp(g[1]) - 1), 1), "es_m": round(es / 1000, 1), "bags_m": round(es * c / 1e5, 1), "year": ly, "r2": round(float(r2), 2)}
     # ---- cane: Centre-South yield against December to March rain
     f = pd.read_csv(ROOT / "data/sugar/cane_model/faostat_cane.csv"); f = np.log(f[f.cc == "BR"].set_index("year").yield_t_ha); z = pd.Series({q: sum(w * C.soak(C.win(H[t], q, (12, 1), END), 40) for t, w in CANE.items()) for q in range(1992, y)})
     i = [q for q in range(1996, y) if q in f and q - 1 in f]; h = C.fit(z.diff()[i], f.diff()[i]); J = {t: C.finish(H[t], y, end, END) for t in CANE}; cz = {q: sum(w * C.soak(J[t][q], 40) for t, w in CANE.items()) for q in J["UberabaMG"]}
     out["cane"] = {"loss": C.q([100 * h[1] * (q - z.mean()) for q in cz.values()]), "corr": round(float(np.corrcoef(z.diff()[i], f.diff()[i])[0, 1]), 2)}
     kc = {"VarginhaMG": 13, "TrêsPontasMG": 13, "MachadoMG": 13, "GuaxupéMG": 13, "PatrocínioMG": 6, "AraguariMG": 6, "CarmodoParanaíbaMG": 6, "ManhuaçuMG": 9, "ViçosaMG": 9, "FrancaSP": 12}
+    def run(x): return max((len(list(g_)) for k_, g_ in itertools.groupby(x) if k_), default=0)
+    lim = []
+    for a in ar + ["Espírito Santo", "Rondônia"]:
+        L = [{q: C.win(H[t], q, (10, 1), (end.month, end.day)).tmax for q in range(1992, y + 1)} for t in R[a][2] if t in H]; f = lambda fn, q: float(np.mean([fn(l[q]) for l in L]))
+        past = [f(lambda x: run(x >= 34), q) for q in range(1992, y)]
+        lim.append({"area": a, "d34": round(f(lambda x: (x >= 34).sum(), y)), "d34_n": round(float(np.mean([f(lambda x: (x >= 34).sum(), q) for q in range(1992, y)]))), "run": round(f(lambda x: run(x >= 34), y)), "run_max": round(max(past)), "run_y": 1992 + int(np.argmax(past)), "max": round(max(l[y].max() for l in L), 1), "d37": round(f(lambda x: (x >= 37).sum(), y))})
+    out["limits"] = lim
     o = {"built": str(today), "observed_to": str(obs.date()), "from": str(s.date()), "to": str(end.date()), "season": y, "belts": {"KC": C.belt(H, kc, y, s, end), "SB": C.belt(H, CANE, y, s, end), "CT": C.belt(H, {"SapezalMT": 1, "SorrisoMT": 1, "PrimaveradoLesteMT": 1, "LuísEduardoMagalhãesBA": 1}, y, s, end),
          **({"CC": C.belt(H, {"IlhéusBA": 1}, y, s, end)} if "IlhéusBA" in H else {})}, "areas": A, "effect": out}
     words(o, end)

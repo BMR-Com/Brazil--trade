@@ -60,7 +60,9 @@ CAL = {
         "Indonesia": {"regions": ["id_lp"], "stages": [(C, 10, 1, 2, "flowering and cherry set"), (H, 4, 8, 1, "Sumatra robusta harvest")]},
         "Ethiopia": {"regions": ["et_jm"], "stages": [(C, 6, 9, 2, "main rains"), (H, 10, 1, 1, "harvest")]},
         "Honduras": {"regions": ["hn_cp"], "stages": [(C, 5, 9, 2, "rainy season cherry development"), (H, 11, 3, 1, "harvest")]},
-        "Uganda": {"regions": ["ug_ms"], "stages": [(C, 3, 5, 2, "first rains"), (H, 10, 2, 1, "main harvest")]},
+        "Mexico": {"regions": ["mx_ch"], "stages": [(C, 5, 10, 2, "rainy season cherry development"), (H, 11, 3, 1, "harvest")]},
+        "Peru": {"regions": ["pe_ja"], "stages": [(C, 10, 3, 2, "flowering and fruit growth"), (H, 4, 9, 1, "harvest")]},
+        "Uganda": {"regions": ["ug_ms", "ug_el"], "stages": [(C, 3, 5, 2, "first rains"), (H, 10, 2, 1, "main harvest")]},
     },
     "beef": {
         "United States": {"regions": ["us_ne", "us_ks"], "stages": [(P, 4, 5, 1, "spring grass green-up: pasture decides herd rebuilding and feeder placements"), (C, 6, 8, 2, "summer pasture: drought forces cow culling and early placements"), (H, 9, 11, 1, "fall calf run, placements on feed")]},

@@ -28,6 +28,7 @@ REGIONS = [
     ("coffee", "Norte / Jequitinhonha", "Capelinha MG", -17.69, -42.52),
     ("coffee", "Mogiana", "Franca SP", -20.54, -47.40),
     ("coffee", "Espírito Santo (conilon)", "Linhares ES", -19.39, -40.07),
+    ("coffee", "Espírito Santo (conilon)", "Nova Venécia ES", -18.71, -40.40),
     ("coffee", "Rondônia (robusta)", "Cacoal RO", -11.44, -61.45),
     ("coffee", "Bahia Cerrado", "Luís Eduardo Magalhães BA", -12.09, -45.79),
     ("sugar", "São Paulo — north", "Ribeirão Preto SP", -21.18, -47.81),
