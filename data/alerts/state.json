@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26 13:30 UTC",
+ "generated": "2026-12-26 14:35 UTC",
  "asof": "2026-12-24",
  "today": "2026-12-26",
  "active": [
@@ -204,24 +204,24 @@
    "since": "2026-11-26"
   },
   {
-   "id": "data_Crop_progress_dashboard__crop_conditions__BMR_Com_cotton_cro",
+   "id": "data_Export_sales_dashboard__BMR_Com_usd_export_sales_email___wee",
    "market": "Data",
-   "text": "Crop progress dashboard: crop conditions (BMR-Com/cotton-crop-progress): off season (latest 2026-11-29, limit 9 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-26",
-   "new": false,
-   "since": "2026-12-09"
-  },
-  {
-   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
-   "market": "Data",
-   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
+   "text": "Export sales dashboard (BMR-Com/usd-export-sales-email), week ending: missing (latest –, limit 15 days)",
    "on": true,
    "level": null,
    "date": "2026-12-26",
    "new": true,
    "since": "2026-12-26"
+  },
+  {
+   "id": "data_Crop_progress_dashboard__crop_conditions__BMR_Com_cotton_cro",
+   "market": "Data",
+   "text": "Crop progress dashboard: crop conditions (BMR-Com/cotton-crop-progress): off season (latest –, limit 9 days)",
+   "on": true,
+   "level": null,
+   "date": "2026-12-26",
+   "new": false,
+   "since": "2026-12-09"
   },
   {
    "id": "data_Options_terminal__cotton__BMR_Com_softs__options__",
@@ -531,9 +531,9 @@
    "since": "2026-12-26"
   },
   {
-   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
+   "id": "data_Export_sales_dashboard__BMR_Com_usd_export_sales_email___wee",
    "market": "Data",
-   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
+   "text": "Export sales dashboard (BMR-Com/usd-export-sales-email), week ending: missing (latest –, limit 15 days)",
    "on": true,
    "level": null,
    "date": "2026-12-26",

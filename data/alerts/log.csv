@@ -235,3 +235,5 @@ date,id,market,event,text
 2026-12-26,data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat,Data,triggered,"WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)"
 2026-12-26,data_US_Drought_Monitor__cotton_area__BMR_Com_cotton_crop_progres,Data,cleared,"US Drought Monitor, cotton area (BMR-Com/cotton-crop-progress): missing (latest –, limit 10 days)"
 2026-12-26,data_Spot_basis_dashboard__BMR_Com_cotton_crop_progress_,Data,cleared,"Spot basis dashboard (BMR-Com/cotton-crop-progress): missing (latest –, limit 3 business days)"
+2026-12-26,data_Export_sales_dashboard__BMR_Com_usd_export_sales_email___wee,Data,triggered,"Export sales dashboard (BMR-Com/usd-export-sales-email), week ending: missing (latest –, limit 15 days)"
+2026-12-26,data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat,Data,cleared,"WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)"
