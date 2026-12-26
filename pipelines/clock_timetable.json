@@ -733,6 +733,5 @@
    "cron": "50 19 5-7 1 *",
    "tz": "America/New_York",
    "input": true
-  }
- ]
+  },{"wf": "london.yml", "cron": "10 21 * * 1-5", "tz": "UTC", "input": true}, {"wf": "london.yml", "cron": "50 6 * * 2-6", "tz": "UTC", "input": true}]
 }

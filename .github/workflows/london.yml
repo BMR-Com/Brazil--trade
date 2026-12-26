@@ -1,0 +1,31 @@
+name: london
+on:
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
+  push:
+    branches: [main]
+    paths: ['pipelines/london.py', 'models/london.py', '.github/workflows/london.yml']
+permissions: {contents: write}
+concurrency: {group: london, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q pandas numpy requests ./vendor/tvdatafeed websocket-client
+      - name: fetch
+        run: python pipelines/london.py || echo fetch >> "$RUNNER_TEMP/failed"
+      - name: build
+        run: '[ ! -f models/london.py ] || python -W ignore models/london.py || echo model >> "$RUNNER_TEMP/failed"'
+      - name: commit
+        run: |
+          git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/london
+          git diff --cached --quiet || { git commit -q -m "data: london softs $(date -u +%F)"
+          for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin main && git push -q && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 5; done; [ -n "$ok" ] || { echo "::error::push failed"; exit 1; }; }
+      - name: fail if a step failed
+        run: 'if [ -s "$RUNNER_TEMP/failed" ]; then echo "::error::failed: $(cat "$RUNNER_TEMP/failed" | tr "\n" " ")"; exit 1; fi'
