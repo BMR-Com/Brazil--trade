@@ -25,7 +25,7 @@ UK_OFF = {"12-25", "12-26", "01-01"}
 def clean(d, sym=None):
     """drop bars dated in the future or on a day London is shut (the feed sometimes stamps the next session early)"""
     x = pd.DataFrame({"date": trade_dates(d.index), "open": d.open.values, "high": d.high.values, "low": d.low.values, "close": d.close.round(4).values, "volume": d.volume.values})
-    x = x[(x.date <= pd.Timestamp(date.today())) & (x.date.dt.dayofweek < 5)]; x["date"] = x.date.dt.strftime("%Y-%m-%d")
+    x = x[(x.date <= pd.Timestamp(date.today())) & (x.date.dt.day_of_week < 5)]; x["date"] = x.date.dt.strftime("%Y-%m-%d")
     return x if sym == "GBPUSD" else x[~x.date.str[5:].isin(UK_OFF)]
 
 
@@ -77,7 +77,7 @@ def cot():
           F.append(x); ok = True; print("cot", q, len(x), x.date.max())
     pd.concat(F).drop_duplicates(["sym", "date"], keep="last").sort_values(["sym", "date"]).to_csv(p, index=False)
     z = pd.read_csv(p).date.max(); print("cot to", z)
-    return [] if ok and z > (pd.Timestamp.now() - pd.Timedelta(days=17)).strftime("%Y-%m-%d") else ["cot"]
+    return [] if z > (pd.Timestamp.now() - pd.Timedelta(days=17)).strftime("%Y-%m-%d") else ["cot"]
 
 
 def certs():

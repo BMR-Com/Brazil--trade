@@ -168,7 +168,7 @@ def coffee():
         if h.get("effect") and (date.today() - date.fromisoformat(h["built"])).days <= 6:
             a, c = h["effect"]["arabica"], h["effect"]["conilon"]; l = -a["loss"]["mid"]; g = -c["chg"]
             return f("rain", "Brazil weather", (l * .7 + g * .3) / 12, 1.0, f"heat and dryness could cost Brazil about {l:.0f}% of its arabica" + (f" and {g:.0f}% of Espírito Santo's conilon" if g > 3 else "") if l > 2 else "Brazil's coffee has had enough rain despite the heat",
-                     f"Rain so far and in the forecast points to an arabica loss of about {l:.0f}% against a normal season, and {abs(a['dry']):.0f}% if it stays dry to March. Espírito Santo's conilon is more exposed: its yields fall about {abs(c['per_deg']):.0f}% for each extra degree.", "kc-wx")
+                     f"Rain so far and in the forecast points to an arabica loss of about {l:.0f}% against a normal season, and {abs(a['dry']):.0f}% if it stays dry to March. Espírito Santo's conilon is more exposed: {c['hotdry']:.0f} hot, dry days there since October, against a usual {c['hotdry_n']:.0f}, point to a crop about {abs(c['chg']):.0f}% smaller than last year's.", "kc-wx")
         w = J("data/coffee/weather_weighted.json")["types"]; a, c = w["arabica"], w["conilon"]; dry = a["f16_rain_pct_normal"] < 50 and c["f16_rain_pct_normal"] < 50
         d = (100 - a["r60_pct_normal"]) / 60 * .7 + (100 - c["r60_pct_normal"]) / 60 * .3
         return f("rain", "Brazil weather", d + (.3 if dry else 0), .9, "the next two weeks look dry in Brazil while the beans fill" if dry else f"Brazil's arabica belt has had {a['r60_pct_normal']:.0f}% of normal rain in 60 days",
