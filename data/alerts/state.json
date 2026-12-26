@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26 13:16 UTC",
+ "generated": "2026-12-26 13:30 UTC",
  "asof": "2026-12-24",
  "today": "2026-12-26",
  "active": [
@@ -206,7 +206,7 @@
   {
    "id": "data_Crop_progress_dashboard__crop_conditions__BMR_Com_cotton_cro",
    "market": "Data",
-   "text": "Crop progress dashboard: crop conditions (BMR-Com/cotton-crop-progress): off season (latest –, limit 9 days)",
+   "text": "Crop progress dashboard: crop conditions (BMR-Com/cotton-crop-progress): off season (latest 2026-11-29, limit 9 days)",
    "on": true,
    "level": null,
    "date": "2026-12-26",
@@ -214,23 +214,13 @@
    "since": "2026-12-09"
   },
   {
-   "id": "data_US_Drought_Monitor__cotton_area__BMR_Com_cotton_crop_progres",
+   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
    "market": "Data",
-   "text": "US Drought Monitor, cotton area (BMR-Com/cotton-crop-progress): missing (latest –, limit 10 days)",
+   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
    "on": true,
    "level": null,
    "date": "2026-12-26",
-   "new": false,
-   "since": "2026-12-26"
-  },
-  {
-   "id": "data_Spot_basis_dashboard__BMR_Com_cotton_crop_progress_",
-   "market": "Data",
-   "text": "Spot basis dashboard (BMR-Com/cotton-crop-progress): missing (latest –, limit 3 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-26",
-   "new": false,
+   "new": true,
    "since": "2026-12-26"
   },
   {
@@ -541,19 +531,9 @@
    "since": "2026-12-26"
   },
   {
-   "id": "data_US_Drought_Monitor__cotton_area__BMR_Com_cotton_crop_progres",
+   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
    "market": "Data",
-   "text": "US Drought Monitor, cotton area (BMR-Com/cotton-crop-progress): missing (latest –, limit 10 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-26",
-   "new": true,
-   "since": "2026-12-26"
-  },
-  {
-   "id": "data_Spot_basis_dashboard__BMR_Com_cotton_crop_progress_",
-   "market": "Data",
-   "text": "Spot basis dashboard (BMR-Com/cotton-crop-progress): missing (latest –, limit 3 business days)",
+   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
    "on": true,
    "level": null,
    "date": "2026-12-26",
