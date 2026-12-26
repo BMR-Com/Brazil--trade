@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26 13:29 UTC",
+ "generated": "2026-12-26 14:34 UTC",
  "today": "2026-12-26",
  "sources": [
   {
@@ -1265,21 +1265,21 @@
   {
    "group": "Embedded dashboards",
    "source": "Export sales dashboard (BMR-Com/usd-export-sales-email), week ending",
-   "latest": "2026-12-17",
+   "latest": null,
    "cadence": "weekly (Thu)",
-   "age": 9,
+   "age": null,
    "age_unit": "days",
    "limit": 15,
-   "state": "ok",
+   "state": "missing",
    "manual": false,
    "used_in": "Cotton: Export sales tab"
   },
   {
    "group": "Embedded dashboards",
    "source": "Crop progress dashboard: crop conditions (BMR-Com/cotton-crop-progress)",
-   "latest": "2026-11-29",
+   "latest": null,
    "cadence": "weekly (Mon, Apr-Nov)",
-   "age": 27,
+   "age": null,
    "age_unit": "days",
    "limit": 9,
    "state": "off season",
@@ -1313,12 +1313,12 @@
   {
    "group": "Embedded dashboards",
    "source": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update",
-   "latest": null,
+   "latest": "2026-12-25",
    "cadence": "monthly",
-   "age": null,
+   "age": 1,
    "age_unit": "days",
    "limit": 40,
-   "state": "missing",
+   "state": "ok",
    "manual": false,
    "used_in": "Cotton: WASDE tab (full dashboard)"
   },
