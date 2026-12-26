@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26 01:08 UTC",
+ "generated": "2026-12-26 02:17 UTC",
  "today": "2026-12-25",
  "sources": [
   {
@@ -881,7 +881,7 @@
   {
    "group": "Sugar",
    "source": "Brazil sugar export line-up (weekly)",
-   "latest": "2026-12-25",
+   "latest": "2026-12-26",
    "cadence": "weekly",
    "age": 0,
    "age_unit": "days",
@@ -1205,7 +1205,7 @@
   {
    "group": "Macro",
    "source": "Contract calendar (notice and roll dates)",
-   "latest": "2026-12-25",
+   "latest": "2026-12-26",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
