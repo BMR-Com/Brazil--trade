@@ -41,6 +41,8 @@ REGIONS = [
     ("cotton", "Mato Grosso — south-east", "Primavera do Leste MT", -15.56, -54.30),
     ("cotton", "Bahia West", "Luís Eduardo Magalhães BA", -12.09, -45.79),
     ("cotton", "Goiás / MS", "Chapadão do Céu GO", -18.40, -52.55),
+    ("cocoa", "Southern Bahia", "Ilhéus BA", -14.85, -39.25),
+    ("cocoa", "Pará", "Medicilândia PA", -3.45, -52.89),
 ]
 CLIM = (1991, 2020)
 
