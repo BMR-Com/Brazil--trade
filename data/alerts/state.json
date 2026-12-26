@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25 23:53 UTC",
+ "generated": "2026-12-26 03:26 UTC",
  "asof": "2026-12-24",
  "today": "2026-12-25",
  "active": [
@@ -40,7 +40,7 @@
    "on": true,
    "level": null,
    "date": "2026-12-25",
-   "new": true,
+   "new": false,
    "since": "2026-12-25"
   },
   {
@@ -192,6 +192,16 @@
    "date": "2026-12-25",
    "new": false,
    "since": "2026-12-09"
+  },
+  {
+   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
+   "market": "Data",
+   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
+   "on": true,
+   "level": null,
+   "date": "2026-12-25",
+   "new": true,
+   "since": "2026-12-25"
   },
   {
    "id": "data_Options_terminal__cotton__BMR_Com_softs__options__",
@@ -474,6 +484,16 @@
    "id": "data_CFTC_cotton_on_call__as_of_Fri__out_next_Thu_",
    "market": "Data",
    "text": "CFTC cotton on-call (as of Fri, out next Thu): late (latest 2026-12-11, limit 13 days)",
+   "on": true,
+   "level": null,
+   "date": "2026-12-25",
+   "new": true,
+   "since": "2026-12-25"
+  },
+  {
+   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
+   "market": "Data",
+   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
    "on": true,
    "level": null,
    "date": "2026-12-25",
