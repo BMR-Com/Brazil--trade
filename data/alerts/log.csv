@@ -230,3 +230,5 @@ date,id,market,event,text
 2026-12-26,wx_au_nsw_wet,Cotton,triggered,"Moree, New South Wales: next-15-day ensemble read wet (2026-12-26 to 2027-01-09; ECMWF ENS only)"
 2026-12-26,data_Centre_South_crush__MAPA_fortnightly_,Data,triggered,"Centre-South crush (MAPA fortnightly): late (latest 2026-11-30, limit 25 days)"
 2026-12-26,data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat,Data,cleared,"WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)"
+2026-12-26,data_US_Drought_Monitor__cotton_area__BMR_Com_cotton_crop_progres,Data,triggered,"US Drought Monitor, cotton area (BMR-Com/cotton-crop-progress): missing (latest –, limit 10 days)"
+2026-12-26,data_Spot_basis_dashboard__BMR_Com_cotton_crop_progress_,Data,triggered,"Spot basis dashboard (BMR-Com/cotton-crop-progress): missing (latest –, limit 3 business days)"
