@@ -23,6 +23,7 @@ const Sugar = (() => {
     history.replaceState(null, '', '#' + tab);
     body().innerHTML = '<div class="card"><p class="note">Loading…</p></div>';
     if (typeof Enso !== 'undefined') Enso.strip(body(), tab);
+    if (typeof Heat !== 'undefined') Heat.strip(body(), tab);
     ({ 'su-primer': primer, 'su-geo': () => Geo.mount(body(), 'sugar'), 'su-bal': guard(balance), 'su-cs': guard(crush), 'su-eth': guard(ethanol),
       'su-white': guard(white), 'su-exp': guard(exportsTab), 'su-asia': guard(asia), 'su-wx': guard(() => SugarWorld.mount(body(), 'cane')), 'su-india': guard(() => SugarWorld.mount(body(), 'india')), 'su-eu': guard(() => SugarWorld.mount(body(), 'europe')), 'su-deliv': guard(() => SugarWorld.mount(body(), 'deliveries')), 'su-flows': flows, 'su-rv': guard(async () => { body().innerHTML = '<div id="suSA"></div><div id="suRV" style="margin-top:12px"></div>'; await SpreadTables.mount($('#suSA'), 'sugar'); await RVView.mount($('#suRV'), 'SB'); }), 'su-reports': guard(async () => { body().innerHTML = '<div class="stack"><div id="suCz"></div><div id="suRep"></div></div>'; czapp(); await ReportsView.mount($('#suRep'), 'sugar'); }),
       'su-outlook': guard(outlook), 'su-hedge': () => Consumers.mount(body(), 'sugar'), 'su-seas': () => MktStudy.mount(body(), ['SB']) })[tab]();

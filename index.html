@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Softs Desk · BMR-Com</title>
 <meta name="description" content="BMR-Com research desk for ICE softs: cotton, sugar and coffee, with USDA balance sheets, origin data, COT positioning, options, spreads and seasonality. Research use only.">
-<link rel="stylesheet" href="assets/style.css?v=20261224k">
-<link rel="stylesheet" href="assets/esr.css?v=20261224k">
+<link rel="stylesheet" href="assets/style.css?v=20261226a">
+<link rel="stylesheet" href="assets/esr.css?v=20261226a">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 </head>
@@ -60,11 +60,11 @@
 <script>
 // Script loader: each section pulls in only what it needs; the rest is fetched when the browser is idle.
 // Bump VER on any change to a file in assets/ (one version for all of them).
-const VER='20261224k';
+const VER='20261226a';
 const CHART = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js', LWC = 'https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js';
-const COMMON = [CHART, LWC, 'specs', 'playbook', 'tech', 'cotdesk', 'intel', 'rv', 'geo', 'seasonal', 'enso', 'cert_econ', 'reports_tab', 'deliveries', 'consumers', 'optsig', 'overview', 'desk_watch'];
+const COMMON = [CHART, LWC, 'specs', 'playbook', 'tech', 'cotdesk', 'intel', 'rv', 'geo', 'seasonal', 'enso', 'heat', 'cert_econ', 'reports_tab', 'deliveries', 'consumers', 'optsig', 'overview', 'desk_watch'];
 const PARTS = {
-  overview: ['overview', 'desk_watch'], optsig: ['optsig'], delivery: ['overview', 'desk_watch'], status: ['status'],
+  overview: ['heat', 'overview', 'desk_watch'], optsig: ['optsig'], delivery: ['overview', 'desk_watch'], status: ['status'],
   cotton: [...COMMON, 'esr', 'wasde', 'balance', 'basis', 'china', 'price_outlook', 'india', 'australia', 'cotton_loan', 'ams_review', 'cotton'],
   sugar: [...COMMON, 'sugar_world', 'sugar', 'softs'], coffee: [...COMMON, 'coffee', 'softs'], cocoa: [...COMMON, 'cocoa'],
   markets: [CHART, 'markets'], options: [CHART, 'optsig', 'trade_idea', 'options'], seasonal: [CHART, LWC, 'optsig', 'tech', 'seasonal'], enso: [CHART, 'enso'], flows: [CHART, 'index_flows'],
@@ -75,7 +75,8 @@ const script = f => loaded[f] ||= new Promise((ok, no) => { const s = document.c
 const need = c => Promise.all((PARTS[c] || []).map(script));
 </script>
 <script>
-window.DESK = { name: 'Softs Desk', volIdeas: true,
+window.DESK = { heat: { url: 'data/weather/brazil_heat.json', tabs: { KC: '#kc-wx', SB: '#su-wx', CT: '#ct-aus', CC: '#cc-wx' } },
+  name: 'Softs Desk', volIdeas: true,
   groups: [['Today', ['overview', 'optsig']], ['Markets', ['cotton', 'sugar', 'coffee', 'cocoa']], ['Across markets', ['markets', 'enso', 'cotfull', 'flows', 'seasonal', 'delivery', 'brexp']], ['Tools', ['options', 'primer', 'status']]],
   sym: { cotton: ['CT'], sugar: ['SB'], coffee: ['KC'], cocoa: ['CC'] }, short: { markets: 'Markets and macro', cotfull: 'Fund positions (COT)', enso: 'El Niño and La Niña' },
   lower: { SB: 'sugar', KC: 'coffee' },
@@ -85,8 +86,8 @@ window.DESK = { name: 'Softs Desk', volIdeas: true,
     seasonal: ['Seasonality', 'What each market and spread has done at this time of year since 2006.'], enso: ['El Niño and La Niña', 'Where the event stands, where it is heading, and what it does to each crop.'], flows: ['Index flows', 'What index money has to buy and sell in the January rebalance, and what it did in past years.'],
     delivery: ['Delivery', 'The contract nearest first notice in each market: open interest, spread against carry, stocks and on-call.'], status: ['Data status', 'The latest date of every source and what is late.'], brexp: ['Brazil exports', ''] } };
 </script>
-<script src="assets/lib.js?v=20261224k"></script>
-<script src="assets/shell.js?v=20261224k"></script>
+<script src="assets/lib.js?v=20261226a"></script>
+<script src="assets/shell.js?v=20261226a"></script>
 <script>
 const SECTIONS = ['overview', 'optsig', 'cotton', 'sugar', 'coffee', 'cocoa', 'markets', 'options', 'primer', 'seasonal', 'enso', 'flows', 'cotfull', 'brexp', 'delivery', 'status'];
 // Options primer: standalone page primer/options.html in a frame; #primer/<tab> deep-links
