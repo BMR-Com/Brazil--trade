@@ -119,6 +119,8 @@ def brazil_last(series):
 # (group, name, cadence, limit, unit, manual, getter, note)
 B, C = "bd", "d"
 SOURCES = [
+    ("London", "London robusta, cocoa and white sugar: daily closes", "daily", 3, "business days", False, lambda: max_csv_date("data/london/contracts_RC.csv"), "London tabs"),
+    ("London", "ICE Europe positions (as of Tuesday, out Friday)", "weekly", 13, "days", False, lambda: max_csv_date("data/london/cot.csv"), "London tabs"),
     ("Prices", "Futures closes, all softs (Yahoo)", "daily", 2, B, False, lambda: tech_last("CT"), "technicals, overview, certs tab prices"),
     ("Prices", "Per-contract settlements (TradingView)", "daily", 2, B, False, lambda: max_csv_date("data/contracts/CT.csv"), "spreads, seasonality, carry history"),
     ("Prices", "ICE options settlements (uploaded ICE files)", "daily", 2, B, True, lambda: J("data/options/CT.json")["date"], "options pricer, vol, trade ideas"),

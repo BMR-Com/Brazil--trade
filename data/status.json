@@ -1,7 +1,31 @@
 {
- "generated": "2026-12-26 10:00 UTC",
+ "generated": "2026-12-26 13:10 UTC",
  "today": "2026-12-26",
  "sources": [
+  {
+   "group": "London",
+   "source": "London robusta, cocoa and white sugar: daily closes",
+   "latest": "2026-12-24",
+   "cadence": "daily",
+   "age": 2,
+   "age_unit": "days",
+   "limit": 3,
+   "state": "ok",
+   "manual": false,
+   "used_in": "London tabs"
+  },
+  {
+   "group": "London",
+   "source": "ICE Europe positions (as of Tuesday, out Friday)",
+   "latest": "2026-12-15",
+   "cadence": "weekly",
+   "age": 11,
+   "age_unit": "days",
+   "limit": 13,
+   "state": "ok",
+   "manual": false,
+   "used_in": "London tabs"
+  },
   {
    "group": "Prices",
    "source": "Futures closes, all softs (Yahoo)",
@@ -377,9 +401,9 @@
   {
    "group": "Cotton",
    "source": "India",
-   "latest": "2026-12-25",
+   "latest": "2026-12-26",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -701,9 +725,9 @@
   {
    "group": "Coffee",
    "source": "Brazil coffee weather (weighted)",
-   "latest": "2026-12-25",
+   "latest": "2026-12-26",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -809,9 +833,9 @@
   {
    "group": "Sugar",
    "source": "Conab cane and cotton surveys",
-   "latest": "2026-12-25",
+   "latest": "2026-12-26",
    "cadence": "each survey",
-   "age": 1,
+   "age": 0,
    "age_unit": "days",
    "limit": 5,
    "state": "ok",
