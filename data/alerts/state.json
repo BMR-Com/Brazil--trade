@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27 21:09 UTC",
+ "generated": "2026-12-27 21:14 UTC",
  "asof": "2026-12-24",
  "today": "2026-12-27",
  "active": [
@@ -202,16 +202,6 @@
    "date": "2026-12-27",
    "new": false,
    "since": "2026-12-09"
-  },
-  {
-   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
-   "market": "Data",
-   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-27",
-   "new": true,
-   "since": "2026-12-27"
   },
   {
    "id": "data_Options_terminal__cotton__BMR_Com_softs__options__",
@@ -509,16 +499,6 @@
    "date": "2026-12-26",
    "new": true,
    "since": "2026-12-26"
-  },
-  {
-   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
-   "market": "Data",
-   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-27",
-   "new": true,
-   "since": "2026-12-27"
   }
  ],
  "last_email": null,
