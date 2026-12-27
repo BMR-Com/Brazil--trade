@@ -47,7 +47,8 @@
   "quota 2020-2024": "NDRC notices; 2024: 200 kt, processing trade",
   "quota 2026": "NDRC notice 2026 No.2, 16 Mar 2026: 300 kt, processing trade, applications to 29 Dec 2026",
   "tariff quota 2027": "NDRC import tariff quota notice for 2027, Oct 2026: 894 kt, one third state trading",
-  "duty": "State Council Tariff Commission, 2026 tariff adjustment plan, 29 Dec 2025; US cotton: Tariff Commission notice 2026 No.6, 9 Nov 2026, and USDA FAS"
+  "duty": "State Council Tariff Commission, 2026 tariff adjustment plan, 29 Dec 2025; US cotton: Tariff Commission notice 2026 No.6, 9 Nov 2026, and USDA FAS",
+  "crop 2026": "National Bureau of Statistics, 25 Dec 2026: 6.584 mt, -0.9%; Xinjiang 6.113 mt, -0.8%"
  },
  "reported": {
   "2026-11": {
@@ -59,5 +60,12 @@
    "yarn_out_yoy": -1.1,
    "src": "China Cotton Association monthly report for November, 26 Dec 2026"
   }
- }
+ },
+ "nbs_reported": [
+  {
+   "year": 2026,
+   "area_kmu": null,
+   "prod_kt": 6584.0
+  }
+ ]
 }
