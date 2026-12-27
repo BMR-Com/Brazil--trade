@@ -56,9 +56,10 @@ def cotton():
                  f"{b:,} bales are certified. The March/May spread pays {c['next_over_front']:.2f}¢, only {c['pct_of_full_carry']:.0f}% of the {c['full_carry']:.2f}¢ it costs to hold them, so holders lose by waiting.", "ct-certs")
 
     def china():
-        C = J("data/china/cotton.json")["imports"]; y, k = C["yarn"]["ytd_kt"], C["combined"]["by_year"]; yr = max(k); ly = str(int(yr) - 1); g = k[yr]["total"] / k[ly]["total"] - 1
-        return f("china", "China", g / .5, .6, f"China has taken {abs(g) * 100:.0f}% {side(g, 'more', 'less')} foreign fibre than last year",
-                 f"China took {k[yr]['total'] / 1000:.1f} million tonnes of foreign cotton and yarn from January to {MO[C['combined']['through_month'] - 1]}, {P_(g * 100)} on the year. Yarn is {P_((y[yr] / y[ly] - 1) * 100)}: mills buy cotton already spun.", "ct-china")
+        L = J("data/china/landed.json"); e = L["est"]; M = J("data/china/cotton.json")["imports"]["cumulative"]["fibre"]["my"]; k = sorted(M)[-2:]; n = max(i for i, v in enumerate(M[k[1]]) if v is not None)
+        g, h = e["base"] / e["usda"] - 1, M[k[1]][n] / M[k[0]][n] - 1; c = e["done"] / e["done_ly"] - 1
+        return f("china", "China's imports", (g + h / 2) / .5, .6, f"China is heading for {e['base'] / 1000:.2f} million tonnes of imports against USDA's {e['usda'] / 1000:.2f}",
+                 f"China took {e['done']} thousand tonnes of cotton from August to {next(m for m in MO if m.startswith(e['to']))}, {abs(c) * 100:.0f}% {side(c, 'more', 'less')} than a year earlier. At today's prices the desk has the season at {e['base'] / 1000:.2f} million against USDA's {e['usda'] / 1000:.2f}, unless the state buys for its reserve. Yarn still comes in at {L['yarn']['now']} thousand tonnes a month.", "ct-china")
 
     def aus():
         A = J("data/australia/australia.json"); m = re.search(r"([\d.]+) m bales.*?Last season ([\d.]+) m", A["brief"][0]["t"].replace("**", "")); a, b = float(m[1]), float(m[2])
