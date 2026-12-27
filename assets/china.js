@@ -16,6 +16,7 @@ const ChinaCotton = (() => {
       <p>Zhengzhou ${zName(q.contract)} settled at ${fmt(q.z, 0)} yuan a tonne on ${dm(q.z_date)}, ${up(q.z_d)} on the day${q.new_low ? ' and at its lowest in 60 sessions' : ''}. Over 60 sessions Zhengzhou is ${up(q.z_60)} and New York ${up(q.n_60)}.</p>
       <p>The margin for bringing New York cotton into China has gone from ${fmt(q.margin_20, 1)}¢ to ${fmt(q.margin, 1)}¢ a pound in 20 sessions. That is the ${k}${k % 100 > 10 && k % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][k % 10] || 'th'} percentile of three years, ${read}. When Chinese prices do not pay for imports, New York has tended to lose ground; when they pay well, it has tended to gain.</p>
       <p>A new low in Zhengzhou is not a sell signal by itself. New York has followed only when Zhengzhou kept falling.</p>
+      ${q.sea?.z[1] >= 10 ? `<p>From this date to the end of ${q.sea.to}, the same Zhengzhou contract month rose in ${q.sea.z[0]} of the last ${q.sea.z[1]} years, with a middle result of ${sgn(q.sea.z[2], 1, '%')}. New York rose in ${q.sea.n[0]} of ${q.sea.n[1]}.</p>` : ''}
       <div class="grid g2"><div><h3>This year, first session = 100</h3><div class="chart"><canvas id="cZceY"></canvas></div></div><div><h3>Import margin, ¢ a pound</h3><div class="chart"><canvas id="cZceM"></canvas></div></div></div>
       <div class="tbl"><table class="plain"><thead><tr><th class="l">Zhengzhou, yuan a tonne</th>${q.curve.map(r => `<th>${zName(r.c).slice(0, 3)} ${r.c.slice(5)}</th>`).join('')}</tr></thead><tbody><tr><td class="l">Settlement</td>${q.curve.map(r => `<td><b>${fmt(r.px, 0)}</b></td>`).join('')}</tr><tr><td class="l">Five sessions</td>${q.curve.map(r => `<td>${sgn(r.w, 0)}</td>`).join('')}</tr></tbody></table></div>
       <p class="note">Margin is the most active Zhengzhou contract without 9% tax, less the second New York month with 1% quota duty. Freight and port costs are left out, so the rank matters more than the level. Contract rolls are removed from the price lines. New York as of ${dm(q.n_date)}.</p></div>`;
@@ -24,6 +25,38 @@ const ChinaCotton = (() => {
     const l = (label, data, borderColor, x = {}) => ({ label, data, borderColor, borderWidth: 1.8, pointRadius: 0, ...x });
     chart('cZceY', { type: 'line', data: { labels: q.year.d, datasets: [l('Zhengzhou', q.year.z, '#c0392b'), l('New York', q.year.n, '#2c6fbb')] } });
     chart('cZceM', { type: 'line', data: { labels: q.m.d, datasets: [l('Margin', q.m.v, '#2f6b3a'), l('Middle half of three years', q.m.hi, 'rgba(47,107,58,.25)', { borderWidth: 0, backgroundColor: 'rgba(47,107,58,.13)', fill: '+1' }), l('_', q.m.lo, 'transparent')] }, options: { plugins: { legend: { labels: { filter: x => x.text !== '_' } } } } });
+  }
+  // landed cost, stocks and imports (models/china_landed.py)
+  const yn = v => fmt(v, 0), ps = a => a.map(t => `<p>${t}</p>`).join(''), mt = v => fmt(v / 100, 2);
+  function costCard(o) {
+    return `<div class="card"><h2>What foreign cotton costs in China</h2>${ps(o.t_cost)}
+      <div class="tbl"><table class="plain"><thead><tr><th class="l">Way in</th><th>Duty</th><th>Landed cost,<br>yuan a tonne</th><th>Gain on<br>China spot</th><th>Gain on<br>Zhengzhou ${o.zm}</th><th>${o.lead} New York<br>to break even</th></tr></thead><tbody>
+      ${o.routes.map(r => `<tr><td class="l">${r.n}<br><span class="note">${r.vol}</span></td><td>${fmt(r.d, 0)}%</td><td><b>${yn(r.y)}</b></td><td>${sgn(r.spot, 0)}</td><td>${sgn(r.fut, 0)}</td><td>${fmt(r.be, 1)}¢</td></tr>`).join('')}</tbody></table></div>
+      ${o.orig ? `<h3>By origin, inside the quota</h3><div class="tbl"><table class="plain"><thead><tr><th class="l">Cotton</th><th>Delivered<br>China, ¢</th><th>Landed cost,<br>yuan a tonne</th><th>Gain on<br>China spot</th><th>${o.lead} New York<br>to break even</th></tr></thead><tbody>${o.orig.rows.map(r => `<tr><td class="l">${r.n}</td><td>${fmt(r.cnf, 2)}</td><td><b>${yn(r.y)}</b></td><td>${sgn(r.spot, 0)}</td><td>${fmt(r.be, 1)}¢</td></tr>`).join('')}</tbody></table></div>` : ''}
+      <h3>China's spot price less the landed cost, yuan a tonne</h3><p>${o.t_gap}</p><div class="chart"><canvas id="cCnGap"></canvas></div>
+      <p class="note">Same average import quality in every row: ${fmt(o.m, 2)}¢ a pound delivered to a Chinese port on ${dm(o.px_date)}, freight included. The cost adds duty, 9% VAT on price plus duty, and 200 yuan of port charges. China spot is the China Cotton Index 3128B, ${yn(o.cc)} yuan on ${dm(o.asof)}; Zhengzhou ${o.zm} settled at ${yn(o.z)}; New York ${o.lead} at ${fmt(o.fut, 2)}¢ on ${dm(o.ny_date)}. Quota goes to mills with 50,000 spindles or more, and a third of it to state traders. Cotton kept in bond for yarn that is exported pays neither duty nor VAT. Duty rules as of ${dm(o.policy_date)}. The chart uses the Cotlook A price by month and the VAT rate of the time.</p></div>`;
+  }
+  function stockCard(o) {
+    const S = o.stock, m = MON[+S.month.slice(5) - 1], N = Object.keys(S.s).sort(), d = (a, b) => sgn((a - b) / 100, 2);
+    return `<div class="card" style="margin-top:12px"><h2>Is China oversupplied?</h2>${ps(o.t_stock)}
+      <div class="grid g2"><div>${o.sup ? `<div class="tbl"><table class="plain"><thead><tr><th class="l">Million tonnes, end-${m}</th><th>${N.at(-1)}</th><th>${N.at(-2)}</th><th>Change</th></tr></thead><tbody>${o.sup.rows.map((r, i, a) => { const b = i === a.length - 1 ? ['<b>', '</b>'] : ['', '']; return `<tr><td class="l">${b[0]}${r[0]}${b[1]}</td><td>${b[0]}${mt(r[1])}${b[1]}</td><td>${mt(r[2])}</td><td>${d(r[1], r[2])}</td></tr>`; }).join('')}
+      <tr><td class="l">Stocks at the end of July, same use as last season</td><td>${mt(o.sup.end)}</td><td>${mt(o.sup.end_l)}</td><td>${d(o.sup.end, o.sup.end_l)}</td></tr></tbody></table></div>` : ''}</div>
+      <div><h3>Commercial stocks at month end, million tonnes</h3><div class="chart"><canvas id="cCnStk"></canvas></div></div></div>
+      <p class="note">China Cotton Association month-end surveys: commercial stocks are cotton held by ginners, traders and bonded warehouses; mill stocks are cotton at spinners. State reserve stocks are not published and are left out. Crop and inspection figures are the association's.</p></div>`;
+  }
+  function importCard(o) {
+    const e = o.est, r = (a, b, c = '') => `<tr><td class="l">${a}</td><td>${b}</td><td class="l">${c}</td></tr>`;
+    return `<div class="card" style="margin-top:12px"><h2>How much China may import</h2>${ps(o.t_est)}
+      <div class="grid g2"><div><h3>Imports ${e.my}, August to July, thousand tonnes</h3><div class="tbl"><table class="plain"><tbody>
+        ${r(`Arrived by end-${e.to}`, `<b>${yn(e.done)}</b>`, `${yn(e.done_ly)} a year earlier`)}${r('Desk estimate', `<b>${yn(e.base)}</b>`, `${yn(e.lo)} to ${yn(e.hi)}`)}${r('If the state reserve restocks', `<b>${yn(e.state)}</b>`, `up to ${yn(e.state_hi)}`)}${r('USDA', yn(e.usda))}${r('China Cotton Association', yn(e.cca))}</tbody></table></div></div>
+      <div><h3>Imports by calendar year against the quota issued</h3><div class="chart"><canvas id="cCnYrs"></canvas></div></div></div>
+      <p class="note">Imports are China customs figures in thousand tonnes; the last bar runs to ${o.years.part}. Quota is the 894 thousand tonnes China must offer each year at 1% duty plus the extra quota it chose to issue; 2012 to 2014 are USDA estimates. US sales are from USDA's weekly report to ${dm(e.us_week)}.</p></div>`;
+  }
+  function landedCharts(o) {
+    const G = o.gap, S = o.stock, N = Object.keys(S.s).sort().slice(-4), zero = { grid: { color: c => c.tick.value === 0 ? '#8a948c' : '#ebe9e0' } };
+    chart('cCnGap', { type: 'line', data: { labels: G.d, datasets: [{ label: 'With quota, 1% duty', data: G.q, borderColor: '#2f6b3a', pointRadius: 0 }, { label: 'Without quota, 40% duty', data: G.n, borderColor: '#c0392b', pointRadius: 0 }] }, options: { scales: { y: zero } } });
+    chart('cCnStk', { type: 'line', data: { labels: S.m, datasets: N.map((n, i) => { const last = i === N.length - 1, prev = i === N.length - 2; return { label: n, data: S.s[n].map(v => v == null ? null : v / 100), spanGaps: true, borderColor: last ? '#c0392b' : prev ? '#2c6fbb' : '#9aa39c', borderWidth: last ? 2.6 : 1.5, pointRadius: last ? 3 : 0 }; }) }, options: { scales: { y: { min: 0 } } } });
+    chart('cCnYrs', { type: 'bar', data: { labels: o.years.y, datasets: [{ type: 'line', label: 'Quota issued', data: o.years.quota, borderColor: '#24352b', borderWidth: 2, stepped: 'middle', pointRadius: 0 }, { label: 'Imports', data: o.years.kt, backgroundColor: o.years.y.map((y, i, a) => i === a.length - 1 ? '#c0392b' : '#9fb8a5') }] }, options: { scales: { x: { ticks: { maxTicksLimit: 15 } } } } });
   }
   async function mount(el) {
     el.innerHTML = '<div class="card"><p class="note">Loading China cotton…</p></div>';
@@ -35,9 +68,9 @@ const ChinaCotton = (() => {
     if (!D) { el.innerHTML = '<div class="card"><p class="note">China cotton data not built yet.</p></div>'; return; }
     const E = D.estimates || {}, P = D.progress || {}, I = D.imports || {}, X = D.prices || {}, L = X.latest || {};
     const xj = P.latest?.xinjiang_pick, ya = I.yarn, co = I.cotton;
-    const Q = await getJSON('data/china/zce.json').catch(() => null);
-    el.innerHTML = `${Q ? zceCard(Q) : ''}
-      <div class="card"${Q ? ' style="margin-top:12px"' : ''}><h2>China cotton brief</h2>
+    const Q = await getJSON('data/china/zce.json').catch(() => null), B = await getJSON('data/china/landed.json').catch(() => null);
+    el.innerHTML = `${B ? costCard(B) + stockCard(B) + importCard(B) : ''}${Q ? `<div${B ? ' style="margin-top:12px"' : ''}>${zceCard(Q)}</div>` : ''}
+      <div class="card"${Q || B ? ' style="margin-top:12px"' : ''}><h2>China cotton brief</h2>
         ${D.brief.map(b => `<p><b>${b.h}.</b> ${md(b.t)}</p>`).join('')}
         <p class="note">Updated ${D.generated}. Sources: China Cotton Association surveys and price indices (${a(D.sources.cca, 'china-cotton.org')}), China customs monthly bulletin (${a(D.sources.gacc, 'GACC')}),
         UN Comtrade (origins), Zhengzhou CF/CY and ICE from TradingView, USDA PSD. Rule-based read; research use only.</p></div>
@@ -69,8 +102,8 @@ const ChinaCotton = (() => {
       <div class="grid g2" style="margin-top:12px">
         <div class="card"><h2>China vs world prices (¢/lb, weekly)</h2><div class="ctrls" id="cnPxSel"></div><div class="chart"><canvas id="cCnPx"></canvas></div>
           <p class="note">CCIndex 3128B (spot, delivered to mill) and Zhengzhou cotton front month converted at USD/CNY; both include 9% VAT, shown ex-VAT with the toggle. Target price: 18,600 yuan/t, Xinjiang, 2026–28.</p></div>
-        <div class="card"><h2>Import margin, target-price gap and spinning margin (yuan/t)</h2><div class="chart"><canvas id="cCnMg"></canvas></div>
-          <p class="note">Import margin = CCIndex 3128B minus Cotlook A landed in China (1% in-quota duty and sliding-scale duty, with VAT and port costs, as published by the CCA). Target-price gap = CCIndex 3128B minus 18,600 (below zero: Xinjiang growers receive the difference as subsidy). Spinning margin proxy = Zhengzhou yarn (CY) minus cotton (CF).</p></div>
+        <div class="card"><h2>Target-price gap and spinning margin (yuan/t)</h2><div class="chart"><canvas id="cCnMg"></canvas></div>
+          <p class="note">Target-price gap = CCIndex 3128B minus 18,600 (below zero: Xinjiang growers receive the difference as subsidy). Spinning margin proxy = Zhengzhou yarn (CY) minus cotton (CF).</p></div>
       </div>
       <div class="grid g2" style="margin-top:12px">
         <div class="card"><h2>Crop estimates by source (thousand t)</h2><div class="tbl" id="cnEstTbl"></div>
@@ -82,7 +115,7 @@ const ChinaCotton = (() => {
         <div class="card"><h2>China grain and fibre imports, year to date (customs, thousand t)</h2><div class="tbl" id="cnGr"></div></div>
         <div class="card"><h2>Seed-cotton price paid to farmers (yuan/kg, CCA surveys)</h2><div class="chart"><canvas id="cCnSeed"></canvas></div></div>
       </div>`;
-    if (Q) zceCharts(Q);
+    if (Q) zceCharts(Q); if (B) landedCharts(B);
     for (const f of [progress, estimates, imports, cumulative, usdaCheck, originDemand, polyester, prices, tables]) { try { f(); } catch (e) { console.error('china', f.name, e); } }
   }
   const a = (u, l) => `<a href="${u}" target="_blank" rel="noopener">${l} ↗</a>`;
@@ -210,8 +243,6 @@ const ChinaCotton = (() => {
     draw();
     const lab = W.date.map((d, i) => i).filter(i => W.date[i] >= '2021-01-01');
     chart('cCnMg', { type: 'line', data: { labels: lab.map(i => W.date[i]), datasets: [
-      { label: 'Import margin, 1% duty', data: lab.map(i => W.imp_margin_1pct?.[i] ?? null), borderColor: '#c0392b', borderWidth: 1.6, pointRadius: 0, spanGaps: true },
-      { label: 'Import margin, sliding duty', data: lab.map(i => W.imp_margin_sliding?.[i] ?? null), borderColor: '#d68910', borderWidth: 1.2, pointRadius: 0, spanGaps: true },
       { label: 'CCIndex – target price', data: lab.map(i => W.cc_vs_target?.[i] ?? null), borderColor: '#555', borderDash: [5, 4], borderWidth: 1.2, pointRadius: 0, spanGaps: true },
       { label: 'Yarn – cotton (CY–CF)', data: lab.map(i => W.cy?.[i] != null && W.cf?.[i] != null ? W.cy[i] - W.cf[i] : null), borderColor: '#2c6fbb', borderWidth: 1.4, pointRadius: 0, spanGaps: true }] },
       options: { scales: { x: { ticks: { callback: function (v) { return this.getLabelForValue(v).slice(0, 7); } } }, y: { title: { display: true, text: 'yuan/t' } } } } });

@@ -153,6 +153,8 @@ SOURCES = [
     ("Cotton", "Brazil producers' hedge books (manual, quarterly)", "quarterly", 135, C, True, lambda: max_csv_date("data/consumers/manual/brazil_hedges.csv", "release_date"), "Retail inventory tab, Sugar hedge tab"),
     ("Cotton", "Zhengzhou cotton, every contract", "daily", 4, B, False, lambda: max_csv_date("data/china/cf_contracts.csv"), "China tab"),
     ("Cotton", "China", "daily", 2, B, False, lambda: d10(J("data/china/cotton.json")["generated"]), "China tab"),
+    ("Cotton", "China landed cost by duty route", "daily", 4, B, False, lambda: J("data/china/landed.json")["asof"], "China tab"),
+    ("Cotton", "China commercial and mill stocks", "monthly", 62, C, False, lambda: J("data/china/landed.json")["stock"]["month"] + "-28", "China tab"),
     ("Cotton", "India", "daily", 2, B, False, lambda: d10(J("data/india/india.json")["built"]), "India tab"),
     ("Cotton", "Australia (synced from US desk)", "daily", 2, B, False, lambda: d10(J("data/australia/australia.json")["built"]), "Australia tab"),
     ("Coffee", "Coffee desk (ICE certs, basis, origins)", "daily", 2, B, False, lambda: d10(J("coffee/data/coffee.json")["built"]), "coffee tabs"),

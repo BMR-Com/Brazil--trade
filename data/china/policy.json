@@ -1,0 +1,63 @@
+{
+ "as_of": "2026-12-27",
+ "note": "Curated by hand from official notices and their reports. Update when Beijing changes a duty or quota. Quota and imports in thousand tonnes, by calendar year.",
+ "tariff_quota_kt": 894,
+ "extra_quota_kt": {
+  "2012": 2400,
+  "2013": 2300,
+  "2014": 1300,
+  "2015": 0,
+  "2016": 0,
+  "2017": 0,
+  "2018": 800,
+  "2019": 800,
+  "2020": 400,
+  "2021": 700,
+  "2022": 400,
+  "2023": 750,
+  "2024": 200,
+  "2025": 200,
+  "2026": 300
+ },
+ "next": {
+  "year": 2027,
+  "tariff_quota_kt": 894,
+  "extra_quota_kt": null,
+  "opens": "2027-01-01"
+ },
+ "duty": {
+  "in_quota": 0.01,
+  "no_quota": 0.4,
+  "vat": 0.09,
+  "port_yuan": 200,
+  "us_extra": 0.1,
+  "us_301": 0.25,
+  "us_waiver_end": "2026-12-31"
+ },
+ "reserve_last_sale": {
+  "from": "2026-07-20",
+  "to": "2026-09-29",
+  "kt": 409,
+  "imported_kt": 332,
+  "by_31_jul": 80
+ },
+ "sources": {
+  "quota 2012-2017": "USDA FAS Beijing, Cotton and Products Annual, 2 Apr 2015 and 31 Mar 2017 (2013 is an industry estimate)",
+  "quota 2018": "NDRC notice 2018 No.7, 12 Jun 2018 (USDA FAS CH18035)",
+  "quota 2020-2024": "NDRC notices; 2024: 200 kt, processing trade",
+  "quota 2026": "NDRC notice 2026 No.2, 16 Mar 2026: 300 kt, processing trade, applications to 29 Dec 2026",
+  "tariff quota 2027": "NDRC import tariff quota notice for 2027, Oct 2026: 894 kt, one third state trading",
+  "duty": "State Council Tariff Commission, 2026 tariff adjustment plan, 29 Dec 2025; US cotton: Tariff Commission notice 2026 No.6, 9 Nov 2026, and USDA FAS"
+ },
+ "reported": {
+  "2026-11": {
+   "com": 577.7,
+   "mill": 84.5,
+   "insp": 474.1,
+   "yarn": 22948,
+   "yarn_out": 186.7,
+   "yarn_out_yoy": -1.1,
+   "src": "China Cotton Association monthly report for November, 26 Dec 2026"
+  }
+ }
+}

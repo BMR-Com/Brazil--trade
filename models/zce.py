@@ -35,6 +35,14 @@ def main():
          "n_60": f(100 * (ni.iloc[-1] / ni.iloc[-61] - 1)), "margin": f(m.iloc[-1]), "margin_20": f(m.iloc[-21]), "rank": f(rk.iloc[-1], 0), "gap60": f(g.iloc[-1]), "gap_rank": f(100 * g.rolling(750, min_periods=400).rank(pct=True).iloc[-1], 0), "new_low": bool(brk.iloc[-1]), "low60": f(z.px.iloc[-1] * low.reindex(z.index).iloc[-1] / zz.iloc[-1], 0),
          "curve": [{"c": c, "px": f(Z[c].dropna().iloc[-1], 0), "w": f(Z[c].dropna().iloc[-1] - Z[c].dropna().iloc[-6], 0)} for c in sorted(Z, key=md) if Z[c].last_valid_index() >= last - pd.Timedelta(days=5) and len(Z[c].dropna()) > 6],
          "year": {"d": [str(d.date()) for d in A], "z": [f(100 * zi[d] / zi[A[0]]) for d in A], "n": [f(100 * ni[d] / ni[A[0]]) for d in A]}, "m": {"d": [str(d.date()) for d in W], "v": [f(m[d]) for d in W], "lo": [f(lo[d]) for d in W], "hi": [f(hi[d]) for d in W]}}
+    end = (last + pd.offsets.MonthBegin(1) + pd.offsets.MonthEnd(1)).normalize()   # what the same delivery month did from this date to the end of next month in past years
+    def after(P, c):
+        r = []
+        for k in range(1, last.year - 2009):
+            s = P.get(f"{c[:3]}{int(c[3:]) - k}"); s = None if s is None else s.dropna(); q = [] if s is None else [s[:t - pd.DateOffset(years=k)].iloc[-1:] for t in (last, end)]
+            if len(q) == 2 and all(len(x) and (t - pd.DateOffset(years=k) - x.index[0]).days < 12 for x, t in zip(q, (last, end))): r.append(100 * (q[1].iloc[0] / q[0].iloc[0] - 1))
+        return [int(sum(x > 0 for x in r)), len(r), f(np.median(r)) if r else None]
+    o["sea"] = {"to": f"{end:%B}", "z": after(Z, o["contract"]), "n": after(N, o["n_contract"])}
     (D / "china/zce.json").write_text(json.dumps(o, separators=(",", ":"))); print({k: v for k, v in o.items() if not isinstance(v, dict)})
 
 
