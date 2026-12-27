@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27 23:18 UTC",
+ "generated": "2026-12-27 23:22 UTC",
  "today": "2026-12-27",
  "sources": [
   {
@@ -221,24 +221,24 @@
   {
    "group": "Cotton",
    "source": "Cotton basis, Chinese port offers",
-   "latest": null,
+   "latest": "2026-12-25",
    "cadence": "weekly",
-   "age": null,
+   "age": 2,
    "age_unit": "days",
    "limit": 21,
-   "state": "missing",
+   "state": "ok",
    "manual": false,
    "used_in": "China tab, cost by origin"
   },
   {
    "group": "Cotton",
    "source": "US cotton delivered Far East (USDA)",
-   "latest": null,
+   "latest": "2026-11-28",
    "cadence": "monthly",
-   "age": null,
+   "age": 29,
    "age_unit": "days",
    "limit": 80,
-   "state": "missing",
+   "state": "ok",
    "manual": false,
    "used_in": "China tab, cost by origin"
   },
@@ -1407,7 +1407,7 @@
    "used_in": "options terminal"
   }
  ],
- "late": 20,
+ "late": 18,
  "inbox": {
   "updated": "2026-12-25 23:45 UTC",
   "last": [
