@@ -14,6 +14,7 @@ jobs:
       - run: python pipelines/coffee_history.py
       - run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           git add data/coffee/hist
           git diff --cached --quiet || git commit -m "data: coffee production history $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

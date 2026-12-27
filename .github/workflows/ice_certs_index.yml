@@ -14,6 +14,7 @@ jobs:
       - run: python3 pipelines/ice_certs_index.py
       - run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           git add data/cotton/ice/latest.json; git diff --cached --quiet && exit 0
           git commit -q -m "data: ICE certs index $(date -u +%F)"
           for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin main && git push -q && break; sleep 5; done

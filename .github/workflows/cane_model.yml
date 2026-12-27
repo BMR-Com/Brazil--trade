@@ -54,6 +54,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           git add data/sugar/cane_model
           git diff --cached --quiet && echo "no changes" && exit 0
           git commit -m "sugar: cane model inputs $(date -u +%F) [bot]"

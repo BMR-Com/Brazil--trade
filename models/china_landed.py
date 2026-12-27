@@ -78,14 +78,19 @@ def by_origin(asof, cur, lead, f, fx, cc):
         if len(q) and (pd.Timestamp(asof) - pd.Timestamp(q.date.iloc[-1])).days <= 45:
             r = q.iloc[-1]; k = str(r.contract); t = f"CT{code[k[2:]]}20{k[:2]}" if len(k) == 4 and k[2:] in code else lead
             add(n, r.mid + (float(cur[t]) - f if t in cur.index else 0), r.date, 0, "port")
-    U = pd.read_csv(uf).set_index("month"); T = J("technicals/CT.json")["series"]
-    def monthly(k): v = next((x["bars"] for x in T if x["ticker"] == k), []); v = pd.Series({pd.Timestamp(x[0]): x[4] if len(x) > 4 else x[1] for x in v}, dtype=float); return v.groupby(v.index.strftime("%Y-%m")).mean() if len(v) else v
-    ice, lm = monthly("cont"), monthly(lead); U = U[U.index.isin(ice.index)]     # history against the nearby contract, the table against the lead one
-    for n, c in (("US Memphis/Eastern, M 1-1/8", "memphis_eastern"), ("US Texas, M 1-1/8", "memphis_orleans_texas")):
-        v = pd.to_numeric(U[c], errors="coerce").dropna()
-        if len(v) and (pd.Timestamp(asof) - pd.Timestamp(v.index[-1] + "-28")).days <= 75: add(n, v.iloc[-1] - lm.get(v.index[-1], ice[v.index[-1]]), v.index[-1], US, "usda")
+    # US: USDA's daily spot price of 31-3-36 in the Memphis and eastern markets, plus the gap to USDA's delivered Far East quote in its latest month;
+    # Texas from USDA's latest discount to Memphis. Tested on consecutive months the last gap misses by about 2 cents, less than an average of three.
+    U = pd.read_csv(uf).set_index("month"); X = pd.read_csv(D / "cotton/spot_basis.csv"); X = X[X.market.isin(["Southeast", "North Delta", "South Delta"]) & (X.date >= "2025-08")]
+    spot = X.groupby("date").base_31_3_36.mean().dropna(); me = pd.to_numeric(U.memphis_eastern, errors="coerce").dropna(); gap = (me - spot.groupby(spot.index.str[:7]).mean()).dropna()
+    if len(gap) and len(spot) and (pd.Timestamp(asof) - pd.Timestamp(gap.index[-1] + "-28")).days <= 75 and (pd.Timestamp(asof) - pd.Timestamp(spot.index[-1])).days <= 10:
+        day = spot.index[-1]; b = next(x for x in J("technicals/CT.json")["series"] if x["ticker"] == lead)["bars"]; fd = next((x[4] if len(x) > 4 else x[1] for x in b[::-1] if x[0] <= day), f)
+        disc = float((me - pd.to_numeric(U.memphis_orleans_texas, errors="coerce")).dropna().iloc[-1]); fe = spot.iloc[-1] + gap.iloc[-1]
+        add("US Memphis/Eastern, M 1-1/8", fe - fd, day, US, "usda"); add("US Texas, M 1-1/8", fe - disc - fd, day, US, "usda")
+    bars = next(x for x in J("technicals/CT.json")["series"] if x["ticker"] == "cont")["bars"]; ice = {x[0]: x[4] if len(x) > 4 else x[1] for x in bars}
+    g = gap.reindex(sorted(set(spot.index.str[:7]))).ffill(); us = [(d, v + g[d[:7]] - ice[d]) for d, v in spot.items() if d in ice and pd.notna(g[d[:7]])]
+    us = [[d, R(v, 2)] for i, (d, v) in enumerate(us) if i == len(us) - 1 or pd.Timestamp(d).week != pd.Timestamp(us[i + 1][0]).week]      # last day of each week
     ser = lambda org, g: [[d, R(x, 2)] for d, x in P[(P.origin == org) & (P.grade == g)].groupby("date").mid.min().items()]
-    return {"rows": rows, "s": {"Brazil M 1-5/32, China port": ser("Brazil", "M 1-5/32"), "Australia SM 1-5/32, China port": ser("Australia", "SM 1-5/32"), "US Memphis/Eastern, Far East": [[k + "-15", R(float(v) - ice[k], 2)] for k, v in U.memphis_eastern.items() if pd.notna(v)]}}
+    return {"rows": rows, "s": {"Brazil M 1-5/32, China port": ser("Brazil", "M 1-5/32"), "Australia SM 1-5/32, China port": ser("Australia", "SM 1-5/32"), "US Memphis/Eastern, Far East": us}}
 
 
 def main():

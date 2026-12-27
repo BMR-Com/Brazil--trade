@@ -51,6 +51,7 @@ jobs:
       - name: commit
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           git add data/coffee data/brazil data/geo/weather.json data/geo/weather_hist data/geo/weighted.json data/geo/weighted_hist.csv data/geo/sugar.json data/geo/coffee.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -q -m "data: Cecafé daily, Conab coffee, weighted weather $(date -u +%F)"

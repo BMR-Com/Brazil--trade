@@ -59,6 +59,7 @@ jobs:
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
           # add each output that exists (one missing path made the old single git add stage nothing; data/watch was removed 2026-11-18)
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           for p in data/overview/what_changed.json data/overview/what_changed_hist.csv data/delivery data/alerts data/scorecard data/sugar/parity_read.json; do if [ -e "$p" ]; then git add "$p"; fi; done
           [ -f sugar/data/cepea_hydrous.csv ] && git add sugar/data/cepea_hydrous.csv
           git diff --cached --quiet && exit 0

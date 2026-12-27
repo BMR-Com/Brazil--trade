@@ -25,6 +25,7 @@ jobs:
       - name: commit
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           [ -f sugar/data/cepea_sugar.csv ] && git add sugar/data/cepea_sugar.csv
           git diff --cached --quiet && exit 0
           git commit -q -m "CEPEA sugar indicators $(date -u +%F' '%H:%M)"

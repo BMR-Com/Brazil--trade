@@ -34,6 +34,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           for f in data/coffee/brazil_physical_raw.csv data/coffee/brazil_physical_history.csv data/coffee/brazil_physical_meta.json data/coffee/cepea_arabica_history.csv data/coffee/cepea_robusta_history.csv data/coffee/usdbrl_ptax.csv data/coffee/tender_parity.json data/coffee/tender_parity_history.csv; do [ -f "$f" ] && git add "$f"; done; true
           git diff --cached --quiet && echo "no changes" && exit 0
           git commit -m "coffee: CEPEA indices $(date -u +%F) [bot]"

@@ -72,6 +72,7 @@ jobs:
           PYEOF
           )
 
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           git add data/exports_2015on.csv data/countries.csv
           git commit -m "data: update through ${PERIOD:-$(date +%Y-%m)} [bot]"
           git push
