@@ -34,6 +34,9 @@ jobs:
       - name: Zhengzhou cotton and yarn, USD/CNY, ICE (TradingView)
         continue-on-error: true
         run: python pipelines/china_prices.py
+      - name: Zhengzhou cotton, every contract (TradingView)
+        continue-on-error: true
+        run: python pipelines/zce_contracts.py
       - name: India CAI daily spot rates (new dates only)
         continue-on-error: true
         timeout-minutes: 10
