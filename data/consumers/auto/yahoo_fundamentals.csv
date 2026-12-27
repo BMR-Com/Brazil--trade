@@ -91,16 +91,16 @@ BROS,Dutch Bros,coffee,annualInventory,2023-12-31,12M,USD,46953000.0
 BROS,Dutch Bros,coffee,annualInventory,2024-12-31,12M,USD,36488000.0
 BROS,Dutch Bros,coffee,annualInventory,2025-12-31,12M,USD,48917000.0
 BROS,Dutch Bros,coffee,annualTotalRevenue,2022-12-31,12M,USD,739012000.0
-BROS,Dutch Bros,coffee,annualTotalRevenue,2023-12-31,12M,USD,965776000.0
-BROS,Dutch Bros,coffee,annualTotalRevenue,2024-12-31,12M,USD,1281015000.0
-BROS,Dutch Bros,coffee,annualTotalRevenue,2025-12-31,12M,USD,1638159000.0
+BROS,Dutch Bros,coffee,annualTotalRevenue,2023-12-31,12M,USD,959846000.0
+BROS,Dutch Bros,coffee,annualTotalRevenue,2024-12-31,12M,USD,1275440000.0
+BROS,Dutch Bros,coffee,annualTotalRevenue,2025-12-31,12M,USD,1631375000.0
 BROS,Dutch Bros,coffee,quarterlyInventory,2025-09-30,3M,USD,45295000.0
 BROS,Dutch Bros,coffee,quarterlyInventory,2025-12-31,3M,USD,48917000.0
 BROS,Dutch Bros,coffee,quarterlyInventory,2026-03-31,3M,USD,37392000.0
 BROS,Dutch Bros,coffee,quarterlyInventory,2026-06-30,3M,USD,41253000.0
 BROS,Dutch Bros,coffee,quarterlyInventory,2026-09-30,3M,USD,42001000.0
 BROS,Dutch Bros,coffee,quarterlyTotalRevenue,2025-09-30,3M,USD,423584000.0
-BROS,Dutch Bros,coffee,quarterlyTotalRevenue,2025-12-31,3M,USD,443610000.0
+BROS,Dutch Bros,coffee,quarterlyTotalRevenue,2025-12-31,3M,USD,436826000.0
 BROS,Dutch Bros,coffee,quarterlyTotalRevenue,2026-03-31,3M,USD,464412000.0
 BROS,Dutch Bros,coffee,quarterlyTotalRevenue,2026-06-30,3M,USD,550851000.0
 BROS,Dutch Bros,coffee,quarterlyTotalRevenue,2026-09-30,3M,USD,549839000.0
@@ -234,19 +234,19 @@ KTB,Kontoor Brands,cotton,annualInventory,2022-12-31,12M,USD,596836000.0
 KTB,Kontoor Brands,cotton,annualInventory,2023-12-31,12M,USD,500353000.0
 KTB,Kontoor Brands,cotton,annualInventory,2024-12-31,12M,USD,390209000.0
 KTB,Kontoor Brands,cotton,annualInventory,2025-12-31,12M,USD,566682000.0
-KTB,Kontoor Brands,cotton,annualTotalRevenue,2022-12-31,12M,USD,2631444000.0
-KTB,Kontoor Brands,cotton,annualTotalRevenue,2023-12-31,12M,USD,2607472000.0
-KTB,Kontoor Brands,cotton,annualTotalRevenue,2024-12-31,12M,USD,2607578000.0
-KTB,Kontoor Brands,cotton,annualTotalRevenue,2025-12-31,12M,USD,3152456000.0
+KTB,Kontoor Brands,cotton,annualTotalRevenue,2022-12-31,12M,USD,2620171000.0
+KTB,Kontoor Brands,cotton,annualTotalRevenue,2023-12-31,12M,USD,2596650000.0
+KTB,Kontoor Brands,cotton,annualTotalRevenue,2024-12-31,12M,USD,2596614000.0
+KTB,Kontoor Brands,cotton,annualTotalRevenue,2025-12-31,12M,USD,3124706000.0
 KTB,Kontoor Brands,cotton,quarterlyInventory,2025-09-30,3M,USD,764988000.0
 KTB,Kontoor Brands,cotton,quarterlyInventory,2025-12-31,3M,USD,566682000.0
 KTB,Kontoor Brands,cotton,quarterlyInventory,2026-03-31,3M,USD,463501000.0
 KTB,Kontoor Brands,cotton,quarterlyInventory,2026-06-30,3M,USD,526121000.0
 KTB,Kontoor Brands,cotton,quarterlyInventory,2026-09-30,3M,USD,569825000.0
 KTB,Kontoor Brands,cotton,quarterlyTotalRevenue,2025-09-30,3M,USD,666472000.0
-KTB,Kontoor Brands,cotton,quarterlyTotalRevenue,2025-12-31,3M,USD,1018081000.0
+KTB,Kontoor Brands,cotton,quarterlyTotalRevenue,2025-12-31,3M,USD,990331000.0
 KTB,Kontoor Brands,cotton,quarterlyTotalRevenue,2026-03-31,3M,USD,613322000.0
-KTB,Kontoor Brands,cotton,quarterlyTotalRevenue,2026-06-30,3M,USD,584288000.0
+KTB,Kontoor Brands,cotton,quarterlyTotalRevenue,2026-06-30,3M,USD,575858000.0
 KTB,Kontoor Brands,cotton,quarterlyTotalRevenue,2026-09-30,3M,USD,685346000.0
 LEVI,Levi Strauss,cotton,annualInventory,2022-11-30,12M,USD,1416800000.0
 LEVI,Levi Strauss,cotton,annualInventory,2023-11-30,12M,USD,1290100000.0
@@ -374,20 +374,20 @@ SBUX,Starbucks,coffee,annualInventory,2023-09-30,12M,USD,1806400000.0
 SBUX,Starbucks,coffee,annualInventory,2024-09-30,12M,USD,1777300000.0
 SBUX,Starbucks,coffee,annualInventory,2025-09-30,12M,USD,2185600000.0
 SBUX,Starbucks,coffee,annualInventory,2026-09-30,12M,USD,2243400000.0
-SBUX,Starbucks,coffee,annualTotalRevenue,2023-09-30,12M,USD,35975600000.0
-SBUX,Starbucks,coffee,annualTotalRevenue,2024-09-30,12M,USD,36176200000.0
-SBUX,Starbucks,coffee,annualTotalRevenue,2025-09-30,12M,USD,37184400000.0
-SBUX,Starbucks,coffee,annualTotalRevenue,2026-09-30,12M,USD,37910600000.0
+SBUX,Starbucks,coffee,annualTotalRevenue,2023-09-30,12M,USD,33975000000.0
+SBUX,Starbucks,coffee,annualTotalRevenue,2024-09-30,12M,USD,34271000000.0
+SBUX,Starbucks,coffee,annualTotalRevenue,2025-09-30,12M,USD,35095200000.0
+SBUX,Starbucks,coffee,annualTotalRevenue,2026-09-30,12M,USD,35556000000.0
 SBUX,Starbucks,coffee,quarterlyInventory,2025-09-30,3M,USD,2185600000.0
 SBUX,Starbucks,coffee,quarterlyInventory,2025-12-31,3M,USD,2114400000.0
 SBUX,Starbucks,coffee,quarterlyInventory,2026-03-31,3M,USD,2157800000.0
 SBUX,Starbucks,coffee,quarterlyInventory,2026-06-30,3M,USD,2208900000.0
 SBUX,Starbucks,coffee,quarterlyInventory,2026-09-30,3M,USD,2243400000.0
-SBUX,Starbucks,coffee,quarterlyTotalRevenue,2025-09-30,3M,USD,9569000000.0
-SBUX,Starbucks,coffee,quarterlyTotalRevenue,2025-12-31,3M,USD,9915100000.0
-SBUX,Starbucks,coffee,quarterlyTotalRevenue,2026-03-31,3M,USD,9531500000.0
-SBUX,Starbucks,coffee,quarterlyTotalRevenue,2026-06-30,3M,USD,9322700000.0
-SBUX,Starbucks,coffee,quarterlyTotalRevenue,2026-09-30,3M,USD,9141300000.0
+SBUX,Starbucks,coffee,quarterlyTotalRevenue,2025-09-30,3M,USD,8955000000.0
+SBUX,Starbucks,coffee,quarterlyTotalRevenue,2025-12-31,3M,USD,9318400000.0
+SBUX,Starbucks,coffee,quarterlyTotalRevenue,2026-03-31,3M,USD,8904800000.0
+SBUX,Starbucks,coffee,quarterlyTotalRevenue,2026-06-30,3M,USD,8706900000.0
+SBUX,Starbucks,coffee,quarterlyTotalRevenue,2026-09-30,3M,USD,8625800000.0
 SJM,J.M. Smucker,coffee,annualInventory,2023-04-30,12M,USD,1009800000.0
 SJM,J.M. Smucker,coffee,annualInventory,2024-04-30,12M,USD,1038900000.0
 SJM,J.M. Smucker,coffee,annualInventory,2025-04-30,12M,USD,1209400000.0
