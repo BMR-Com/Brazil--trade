@@ -55,6 +55,27 @@ def reports():
     return dict(sorted(out.items()))
 
 
+def by_origin(asof, cur, lead, f, fx, cc):
+    """Cost by origin from the newest Chinese port offers (45 days) and USDA's monthly US quote delivered Far East; basis restated on the lead contract."""
+    pf, uf = D / "cotton/basis/china_port.csv", D / "cotton/basis/usda_fe.csv"; rows, code = [], {"03": "H", "05": "K", "07": "N", "12": "Z"}
+    if not pf.exists() or not uf.exists(): return None
+    P = pd.read_csv(pf, dtype={"contract": str}); P["mid"] = (P.lo + P.hi) / 2; P = P[P["where"] == "port"]
+    def add(n, b, d, e, src): c = f + b; y = land(c, fx, .01, e)[0]; rows.append({"n": n, "b": R(b, 2), "d": d, "src": src, "cnf": R(c, 2), "y": R(y), "spot": R(cc - y), "be": R(breakeven(cc, fx, .01, e) - b, 1)})
+    last = sorted(P[P.origin == "Brazil"].crop.dropna().unique())[-2:]
+    for n, m in [(f"Brazil {y} crop, M 1-5/32", (P.origin == "Brazil") & (P.crop == y) & (P.grade == "M 1-5/32")) for y in last[::-1]] + [("Australia, SM 1-5/32", (P.origin == "Australia") & (P.grade == "SM 1-5/32"))]:
+        q = P[m].sort_values("date")
+        if len(q) and (pd.Timestamp(asof) - pd.Timestamp(q.date.iloc[-1])).days <= 45:
+            r = q.iloc[-1]; k = str(r.contract); t = f"CT{code[k[2:]]}20{k[:2]}" if len(k) == 4 and k[2:] in code else lead
+            add(n, r.mid + (float(cur[t]) - f if t in cur.index else 0), r.date, 0, "port")
+    U = pd.read_csv(uf).set_index("month"); bars = next(x for x in J("technicals/CT.json")["series"] if x["ticker"] == "cont")["bars"]
+    ice = pd.Series({pd.Timestamp(x[0]): x[4] if len(x) > 4 else x[1] for x in bars}); ice = ice.groupby(ice.index.strftime("%Y-%m")).mean(); U = U[U.index.isin(ice.index)]
+    for n, c in (("US Memphis/Eastern, M 1-1/8", "memphis_eastern"), ("US Texas, M 1-1/8", "memphis_orleans_texas")):
+        v = pd.to_numeric(U[c], errors="coerce").dropna()
+        if len(v) and (pd.Timestamp(asof) - pd.Timestamp(v.index[-1] + "-28")).days <= 75: add(n, v.iloc[-1] - ice[v.index[-1]], v.index[-1], US, "usda")
+    ser = lambda org, g: [[d, R(x, 2)] for d, x in P[(P.origin == org) & (P.grade == g)].groupby("date").mid.min().items()]
+    return {"rows": rows, "s": {"Brazil M 1-5/32, China port": ser("Brazil", "M 1-5/32"), "Australia SM 1-5/32, China port": ser("Australia", "SM 1-5/32"), "US Memphis/Eastern, Far East": [[k + "-15", R(float(v) - ice[k], 2)] for k, v in U.memphis_eastern.items() if pd.notna(v)]}}
+
+
 def main():
     t = J("china/raw/cca_tables.json"); a = t["cotlook"][0]; fx = (float(a[3]) - PORT) / (1.01 * VAT) / LB / float(a[1]); chk = land(float(a[1]), fx, "slide")[0]; assert abs(chk - float(a[4])) < 5, ("sliding formula does not reproduce the published figure", chk, a)
     cc, asof = t["quotes"]["cc3128"]; m, md = t["quotes"]["fcindex_m"]; z = J("china/zce.json"); ct = pd.read_csv(D / "contracts/CT.csv"); ld = ct.date.max(); cur = ct[ct.date == ld].set_index("contract").close; K = J("china/cotton.json")
@@ -66,9 +87,7 @@ def main():
     waiver = asof <= DU["us_waiver_end"]; w1 = row("US cotton in the quota", "10% extra duty", DU["in_quota"], US); w2 = row(f"US cotton without a waiver", "a further 25%", DU["in_quota"], US + DU["us_301"])
     routes = [row("Tariff quota", vol, DU["in_quota"]), row("Extra quota, sliding duty", (f"{ex} kt in {asof[:4]}, processing trade" if ex else "none announced yet"), "slide"), w1, w2, row("No quota", "no limit", DU["no_quota"])]
     q, no = routes[0], routes[-1]; o = {"asof": asof, "px_date": md, "ny_date": ld, "cc": R(cc), "z": R(zy), "zm": zm, "fut": R(f, 2), "lead": lm, "m": m, "routes": routes, "policy_date": POL["as_of"], "bond": R(m * LB * fx + PORT)}
-    cfr = J("cotton/cfr_compare.json")
-    if (pd.Timestamp(asof) - pd.Timestamp(cfr["asof"])).days <= 40:   # delivered basis by origin only while the file is recent
-        B = {r["origin"]: r["basis"] / 100 for r in cfr["rows"]}; o["orig"] = {"d": cfr["asof"], "rows": [{"n": n, "cnf": R(f + B[k], 2), "y": R(land(f + B[k], fx, .01, e)[0]), "spot": R(cc - land(f + B[k], fx, .01, e)[0]), "be": R(breakeven(cc, fx, .01, e) - B[k], 1)} for k, n, e in (("Brazilian Middling 1-1/8", "Brazil Middling 1-1/8", 0), ("Australian SM 1-5/32", "Australia SM 1-5/32", 0), ("US Texas 31-3-36", "US Texas 31-3-36", US), ("US Memphis/Eastern 31-3-36", "US Memphis 31-3-36", US)) if k in B]}
+    o["orig"] = by_origin(asof, cur, lead, f, fx, cc)
 
     # ---- 2. price gap by month
     g, c = gap_history(t); o["gap"] = {"d": [str(p) for p in g.index], "q": [R(v) for v in g.q], "n": [R(v) for v in g.n]}; now = g.q.iloc[-1]; prev = g.q.iloc[:-1]; last_low = next((p for p in reversed(prev.index) if prev[p] <= now), None); op = [p for p in g.index if g.n[p] > 0]; ytd = g.q[str(g.index[-1].year)].mean()

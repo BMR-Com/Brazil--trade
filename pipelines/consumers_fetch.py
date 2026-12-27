@@ -222,7 +222,7 @@ def yahoo():
     p2 = int(time.time())
     for sym, name, grp in NONUS + US:
         url = (f"https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{sym}?symbol={sym}"
-               f"&type=quarterlyInventory,quarterlyTotalRevenue,annualInventory,annualTotalRevenue&period1=1262304000&period2={p2}")
+               f"&type=quarterlyInventory,quarterlyTotalRevenue,quarterlyOperatingRevenue,annualInventory,annualTotalRevenue,annualOperatingRevenue&period1=1262304000&period2={p2}")
         r = get(url, "yahoo", check_robots=False)
         time.sleep(1)
         if not r:
@@ -236,6 +236,12 @@ def yahoo():
                 out.append({"symbol": sym, "name": name, "group": grp, "type": typ, "end": x["asOfDate"], "period": x.get("periodType"),
                             "currency": x.get("currencyCode"), "value": x["reportedValue"]["raw"]})
                 n += 1
+        # Yahoo stopped filling TotalRevenue in December 2026; OperatingRevenue carries the same net sales
+        have = {(x["type"], x["end"]) for x in out if x["symbol"] == sym}
+        for x in [x for x in out if x["symbol"] == sym and x["type"].endswith("OperatingRevenue")]:
+            out.remove(x); x["type"] = x["type"].replace("Operating", "Total")
+            if (x["type"], x["end"]) not in have:
+                out.append(x)
         LOG.append({"step": "yahoo", "symbol": sym, "result": f"{n} values"})
     if out:                                                # Yahoo sometimes leaves a series out and drops old periods: stored rows stay
         f, got = AUTO / "yahoo_fundamentals.csv", {(x["symbol"], x["type"], x["end"]) for x in out}

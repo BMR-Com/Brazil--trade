@@ -124,8 +124,10 @@ def yahoo_companies(group, manual_nonus):
             continue
         vals[r["symbol"]][r["type"]][r["end"]] = num(r["value"])
         meta[r["symbol"]] = (r["name"], r["currency"])
-    out = {}
+    out, filed = {}, {r["ticker"] for r in rcsv(A / "sec_sales.csv")}
     for sym, t in vals.items():
+        if sym in filed:                                       # US filers come from SEC once that step runs
+            continue
         inv = t.get("quarterlyInventory") or {}
         sal = t.get("quarterlyTotalRevenue") or {}
         src = "Yahoo Finance fundamentals (company quarterly reports)"

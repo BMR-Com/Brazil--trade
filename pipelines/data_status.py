@@ -17,6 +17,9 @@ D = ROOT / "data"
 TODAY = datetime.now(ZoneInfo("America/Chicago")).date()
 
 
+HOL = json.loads((ROOT / "data" / "release_calendar.json").read_text())["holidays"]["ice_us_softs"]
+
+
 def J(p):
     return json.loads((ROOT / p).read_text())
 
@@ -137,6 +140,8 @@ SOURCES = [
     ("Cotton", "ICE certs: stock by delivery point (upload)", "daily", 2, B, True, lambda: J("data/cotton/ice/latest.json").get("stock_date"), "certs tab"),
     ("Cotton", "ICE certs: four months and older (upload)", "weekly (Mon)", 9, C, True, lambda: J("data/cotton/ice/latest.json").get("four_months_older_date"), "stored for the certs tab over-age allowance"),
     ("Cotton", "EWR receipts (upload)", "weekly", 9, C, True, lambda: J("data/cotton/ewr/latest.json").get("asof"), "certs tab"),
+    ("Cotton", "Cotton basis, Chinese port offers", "weekly", 21, C, False, lambda: max_csv_date("data/cotton/basis/china_port.csv"), "China tab, cost by origin"),
+    ("Cotton", "US cotton delivered Far East (USDA)", "monthly", 80, C, False, lambda: max_csv_date("data/cotton/basis/usda_fe.csv", "month") + "-28", "China tab, cost by origin"),
     ("Cotton", "CFR Far East quotes (upload)", "weekly", 9, C, True, lambda: J("data/cotton/cfr_compare.json").get("asof"), "certs tab export comparison"),
     ("Cotton", "Spread vs full carry history", "daily", 2, B, False, lambda: max_csv_date("data/cotton/carry_history.csv"), "certs tab"),
     ("Cotton", "AMS weekly cotton market review", "weekly (Fri)", 9, C, False, lambda: J("data/cotton_review/latest.json")["date"], "AMS review tab"),
@@ -241,7 +246,7 @@ def age(d, unit):
     if not d:
         return None
     x = date.fromisoformat(d)
-    return max(0, int(np.busday_count(x, TODAY)) if unit == B else (TODAY - x).days)   # UTC-stamped files can be a day ahead of Chicago
+    return max(0, int(np.busday_count(x, TODAY, holidays=HOL)) if unit == B else (TODAY - x).days)   # UTC-stamped files can be a day ahead of Chicago
 
 
 INBOX_ORDER = ["CT_options", "CT_futures", "KC_options", "KC_futures", "SB_options", "SB_futures", "CC_options", "CC_futures",
