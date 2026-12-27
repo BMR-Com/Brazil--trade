@@ -93,13 +93,26 @@ def days(a, b):
     return (date.fromisoformat(b) - date.fromisoformat(a)).days
 
 
+def keep_sec(name, rows):
+    """Write new rows over the stored ones; stored quarters that did not come back stay."""
+    f = AUTO / name; new = {(r["ticker"], r["end"]): r for r in rows}
+    if f.exists():
+        for r in csv.DictReader(io.StringIO(f.read_text())):
+            new.setdefault((r["ticker"], r["end"]), r)
+    wcsv(f, [new[k] for k in sorted(new)], list(rows[0]))
+
+
 def sec():
     # SEC fair-access policy asks automated clients to declare a contact in the User-Agent. The contact comes from the
     # repo secret SEC_CONTACT (set by the owner); without it this step is skipped and US filers fall back to Yahoo.
     import os
     contact = os.environ.get("SEC_CONTACT", "").strip()
     if not contact:
-        LOG.append({"step": "sec", "result": "skipped: no SEC_CONTACT secret (SEC asks for a contact in the User-Agent)"})
+        # the contact is a secret of BMR-Com/stocks-anlsyis: that repo runs this step (softs-consumers.yml) and the results are copied here
+        for n in ("sec_inventory.csv", "sec_sales.csv"):
+            r = get(f"https://raw.githubusercontent.com/BMR-Com/stocks-anlsyis/main/data/sec/softs/{n}", "sec", check_robots=False)
+            if r and r.text.startswith("ticker,"):
+                keep_sec(n, list(csv.DictReader(io.StringIO(r.text))))
         return
     UA["User-Agent"] = f"BMR-Com softs desk research {contact}"
     m = get("https://www.sec.gov/files/company_tickers.json", "sec", check_robots=False)
@@ -163,9 +176,9 @@ def sec():
         LOG.append({"step": "sec", "ticker": tk, "result": f"inventory {len(inv)} dates, sales {sum(1 for x in rev_rows if x['ticker'] == tk)} quarters"})
     UA["User-Agent"] = "BMR-Com softs desk research (github.com/BMR-Com/brazil--trade)"
     if inv_rows:
-        wcsv(AUTO / "sec_inventory.csv", sorted(inv_rows, key=lambda x: (x["ticker"], x["end"])), list(inv_rows[0]))
+        keep_sec("sec_inventory.csv", inv_rows)
     if rev_rows:
-        wcsv(AUTO / "sec_sales.csv", sorted(rev_rows, key=lambda x: (x["ticker"], x["end"])), list(rev_rows[0]))
+        keep_sec("sec_sales.csv", rev_rows)
 
 
 # ---------------------------------------------------------------- Census MRTS
