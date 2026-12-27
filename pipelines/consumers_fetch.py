@@ -237,8 +237,11 @@ def yahoo():
                             "currency": x.get("currencyCode"), "value": x["reportedValue"]["raw"]})
                 n += 1
         LOG.append({"step": "yahoo", "symbol": sym, "result": f"{n} values"})
-    if out:
-        wcsv(AUTO / "yahoo_fundamentals.csv", sorted(out, key=lambda x: (x["symbol"], x["type"], x["end"])), list(out[0]))
+    if out:                                                # Yahoo sometimes leaves a series out and drops old periods: stored rows stay
+        f, got = AUTO / "yahoo_fundamentals.csv", {(x["symbol"], x["type"], x["end"]) for x in out}
+        if f.exists():
+            out += [x for x in csv.DictReader(io.StringIO(f.read_text())) if (x["symbol"], x["type"], x["end"]) not in got]
+        wcsv(f, sorted(out, key=lambda x: (x["symbol"], x["type"], x["end"])), list(out[0]))
 
 
 # ---------------------------------------------------------------- JCA Japan stocks

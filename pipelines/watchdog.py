@@ -7,6 +7,8 @@ lives in the repo running this job; reports collected by another BMR-Com repo ar
 (the same script with --repo), because a cross-repo dispatch needs a token the repos do not have. With --wait it waits for
 the reruns, rechecks and exits 1 (red run) if anything collected automatically is still late or a rerun failed.
 Reports that need an upload or manual entry by Ma are listed but never fail the run.
+The desk run also compares the size of every data file in both desk repos with a day earlier: a collector that saves a failed or
+partial download over stored history shows up here the same day (as India's trade history did on 27 Dec 2026).
 
   desk:   python pipelines/watchdog.py [--wait] [--strict]            (reads data/status.json; writes data/watchdog.json)
   source: python watchdog.py --repo BMR-Com/<repo> --calendar release_calendar.json --root . [--wait] [--strict]
@@ -23,6 +25,8 @@ sys.path.insert(0, str(HERE))
 import release_rules as R
 
 DESK = "BMR-Com/Brazil--trade"
+DESKS = (DESK, "BMR-Com/US-commodity-desk")
+VARIES = ("data/ice_staging/", "data/ice_raw/", "data/options/", "data/news/", "data/brief/", "data/watchdog.json", "data/status.json")   # sizes move by design
 API = "https://api.github.com"
 
 
@@ -173,6 +177,35 @@ def wait_for(done, minutes):
         d["result"] = "still running after wait"
 
 
+def sizes(repo, sha):
+    code, J = gh("GET", f"/repos/{repo}/git/trees/{sha}?recursive=1")
+    return {x["path"]: x.get("size", 0) for x in J["tree"] if x["type"] == "blob" and x["path"].startswith("data/")} if code == 200 else None
+
+
+def lost_data(prev, now):
+    """Data files a scheduled job cut by more than 40% in the last day, plus earlier ones that have not recovered."""
+    out = []
+    for repo in DESKS:
+        new = sizes(repo, "main")
+        code, c = gh("GET", f"/repos/{repo}/commits?sha=main&per_page=1&until={(now - timedelta(hours=26)).strftime('%Y-%m-%dT%H:%M:%SZ')}")
+        old = sizes(repo, c[0]["sha"]) if code == 200 and c else None
+        if new is None or old is None:
+            print("file sizes unavailable:", repo); continue
+        cut = {p: n for p, n in old.items() if n >= 2000 and p in new and new[p] < 0.6 * n
+               and p.endswith((".json", ".csv", ".gz")) and not p.startswith(VARIES)}
+        for x in prev.get("lost_data") or []:
+            if x["repo"] == repo and x["file"] in new and new[x["file"]] < 0.6 * x["was"] and (now.date() - date.fromisoformat(x["since"])).days <= 14:
+                cut[x["file"]] = x["was"]
+        for p, n in sorted(cut.items()):
+            code, c = gh("GET", f"/repos/{repo}/commits?path={urllib.request.quote(p)}&per_page=1")
+            who = c[0]["commit"]["author"]["name"] if code == 200 and c else ""
+            if "bot" not in who.lower():
+                continue                                   # a deliberate clean-up
+            since = next((x["since"] for x in prev.get("lost_data") or [] if (x["repo"], x["file"]) == (repo, p)), now.date().isoformat())
+            out.append({"repo": repo, "file": p, "was": n, "now": new[p], "since": since, "commit": c[0]["sha"][:8]})
+    return out
+
+
 def email(subject, body):
     env = {k: os.environ.get(k, "") for k in ("SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASS", "EMAIL_FROM", "EMAIL_TO")}
     if not all(env[k] for k in ("SMTP_HOST", "SMTP_USER", "SMTP_PASS", "EMAIL_FROM", "EMAIL_TO")):
@@ -232,17 +265,19 @@ def main():
     failed_now = [i for i in after if i.get("failed") and i not in still]   # last run of its workflow failed
     bad_reruns = [d for d in done if d.get("result") not in (None, "success")]
     needs_ma = [i for i in after if i["manual"] and i["late"]]
-    red = bool(still or bad_reruns or failed_now)
+    lost = lost_data(prev, now) if args.repo == DESK else []
+    red = bool(still or bad_reruns or failed_now or lost)
     log = (prev.get("dispatch_log") or [])
     log = [d for d in log if now - datetime.fromisoformat(d["at"]) < timedelta(days=7)] + done
     J = {"checked": now.strftime("%Y-%m-%d %H:%M UTC"), "repo": args.repo, "mode": "wait+recheck" if args.wait else "check",
          "late_or_failed_at_start": items, "reruns": done, "still_late": still, "last_run_failed": failed_now,
-         "needs_ma": needs_ma, "off_season": off, "result": "red" if red else "green", "dispatch_log": log,
+         "needs_ma": needs_ma, "lost_data": lost, "off_season": off, "result": "red" if red else "green", "dispatch_log": log,
          "last_email": prev.get("last_email")}
     if args.strict and red and J["last_email"] != now.date().isoformat():
         lines = [f"- {i['report']} ({i['tab']}): {i['reason']}. {i.get('action') or ''}" for i in still + failed_now]
         lines += [f"- rerun of {d['workflow']}: {d.get('result')}" for d in bad_reruns]
-        if email(f"Softs desk catch-up: {len(still) + len(failed_now) + len(bad_reruns)} item(s) still late or failing ({args.repo})",
+        lines += [f"- {x['repo']} {x['file']} lost data: {x['was']} to {x['now']} bytes (commit {x['commit']})" for x in lost]
+        if email(f"Softs desk catch-up: {len(still) + len(failed_now) + len(bad_reruns) + len(lost)} item(s) still late or failing ({args.repo})",
                  "Checked " + J["checked"] + "\n\n" + "\n".join(lines) + "\n\nDetails: https://github.com/" + args.repo + "/actions"):
             J["last_email"] = now.date().isoformat()
     if out:
@@ -251,6 +286,8 @@ def main():
         print(f"::error::{i['report']}: {i['reason']}{'; ' + i['action'] if i.get('action') else ''}")
     for d in bad_reruns:
         print(f"::error::rerun of {d['workflow']}: {d.get('result')}")
+    for x in lost:
+        print(f"::error::{x['repo']} {x['file']} lost data: {x['was']} to {x['now']} bytes in commit {x['commit']}")
     for i in needs_ma:
         print(f"::warning::needs Ma: {i['report']}: {i['reason']}")
     print("RESULT:", J["result"])
