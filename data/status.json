@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27 03:03 UTC",
+ "generated": "2026-12-27 03:04 UTC",
  "today": "2026-12-26",
  "sources": [
   {
@@ -281,12 +281,12 @@
   {
    "group": "Cotton",
    "source": "Crop projection (cotton-crop-progress)",
-   "latest": "2026-12-25",
+   "latest": null,
    "cadence": "weekly, after crop progress / ginnings / drought",
-   "age": 1,
+   "age": null,
    "age_unit": "days",
    "limit": 9,
-   "state": "ok",
+   "state": "missing",
    "manual": false,
    "used_in": "Crop tab"
   },
@@ -425,7 +425,7 @@
   {
    "group": "Coffee",
    "source": "Coffee desk (ICE certs, basis, origins)",
-   "latest": "2026-12-26",
+   "latest": "2026-12-27",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -737,9 +737,9 @@
   {
    "group": "Sugar",
    "source": "Sugar desk",
-   "latest": "2026-12-25",
+   "latest": "2026-12-27",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1301,12 +1301,12 @@
   {
    "group": "Embedded dashboards",
    "source": "Spot basis dashboard (BMR-Com/cotton-crop-progress)",
-   "latest": "2026-12-24",
+   "latest": null,
    "cadence": "daily",
-   "age": 2,
+   "age": null,
    "age_unit": "business days",
    "limit": 3,
-   "state": "ok",
+   "state": "missing",
    "manual": false,
    "used_in": "Cotton: Basis & ideas tab"
   },
@@ -1325,12 +1325,12 @@
   {
    "group": "Embedded dashboards",
    "source": "Options terminal, cotton (BMR-Com/softs--options-)",
-   "latest": "2026-12-18",
+   "latest": null,
    "cadence": "daily",
-   "age": 6,
+   "age": null,
    "age_unit": "business days",
    "limit": 3,
-   "state": "late",
+   "state": "missing",
    "manual": false,
    "used_in": "options terminal, Delivery tab options"
   },
@@ -1347,7 +1347,7 @@
    "used_in": "options terminal"
   }
  ],
- "late": 18,
+ "late": 20,
  "inbox": {
   "updated": "2026-12-25 23:45 UTC",
   "last": [
