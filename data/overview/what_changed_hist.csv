@@ -1087,20 +1087,20 @@ asof,sym,item,value,d1,d5,flag
 2026-12-24,CT,Front implied vol (MAR27),28.6,,,0
 2026-12-24,CT,"On-call sales, old crop",69584.0,,642.0,0
 2026-12-24,CT,wx:us_tx,near normal,,,0
-2026-12-24,CT,wx:br_mt,dry,,,0
+2026-12-24,CT,wx:br_mt,near normal,,,0
 2026-12-24,CT,wx:br_ba,dry,,,0
 2026-12-24,CT,wx:in_gj,near normal,,,0
-2026-12-24,CT,wx:au_nsw,split,,,0
+2026-12-24,CT,wx:au_nsw,near normal,,,0
 2026-12-24,CT,cot_date,2026-12-21,,,0
 2026-12-24,SB,Flat price (Mar 27),17.5,-0.17,-0.26,0
 2026-12-24,SB,Front spread (Mar 27/May 27),0.52,-0.0,-0.08,0
 2026-12-24,SB,Certified stocks,,,,0
 2026-12-24,SB,Managed money net,124027.0,,2887.0,0
 2026-12-24,SB,Front implied vol (MAR27),24.9,,,0
-2026-12-24,SB,wx:br_sp,dry,,,0
+2026-12-24,SB,wx:br_sp,near normal,,,0
 2026-12-24,SB,wx:br_spw,near normal,,,0
 2026-12-24,SB,wx:br_gos,near normal,,,0
-2026-12-24,SB,wx:br_mgc,dry,,,0
+2026-12-24,SB,wx:br_mgc,near normal,,,0
 2026-12-24,SB,wx:in_sl,near normal,,,0
 2026-12-24,SB,wx:th_kk,near normal,,,0
 2026-12-24,SB,cot_date,2026-12-21,,,0
@@ -1109,18 +1109,18 @@ asof,sym,item,value,d1,d5,flag
 2026-12-24,KC,ICE certified arabica,450415.0,0.0,-3531.0,0
 2026-12-24,KC,Managed money net,6048.0,,5541.0,1
 2026-12-24,KC,Front implied vol (MAR27),37.4,,,0
-2026-12-24,KC,wx:br_mg,dry,,,0
-2026-12-24,KC,wx:br_cer,dry,,,0
+2026-12-24,KC,wx:br_mg,near normal,,,0
+2026-12-24,KC,wx:br_cer,near normal,,,0
 2026-12-24,KC,wx:br_zm,near normal,,,0
 2026-12-24,KC,wx:br_es,near normal,,,0
-2026-12-24,KC,wx:vn_dl,dry,,,0
+2026-12-24,KC,wx:vn_dl,near normal,,,0
 2026-12-24,KC,cot_date,2026-12-21,,,0
 2026-12-24,CC,Flat price (Mar 27),5692.0,-38.0,294.0,0
 2026-12-24,CC,Front spread (Mar 27/May 27),-74.0,-4.0,-19.0,1
 2026-12-24,CC,Certified stocks,,,,0
 2026-12-24,CC,Managed money net,-11023.0,,8312.0,1
 2026-12-24,CC,Front implied vol (FEB27),41.0,,,0
-2026-12-24,CC,wx:ci_sb,wet,,,0
+2026-12-24,CC,wx:ci_sb,near normal,,,0
 2026-12-24,CC,wx:ci_dl,near normal,,,0
 2026-12-24,CC,wx:gh_ku,near normal,,,0
 2026-12-24,CC,cot_date,2026-12-21,,,0
