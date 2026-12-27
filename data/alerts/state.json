@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27 23:19 UTC",
+ "generated": "2026-12-27 23:28 UTC",
  "asof": "2026-12-24",
  "today": "2026-12-27",
  "active": [
@@ -82,26 +82,6 @@
    "date": "2026-12-27",
    "new": false,
    "since": "2026-11-24"
-  },
-  {
-   "id": "data_Cotton_basis__Chinese_port_offers",
-   "market": "Data",
-   "text": "Cotton basis, Chinese port offers: missing (latest –, limit 21 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-27",
-   "new": true,
-   "since": "2026-12-27"
-  },
-  {
-   "id": "data_US_cotton_delivered_Far_East__USDA_",
-   "market": "Data",
-   "text": "US cotton delivered Far East (USDA): missing (latest –, limit 80 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-27",
-   "new": true,
-   "since": "2026-12-27"
   },
   {
    "id": "data_CFR_Far_East_quotes__upload_",
@@ -222,6 +202,16 @@
    "date": "2026-12-27",
    "new": false,
    "since": "2026-12-09"
+  },
+  {
+   "id": "data_Spot_basis_dashboard__BMR_Com_cotton_crop_progress_",
+   "market": "Data",
+   "text": "Spot basis dashboard (BMR-Com/cotton-crop-progress): missing (latest –, limit 3 business days)",
+   "on": true,
+   "level": null,
+   "date": "2026-12-27",
+   "new": true,
+   "since": "2026-12-27"
   },
   {
    "id": "data_Options_terminal__cotton__BMR_Com_softs__options__",
@@ -521,19 +511,9 @@
    "since": "2026-12-26"
   },
   {
-   "id": "data_Cotton_basis__Chinese_port_offers",
+   "id": "data_Spot_basis_dashboard__BMR_Com_cotton_crop_progress_",
    "market": "Data",
-   "text": "Cotton basis, Chinese port offers: missing (latest –, limit 21 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-27",
-   "new": true,
-   "since": "2026-12-27"
-  },
-  {
-   "id": "data_US_cotton_delivered_Far_East__USDA_",
-   "market": "Data",
-   "text": "US cotton delivered Far East (USDA): missing (latest –, limit 80 days)",
+   "text": "Spot basis dashboard (BMR-Com/cotton-crop-progress): missing (latest –, limit 3 business days)",
    "on": true,
    "level": null,
    "date": "2026-12-27",
