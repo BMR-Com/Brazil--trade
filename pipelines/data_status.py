@@ -151,6 +151,7 @@ SOURCES = [
     ("Cotton", "US clothing stores sales and inventories (Census MRTS)", "monthly", 75, C, False, lambda: (J("data/consumers/cotton.json").get("census") or {}).get("inventory", {}).get("latest", {}).get("month", "") + "-28", "Retail inventory tab"),
     ("Cotton", "Apparel company fundamentals (quarterly)", "quarterly", 135, C, False, lambda: max((c["latest"]["end"] for c in J("data/consumers/cotton.json")["companies"] if c.get("latest")), default=None), "Retail inventory tab"),
     ("Cotton", "Brazil producers' hedge books (manual, quarterly)", "quarterly", 135, C, True, lambda: max_csv_date("data/consumers/manual/brazil_hedges.csv", "release_date"), "Retail inventory tab, Sugar hedge tab"),
+    ("Cotton", "Zhengzhou cotton, every contract", "daily", 4, B, False, lambda: max_csv_date("data/china/cf_contracts.csv"), "China tab"),
     ("Cotton", "China", "daily", 2, B, False, lambda: d10(J("data/china/cotton.json")["generated"]), "China tab"),
     ("Cotton", "India", "daily", 2, B, False, lambda: d10(J("data/india/india.json")["built"]), "India tab"),
     ("Cotton", "Australia (synced from US desk)", "daily", 2, B, False, lambda: d10(J("data/australia/australia.json")["built"]), "Australia tab"),

@@ -5,7 +5,7 @@ on:
       schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   push:
     branches: [main]
-    paths: ['data/china/raw/**', 'models/china_cotton.py', 'pipelines/china_prices.py', 'pipelines/zce_contracts.py', 'pipelines/china_collect.py', 'pipelines/india_cai.py', 'china/**', '.github/workflows/china.yml']
+    paths: ['data/china/raw/**', 'models/china_cotton.py', 'pipelines/china_prices.py', 'pipelines/zce_contracts.py', 'models/zce.py', 'pipelines/china_collect.py', 'pipelines/india_cai.py', 'china/**', '.github/workflows/china.yml']
 permissions: {contents: write}
 concurrency: {group: china, cancel-in-progress: false}
 env:
@@ -41,6 +41,9 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
         run: python pipelines/india_cai.py
+      - name: Zhengzhou against New York
+        continue-on-error: true
+        run: python -W ignore models/zce.py
       - name: China cotton model and brief
         run: python -W ignore models/china_cotton.py
       - name: commit (always; if the model refused to publish, raw data are kept and the page keeps the last good build)

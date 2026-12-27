@@ -67,7 +67,11 @@ def cotton():
         Z = J("data/consumers/cotton.json")["census"]; r, q = Z["ratio"]["latest"], Z["sales"]["latest"]; p = r["pct_season"]
         return f("retail", "Clothing stores", (50 - p) / 100, .4, f"US clothing stores hold {'little' if p < 25 else 'plenty of' if p > 75 else 'normal'} stock",
                  f"US clothing stores held {r['val']:.2f} months of stock in {mon(r['month'])}, {'leaner than in ' + str(round(100 - p)) if p < 50 else 'heavier than in ' + str(round(p))} of 100 past {mon(r['month'])}s, with sales {P_(q['yoy_pct'])} on the year.", "ct-retail")
-    for g in (balance, exports, crop, fair, india, oncall, certs, china, aus, retail): safe(F, g)
+    def zce():
+        q = J("data/china/zce.json"); k = q["rank"]
+        return f("zce", "Zhengzhou and the import margin", (k - 50) / 50, 1.0, f"Chinese prices {'pay well' if k >= 67 else 'barely pay' if k <= 33 else 'pay about as usual'} for imported cotton",
+                 f"At Zhengzhou's price, New York cotton earns an importer {q['margin']:.1f}¢ a pound before freight, against {q['margin_20']:.1f}¢ 20 sessions ago. It ranks in the {ordn(k)} percentile of three years. New York has done better over the next three months after a high margin than after a low one.", "ct-china")
+    for g in (balance, exports, crop, fair, india, oncall, certs, china, zce, aus, retail): safe(F, g)
     return F
 
 

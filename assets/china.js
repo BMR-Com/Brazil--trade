@@ -8,6 +8,23 @@ const ChinaCotton = (() => {
   const pct = (v, d = 1) => v == null ? '–' : sgn(v, d, '%');
   const dayLabel = d => { const t = new Date(Date.UTC(2001, 8, 1) + d * 864e5); return `${MON[t.getUTCMonth()]} ${t.getUTCDate()}`; };
 
+  // Zhengzhou against New York (models/zce.py)
+  const zName = c => `${{ F: 'January', H: 'March', K: 'May', N: 'July', U: 'September', X: 'November', Z: 'December' }[c[2]]} ${c.slice(3)}`, up = v => `${v >= 0 ? 'up' : 'down'} ${fmt(Math.abs(v), 1)}%`, dm = d => `${+d.slice(8)} ${MON[+d.slice(5, 7) - 1]}`;
+  function zceCard(q) {
+    const k = q.rank, read = k <= 25 ? 'a weak sign for New York over the next three months' : k >= 75 ? 'a supportive sign for New York over the next three months' : 'a neutral reading for New York';
+    return `<div class="card"><h2>Zhengzhou against New York</h2>
+      <p>Zhengzhou ${zName(q.contract)} settled at ${fmt(q.z, 0)} yuan a tonne on ${dm(q.z_date)}, ${up(q.z_d)} on the day${q.new_low ? ' and at its lowest in 60 sessions' : ''}. Over 60 sessions Zhengzhou is ${up(q.z_60)} and New York ${up(q.n_60)}.</p>
+      <p>The margin for bringing New York cotton into China has gone from ${fmt(q.margin_20, 1)}¢ to ${fmt(q.margin, 1)}¢ a pound in 20 sessions. That is the ${k}${k % 100 > 10 && k % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][k % 10] || 'th'} percentile of three years, ${read}. When Chinese prices do not pay for imports, New York has tended to lose ground; when they pay well, it has tended to gain.</p>
+      <p>A new low in Zhengzhou is not a sell signal by itself. New York has followed only when Zhengzhou kept falling.</p>
+      <div class="grid g2"><div><h3>This year, first session = 100</h3><div class="chart"><canvas id="cZceY"></canvas></div></div><div><h3>Import margin, ¢ a pound</h3><div class="chart"><canvas id="cZceM"></canvas></div></div></div>
+      <div class="tbl"><table class="plain"><thead><tr><th class="l">Zhengzhou, yuan a tonne</th>${q.curve.map(r => `<th>${zName(r.c).slice(0, 3)} ${r.c.slice(5)}</th>`).join('')}</tr></thead><tbody><tr><td class="l">Settlement</td>${q.curve.map(r => `<td><b>${fmt(r.px, 0)}</b></td>`).join('')}</tr><tr><td class="l">Five sessions</td>${q.curve.map(r => `<td>${sgn(r.w, 0)}</td>`).join('')}</tr></tbody></table></div>
+      <p class="note">Margin is the most active Zhengzhou contract without 9% tax, less the second New York month with 1% quota duty. Freight and port costs are left out, so the rank matters more than the level. Contract rolls are removed from the price lines. New York as of ${dm(q.n_date)}.</p></div>`;
+  }
+  function zceCharts(q) {
+    const l = (label, data, borderColor, x = {}) => ({ label, data, borderColor, borderWidth: 1.8, pointRadius: 0, ...x });
+    chart('cZceY', { type: 'line', data: { labels: q.year.d, datasets: [l('Zhengzhou', q.year.z, '#c0392b'), l('New York', q.year.n, '#2c6fbb')] } });
+    chart('cZceM', { type: 'line', data: { labels: q.m.d, datasets: [l('Margin', q.m.v, '#2f6b3a'), l('Middle half of three years', q.m.hi, 'rgba(47,107,58,.25)', { borderWidth: 0, backgroundColor: 'rgba(47,107,58,.13)', fill: '+1' }), l('_', q.m.lo, 'transparent')] }, options: { plugins: { legend: { labels: { filter: x => x.text !== '_' } } } } });
+  }
   async function mount(el) {
     el.innerHTML = '<div class="card"><p class="note">Loading China cotton…</p></div>';
     D = await getJSON('data/china/cotton.json').catch(() => null);
@@ -18,8 +35,9 @@ const ChinaCotton = (() => {
     if (!D) { el.innerHTML = '<div class="card"><p class="note">China cotton data not built yet.</p></div>'; return; }
     const E = D.estimates || {}, P = D.progress || {}, I = D.imports || {}, X = D.prices || {}, L = X.latest || {};
     const xj = P.latest?.xinjiang_pick, ya = I.yarn, co = I.cotton;
-    el.innerHTML = `
-      <div class="card"><h2>China cotton brief</h2>
+    const Q = await getJSON('data/china/zce.json').catch(() => null);
+    el.innerHTML = `${Q ? zceCard(Q) : ''}
+      <div class="card"${Q ? ' style="margin-top:12px"' : ''}><h2>China cotton brief</h2>
         ${D.brief.map(b => `<p><b>${b.h}.</b> ${md(b.t)}</p>`).join('')}
         <p class="note">Updated ${D.generated}. Sources: China Cotton Association surveys and price indices (${a(D.sources.cca, 'china-cotton.org')}), China customs monthly bulletin (${a(D.sources.gacc, 'GACC')}),
         UN Comtrade (origins), Zhengzhou CF/CY and ICE from TradingView, USDA PSD. Rule-based read; research use only.</p></div>
@@ -64,6 +82,7 @@ const ChinaCotton = (() => {
         <div class="card"><h2>China grain and fibre imports, year to date (customs, thousand t)</h2><div class="tbl" id="cnGr"></div></div>
         <div class="card"><h2>Seed-cotton price paid to farmers (yuan/kg, CCA surveys)</h2><div class="chart"><canvas id="cCnSeed"></canvas></div></div>
       </div>`;
+    if (Q) zceCharts(Q);
     for (const f of [progress, estimates, imports, cumulative, usdaCheck, originDemand, polyester, prices, tables]) { try { f(); } catch (e) { console.error('china', f.name, e); } }
   }
   const a = (u, l) => `<a href="${u}" target="_blank" rel="noopener">${l} ↗</a>`;
