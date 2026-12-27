@@ -1,11 +1,8 @@
 {
- "checked": "2026-12-26 12:10 UTC",
- "found": {
-  "rs_candy": 68239.0,
-  "chg_rs": null,
-  "clb": null,
-  "source": "https://www.caionline.in/uploads/cards/doc/24th_December_2026_CAI_Upcountry_Spot_Rates.pdf"
- },
+ "checked": "2026-12-27 13:24 UTC",
+ "found": null,
  "rows": 9,
- "notes": []
+ "notes": [
+  "spot json: Expecting value: line 1 column 1 (char 0)"
+ ]
 }
