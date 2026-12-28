@@ -119,6 +119,13 @@ const Cotton = (() => {
         <p>${P.basis === 'refined' ? `At USDA's Texas yield the estimate implies abandonment of <b>${pc(t.abandonment.central)}</b>, against ${pc(U.tx_abandonment || 0)} in USDA's numbers.` : `Texas final abandonment projected at <b>${pc(t.abandonment.central)}</b> (95% ${pc(t.abandonment.lo95)}–${pc(t.abandonment.hi95)}) against ${pc(U.tx_abandonment || 0)} in USDA's numbers.`}</p>
         ${P.texas_regions ? `<p>${P.texas_regions}</p>` : ''}${(P.notes || []).map(n => `<p class="note">${n}</p>`).join('')}
         <p class="note">Inputs through: ${Object.entries(P.inputs_through || {}).map(([k, v]) => `${k.replace(/_/g, ' ')} ${v}`).join(' · ')}. Built from ${(P.variables || []).length} public USDA data sets; see the ${src(SITE.crop, 'crop progress page')}.</p>`;
+      fetch(SITE.crop + 'data/gin_left.json?' + Date.now()).then(r => r.ok ? r.json() : null).then(G => {
+        if (!G || new Date() - new Date(G.ref) > 45 * 864e5) return;
+        const m = v => (v / 1e3).toFixed(2) + 'm', S = Object.fromEntries(G.scen.map(x => [x.k, x])), d = new Date(G.ref + 'T12:00Z').toLocaleDateString('en-US', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+        host.insertAdjacentHTML('beforeend', `<h3 style="margin-top:12px">Still to be ginned after ${d}</h3><div class="tbl"><table class="plain"><tr><th class="l">Finish</th><th>Bales still to gin</th><th>US crop, all cotton</th></tr>
+          ${['base', 'hi', 'ly'].map(k => `<tr><td class="l">${S[k].name}</td><td>${m(S[k].left)}</td><td><b>${S[k].crop.toFixed(2)}m</b></td></tr>`).join('')}<tr><td class="l">Needed for USDA</td><td>${m(G.need)}</td><td>${G.usda.toFixed(2)}m</td></tr></table></div>
+          <p class="note keep">From ginnings alone, so lower than the projection above. Texas acreage, drought, harvest timing and every past season are in the section "How much cotton is still to be ginned" below.</p>`);
+      }).catch(() => {});
     }).catch(() => { host.innerHTML = '<p class="note">Crop projection not available yet.</p>'; });
   }
   function frame(u, title, what) {
