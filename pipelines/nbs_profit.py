@@ -15,8 +15,8 @@ for i in range(pages):
     try: S = get(B + ("" if i == 0 else f"index_{i}.html"))
     except Exception as e: print("list", i, str(e)[:100]); break
     for a in S.find_all("a", href=True):
-        t = a.get("title") or a.get_text(strip=True); m = re.search(r"(20\d\d)年1[—\-–至](\d{1,2})月份?全国规模以上工业企业利润", t)
-        if not m or (k := f"{m[1]}-{int(m[2]):02d}") in T["profits"] or k in seen: continue
+        t = a.get("title") or a.get_text(strip=True); m = re.search(r"(20\d\d)年(?:1[—\-–至](\d{1,2})月份?)?全国规模以上工业企业(?:实现)?利润", t)
+        if not m or (k := f"{m[1]}-{int(m[2] or 12):02d}") in T["profits"] or k in seen: continue
         seen.add(k); time.sleep(1); out = {}
         for tr in get(urljoin(B, a["href"])).find_all("tr"):
             c = [re.sub(r"\s+", "", x.get_text()) for x in tr.find_all("td")]
