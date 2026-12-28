@@ -1,53 +1,53 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
   "markets": {
     "cotton": {
-      "date": "2026-12-25",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-17",
-      "fundamental": "1 headline in the last 30 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
+      "date": "2026-12-28",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "No fresh supply or demand news over the holiday; Thursday's slip in Mar came on soft export business. ICE certificated stock is flat near 49k bales, and with old-crop high grades in the pile that is not a comfortable cushion for longs into Mar first notice.",
       "events": [
-        "Legislative efforts to boost U.S. cotton demand to resume in 2027 (Brownfield Ag News, 2026-12-24)"
+        "Mar eased about 1.3% to ~88.3 on Dec 24, just under 88.6 resistance (ICE)",
+        "Front-month weakness tied to poor weekly export business (Barchart)",
+        "Push for new US cotton demand legislation set to resume in 2027 (Brownfield)"
       ]
     },
     "sugar": {
-      "date": "2026-12-25",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-17",
-      "fundamental": "1 headline in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 1 down by keyword).",
+      "date": "2026-12-28",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Brazil is between crush updates, so the driver is macro: the real weakened again toward 5.68 per dollar, which keeps Brazilian mills keen to price exports, while crude is flat and gives ethanol parity no lift. Net a mild drag for now.",
       "events": [
-        "Sugar Prices Settle Lower in Thin Holiday Trade (Nasdaq, 2026-12-24)"
+        "Mar ~17.48 into the holiday, thin trade (ICE)",
+        "Real softer at ~5.68/USD on a firmer dollar (FX market)",
+        "India's open duty-free raw import window to mid-2027 still in the background (Bloomberg)"
       ],
-      "claude_fund_score": -0.15,
-      "fund_score": -0.15
+      "fund_score": -0.1
     },
     "coffee": {
-      "date": "2026-12-25",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-16",
-      "fundamental": "1 headline in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), price reports mixed (1 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
+      "date": "2026-12-28",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Dry, hot Brazil weather lifted Mar about 5% on the week, but deliverable supply argues against chasing it: ICE certified arabica stays near 450k bags, up from about 403k in mid-December, so the exchange stock that matters most keeps the nearby comfortable.",
       "events": [
-        "Dry Brazil Weather Supports Coffee Prices (Barchart.com, 2026-12-24)"
+        "ICE certified arabica ~450.4k bags, slightly lower on the week (ICE)",
+        "Dry weather in Brazil coffee areas supports prices (Barchart, Nasdaq)",
+        "Mar ~293 after a ~14¢ weekly gain (ICE)"
       ],
-      "claude_fund_score": -0.45,
-      "fund_score": -0.08
+      "fund_score": -0.2
     },
     "cocoa": {
-      "date": "2026-12-25",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-16",
-      "fundamental": "1 headline in the last 30 hours; the news flow leans bearish (bigger supplies or weaker demand outnumber supply risks), price reports mixed (0 supply-tight, 1 supply-loose, 0 up, 0 down by keyword).",
+      "date": "2026-12-28",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Supply worries are winning again: Harmattan dryness over Ivory Coast and Ghana and arrivals running well behind last season pushed prices to an eight-week high, against a bearish backdrop of US exchange stocks at their highest in nearly three years. The 2026/27 balance is drifting toward deficit in industry estimates.",
       "events": [
-        "Cocoa Prices Mixed on West African Weather and Larger Global Supplies (Nasdaq, 2026-12-24)"
+        "Cocoa at an 8-week high near 5,760 on Dec 21 (Trading Economics)",
+        "Ivory Coast arrivals slump on El Niño dryness, contract-default risk flagged (Reuters)",
+        "ICE US cocoa stocks ~4.08m bags, a 2.75-year high (Trading Economics)"
       ],
-      "claude_fund_score": -0.1,
-      "fund_score": -0.2
+      "fund_score": 0.15
     }
-  },
-  "bot_note": "Automatic backup read (GitHub Actions) at 2026-12-25 16:48 CT: Claude's desk read had not run for 5+ hours."
+  }
 }
