@@ -22,6 +22,8 @@ def add_new():
     for a in (json.loads(f.read_text())["art"].values() if f.exists() else []):
         b = re.sub(r"\s+", "", a.get("body", "")); y = re.search(r"(20\d\d)年(\d{1,2})月(\d{1,2})日", b)
         m = re.search(r"截[至止](?:到)?(\d{1,2})月(\d{1,2})日[^。]{0,60}?公证检验[^。]{0,12}?检验重量(?:约|达)?([\d.]+)万吨", b)
+        if not m:
+            m = re.search(r"截止到20\d\d年(\d{1,2})月(\d{1,2})日24点.{0,80}?公证检验.{0,40}?检验重量([\d.]+)万吨", b)
         if not (m and y): continue
         yr = int(y[1]) - (int(m[1]) > int(y[2]))
         try: d = date(yr, int(m[1]), int(m[2]))
@@ -30,7 +32,9 @@ def add_new():
         if any(x[0] == ds for x in pts): continue
         lo = max([x[1] for x in pts if x[0] < ds], default=0); hi = min([x[1] for x in pts if x[0] > ds], default=1000)
         if lo <= v <= hi: pts.append([ds, v]); pts.sort(); n += 1
-    if n: P.write_text(re.sub(r'\[\s+"(20[\d-]+)",\s+([\d.]+)\s+\]', r'["\1", \2]', json.dumps(H, indent=1, ensure_ascii=False)))
+    if n:
+        q = lambda v: json.dumps(v, ensure_ascii=False)
+        P.write_text("{\n" + ",\n".join(f' "{k}": {q(v)}' for k, v in H.items() if k != "points") + ',\n "points": {\n' + ",\n".join(f'  "{k}": {q(v)}' for k, v in sorted(H["points"].items())) + "\n }\n}\n")
     return n
 
 

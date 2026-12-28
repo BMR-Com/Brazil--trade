@@ -54,6 +54,7 @@ jobs:
         continue-on-error: true
         run: python -W ignore models/china_landed.py
       - name: Crop estimate from the inspection count
+        if: ${{ !cancelled() }}
         continue-on-error: true
         run: python -W ignore models/china_crop.py
       - name: commit (always; if the model refused to publish, raw data are kept and the page keeps the last good build)
