@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 20:48 UTC",
+ "generated": "2026-12-28 21:32 UTC",
  "today": "2026-12-28",
  "sources": [
   {
@@ -17,9 +17,9 @@
   {
    "group": "London",
    "source": "ICE Europe positions (as of Tuesday, out Friday)",
-   "latest": "2026-12-15",
+   "latest": "2026-12-22",
    "cadence": "weekly",
-   "age": 13,
+   "age": 6,
    "age_unit": "days",
    "limit": 13,
    "state": "ok",
@@ -113,12 +113,12 @@
   {
    "group": "Positions",
    "source": "CFTC cotton on-call (as of Fri, out next Thu)",
-   "latest": "2026-12-11",
+   "latest": "2026-12-18",
    "cadence": "weekly",
-   "age": 17,
+   "age": 10,
    "age_unit": "days",
    "limit": 13,
-   "state": "late",
+   "state": "ok",
    "manual": false,
    "used_in": "on-call tab, WASDE brief"
   },
@@ -1145,7 +1145,7 @@
   {
    "group": "Cotton",
    "source": "Reports: USDA attach\u00e9 (GAIN), World Markets and Trade, ERS outlook (last full check)",
-   "latest": "2026-12-25",
+   "latest": "2026-12-28",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -1407,7 +1407,7 @@
    "used_in": "options terminal"
   }
  ],
- "late": 24,
+ "late": 23,
  "inbox": {
   "updated": "2026-12-28 19:44 UTC",
   "last": [
