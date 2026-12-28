@@ -5,47 +5,47 @@
     "cotton": {
       "date": "2026-12-28",
       "by": "claude",
-      "time": "07:45 CT",
-      "fundamental": "No fresh supply or demand news over the holiday; Thursday's slip in Mar came on soft export business. ICE certificated stock is flat near 49k bales, and with old-crop high grades in the pile that is not a comfortable cushion for longs into Mar first notice.",
+      "time": "08:00 CT",
+      "fundamental": "No fresh supply or demand news over the holiday; Thursday's slip in Mar came on soft export business. ICE certificated stock is flat near 49k bales, and with old-crop high grades in the pile that is not a comfortable cushion for longs into Mar first notice. Monday's drop below the fund sell trigger turns positioning against the long side; with a large managed-money long (~88k lots) still to unwind and no supportive headline, the Mar/May old-crop structure is more vulnerable than the balance sheet alone suggests.",
       "events": [
+        "Mar ~84.4 (-4.3%) at 07:55 CT, below the 85.99 fund sell trigger; 83.40 support next (ICE, 10-min delayed)",
         "Mar eased about 1.3% to ~88.3 on Dec 24, just under 88.6 resistance (ICE)",
-        "Front-month weakness tied to poor weekly export business (Barchart)",
-        "Push for new US cotton demand legislation set to resume in 2027 (Brownfield)"
+        "Front-month weakness tied to poor weekly export business (Barchart)"
       ]
     },
     "sugar": {
       "date": "2026-12-28",
       "by": "claude",
-      "time": "07:45 CT",
+      "time": "08:00 CT",
       "fundamental": "Brazil is between crush updates, so the driver is macro: the real weakened again toward 5.68 per dollar, which keeps Brazilian mills keen to price exports, while crude is flat and gives ethanol parity no lift. Net a mild drag for now.",
       "events": [
+        "Mar ~17.13 (-2.1%) at 07:55 CT, through 17.22/17.23 support and the 200-day ~17.20 (ICE, 10-min delayed)",
         "Mar ~17.48 into the holiday, thin trade (ICE)",
-        "Real softer at ~5.68/USD on a firmer dollar (FX market)",
-        "India's open duty-free raw import window to mid-2027 still in the background (Bloomberg)"
+        "Real softer at ~5.68/USD on a firmer dollar (FX market)"
       ],
       "fund_score": -0.1
     },
     "coffee": {
       "date": "2026-12-28",
       "by": "claude",
-      "time": "07:45 CT",
+      "time": "08:00 CT",
       "fundamental": "Dry, hot Brazil weather lifted Mar about 5% on the week, but deliverable supply argues against chasing it: ICE certified arabica stays near 450k bags, up from about 403k in mid-December, so the exchange stock that matters most keeps the nearby comfortable.",
       "events": [
+        "Mar ~286.6 (-2.2%) at 07:55 CT, below 291.95/289.3 support and the 293.3 fund sell trigger (ICE, 10-min delayed)",
         "ICE certified arabica ~450.4k bags, slightly lower on the week (ICE)",
-        "Dry weather in Brazil coffee areas supports prices (Barchart, Nasdaq)",
-        "Mar ~293 after a ~14¢ weekly gain (ICE)"
+        "Dry weather in Brazil coffee areas supports prices (Barchart, Nasdaq)"
       ],
       "fund_score": -0.2
     },
     "cocoa": {
       "date": "2026-12-28",
       "by": "claude",
-      "time": "07:45 CT",
+      "time": "08:00 CT",
       "fundamental": "Supply worries are winning again: Harmattan dryness over Ivory Coast and Ghana and arrivals running well behind last season pushed prices to an eight-week high, against a bearish backdrop of US exchange stocks at their highest in nearly three years. The 2026/27 balance is drifting toward deficit in industry estimates.",
       "events": [
+        "Mar ~5,595 (-1.7%) at 07:55 CT, below 5,634 support and the 5,696 fund sell trigger (ICE, 10-min delayed)",
         "Cocoa at an 8-week high near 5,760 on Dec 21 (Trading Economics)",
-        "Ivory Coast arrivals slump on El Niño dryness, contract-default risk flagged (Reuters)",
-        "ICE US cocoa stocks ~4.08m bags, a 2.75-year high (Trading Economics)"
+        "Ivory Coast arrivals slump on El Niño dryness, contract-default risk flagged (Reuters)"
       ],
       "fund_score": 0.15
     }

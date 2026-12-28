@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 13:50 UTC",
+ "updated": "2026-12-28 14:00 UTC",
  "by": "claude",
  "views": {
   "cotton": {
@@ -24,10 +24,59 @@
   }
  },
  "alerts": {
-  "cotton": [],
-  "sugar": [],
-  "coffee": [],
-  "cocoa": []
+  "cotton": [
+   {
+    "text": "Broke below the fund sell trigger 85.99 (TradingView 07:55 CT, Mar ~84.37)",
+    "side": "dn",
+    "kind": "break"
+   }
+  ],
+  "sugar": [
+   {
+    "text": "Broke below support at 17.23",
+    "side": "dn",
+    "kind": "break"
+   },
+   {
+    "text": "Broke below support at 17.22",
+    "side": "dn",
+    "kind": "break"
+   },
+   {
+    "text": "Broke below the 200-day average 17.20 (TradingView 07:55 CT, Mar ~17.13)",
+    "side": "dn",
+    "kind": "break"
+   }
+  ],
+  "coffee": [
+   {
+    "text": "Broke below support at 291.95",
+    "side": "dn",
+    "kind": "break"
+   },
+   {
+    "text": "Broke below support at 289.3",
+    "side": "dn",
+    "kind": "break"
+   },
+   {
+    "text": "Broke below the fund sell trigger 293.32 (TradingView 07:55 CT, Mar ~286.6)",
+    "side": "dn",
+    "kind": "break"
+   }
+  ],
+  "cocoa": [
+   {
+    "text": "Broke below support at 5,634",
+    "side": "dn",
+    "kind": "break"
+   },
+   {
+    "text": "Broke below the fund sell trigger 5,696.45 (TradingView 07:55 CT, Mar ~5,595)",
+    "side": "dn",
+    "kind": "break"
+   }
+  ]
  },
  "news": [
   "2026-11-30 Cocoa Mar ~5,306 (-3.5%) gives back Friday's 3-week high; coffee Mar ~271 (-1.5%) testing S1 270; cotton Mar ~83.4 on S1 83.40",
@@ -70,6 +119,7 @@
   "2026-12-16 11:45 CT: cotton Mar ~89.4 (-1.1%) slides further below 90.52 trigger; sugar Mar ~17.56 holds above 17.50/17.53 as crude jumps on Gulf tanker attacks",
   "2026-12-16 Close: wheat Mar ~546 (-2.9%) new 52-wk low, below 551.3 sell trigger; KC Mar ~591.5 below 596.5/592.5; corn Mar ~437.75 new contract low; crude WTI ~78.8 (+3.6%) on Gulf tanker attacks; coffee Mar ~273.5 view to mildly bearish",
   "2026-12-17 07:50 CT: sugar Mar ~17.76 (+1.2%) through R1/R2 17.53/17.56 on crude and a firmer real; cotton Mar ~90.2 (+0.9%) just under 90.52; natgas Jan ~3.75 (-3.8%) below 3.863 on mild forecasts; WTI ~80.6 (+2.9%) on tanker attacks",
-  "2026-12-28 07:45 CT: softs quotes stale since Dec 24 close; views cotton strongly bullish -> mildly bullish (0.19) and cocoa strongly bullish -> bullish (0.43) from the new rule that strong views need fundamentals, technicals and flows to agree; cocoa at 8-week high on slumping Ivory Coast arrivals; ICE arabica certs ~450k"
+  "2026-12-28 07:45 CT: softs quotes stale since Dec 24 close; views cotton strongly bullish -> mildly bullish (0.19) and cocoa strongly bullish -> bullish (0.43) from the new rule that strong views need fundamentals, technicals and flows to agree; cocoa at 8-week high on slumping Ivory Coast arrivals; ICE arabica certs ~450k",
+  "2026-12-28 08:00 CT: softs selloff on the Monday open (TradingView, 10-min delayed): cotton Mar ~84.37 (-4.3%) below 85.99 fund trigger; sugar Mar ~17.13 (-2.1%) below 17.22/17.23 and the 200-day; coffee Mar ~286.6 (-2.2%) below 291.95/289.3; cocoa Mar ~5,595 (-1.7%) below 5,634. The intraday feed (markets.json) was still on Dec 24 quotes."
  ]
 }
