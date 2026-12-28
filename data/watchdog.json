@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27 02:47 UTC",
+ "checked": "2026-12-28 02:44 UTC",
  "repo": "BMR-Com/Brazil--trade",
  "mode": "wait+recheck",
  "late_or_failed_at_start": [
@@ -11,67 +11,11 @@
    "expected": "2026-12-18",
    "late": true,
    "failed": true,
-   "reason": "data 2026-12-11; release of 2026-12-24 15:30 ET (data 2026-12-18) should be in since 2026-12-24 21:30 ET; last run of oncall.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/52034443588)",
+   "reason": "data 2026-12-11; release of 2026-12-24 15:30 ET (data 2026-12-18) should be in since 2026-12-24 21:30 ET; last run of oncall.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/52188020356)",
    "workflow": "BMR-Com/Brazil--trade/oncall.yml",
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
    "action": "rerun dispatched"
-  },
-  {
-   "id": "esr_dashboard",
-   "report": "USDA FAS weekly export sales",
-   "tab": "Cotton > Export sales (full dashboard)",
-   "latest": null,
-   "expected": "2026-12-17",
-   "late": true,
-   "failed": false,
-   "reason": "data missing; release of 2026-12-24 08:30 ET (data 2026-12-17) should be in since 2026-12-24 16:30 ET",
-   "workflow": "BMR-Com/usd-export-sales-email/esr_data.yml",
-   "manual": false,
-   "owner": "BMR-Com/usd-export-sales-email",
-   "action": "rerun by BMR-Com/usd-export-sales-email's own catch-up job"
-  },
-  {
-   "id": "crop_projection",
-   "report": "BMR-Com crop projection (built after crop progress, ginnings, drought)",
-   "tab": "Cotton > Crop progress (projection)",
-   "latest": null,
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data missing is older than the 9 days limit",
-   "workflow": "BMR-Com/cotton-crop-progress/crop-projection.yml",
-   "manual": false,
-   "owner": "BMR-Com/cotton-crop-progress",
-   "action": "rerun by BMR-Com/cotton-crop-progress's own catch-up job"
-  },
-  {
-   "id": "usdm_drought",
-   "report": "US Drought Monitor (as of Tuesday)",
-   "tab": "Cotton > Crop progress; projection",
-   "latest": null,
-   "expected": "2026-12-22",
-   "late": true,
-   "failed": false,
-   "reason": "data missing; release of 2026-12-24 08:30 ET (data 2026-12-22) should be in since 2026-12-24 16:30 ET",
-   "workflow": "BMR-Com/cotton-crop-progress/agdrought.yml",
-   "manual": false,
-   "owner": "BMR-Com/cotton-crop-progress",
-   "action": "rerun by BMR-Com/cotton-crop-progress's own catch-up job"
-  },
-  {
-   "id": "ams_spot_basis",
-   "report": "USDA AMS daily spot cotton quotations",
-   "tab": "Cotton > Basis & ideas",
-   "latest": null,
-   "expected": "2026-12-24",
-   "late": true,
-   "failed": false,
-   "reason": "data missing; release of 2026-12-24 17:00 ET (data 2026-12-24) should be in since 2026-12-25 23:00 ET",
-   "workflow": "BMR-Com/cotton-crop-progress/build.yml",
-   "manual": false,
-   "owner": "BMR-Com/cotton-crop-progress",
-   "action": "rerun by BMR-Com/cotton-crop-progress's own catch-up job"
   },
   {
    "id": "ice_options",
@@ -316,41 +260,41 @@
    "workflow": "BMR-Com/Brazil--trade/oncall.yml",
    "file": "oncall.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-27T02:47+00:00",
+   "at": "2026-12-28T02:44+00:00",
    "ok": true,
    "for": "cftc_oncall",
    "result": "failure",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52046461808"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52211716899"
   },
   {
    "workflow": "BMR-Com/Brazil--trade/coffee.yml",
    "file": "coffee.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-27T02:47+00:00",
+   "at": "2026-12-28T02:44+00:00",
    "ok": true,
    "for": "coffee_certs_profile",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52046463718"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52211719171"
   },
   {
    "workflow": "BMR-Com/Brazil--trade/sugar.yml",
    "file": "sugar.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-27T02:47+00:00",
+   "at": "2026-12-28T02:44+00:00",
    "ok": true,
    "for": "mapa",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52046465554"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52211721106"
   },
   {
    "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
    "file": "coffee_diffs.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-27T02:47+00:00",
+   "at": "2026-12-28T02:44+00:00",
    "ok": true,
    "for": "safras_en",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52046467527"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52211723416"
   }
  ],
  "still_late": [
@@ -362,39 +306,11 @@
    "expected": "2026-12-18",
    "late": true,
    "failed": true,
-   "reason": "data 2026-12-11; release of 2026-12-24 15:30 ET (data 2026-12-18) should be in since 2026-12-24 21:30 ET; last run of oncall.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/52046461808)",
+   "reason": "data 2026-12-11; release of 2026-12-24 15:30 ET (data 2026-12-18) should be in since 2026-12-24 21:30 ET; last run of oncall.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/52211716899)",
    "workflow": "BMR-Com/Brazil--trade/oncall.yml",
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
    "action": "rerun dispatched"
-  },
-  {
-   "id": "crop_projection",
-   "report": "BMR-Com crop projection (built after crop progress, ginnings, drought)",
-   "tab": "Cotton > Crop progress (projection)",
-   "latest": null,
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data missing is older than the 9 days limit",
-   "workflow": "BMR-Com/cotton-crop-progress/crop-projection.yml",
-   "manual": false,
-   "owner": "BMR-Com/cotton-crop-progress",
-   "action": "rerun by BMR-Com/cotton-crop-progress's own catch-up job"
-  },
-  {
-   "id": "ams_spot_basis",
-   "report": "USDA AMS daily spot cotton quotations",
-   "tab": "Cotton > Basis & ideas",
-   "latest": null,
-   "expected": "2026-12-24",
-   "late": true,
-   "failed": false,
-   "reason": "data missing; release of 2026-12-24 17:00 ET (data 2026-12-24) should be in since 2026-12-25 23:00 ET",
-   "workflow": "BMR-Com/cotton-crop-progress/build.yml",
-   "manual": false,
-   "owner": "BMR-Com/cotton-crop-progress",
-   "action": "rerun by BMR-Com/cotton-crop-progress's own catch-up job"
   },
   {
    "id": "coffee_certs_profile",
@@ -459,11 +375,11 @@
    "id": "options_terminal_ct",
    "report": "ICE cotton options (from uploaded ICE reports)",
    "tab": "Options terminal",
-   "latest": null,
+   "latest": "2026-12-18",
    "expected": null,
    "late": true,
    "failed": false,
-   "reason": "data missing is older than the 3 business days limit",
+   "reason": "data 2026-12-18 is older than the 3 business days limit",
    "workflow": "BMR-Com/softs--options-/daily_options_archive.yml",
    "manual": true,
    "owner": "Ma (upload / manual entry)",
@@ -652,6 +568,7 @@
    "action": null
   }
  ],
+ "lost_data": [],
  "off_season": [
   "nass_crop_progress",
   "crop_progress_dashboard"
@@ -837,6 +754,46 @@
    "for": "safras_en",
    "result": "success",
    "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52046467527"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/oncall.yml",
+   "file": "oncall.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-28T02:44+00:00",
+   "ok": true,
+   "for": "cftc_oncall",
+   "result": "failure",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52211716899"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/coffee.yml",
+   "file": "coffee.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-28T02:44+00:00",
+   "ok": true,
+   "for": "coffee_certs_profile",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52211719171"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/sugar.yml",
+   "file": "sugar.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-28T02:44+00:00",
+   "ok": true,
+   "for": "mapa",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52211721106"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
+   "file": "coffee_diffs.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-28T02:44+00:00",
+   "ok": true,
+   "for": "safras_en",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52211723416"
   }
  ],
  "last_email": null
