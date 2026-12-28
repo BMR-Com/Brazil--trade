@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 19:28 UTC",
+ "generated": "2026-12-28 21:28 UTC",
  "note": "Support tests in tight markets: a selloff down to the active contract's own 200-day average while the market still looks tight. Research only, not investment advice; option prices are model values from settlement vols, check live prices.",
  "markets": {
   "SB": {
@@ -57,7 +57,7 @@
      "credit": 0.278,
      "max_loss": 0.972,
      "usd_credit_per_lot": 311,
-     "why": "implied vol 24.9% is at or above 20-day realized 20.2%, so selling the downside under support collects the premium",
+     "why": "implied vol 24.9% is at or above 20-day realized 19.1%, so selling the downside under support collects the premium",
      "vol_date": "2026-12-18",
      "dte": 60
     }
@@ -140,7 +140,7 @@
      "credit": 7.692,
      "max_loss": 24.808,
      "usd_credit_per_lot": 2884,
-     "why": "implied vol 37.4% is at or above 20-day realized 30.2%, so selling the downside under support collects the premium",
+     "why": "implied vol 37.4% is at or above 20-day realized 30.7%, so selling the downside under support collects the premium",
      "vol_date": "2026-12-18",
      "dte": 54
     }
@@ -215,26 +215,26 @@
    "structure": "Sell the May 27 87/79 put spread",
    "sell": true,
    "value": 2.37,
-   "value_now": 3.02,
-   "F_now": 89.36,
-   "date_now": "2026-12-24",
-   "most_lost": 4.98,
-   "usd": 1509,
-   "usd_lost": 2491,
-   "breakeven": 83.98,
+   "value_now": 4.0,
+   "F_now": 85.27,
+   "date_now": "2026-12-28",
+   "most_lost": 4.0,
+   "usd": 1998,
+   "usd_lost": 2002,
+   "breakeven": 83.0,
    "vol_date": "2026-12-18"
   },
   "KC": {
    "structure": "Sell the Mar 27 262.5/230 put spread",
    "sell": true,
    "value": 5.05,
-   "value_now": 3.44,
-   "F_now": 293.4,
-   "date_now": "2026-12-24",
-   "most_lost": 29.06,
-   "usd": 1289,
-   "usd_lost": 10898,
-   "breakeven": 259.06,
+   "value_now": 4.06,
+   "F_now": 287.6,
+   "date_now": "2026-12-28",
+   "most_lost": 28.44,
+   "usd": 1521,
+   "usd_lost": 10667,
+   "breakeven": 258.44,
    "vol_date": "2026-12-18"
   }
  }
