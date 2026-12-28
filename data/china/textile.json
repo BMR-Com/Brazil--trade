@@ -1,0 +1,4 @@
+{"note": "profits: textile and apparel profits, January to the month, 100 million yuan and % on the year (National Bureau of Statistics; pipelines/nbs_profit.py adds new months). yarn_exp and yarn_imp: cotton yarn trade, thousand tonnes, month, % on the year, January to the month, % on the year (China customs; new months added by hand or by the weekly report tasks).",
+ "profits": {"2026-10": [481.4, 5.4, 250.4, -13.2], "2026-11": [542.7, 3.8, 300.8, -11.3]},
+ "yarn_exp": {"2026-11": [29.7, 17.6, 305.0, -0.6]},
+ "yarn_imp": {"2026-11": [187.9, 27.2, 1984.7, 49.7]}}

@@ -71,6 +71,12 @@ const ChinaCotton = (() => {
       <h3>Crop estimates, million tonnes</h3><div class="tbl"><table class="plain"><thead><tr><th class="l">Source</th><th>${o.last}</th><th>${o.season}</th><th>Change</th></tr></thead><tbody>${o.ag.map((r, i) => `<tr><td class="l">${i ? r[0] : `<b>${r[0]}</b>`}</td><td>${fmt(r[1], 2)}</td><td><b>${fmt(r[2], 2)}</b></td><td>${pc(r[3])}</td></tr>`).join('')}</tbody></table></div>
       <p class="note">Nearly all Chinese cotton is weighed and graded by the state after ginning, so the count shows what was really produced. The desk estimate is the season's total inspections; other sources measure the crop in their own way, so compare the changes rather than the levels. Counts from the China Fibre Quality Monitoring Centre, to ${dm(o.date)}; harvest dates from the China Cotton Association; weather from NASA POWER for seven cotton districts, weighted by output. 2022/23 is not shown because Covid controls delayed ginning.</p></div>`;
   }
+  // textile demand (models/china_demand.py)
+  function demandCard(o) {
+    return `<div class="card" style="margin-bottom:12px"><h2>Is China's textile industry using more cotton?</h2>${ps(o.t)}<div class="grid g2"><div><div class="tbl"><table class="plain"><thead><tr><th class="l"></th><th>Latest</th><th class="l">Period</th><th>On the year</th></tr></thead><tbody>${o.rows.map(r => `<tr><td class="l">${r[0]}</td><td>${r[1]}</td><td class="l">${r[2]}</td><td style="color:${r[3] < 0 ? '#c0392b' : '#2f6b3a'}">${sgn(r[3], 1)}%</td></tr>`).join('')}</tbody></table></div></div>
+      <div><h3>Change on the year, %</h3><div class="chart"><canvas id="cCnDem"></canvas></div></div></div>
+      <p class="note">Yarn output and factory profits from the National Bureau of Statistics, trade from China customs, some as reported by the China Cotton Association. Profits cover firms with sales above 20 million yuan. January to March is left out of the export line because the New Year holiday moves.</p></div>`;
+  }
   function cropChart(o) {
     const N = Object.keys(o.series), C = ['#9aa39c', '#b98a2f', '#2c6fbb', '#c0392b'], k = N.length;
     const st = [[30, 'Oct'], [61, 'Nov'], [91, 'Dec'], [122, 'Jan'], [153, 'Feb']];
@@ -88,8 +94,8 @@ const ChinaCotton = (() => {
     if (!D) { el.innerHTML = '<div class="card"><p class="note">China cotton data not built yet.</p></div>'; return; }
     const E = D.estimates || {}, P = D.progress || {}, I = D.imports || {}, X = D.prices || {}, L = X.latest || {};
     const xj = P.latest?.xinjiang_pick, ya = I.yarn, co = I.cotton;
-    const Q = await getJSON('data/china/zce.json').catch(() => null), B = await getJSON('data/china/landed.json').catch(() => null), Y = await getJSON('data/china/crop.json').catch(() => null);
-    el.innerHTML = `${Y ? cropCard(Y) : ''}${B ? costCard(B) + stockCard(B) + importCard(B) : ''}${Q ? `<div${B ? ' style="margin-top:12px"' : ''}>${zceCard(Q)}</div>` : ''}
+    const Q = await getJSON('data/china/zce.json').catch(() => null), B = await getJSON('data/china/landed.json').catch(() => null), Y = await getJSON('data/china/crop.json').catch(() => null), Z = await getJSON('data/china/demand.json').catch(() => null);
+    el.innerHTML = `${Y ? cropCard(Y) : ''}${Z && Z.rows.length ? demandCard(Z) : ''}${B ? costCard(B) + stockCard(B) + importCard(B) : ''}${Q ? `<div${B ? ' style="margin-top:12px"' : ''}>${zceCard(Q)}</div>` : ''}
       <div class="card"${Q || B ? ' style="margin-top:12px"' : ''}><h2>China cotton brief</h2>
         ${D.brief.map(b => `<p><b>${b.h}.</b> ${md(b.t)}</p>`).join('')}
         <p class="note">Updated ${D.generated}. Sources: China Cotton Association surveys and price indices (${a(D.sources.cca, 'china-cotton.org')}), China customs monthly bulletin (${a(D.sources.gacc, 'GACC')}),
@@ -137,6 +143,7 @@ const ChinaCotton = (() => {
       </div>`;
     if (Q) zceCharts(Q); if (B) landedCharts(B);
     if (Y) cropChart(Y);
+    if (Z && Z.rows.length) chart('cCnDem', { type: 'line', data: { labels: Z.m.map(m => `${MON[+m.slice(5) - 1]} ${m.slice(2, 4)}`), datasets: [{ label: 'Textile and apparel exports', data: Z.exp, borderColor: '#2c6fbb', pointRadius: 2, spanGaps: false }, { label: 'Yarn output', data: Z.yarn, borderColor: '#c0392b', pointRadius: 2, spanGaps: true }] }, options: { scales: { y: { grid: { color: c => c.tick.value === 0 ? '#8a948c' : '#ebe9e0' } } } } });
     for (const f of [progress, estimates, imports, cumulative, usdaCheck, originDemand, polyester, prices, tables]) { try { f(); } catch (e) { console.error('china', f.name, e); } }
   }
   const a = (u, l) => `<a href="${u}" target="_blank" rel="noopener">${l} ↗</a>`;

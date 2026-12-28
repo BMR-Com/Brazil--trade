@@ -53,6 +53,13 @@ jobs:
       - name: Landed cost by duty route, stocks and import estimate
         continue-on-error: true
         run: python -W ignore models/china_landed.py
+      - name: Textile demand (statistics bureau profits, association reports)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          python pipelines/nbs_profit.py $([ $(python -c "import json;print(len(json.load(open('data/china/textile.json'))['profits']))") -lt 10 ] && echo 45 || echo 3) || true
+          python -W ignore models/china_demand.py
       - name: Xinjiang weather (current season only)
         if: ${{ !cancelled() }}
         continue-on-error: true
