@@ -161,6 +161,7 @@ const Coffee = (() => {
         ${kpi('Net to settlement', (tot >= 0 ? '+' : '') + fmt(tot / 100, 2) + '¢/lb', `≈ $${fmt(tot / 100 * 375, 0)} per contract (37,500 lb); grade ${fmt(-imp * 10 / 100, 2)}¢`)}</div>`;
     };
     ['#kcAge', '#kcOrg', '#kcPort', '#kcImp'].forEach(id => $(id).addEventListener('input', kc)); kc();
+    if (typeof Eudr !== 'undefined') Eudr.add(body(), 'coffee');
   }
 
   async function balance() {

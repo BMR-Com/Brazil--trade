@@ -55,6 +55,7 @@ const Cocoa = (() => {
           <a href="https://cocobod.gh/" target="_blank" rel="noopener">Ghana COCOBOD</a> ·
           <a href="https://www.ice.com/report-center" target="_blank" rel="noopener">ICE Report Center (certified stocks)</a> ·
           <a href="https://www.eurococoa.com/" target="_blank" rel="noopener">European Cocoa Association (grind)</a></p></div>`;
+    if (typeof Eudr !== 'undefined') Eudr.add(body(), 'cocoa');
   }
 
   async function balance() {
