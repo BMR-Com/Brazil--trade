@@ -53,7 +53,12 @@ jobs:
       - name: Landed cost by duty route, stocks and import estimate
         continue-on-error: true
         run: python -W ignore models/china_landed.py
-      - name: Crop estimate from the inspection count
+      - name: Xinjiang weather (current season only)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 6
+        run: python pipelines/china_weather.py
+      - name: Crop estimate (area, weather, harvest, inspection count)
         if: ${{ !cancelled() }}
         continue-on-error: true
         run: python -W ignore models/china_crop.py
