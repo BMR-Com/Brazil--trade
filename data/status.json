@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 12:14 UTC",
+ "generated": "2026-12-28 13:30 UTC",
  "today": "2026-12-28",
  "sources": [
   {
@@ -1277,7 +1277,7 @@
   {
    "group": "Macro",
    "source": "Events calendar",
-   "latest": "2026-12-27",
+   "latest": "2026-12-28",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -1301,7 +1301,7 @@
   {
    "group": "Macro",
    "source": "News",
-   "latest": "2026-12-27",
+   "latest": "2026-12-28",
    "cadence": "every few hours",
    "age": 0,
    "age_unit": "business days",
