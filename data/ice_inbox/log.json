@@ -134,10 +134,10 @@
    "stored": "data/cocoa/ice_grading_monthly.csv"
   },
   "cc_certs": {
-   "received": "2026-12-24 19:42 UTC",
-   "file": "cocoa_cert_stock_20261224.xls",
+   "received": "2026-12-28 19:44 UTC",
+   "file": "cocoa_cert_stock_20261228.xls",
    "label": "Cocoa certs: certified stock and grading (daily)",
-   "report_date": "2026-12-24",
+   "report_date": "2026-12-28",
    "stored": "data/cocoa/ice_certs_daily.csv"
   },
   "kc_grading": {
@@ -156,6 +156,18 @@
   }
  },
  "recent": [
+  {
+   "received": "2026-12-28 19:44 UTC",
+   "file": "cocoa_cert_stock_20261228.xls",
+   "type": "cc_certs",
+   "label": "Cocoa certs: certified stock and grading (daily)",
+   "market": "CC",
+   "report_date": "2026-12-28",
+   "stored": "data/cocoa/ice_certs_daily.csv",
+   "note": "1,038,690 bags certified; 0 pending grading",
+   "kept_copy": "data/ice_raw/latest/cc_certs.xls",
+   "original": "data/ice_raw/latest/cc_certs.xls"
+  },
   {
    "received": "2026-12-24 19:42 UTC",
    "file": "cocoa_cert_stock_20261224.xls",
@@ -2378,18 +2390,6 @@
    "stored": "data/coffee/ice_certs_inbox.csv, data/coffee/ice_certs_daily_detail.csv",
    "note": "matches the automatic series; detail: 236,582 bags pending grading",
    "original": "data/ice_raw/2026-11-30/coffee_cert_stock_20261124.xls"
-  },
-  {
-   "received": "2026-11-30 23:57 UTC",
-   "file": "cocoa_cert_stock_20261130.xls",
-   "type": "cc_certs",
-   "label": "Cocoa certs: certified stock and grading (daily)",
-   "market": "CC",
-   "report_date": "2026-11-30",
-   "stored": "data/cocoa/ice_certs_daily.csv",
-   "note": "988,272 bags certified; 39,472 pending grading",
-   "kept_copy": "data/ice_raw/latest/cc_certs.xls",
-   "original": "data/ice_raw/latest/cc_certs.xls"
   }
  ],
  "unrecognised": [
@@ -2434,5 +2434,5 @@
    "received": "2026-11-30 23:57 UTC"
   }
  ],
- "updated": "2026-12-28 13:43 UTC"
+ "updated": "2026-12-28 19:44 UTC"
 }
