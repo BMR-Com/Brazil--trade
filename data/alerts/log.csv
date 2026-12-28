@@ -247,3 +247,7 @@ date,id,market,event,text
 2026-12-27,data_Cotton_basis__Chinese_port_offers,Data,cleared,"Cotton basis, Chinese port offers: missing (latest –, limit 21 days)"
 2026-12-27,data_US_cotton_delivered_Far_East__USDA_,Data,cleared,"US cotton delivered Far East (USDA): missing (latest –, limit 80 days)"
 2026-12-27,data_Spot_basis_dashboard__BMR_Com_cotton_crop_progress_,Data,cleared,"Spot basis dashboard (BMR-Com/cotton-crop-progress): missing (latest –, limit 3 business days)"
+2026-12-28,data_London_robusta__cocoa_and_white_sugar__daily_closes,Data,triggered,"London robusta, cocoa and white sugar: daily closes: late (latest 2026-12-24, limit 3 days)"
+2026-12-28,data_AMS_weekly_cotton_market_review,Data,triggered,"AMS weekly cotton market review: late (latest 2026-12-18, limit 9 days)"
+2026-12-28,data_Reports__Sucafina___StoneX___Rabobank_key_points__weekly_rea,Data,triggered,"Reports: Sucafina / StoneX / Rabobank key points (weekly read): late (latest 2026-12-17, limit 10 days)"
+2026-12-28,data_CFTC_cotton_on_call__as_of_Fri__out_next_Thu_,Data,cleared,"CFTC cotton on-call (as of Fri, out next Thu): late (latest 2026-12-11, limit 13 days)"
