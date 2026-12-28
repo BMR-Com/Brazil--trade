@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 19:09 UTC",
+ "generated": "2026-12-28 21:09 UTC",
  "view": "headwind",
  "score": -2,
  "components": {
@@ -11,37 +11,37 @@
   "china": 0,
   "breadth": -1
  },
- "summary": "Macro backdrop for ags: headwind (score -2 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar \u2212; brl 0; risk 0; energy 0; china 0; breadth \u2212. Strongest ag/soft over the month: Butter +4.0%; weakest: Sugar #11 -9.0%. Key releases ahead: US FOMC Meeting Minutes (12-30 2:00 PM ET).",
+ "summary": "Macro backdrop for ags: headwind (score -2 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar \u2212; brl 0; risk 0; energy 0; china 0; breadth \u2212. Strongest ag/soft over the month: Butter +4.0%; weakest: Chicago wheat -9.1%. Key releases ahead: US FOMC Meeting Minutes (12-30 2:00 PM ET).",
  "sections": [
   {
    "title": "Rates",
    "score": 0,
-   "text": "US 10-year 5.04% (+13 bp in a month), 2-year 4.85% (+22 bp); 2s10s curve +19 bp (-9 bp in a month). Yields are little changed on the month. T-bill yield 4.31% sets the cost of carrying inventory."
+   "text": "US 10-year 5.04% (+10 bp in a month), 2-year 4.85% (+16 bp); 2s10s curve +19 bp (-6 bp in a month). Yields are little changed on the month. T-bill yield 4.31% sets the cost of carrying inventory."
   },
   {
    "title": "Dollar & farm currencies",
    "score": -1,
-   "text": "Dollar index 106.44 (+2.3% in a month, +8.3% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.678 (+0.5% in a month): little changed. USD/CNY 6.681 (+0.3%); USD/MXN 19.90 (+1.0%)."
+   "text": "Dollar index 106.45 (+2.3% in a month, +8.3% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.683 (+0.6% in a month): little changed. USD/CNY 6.681 (+0.3%); USD/MXN 19.90 (+1.0%)."
   },
   {
    "title": "Risk appetite",
    "score": 0,
-   "text": "S&P 500 +1.5% in a month (+8.2% YTD); VIX 15.7. Neutral risk backdrop. "
+   "text": "S&P 500 +1.7% in a month (+8.4% YTD); VIX 15.6. Neutral risk backdrop. "
   },
   {
    "title": "Energy",
    "score": 0,
-   "text": "WTI 79.91 $/bbl (-2.5% in a month), Brent 87.91, ULSD 3.164 $/gal (-12.9%), natural gas 2.76 (-11.1%). Crude little changed on the month. Natural gas drives nitrogen fertilizer costs for next year's corn. "
+   "text": "WTI 80.22 $/bbl (-2.1% in a month), Brent 88.20, ULSD 3.190 $/gal (-12.1%), natural gas 2.76 (-11.1%). Crude little changed on the month. Natural gas drives nitrogen fertilizer costs for next year's corn. "
   },
   {
    "title": "China & industrial demand",
    "score": 0,
-   "text": "Copper -2.4% in a month, Shanghai Composite -1.5%, Hang Seng -1.4%, yuan -0.3% vs USD. Mixed China signals. "
+   "text": "Copper -2.1% in a month, Shanghai Composite -1.5%, Hang Seng -1.4%, yuan -0.3% vs USD. Mixed China signals. "
   },
   {
    "title": "Commodity breadth",
    "score": -1,
-   "text": "8 of 33 commodities trade above their 50-day average (24%); S&P GSCI -4.7% in a month; gold -1.9%. "
+   "text": "8 of 33 commodities trade above their 50-day average (24%); S&P GSCI -4.7% in a month; gold -1.7%. "
   }
  ],
  "caveat": "Directional channels from macro to ag prices are standard relationships, not signals tested on this desk; use as context.",
