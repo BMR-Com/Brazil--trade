@@ -61,6 +61,20 @@ const ChinaCotton = (() => {
     chart('cCnStk', { type: 'line', data: { labels: S.m, datasets: N.map((n, i) => { const last = i === N.length - 1, prev = i === N.length - 2; return { label: n, data: S.s[n].map(v => v == null ? null : v / 100), spanGaps: true, borderColor: last ? '#c0392b' : prev ? '#2c6fbb' : '#9aa39c', borderWidth: last ? 2.6 : 1.5, pointRadius: last ? 3 : 0 }; }) }, options: { scales: { y: { min: 0 } } } });
     chart('cCnYrs', { type: 'bar', data: { labels: o.years.y, datasets: [{ type: 'line', label: 'Quota issued', data: o.years.quota, borderColor: '#24352b', borderWidth: 2, stepped: 'middle', pointRadius: 0 }, { label: 'Imports', data: o.years.kt, backgroundColor: o.years.y.map((y, i, a) => i === a.length - 1 ? '#c0392b' : '#9fb8a5') }] }, options: { scales: { x: { ticks: { maxTicksLimit: 15 } } } } });
   }
+  // crop size from the inspection count (models/china_crop.py)
+  function cropCard(o) {
+    const pc = v => `<span style="color:${v < 0 ? '#c0392b' : '#2f6b3a'}">${sgn(v, 1)}%</span>`;
+    return `<div class="card" style="margin-bottom:12px"><h2>How big is China's ${o.season} crop?</h2>${ps(o.t)}
+      <div class="grid g2"><div><h3>Cotton inspected since the start of the season, million tonnes</h3><div class="chart"><canvas id="cCnIns"></canvas></div></div>
+      <div><h3>Crop estimates, million tonnes</h3><div class="tbl"><table class="plain"><thead><tr><th class="l">Source</th><th>${o.last}</th><th>${o.season}</th><th>Change</th></tr></thead><tbody>${o.ag.map((r, i) => `<tr><td class="l">${i ? r[0] : `<b>${r[0]}</b>`}</td><td>${fmt(r[1], 2)}</td><td><b>${fmt(r[2], 2)}</b></td><td>${pc(r[3])}</td></tr>`).join('')}</tbody></table></div></div></div>
+      <p class="note">Nearly all Chinese cotton is weighed and graded by the state after ginning, so the count shows what was really produced. The desk estimate is the season's total inspections; other sources measure the crop in their own way, so compare the changes rather than the levels. Counts from the China Fibre Quality Monitoring Centre, to ${dm(o.date)}. 2022/23 is not shown because Covid controls delayed ginning.</p></div>`;
+  }
+  function cropChart(o) {
+    const N = Object.keys(o.series), C = ['#9aa39c', '#b98a2f', '#2c6fbb', '#c0392b'], k = N.length;
+    const st = [[30, 'Oct'], [61, 'Nov'], [91, 'Dec'], [122, 'Jan'], [153, 'Feb']];
+    chart('cCnIns', { type: 'line', data: { datasets: N.map((n, i) => ({ label: `${n}/${String(+n + 1).slice(2)}`, data: o.series[n].map(p => ({ x: p[0], y: p[1] })), borderColor: C[4 - k + i], borderWidth: i === k - 1 ? 3 : 1.6, pointRadius: i === k - 1 ? 2.5 : 0 })) },
+      options: { scales: { x: { type: 'linear', min: 30, max: 170, afterBuildTicks: a => { a.ticks = st.map(t => ({ value: t[0] })); }, ticks: { autoSkip: false, callback: v => (st.find(t => t[0] === v) || [])[1] || '' } }, y: { min: 0 } }, plugins: { tooltip: { callbacks: { title: a => { const t = new Date(Date.UTC(2025, 8, 1) + a[0].parsed.x * 864e5); return `${t.getUTCDate()} ${MON[t.getUTCMonth()]}`; } } } } } });
+  }
   async function mount(el) {
     el.innerHTML = '<div class="card"><p class="note">Loading China cotton…</p></div>';
     D = await getJSON('data/china/cotton.json').catch(() => null);
@@ -71,8 +85,8 @@ const ChinaCotton = (() => {
     if (!D) { el.innerHTML = '<div class="card"><p class="note">China cotton data not built yet.</p></div>'; return; }
     const E = D.estimates || {}, P = D.progress || {}, I = D.imports || {}, X = D.prices || {}, L = X.latest || {};
     const xj = P.latest?.xinjiang_pick, ya = I.yarn, co = I.cotton;
-    const Q = await getJSON('data/china/zce.json').catch(() => null), B = await getJSON('data/china/landed.json').catch(() => null);
-    el.innerHTML = `${B ? costCard(B) + stockCard(B) + importCard(B) : ''}${Q ? `<div${B ? ' style="margin-top:12px"' : ''}>${zceCard(Q)}</div>` : ''}
+    const Q = await getJSON('data/china/zce.json').catch(() => null), B = await getJSON('data/china/landed.json').catch(() => null), Y = await getJSON('data/china/crop.json').catch(() => null);
+    el.innerHTML = `${Y ? cropCard(Y) : ''}${B ? costCard(B) + stockCard(B) + importCard(B) : ''}${Q ? `<div${B ? ' style="margin-top:12px"' : ''}>${zceCard(Q)}</div>` : ''}
       <div class="card"${Q || B ? ' style="margin-top:12px"' : ''}><h2>China cotton brief</h2>
         ${D.brief.map(b => `<p><b>${b.h}.</b> ${md(b.t)}</p>`).join('')}
         <p class="note">Updated ${D.generated}. Sources: China Cotton Association surveys and price indices (${a(D.sources.cca, 'china-cotton.org')}), China customs monthly bulletin (${a(D.sources.gacc, 'GACC')}),
@@ -119,6 +133,7 @@ const ChinaCotton = (() => {
         <div class="card"><h2>Seed-cotton price paid to farmers (yuan/kg, CCA surveys)</h2><div class="chart"><canvas id="cCnSeed"></canvas></div></div>
       </div>`;
     if (Q) zceCharts(Q); if (B) landedCharts(B);
+    if (Y) cropChart(Y);
     for (const f of [progress, estimates, imports, cumulative, usdaCheck, originDemand, polyester, prices, tables]) { try { f(); } catch (e) { console.error('china', f.name, e); } }
   }
   const a = (u, l) => `<a href="${u}" target="_blank" rel="noopener">${l} ↗</a>`;

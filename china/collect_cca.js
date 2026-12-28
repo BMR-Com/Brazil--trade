@@ -42,7 +42,7 @@
   }
   // production-monitoring list plus the survey links on the early-warning and home pages (the newest Xinjiang and inland
   // picking surveys often appear there before the list); capture the article links the pages would open
-  const RX = /采摘交售|产量|生长情况|播种|植棉意向|进口月度报告|形势月报/;
+  const RX = /采摘交售|产量|生长情况|播种|植棉意向|进口月度报告|形势月报|收购加工|每周快报|棉花公检/;
   const pages = [['/newsList?id=6', d => [...d.querySelectorAll('button')].some(b => b.innerText.includes('查看更多')), null],
                  ['/warning', d => d.body.innerText.includes('生产监测') && d.body.innerText.includes('进口月报'), RX],
                  ['/', d => d.body.innerText.includes('棉花资讯') && d.body.innerText.length > 3000, RX]];

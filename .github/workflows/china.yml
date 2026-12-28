@@ -5,7 +5,7 @@ on:
       schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   push:
     branches: [main]
-    paths: ['data/china/raw/**', 'models/china_cotton.py', 'pipelines/china_prices.py', 'pipelines/zce_contracts.py', 'models/zce.py', 'models/china_landed.py', 'pipelines/cotton_basis.py', 'data/china/policy.json', 'pipelines/china_collect.py', 'pipelines/india_cai.py', 'china/**', '.github/workflows/china.yml']
+    paths: ['data/china/raw/**', 'models/china_cotton.py', 'pipelines/china_prices.py', 'pipelines/zce_contracts.py', 'models/zce.py', 'models/china_landed.py', 'models/china_crop.py', 'data/china/inspections_history.json', 'pipelines/cotton_basis.py', 'data/china/policy.json', 'pipelines/china_collect.py', 'pipelines/india_cai.py', 'china/**', '.github/workflows/china.yml']
 permissions: {contents: write}
 concurrency: {group: china, cancel-in-progress: false}
 env:
@@ -53,6 +53,9 @@ jobs:
       - name: Landed cost by duty route, stocks and import estimate
         continue-on-error: true
         run: python -W ignore models/china_landed.py
+      - name: Crop estimate from the inspection count
+        continue-on-error: true
+        run: python -W ignore models/china_crop.py
       - name: commit (always; if the model refused to publish, raw data are kept and the page keeps the last good build)
         if: always()
         run: |
