@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 19:48 UTC",
+ "updated": "2026-12-28 22:49 UTC",
  "by": "bot",
  "views": {
   "cotton": {
@@ -24,14 +24,8 @@
   }
  },
  "alerts": {
-  "cotton": [
-   "Broke below the fund sell trigger (100-day average) 85.99"
-  ],
-  "sugar": [
-   "Broke below support at 17.23",
-   "Broke below support at 17.22",
-   "Broke below the fund sell trigger (200-day average) 17.20"
-  ],
+  "cotton": [],
+  "sugar": [],
   "coffee": [],
   "cocoa": []
  },
