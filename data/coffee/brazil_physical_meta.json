@@ -1,6 +1,6 @@
 {
  "history": {
-  "built": "2026-12-28 19:39 UTC",
+  "built": "2026-12-28 22:40 UTC",
   "rows": 7548,
   "last": "2026-12-23",
   "first": {
@@ -6986,13 +6986,10 @@
  "manual_inputs": "CEPEA/ESALQ arabica and robusta indices: manual weekly download by Ma from cepea.org.br, dropped into inbox/ (cepea.org.br disallows automated access)",
  "cepea_download": "not fetched automatically (cepea.org.br disallows automated access); CEPEA files come only from Ma's downloads dropped into inbox/",
  "ptax": {
-  "1996-09-01": "HTTP 200, 2260 days",
-  "2005-08-31": "HTTP 200, 2259 days",
-  "2014-08-30": "HTTP 200, 2258 days",
-  "2023-08-29": "HTTP 200, 834 days",
+  "2026-11-18": "HTTP 200, 27 days",
   "first": "1996-09-02",
-  "last": "2026-12-24",
-  "n": 7611
+  "last": "2026-12-28",
+  "n": 7612
  },
  "noticias_agricolas": {
   "robots": {
@@ -7025,7 +7022,7 @@
   }
  },
  "log": [
-  "PTAX {'1996-09-01': 'HTTP 200, 2260 days', '2005-08-31': 'HTTP 200, 2259 days', '2014-08-30': 'HTTP 200, 2258 days', '2023-08-29': 'HTTP 200, 834 days', 'first': '1996-09-02', 'last': '2026-12-24', 'n': 7611}"
+  "PTAX {'2026-11-18': 'HTTP 200, 27 days', 'first': '1996-09-02', 'last': '2026-12-28', 'n': 7612}"
  ],
  "backfill": {
   "ran": "2026-12-28"
