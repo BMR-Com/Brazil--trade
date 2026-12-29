@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29 15:28 UTC",
+ "generated": "2026-12-29 17:28 UTC",
  "note": "Support tests in tight markets: a selloff down to the active contract's own 200-day average while the market still looks tight. Research only, not investment advice; option prices are model values from settlement vols, check live prices.",
  "markets": {
   "SB": {
@@ -54,12 +54,12 @@
       16.5,
       15.25
      ],
-     "credit": 0.266,
-     "max_loss": 0.984,
-     "usd_credit_per_lot": 298,
-     "why": "implied vol 23.2% is at or above 20-day realized 19.1%, so selling the downside under support collects the premium",
-     "vol_date": "2026-12-24",
-     "dte": 54
+     "credit": 0.263,
+     "max_loss": 0.987,
+     "usd_credit_per_lot": 294,
+     "why": "implied vol 23.5% is at or above 20-day realized 19.1%, so selling the downside under support collects the premium",
+     "vol_date": "2026-12-28",
+     "dte": 50
     }
    },
    "evidence": "Setup with a confirming filter that has tested better than plain 200-day tests on this desk's history (small sample). Size small; the stop is the 200-day average failing.",
@@ -140,12 +140,12 @@
       272.5,
       242.5
      ],
-     "credit": 6.609,
-     "max_loss": 23.391,
-     "usd_credit_per_lot": 2479,
-     "why": "implied vol 37.6% is at or above 20-day realized 30.6%, so selling the downside under support collects the premium",
-     "vol_date": "2026-12-24",
-     "dte": 48
+     "credit": 6.365,
+     "max_loss": 23.635,
+     "usd_credit_per_lot": 2387,
+     "why": "implied vol 37.5% is at or above 20-day realized 30.6%, so selling the downside under support collects the premium",
+     "vol_date": "2026-12-28",
+     "dte": 44
     }
    },
    "evidence": "Watch only: no confirming input has separated good and bad 200-day tests in this market, so this is not a tested trade.",
@@ -197,12 +197,12 @@
       5100,
       4400
      ],
-     "credit": 109.9,
-     "max_loss": 590.1,
-     "usd_credit_per_lot": 1099,
-     "why": "implied vol 43.8% is at or above 20-day realized 39.6%, so selling the downside under support collects the premium",
-     "vol_date": "2026-12-24",
-     "dte": 50
+     "credit": 103.2,
+     "max_loss": 596.8,
+     "usd_credit_per_lot": 1032,
+     "why": "implied vol 43.5% is at or above 20-day realized 39.6%, so selling the downside under support collects the premium",
+     "vol_date": "2026-12-28",
+     "dte": 46
     }
    },
    "evidence": "Watch only: no confirming input has separated good and bad 200-day tests in this market, so this is not a tested trade.",
@@ -217,28 +217,28 @@
   "CT": {
    "structure": "Sell the May 27 87/79 put spread",
    "sell": true,
-   "value": 3.01,
-   "value_now": 4.0,
+   "value": 4.07,
+   "value_now": 4.07,
    "F_now": 85.27,
    "date_now": "2026-12-28",
-   "most_lost": 4.0,
-   "usd": 1998,
-   "usd_lost": 2002,
-   "breakeven": 83.0,
-   "vol_date": "2026-12-24"
+   "most_lost": 3.93,
+   "usd": 2033,
+   "usd_lost": 1967,
+   "breakeven": 82.93,
+   "vol_date": "2026-12-28"
   },
   "KC": {
    "structure": "Sell the Mar 27 262.5/230 put spread",
    "sell": true,
-   "value": 3.32,
-   "value_now": 3.85,
+   "value": 3.87,
+   "value_now": 3.87,
    "F_now": 287.8,
    "date_now": "2026-12-28",
-   "most_lost": 28.65,
-   "usd": 1446,
-   "usd_lost": 10742,
-   "breakeven": 258.65,
-   "vol_date": "2026-12-24"
+   "most_lost": 28.63,
+   "usd": 1451,
+   "usd_lost": 10736,
+   "breakeven": 258.63,
+   "vol_date": "2026-12-28"
   }
  }
 }
