@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 11:29 UTC",
+ "generated": "2026-12-29 11:38 UTC",
  "beet": {
   "eu_fr_b": "Picardie / Hauts-de-France (Amiens)",
   "su_fr_ce": "Centre-Val de Loire / Beauce (Pithiviers)",
@@ -16,15 +16,88 @@
  "log": [
   [
    "archive-api.open-meteo.com",
-   "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=120)"
+   502,
+   "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>ngin"
   ],
   [
    "archive-api.open-meteo.com",
-   "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=120)"
+   502,
+   "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>ngin"
   ],
   [
-   "ensemble-api.open-meteo.com",
-   "HTTPSConnectionPool(host='ensemble-api.open-meteo.com', port=443): Read timed out. (read timeout=90)"
+   "archive-api.open-meteo.com",
+   502,
+   "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>ngin"
+  ],
+  [
+   "archive-api.open-meteo.com",
+   502,
+   "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>ngin"
+  ],
+  [
+   "archive-api.open-meteo.com",
+   504,
+   "<html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><c"
+  ],
+  [
+   "archive-api.open-meteo.com",
+   502,
+   "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>ngin"
+  ],
+  [
+   "archive-api.open-meteo.com",
+   502,
+   "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>ngin"
+  ],
+  [
+   "archive-api.open-meteo.com",
+   502,
+   "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>ngin"
+  ],
+  [
+   "archive-api.open-meteo.com",
+   504,
+   "<html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><c"
+  ],
+  [
+   "archive-api.open-meteo.com",
+   502,
+   "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>ngin"
+  ],
+  [
+   "archive-api.open-meteo.com",
+   502,
+   "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>ngin"
+  ],
+  [
+   "archive-api.open-meteo.com",
+   504,
+   "<html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><c"
+  ],
+  [
+   "archive-api.open-meteo.com",
+   502,
+   "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>ngin"
+  ],
+  [
+   "archive-api.open-meteo.com",
+   502,
+   "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>ngin"
+  ],
+  [
+   "archive-api.open-meteo.com",
+   502,
+   "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>ngin"
+  ],
+  [
+   "archive-api.open-meteo.com",
+   502,
+   "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>ngin"
+  ],
+  [
+   "archive-api.open-meteo.com",
+   502,
+   "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>ngin"
   ]
  ]
 }
