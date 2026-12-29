@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29 21:45 UTC",
+ "generated": "2026-12-29 23:11 UTC",
  "today": "2026-12-29",
  "sources": [
   {
@@ -473,9 +473,9 @@
   {
    "group": "Cotton",
    "source": "Australia (synced from US desk)",
-   "latest": "2026-12-28",
+   "latest": "2026-12-29",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -485,9 +485,9 @@
   {
    "group": "Coffee",
    "source": "Coffee desk (ICE certs, basis, origins)",
-   "latest": "2026-12-28",
+   "latest": "2026-12-29",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -605,9 +605,9 @@
   {
    "group": "Coffee",
    "source": "CEPEA/ESALQ arabica index (scheduled fetch weekdays; Ma's inbox download as backup)",
-   "latest": "2026-12-28",
+   "latest": "2026-12-29",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "days",
    "limit": 4,
    "state": "ok",
@@ -617,9 +617,9 @@
   {
    "group": "Coffee",
    "source": "CEPEA/ESALQ robusta index (scheduled fetch weekdays; Ma's inbox download as backup)",
-   "latest": "2026-12-28",
+   "latest": "2026-12-29",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "days",
    "limit": 4,
    "state": "ok",
@@ -629,9 +629,9 @@
   {
    "group": "Coffee",
    "source": "USD/BRL PTAX (Banco Central do Brasil)",
-   "latest": "2026-12-28",
+   "latest": "2026-12-29",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 3,
    "state": "ok",
@@ -641,9 +641,9 @@
   {
    "group": "Coffee",
    "source": "Brazil tender parity (blend cost in Antwerp vs exchange value)",
-   "latest": "2026-12-28",
+   "latest": "2026-12-29",
    "cadence": "daily (semi-washed modelled from CEPEA and B3 since the co-op quotes stopped on 11 Nov 2026)",
-   "age": 1,
+   "age": 0,
    "age_unit": "days",
    "limit": 5,
    "state": "ok",
@@ -689,9 +689,9 @@
   {
    "group": "Coffee",
    "source": "Colombia internal reference price, FNC (daily)",
-   "latest": "2026-12-28",
+   "latest": "2026-12-29",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 3,
    "state": "ok",
@@ -809,12 +809,12 @@
   {
    "group": "Sugar",
    "source": "Centre-South crush (MAPA fortnightly)",
-   "latest": "2026-11-30",
+   "latest": "2026-12-15",
    "cadence": "fortnightly",
-   "age": 29,
+   "age": 14,
    "age_unit": "days",
    "limit": 25,
-   "state": "late",
+   "state": "ok",
    "manual": false,
    "used_in": "crush tab"
   },
@@ -1061,9 +1061,9 @@
   {
    "group": "Coffee",
    "source": "Arabica \u2212 robusta spread, \u00a2/lb (KC minus RC, seasonality and percentiles)",
-   "latest": "2026-12-24",
+   "latest": "2026-12-29",
    "cadence": "daily",
-   "age": 2,
+   "age": 0,
    "age_unit": "business days",
    "limit": 3,
    "state": "ok",
@@ -1407,7 +1407,7 @@
    "used_in": "options terminal"
   }
  ],
- "late": 13,
+ "late": 12,
  "inbox": {
   "updated": "2026-12-29 19:46 UTC",
   "last": [
