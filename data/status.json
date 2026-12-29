@@ -1,16 +1,16 @@
 {
- "generated": "2026-12-29 20:49 UTC",
+ "generated": "2026-12-29 21:45 UTC",
  "today": "2026-12-29",
  "sources": [
   {
    "group": "London",
    "source": "London robusta, cocoa and white sugar: daily closes",
-   "latest": "2026-12-24",
+   "latest": "2026-12-29",
    "cadence": "daily",
-   "age": 5,
+   "age": 0,
    "age_unit": "days",
    "limit": 3,
-   "state": "late",
+   "state": "ok",
    "manual": false,
    "used_in": "London tabs"
   },
@@ -1373,12 +1373,12 @@
   {
    "group": "Embedded dashboards",
    "source": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update",
-   "latest": null,
+   "latest": "2026-12-29",
    "cadence": "monthly",
-   "age": null,
+   "age": 0,
    "age_unit": "days",
    "limit": 40,
-   "state": "missing",
+   "state": "ok",
    "manual": false,
    "used_in": "Cotton: WASDE tab (full dashboard)"
   },
@@ -1407,7 +1407,7 @@
    "used_in": "options terminal"
   }
  ],
- "late": 15,
+ "late": 13,
  "inbox": {
   "updated": "2026-12-29 19:46 UTC",
   "last": [
