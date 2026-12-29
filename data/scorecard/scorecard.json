@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-29 03:26 UTC",
- "asof": "2026-12-28",
+ "generated": "2026-12-29 23:55 UTC",
+ "asof": "2026-12-29",
  "min_n": 10,
  "open": [
   {
@@ -15,23 +15,6 @@
    "entry": "82.53",
    "horizon": "2027-04-24",
    "text": "Base case May 27 90.2¢ at May option expiry (2026-11-17)",
-   "status": "open",
-   "exit_date": "",
-   "exit": "",
-   "move": ""
-  },
-  {
-   "id": "2026-11-30-Overview-SB",
-   "logged": "2026-11-30",
-   "source": "Overview read",
-   "market": "SB",
-   "kind": "outright",
-   "leg1": "SBH2027",
-   "leg2": "",
-   "direction": "up",
-   "entry": "18.66",
-   "horizon": "2026-12-29",
-   "text": "Overview mildly bullish (2026-12-01); measured on Mar 27",
    "status": "open",
    "exit_date": "",
    "exit": "",
@@ -327,11 +310,28 @@
    "exit_date": "2026-12-22",
    "exit": "282.1",
    "move": "+14.25"
+  },
+  {
+   "id": "2026-11-30-Overview-SB",
+   "logged": "2026-11-30",
+   "source": "Overview read",
+   "market": "SB",
+   "kind": "outright",
+   "leg1": "SBH2027",
+   "leg2": "",
+   "direction": "up",
+   "entry": "18.66",
+   "horizon": "2026-12-29",
+   "text": "Overview mildly bullish (2026-12-01); measured on Mar 27",
+   "status": "miss",
+   "exit_date": "2026-12-29",
+   "exit": "17.17",
+   "move": "-1.49"
   }
  ],
- "n_closed": 13,
+ "n_closed": 14,
  "hits": 8,
- "hit_rate": 62.0,
+ "hit_rate": 57.0,
  "by_source": [
   {
    "source": "Delivery read",
@@ -347,7 +347,7 @@
   },
   {
    "source": "Overview read",
-   "n": 5,
+   "n": 6,
    "hits": 3,
    "hit_rate": null
   }

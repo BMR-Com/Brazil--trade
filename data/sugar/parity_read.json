@@ -1,24 +1,24 @@
 {
- "generated": "2026-12-29 03:25 UTC",
+ "generated": "2026-12-29 23:55 UTC",
  "now": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "contract": "SBH2027",
   "contract_label": "Mar 27",
-  "sb": 17.09,
+  "sb": 17.17,
   "eth": 3117.5,
   "eth_date": "2026-12-23",
   "eth_src": "CEPEA/ESALQ: Indicador Semanal Do Etanol Hidratado Combustível Cepea/Esalq - São Paulo (R$/m³; week ending on the date shown)",
-  "fx": 5.678,
-  "fx_date": "2026-12-28",
-  "parity": 16.31,
-  "gap": 0.78,
+  "fx": 5.6749,
+  "fx_date": "2026-12-29",
+  "parity": 16.32,
+  "gap": 0.85,
   "sugar_pays": true,
-  "sb_level_ethanol_equal": 16.31,
-  "eth_level_sugar_equal": 3281.0,
-  "eth_age_bd": 2,
+  "sb_level_ethanol_equal": 16.32,
+  "eth_level_sugar_equal": 3296.0,
+  "eth_age_bd": 3,
   "b3_eth": 3250.5,
   "b3_date": "2026-12-23",
-  "b3_parity": 16.94
+  "b3_parity": 16.95
  },
  "mix": {
   "unica": {
@@ -29,8 +29,8 @@
    "src": "UNICA Centre-South, monthly"
   },
   "fortnight": {
-   "end": "2026-11-30",
-   "mix_sugar": 49.6,
+   "end": "2026-12-15",
+   "mix_sugar": 41.1,
    "src": "implied from MAPA fortnightly sugar and ethanol, corn ethanol estimated"
   }
  },

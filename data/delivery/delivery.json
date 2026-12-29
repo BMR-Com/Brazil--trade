@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-29 03:25 UTC",
- "asof": "2026-12-28",
+ "generated": "2026-12-29 23:54 UTC",
+ "asof": "2026-12-29",
  "markets": [
   {
    "sym": "CT",
@@ -13,17 +13,17 @@
     {
      "event": "First notice",
      "date": "2027-02-22",
-     "bd": 37
+     "bd": 36
     },
     {
      "event": "Last trading day",
      "date": "2027-03-08",
-     "bd": 47
+     "bd": 46
     },
     {
      "event": "Last notice",
      "date": "2027-03-17",
-     "bd": 54
+     "bd": 53
     }
    ],
    "index_roll": {
@@ -38,35 +38,35 @@
    },
    "spread": {
     "pair": "Mar 27/May 27",
-    "now": -1.08,
-    "date": "2026-12-28",
-    "chg_1w": -0.22,
-    "front": 84.19,
-    "next": 85.27,
+    "now": -1.24,
+    "date": "2026-12-29",
+    "chg_1w": -0.32,
+    "front": 82.88,
+    "next": 84.12,
     "unit": "¢/lb",
     "sign": "front minus next; negative = carry",
     "carry": {
-     "date": "2026-12-28",
-     "next_over_front": 1.08,
-     "full_carry": 4.03,
-     "pct_of_full_carry": 26.8,
-     "pct_1w_ago": 23.2,
+     "date": "2026-12-29",
+     "next_over_front": 1.24,
+     "full_carry": 4.0,
+     "pct_of_full_carry": 31.0,
+     "pct_1w_ago": 23.8,
      "storage": 2.03,
-     "financing": 0.74,
-     "penalties": 1.26,
-     "cert_premium_pts": 450.0,
+     "financing": 0.73,
+     "penalties": 1.24,
+     "cert_premium_pts": 452.0,
      "basis": "certs on board",
-     "shortfall": 2.95,
+     "shortfall": 2.76,
      "src": "data/cotton/carry_history.csv (certs tab)"
     }
    },
    "oi": null,
    "certs": {
-    "now": 49263,
-    "date": "2026-12-21",
+    "now": 48209,
+    "date": "2026-12-28",
     "unit": "bales",
-    "chg": 1054,
-    "chg_vs": "2026-12-24",
+    "chg": 0,
+    "chg_vs": "2026-12-28",
     "src": "ICE certificated stock (weekly warehouse report, uploaded)"
    },
    "oncall": {
@@ -94,72 +94,72 @@
     "series": "Mar 27",
     "underlying": "Mar 27",
     "expiry": "2027-02-05",
-    "bd_to_expiry": 27,
-    "F": 88.19,
-    "call_oi": 78890,
-    "put_oi": 57475,
+    "bd_to_expiry": 26,
+    "F": 84.19,
+    "call_oi": 78762,
+    "put_oi": 57316,
     "pc_oi": 0.73,
-    "date": "2026-12-24",
+    "date": "2026-12-28",
     "top_calls": [
      {
       "K": 100.0,
-      "oi": 9250,
-      "chg": 31
+      "oi": 8963,
+      "chg": -287
      },
      {
       "K": 90.0,
-      "oi": 6701,
-      "chg": 8
+      "oi": 6821,
+      "chg": 120
      },
      {
       "K": 95.0,
-      "oi": 6080,
-      "chg": 9
+      "oi": 6212,
+      "chg": 132
      },
      {
       "K": 85.0,
-      "oi": 5570,
-      "chg": 0
+      "oi": 5378,
+      "chg": -192
      },
      {
       "K": 120.0,
-      "oi": 4483,
-      "chg": -7
+      "oi": 4478,
+      "chg": -5
      }
     ],
     "top_puts": [
      {
       "K": 81.0,
-      "oi": 4996,
-      "chg": 311
+      "oi": 5754,
+      "chg": 758
      },
      {
       "K": 85.0,
-      "oi": 4974,
-      "chg": 59
-     },
-     {
-      "K": 88.0,
-      "oi": 4426,
-      "chg": -150
+      "oi": 4555,
+      "chg": -419
      },
      {
       "K": 80.0,
-      "oi": 4163,
-      "chg": 0
+      "oi": 4408,
+      "chg": 245
      },
      {
       "K": 77.0,
       "oi": 4137,
       "chg": 0
+     },
+     {
+      "K": 88.0,
+      "oi": 3997,
+      "chg": -429
      }
     ],
     "expired": [],
-    "src": "ICE option settlement files, last good session 2026-12-24"
+    "src": "ICE option settlement files, last good session 2026-12-28"
    },
    "index_roll_past": false,
    "read": [
-    "Mar 27/May 27 pays +1.08¢, 26.8% of full carry (4.03¢) on 2026-12-28, up from 23.2% a week earlier. Taking certs and redelivering does not cover storage, financing and penalties (2.95¢ short), and the certs on board carry an average ICE premium of +450 pts that a taker pays.",
+    "Mar 27/May 27 pays +1.24¢, 31.0% of full carry (4.00¢) on 2026-12-29, up from 23.8% a week earlier. Taking certs and redelivering does not cover storage, financing and penalties (2.76¢ short), and the certs on board carry an average ICE premium of +452 pts that a taker pays.",
     "On-call against March 2027 (2026-12-18): 33,262 lots unfixed sales (mills still to buy futures to fix) and 15,322 lots unfixed purchases (sellers still to fix by selling); net +17,940 lots."
    ]
   },
@@ -174,17 +174,17 @@
     {
      "event": "First notice",
      "date": "2027-02-18",
-     "bd": 35
+     "bd": 34
     },
     {
      "event": "Last trading day",
      "date": "2027-03-18",
-     "bd": 55
+     "bd": 54
     },
     {
      "event": "Last notice",
      "date": "2027-03-19",
-     "bd": 56
+     "bd": 55
     }
    ],
    "index_roll": {
@@ -200,19 +200,19 @@
    "spread": {
     "pair": "Mar 27/May 27",
     "now": 8.3,
-    "date": "2026-12-28",
-    "chg_1w": 0.55,
-    "front": 287.6,
-    "next": 279.3,
+    "date": "2026-12-29",
+    "chg_1w": 0.4,
+    "front": 282.05,
+    "next": 273.75,
     "unit": "¢/lb",
     "sign": "front minus next; negative = carry"
    },
    "oi": null,
    "certs": {
     "now": 452255,
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "unit": "bags",
-    "chg_1w": -14496,
+    "chg_1w": 1548,
     "pending": 20065,
     "src": "ICE daily certified arabica report"
    },
@@ -232,54 +232,54 @@
     "series": "Mar 27",
     "underlying": "Mar 27",
     "expiry": "2027-02-10",
-    "bd_to_expiry": 30,
-    "F": 293.15,
-    "call_oi": 30970,
-    "put_oi": 46120,
+    "bd_to_expiry": 29,
+    "F": 287.8,
+    "call_oi": 30950,
+    "put_oi": 46005,
     "pc_oi": 1.49,
-    "date": "2026-12-24",
+    "date": "2026-12-28",
     "top_calls": [
      {
       "K": 310.0,
-      "oi": 3780,
-      "chg": 0
+      "oi": 3768,
+      "chg": -12
      },
      {
       "K": 320.0,
-      "oi": 2815,
-      "chg": 2
+      "oi": 2818,
+      "chg": 3
      },
      {
       "K": 300.0,
-      "oi": 2525,
-      "chg": -14
+      "oi": 2535,
+      "chg": 10
      },
      {
       "K": 290.0,
-      "oi": 2042,
-      "chg": 0
+      "oi": 2011,
+      "chg": -31
      },
      {
       "K": 350.0,
-      "oi": 1638,
-      "chg": 0
+      "oi": 1641,
+      "chg": 3
      }
     ],
     "top_puts": [
      {
       "K": 260.0,
-      "oi": 4341,
-      "chg": -7
+      "oi": 4339,
+      "chg": -2
      },
      {
       "K": 250.0,
-      "oi": 4243,
-      "chg": 0
+      "oi": 4234,
+      "chg": -9
      },
      {
       "K": 220.0,
-      "oi": 4081,
-      "chg": -84
+      "oi": 4082,
+      "chg": 1
      },
      {
       "K": 200.0,
@@ -288,17 +288,17 @@
      },
      {
       "K": 240.0,
-      "oi": 2984,
-      "chg": 53
+      "oi": 2963,
+      "chg": -21
      }
     ],
     "expired": [],
-    "src": "ICE option settlement files, last good session 2026-12-24"
+    "src": "ICE option settlement files, last good session 2026-12-28"
    },
    "index_roll_past": false,
    "read": [
-    "Mar 27/May 27 +8.30¢ (inverted) on 2026-12-28; certified stock 452,255 bags on 2026-12-28, -14,496 on the week.",
-    "Read: deliverable stock is falling while the front holds a premium: shorts without certs must buy back or roll, which supports Mar 27 against May 27 into notice."
+    "Mar 27/May 27 +8.30¢ (inverted) on 2026-12-29; certified stock 452,255 bags on 2026-12-29, +1,548 on the week.",
+    "Read: front premium with certs not falling: the inversion depends on who holds the certs, not on stock size alone."
    ]
   },
   {
@@ -312,17 +312,17 @@
     {
      "event": "First notice",
      "date": "2027-02-12",
-     "bd": 32
+     "bd": 31
     },
     {
      "event": "Last trading day",
      "date": "2027-03-15",
-     "bd": 52
+     "bd": 51
     },
     {
      "event": "Last notice",
      "date": "2027-03-16",
-     "bd": 53
+     "bd": 52
     }
    ],
    "index_roll": {
@@ -337,11 +337,11 @@
    },
    "spread": {
     "pair": "Mar 27/May 27",
-    "now": -76.0,
-    "date": "2026-12-28",
-    "chg_1w": -16.0,
-    "front": 5647.0,
-    "next": 5723.0,
+    "now": -72.0,
+    "date": "2026-12-29",
+    "chg_1w": -8.0,
+    "front": 5488.0,
+    "next": 5560.0,
     "unit": "$/t",
     "sign": "front minus next; negative = carry"
    },
@@ -363,12 +363,12 @@
     "series": "Feb 27",
     "underlying": "Mar 27",
     "expiry": "2027-01-08",
-    "bd_to_expiry": 8,
-    "F": 5692.0,
-    "call_oi": 5679,
-    "put_oi": 2141,
-    "pc_oi": 0.38,
-    "date": "2026-12-24",
+    "bd_to_expiry": 7,
+    "F": 5637.0,
+    "call_oi": 5670,
+    "put_oi": 2185,
+    "pc_oi": 0.39,
+    "date": "2026-12-28",
     "top_calls": [
      {
       "K": 8000.0,
@@ -377,8 +377,13 @@
      },
      {
       "K": 5500.0,
-      "oi": 670,
-      "chg": 0
+      "oi": 520,
+      "chg": -150
+     },
+     {
+      "K": 5900.0,
+      "oi": 283,
+      "chg": 57
      },
      {
       "K": 6200.0,
@@ -388,11 +393,6 @@
      {
       "K": 6000.0,
       "oi": 281,
-      "chg": 0
-     },
-     {
-      "K": 5900.0,
-      "oi": 226,
       "chg": 0
      }
     ],
@@ -424,11 +424,11 @@
      }
     ],
     "expired": [],
-    "src": "ICE option settlement files, last good session 2026-12-24"
+    "src": "ICE option settlement files, last good session 2026-12-28"
    },
    "index_roll_past": false,
    "read": [
-    "Mar 27/May 27 -76 $/t on 2026-12-28 (carry). Certified stock 69.5 kt (6,953 lots) on 2026-12-28, against 2,854 lots on 2026-10-02. Rising certs with the front in carry: sellers have cocoa to deliver, so the front needs new buying to gain on May."
+    "Mar 27/May 27 -72 $/t on 2026-12-29 (carry). Certified stock 69.5 kt (6,953 lots) on 2026-12-29, against 2,854 lots on 2026-10-02. Rising certs with the front in carry: sellers have cocoa to deliver, so the front needs new buying to gain on May."
    ]
   },
   {
@@ -442,7 +442,7 @@
     {
      "event": "Last trading day",
      "date": "2027-02-26",
-     "bd": 41
+     "bd": 40
     }
    ],
    "index_roll": {
@@ -458,10 +458,10 @@
    "spread": {
     "pair": "Mar 27/May 27",
     "now": 0.51,
-    "date": "2026-12-28",
-    "chg_1w": -0.04,
-    "front": 17.09,
-    "next": 16.58,
+    "date": "2026-12-29",
+    "chg_1w": 0.0,
+    "front": 17.17,
+    "next": 16.66,
     "unit": "¢/lb",
     "sign": "front minus next; negative = carry"
    },
@@ -483,72 +483,72 @@
     "series": "Mar 27",
     "underlying": "Mar 27",
     "expiry": "2027-02-16",
-    "bd_to_expiry": 33,
-    "F": 17.5,
-    "call_oi": 284300,
-    "put_oi": 151410,
+    "bd_to_expiry": 32,
+    "F": 17.09,
+    "call_oi": 284254,
+    "put_oi": 151621,
     "pc_oi": 0.53,
-    "date": "2026-12-24",
+    "date": "2026-12-28",
     "top_calls": [
      {
       "K": 20.0,
-      "oi": 26934,
-      "chg": 6
+      "oi": 26598,
+      "chg": -336
      },
      {
       "K": 22.0,
       "oi": 23661,
-      "chg": 50
-     },
-     {
-      "K": 21.0,
-      "oi": 21234,
       "chg": 0
      },
      {
+      "K": 21.0,
+      "oi": 21226,
+      "chg": -8
+     },
+     {
       "K": 18.5,
-      "oi": 18884,
-      "chg": -7
+      "oi": 18592,
+      "chg": -292
      },
      {
       "K": 19.0,
-      "oi": 15557,
-      "chg": 5
+      "oi": 15572,
+      "chg": 15
      }
     ],
     "top_puts": [
      {
       "K": 17.0,
-      "oi": 15692,
-      "chg": 9
+      "oi": 15382,
+      "chg": -310
      },
      {
       "K": 15.5,
-      "oi": 11382,
-      "chg": 0
+      "oi": 11402,
+      "chg": 20
      },
      {
       "K": 18.0,
-      "oi": 10879,
-      "chg": -2
+      "oi": 10776,
+      "chg": -103
      },
      {
       "K": 16.0,
-      "oi": 9350,
-      "chg": 55
+      "oi": 9725,
+      "chg": 375
      },
      {
       "K": 16.5,
-      "oi": 8780,
-      "chg": 75
+      "oi": 9195,
+      "chg": 415
      }
     ],
     "expired": [],
-    "src": "ICE option settlement files, last good session 2026-12-24"
+    "src": "ICE option settlement files, last good session 2026-12-28"
    },
    "index_roll_past": false,
    "read": [
-    "Mar 27 expires 2027-02-26 (41 business days); No. 11 has no notice period and delivers FOB origin. Mar 27/May 27 +0.51¢ on 2026-12-28 (front premium). Index roll out of Mar 27: GSCI 2027-02-05 to 2027-02-11."
+    "Mar 27 expires 2027-02-26 (40 business days); No. 11 has no notice period and delivers FOB origin. Mar 27/May 27 +0.51¢ on 2026-12-29 (front premium). Index roll out of Mar 27: GSCI 2027-02-05 to 2027-02-11."
    ]
   }
  ]
