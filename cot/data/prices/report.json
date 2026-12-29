@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-29 01:38 UTC",
+ "fetched_at": "2026-12-29 02:46 UTC",
  "source": "Yahoo Finance via yfinance (front-month continuous)",
  "markets": {
   "CO": {
@@ -89,9 +89,9 @@
   },
   "SI": {
    "yahoo": "SI=F",
-   "rows_fetched": 20,
-   "last": "2026-12-28",
-   "status": "ok"
+   "rows_fetched": 0,
+   "last": null,
+   "status": "no data"
   },
   "SB": {
    "yahoo": "SB=F",
@@ -134,17 +134,17 @@
   "CO": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 91.22,
+   "p_front": 90.92,
    "p_deferred": 74.55,
-   "carry_ann": 0.2018,
+   "carry_ann": 0.1985,
    "date": "2026-12-28"
   },
   "NG": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 2.749,
-   "p_deferred": 4.009,
-   "carry_ann": -0.3773,
+   "p_front": 2.751,
+   "p_deferred": 4.0,
+   "carry_ann": -0.3743,
    "date": "2026-12-28"
   },
   "CL": {
@@ -158,73 +158,73 @@
   "HO": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 3.1937,
+   "p_front": 3.2021,
    "p_deferred": 2.8297,
-   "carry_ann": 0.121,
+   "carry_ann": 0.1236,
    "date": "2026-12-28"
   },
   "XB": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 2.4423,
-   "p_deferred": 2.1213,
-   "carry_ann": 0.1409,
+   "p_front": 2.4403,
+   "p_deferred": 2.1301,
+   "carry_ann": 0.136,
    "date": "2026-12-28"
   },
   "C": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 438.75,
+   "p_front": 439.75,
    "p_deferred": 490.0,
-   "carry_ann": -0.1105,
+   "carry_ann": -0.1082,
    "date": "2026-12-28"
   },
   "S": {
    "front": "F27",
    "deferred": "F28",
-   "p_front": 1259.0,
+   "p_front": 1260.25,
    "p_deferred": 1217.0,
-   "carry_ann": 0.0339,
+   "carry_ann": 0.0349,
    "date": "2026-12-28"
   },
   "SM": {
    "front": "F27",
    "deferred": "F28",
-   "p_front": 334.0,
+   "p_front": 334.3,
    "p_deferred": 342.5,
-   "carry_ann": -0.0251,
+   "carry_ann": -0.0242,
    "date": "2026-12-28"
   },
   "BO": {
    "front": "F27",
    "deferred": "F28",
-   "p_front": 58.31,
+   "p_front": 58.2,
    "p_deferred": 59.39,
-   "carry_ann": -0.0184,
+   "carry_ann": -0.0202,
    "date": "2026-12-28"
   },
   "W": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 539.5,
-   "p_deferred": 612.0,
-   "carry_ann": -0.1261,
+   "p_front": 540.0,
+   "p_deferred": 613.0,
+   "carry_ann": -0.1268,
    "date": "2026-12-28"
   },
   "KW": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 581.75,
+   "p_front": 582.0,
    "p_deferred": 638.0,
-   "carry_ann": -0.0923,
+   "carry_ann": -0.0919,
    "date": "2026-12-28"
   },
   "HG": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 5.4875,
+   "p_front": 5.475,
    "p_deferred": 5.8085,
-   "carry_ann": -0.0568,
+   "carry_ann": -0.0591,
    "date": "2026-12-28"
   },
   "ALI": {
@@ -236,17 +236,17 @@
   "GC": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 3623.8999,
+   "p_front": 3619.8999,
    "p_deferred": 3795.0,
-   "carry_ann": -0.0461,
+   "carry_ann": -0.0472,
    "date": "2026-12-28"
   },
   "SI": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 42.475,
+   "p_front": 42.345,
    "p_deferred": 44.129,
-   "carry_ann": -0.0382,
+   "carry_ann": -0.0413,
    "date": "2026-12-28"
   },
   "SB": {
@@ -276,9 +276,9 @@
   "CT": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 84.19,
-   "p_deferred": 78.56,
-   "carry_ann": 0.0692,
+   "p_front": 83.69,
+   "p_deferred": 77.86,
+   "carry_ann": 0.0722,
    "date": "2026-12-28"
   },
   "LC": {
@@ -307,7 +307,7 @@
   "risk_off": false
  },
  "summary": {
-  "markets_ok": 21,
+  "markets_ok": 20,
   "markets_total": 21,
   "carry_ok": 20
  }
