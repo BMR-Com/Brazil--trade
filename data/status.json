@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29 12:15 UTC",
+ "generated": "2026-12-29 13:45 UTC",
  "today": "2026-12-29",
  "sources": [
   {
@@ -1277,9 +1277,9 @@
   {
    "group": "Macro",
    "source": "Events calendar",
-   "latest": "2026-12-28",
+   "latest": "2026-12-29",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1301,9 +1301,9 @@
   {
    "group": "Macro",
    "source": "News",
-   "latest": "2026-12-28",
+   "latest": "2026-12-29",
    "cadence": "every few hours",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 1,
    "state": "ok",
@@ -1409,7 +1409,7 @@
  ],
  "late": 14,
  "inbox": {
-  "updated": "2026-12-29 00:30 UTC",
+  "updated": "2026-12-29 13:44 UTC",
   "last": [
    {
     "type": "CT_options",
