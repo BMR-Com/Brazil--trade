@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-29 19:49 UTC",
+ "updated": "2026-12-29 22:46 UTC",
  "by": "bot",
  "views": {
   "cotton": {
    "view": "mildly bullish",
    "shade": "bull1",
-   "score": 0.19
+   "score": 0.14
   },
   "sugar": {
    "view": "bullish",
@@ -20,14 +20,11 @@
   "cocoa": {
    "view": "bullish",
    "shade": "bull2",
-   "score": 0.44
+   "score": 0.42
   }
  },
  "alerts": {
-  "cotton": [
-   "Broke below support at 83.40",
-   "Broke below the fund sell trigger (20-day breakout low) 83.27"
-  ],
+  "cotton": [],
   "sugar": [],
   "coffee": [],
   "cocoa": []
