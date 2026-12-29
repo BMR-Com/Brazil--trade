@@ -1,16 +1,6 @@
 {
  "runs": [
   {
-   "run": "2026-12-02 11:59 UTC",
-   "load": true,
-   "have": [
-    "20261201"
-   ],
-   "not_posted": [
-    "20261202"
-   ]
-  },
-  {
    "run": "2026-12-03 16:05 UTC",
    "load": true,
    "have": [
@@ -452,6 +442,14 @@
    "load": true,
    "have": [],
    "not_posted": []
+  },
+  {
+   "run": "2026-12-29 00:30 UTC",
+   "load": true,
+   "have": [],
+   "not_posted": [
+    "20261229"
+   ]
   }
  ]
 }
