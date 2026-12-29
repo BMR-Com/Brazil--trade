@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 23:53 UTC",
+ "generated": "2026-12-29 03:25 UTC",
  "asof": "2026-12-28",
  "markets": [
   {
@@ -65,8 +65,8 @@
     "now": 49263,
     "date": "2026-12-21",
     "unit": "bales",
-    "chg": 0,
-    "chg_vs": "2026-12-18",
+    "chg": 1054,
+    "chg_vs": "2026-12-24",
     "src": "ICE certificated stock (weekly warehouse report, uploaded)"
    },
    "oncall": {
@@ -95,67 +95,67 @@
     "underlying": "Mar 27",
     "expiry": "2027-02-05",
     "bd_to_expiry": 27,
-    "F": 91.82,
-    "call_oi": 74622,
-    "put_oi": 53192,
-    "pc_oi": 0.71,
-    "date": "2026-12-18",
+    "F": 88.19,
+    "call_oi": 78890,
+    "put_oi": 57475,
+    "pc_oi": 0.73,
+    "date": "2026-12-24",
     "top_calls": [
      {
       "K": 100.0,
-      "oi": 8483,
-      "chg": 740
+      "oi": 9250,
+      "chg": 31
      },
      {
       "K": 90.0,
-      "oi": 6685,
-      "chg": 30
+      "oi": 6701,
+      "chg": 8
      },
      {
       "K": 95.0,
-      "oi": 5947,
-      "chg": 100
+      "oi": 6080,
+      "chg": 9
      },
      {
       "K": 85.0,
-      "oi": 5620,
-      "chg": -6
+      "oi": 5570,
+      "chg": 0
      },
      {
       "K": 120.0,
-      "oi": 4419,
-      "chg": -30
+      "oi": 4483,
+      "chg": -7
      }
     ],
     "top_puts": [
      {
-      "K": 85.0,
-      "oi": 4745,
-      "chg": 694
-     },
-     {
       "K": 81.0,
-      "oi": 4681,
-      "chg": -9
+      "oi": 4996,
+      "chg": 311
      },
      {
-      "K": 77.0,
-      "oi": 4249,
-      "chg": 0
-     },
-     {
-      "K": 80.0,
-      "oi": 3911,
-      "chg": 105
+      "K": 85.0,
+      "oi": 4974,
+      "chg": 59
      },
      {
       "K": 88.0,
-      "oi": 3861,
-      "chg": -30
+      "oi": 4426,
+      "chg": -150
+     },
+     {
+      "K": 80.0,
+      "oi": 4163,
+      "chg": 0
+     },
+     {
+      "K": 77.0,
+      "oi": 4137,
+      "chg": 0
      }
     ],
     "expired": [],
-    "src": "ICE option settlement files, last good session 2026-12-18"
+    "src": "ICE option settlement files, last good session 2026-12-24"
    },
    "index_roll_past": false,
    "read": [
@@ -233,67 +233,67 @@
     "underlying": "Mar 27",
     "expiry": "2027-02-10",
     "bd_to_expiry": 30,
-    "F": 286.3,
-    "call_oi": 29925,
-    "put_oi": 45360,
-    "pc_oi": 1.52,
-    "date": "2026-12-18",
+    "F": 293.15,
+    "call_oi": 30970,
+    "put_oi": 46120,
+    "pc_oi": 1.49,
+    "date": "2026-12-24",
     "top_calls": [
      {
-      "K": 300.0,
-      "oi": 3394,
-      "chg": -358
-     },
-     {
       "K": 310.0,
-      "oi": 3064,
-      "chg": 50
-     },
-     {
-      "K": 290.0,
-      "oi": 2179,
+      "oi": 3780,
       "chg": 0
      },
      {
-      "K": 280.0,
-      "oi": 1775,
-      "chg": -5
+      "K": 320.0,
+      "oi": 2815,
+      "chg": 2
      },
      {
-      "K": 320.0,
-      "oi": 1594,
-      "chg": -127
+      "K": 300.0,
+      "oi": 2525,
+      "chg": -14
+     },
+     {
+      "K": 290.0,
+      "oi": 2042,
+      "chg": 0
+     },
+     {
+      "K": 350.0,
+      "oi": 1638,
+      "chg": 0
      }
     ],
     "top_puts": [
      {
       "K": 260.0,
-      "oi": 4189,
-      "chg": -468
-     },
-     {
-      "K": 220.0,
-      "oi": 4165,
-      "chg": -200
+      "oi": 4341,
+      "chg": -7
      },
      {
       "K": 250.0,
-      "oi": 4116,
-      "chg": -301
+      "oi": 4243,
+      "chg": 0
+     },
+     {
+      "K": 220.0,
+      "oi": 4081,
+      "chg": -84
      },
      {
       "K": 200.0,
-      "oi": 4032,
-      "chg": -5
+      "oi": 4041,
+      "chg": 0
      },
      {
       "K": 240.0,
-      "oi": 3244,
-      "chg": -21
+      "oi": 2984,
+      "chg": 53
      }
     ],
     "expired": [],
-    "src": "ICE option settlement files, last good session 2026-12-18"
+    "src": "ICE option settlement files, last good session 2026-12-24"
    },
    "index_roll_past": false,
    "read": [
@@ -364,11 +364,11 @@
     "underlying": "Mar 27",
     "expiry": "2027-01-08",
     "bd_to_expiry": 8,
-    "F": 5575.0,
-    "call_oi": 5602,
-    "put_oi": 2454,
-    "pc_oi": 0.44,
-    "date": "2026-12-18",
+    "F": 5692.0,
+    "call_oi": 5679,
+    "put_oi": 2141,
+    "pc_oi": 0.38,
+    "date": "2026-12-24",
     "top_calls": [
      {
       "K": 8000.0,
@@ -382,17 +382,17 @@
      },
      {
       "K": 6200.0,
-      "oi": 603,
-      "chg": 400
+      "oi": 283,
+      "chg": 0
      },
      {
       "K": 6000.0,
-      "oi": 286,
-      "chg": 4
+      "oi": 281,
+      "chg": 0
      },
      {
-      "K": 5000.0,
-      "oi": 250,
+      "K": 5900.0,
+      "oi": 226,
       "chg": 0
      }
     ],
@@ -403,14 +403,9 @@
       "chg": 0
      },
      {
-      "K": 5150.0,
-      "oi": 403,
-      "chg": 402
-     },
-     {
       "K": 4800.0,
       "oi": 301,
-      "chg": -125
+      "chg": 0
      },
      {
       "K": 5200.0,
@@ -421,10 +416,15 @@
       "K": 4850.0,
       "oi": 82,
       "chg": 0
+     },
+     {
+      "K": 4700.0,
+      "oi": 75,
+      "chg": 0
      }
     ],
     "expired": [],
-    "src": "ICE option settlement files, last good session 2026-12-18"
+    "src": "ICE option settlement files, last good session 2026-12-24"
    },
    "index_roll_past": false,
    "read": [
@@ -484,43 +484,43 @@
     "underlying": "Mar 27",
     "expiry": "2027-02-16",
     "bd_to_expiry": 33,
-    "F": 17.75,
-    "call_oi": 285240,
-    "put_oi": 151170,
+    "F": 17.5,
+    "call_oi": 284300,
+    "put_oi": 151410,
     "pc_oi": 0.53,
-    "date": "2026-12-18",
+    "date": "2026-12-24",
     "top_calls": [
      {
       "K": 20.0,
-      "oi": 26928,
-      "chg": -1847
+      "oi": 26934,
+      "chg": 6
      },
      {
       "K": 22.0,
-      "oi": 23515,
-      "chg": -1
+      "oi": 23661,
+      "chg": 50
      },
      {
       "K": 21.0,
-      "oi": 21634,
-      "chg": -81
-     },
-     {
-      "K": 18.5,
-      "oi": 19622,
+      "oi": 21234,
       "chg": 0
      },
      {
+      "K": 18.5,
+      "oi": 18884,
+      "chg": -7
+     },
+     {
       "K": 19.0,
-      "oi": 15765,
-      "chg": -277
+      "oi": 15557,
+      "chg": 5
      }
     ],
     "top_puts": [
      {
       "K": 17.0,
-      "oi": 16064,
-      "chg": 460
+      "oi": 15692,
+      "chg": 9
      },
      {
       "K": 15.5,
@@ -529,22 +529,22 @@
      },
      {
       "K": 18.0,
-      "oi": 10880,
-      "chg": 0
+      "oi": 10879,
+      "chg": -2
      },
      {
       "K": 16.0,
-      "oi": 9191,
-      "chg": 351
+      "oi": 9350,
+      "chg": 55
      },
      {
       "K": 16.5,
-      "oi": 8594,
-      "chg": 128
+      "oi": 8780,
+      "chg": 75
      }
     ],
     "expired": [],
-    "src": "ICE option settlement files, last good session 2026-12-18"
+    "src": "ICE option settlement files, last good session 2026-12-24"
    },
    "index_roll_past": false,
    "read": [

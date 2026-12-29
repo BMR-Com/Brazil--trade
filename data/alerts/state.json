@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 23:53 UTC",
+ "generated": "2026-12-29 03:26 UTC",
  "asof": "2026-12-28",
  "today": "2026-12-28",
  "active": [
@@ -30,18 +30,8 @@
    "on": true,
    "level": null,
    "date": "2026-12-28",
-   "new": true,
-   "since": "2026-12-28"
-  },
-  {
-   "id": "data_ICE_options_settlements__uploaded_ICE_files_",
-   "market": "Data",
-   "text": "ICE options settlements (uploaded ICE files): late (latest 2026-12-18, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-28",
    "new": false,
-   "since": "2026-12-23"
+   "since": "2026-12-28"
   },
   {
    "id": "data_ICE_certs__strength__upload_",
@@ -52,16 +42,6 @@
    "date": "2026-12-28",
    "new": false,
    "since": "2026-11-26"
-  },
-  {
-   "id": "data_ICE_certs__stock_by_delivery_point__upload_",
-   "market": "Data",
-   "text": "ICE certs: stock by delivery point (upload): late (latest 2026-12-18, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-28",
-   "new": false,
-   "since": "2026-12-23"
   },
   {
    "id": "data_ICE_certs__four_months_and_older__upload_",
@@ -100,7 +80,7 @@
    "on": true,
    "level": null,
    "date": "2026-12-28",
-   "new": true,
+   "new": false,
    "since": "2026-12-28"
   },
   {
@@ -114,16 +94,6 @@
    "since": "2026-12-09"
   },
   {
-   "id": "data_ICE_certs_detail__pending__transition__passed_failed__rebagg",
-   "market": "Data",
-   "text": "ICE certs detail: pending, transition, passed/failed, rebagging (upload): late (latest 2026-12-21, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-28",
-   "new": false,
-   "since": "2026-12-24"
-  },
-  {
    "id": "data_ICE_end_of_month_certs_by_port_since_1996__upload_",
    "market": "Data",
    "text": "ICE end-of-month certs by port since 1996 (upload): late (latest 2026-10-30, limit 40 days)",
@@ -132,16 +102,6 @@
    "date": "2026-12-28",
    "new": false,
    "since": "2026-12-10"
-  },
-  {
-   "id": "data_Certs_profile_and_delivery_economics__built_from_the_ICE_fil",
-   "market": "Data",
-   "text": "Certs profile and delivery economics (built from the ICE files): late (latest 2026-12-21, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-28",
-   "new": false,
-   "since": "2026-12-24"
   },
   {
    "id": "data_Brazil_export_differentials__public_quotes__manual__data_cof",
@@ -210,7 +170,7 @@
    "on": true,
    "level": null,
    "date": "2026-12-28",
-   "new": true,
+   "new": false,
    "since": "2026-12-28"
   },
   {
@@ -222,26 +182,6 @@
    "date": "2026-12-28",
    "new": false,
    "since": "2026-12-09"
-  },
-  {
-   "id": "data_Options_terminal__cotton__BMR_Com_softs__options__",
-   "market": "Data",
-   "text": "Options terminal, cotton (BMR-Com/softs--options-): late (latest 2026-12-18, limit 3 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-28",
-   "new": false,
-   "since": "2026-12-24"
-  },
-  {
-   "id": "data_Options_terminal__coffee__BMR_Com_softs__options__",
-   "market": "Data",
-   "text": "Options terminal, coffee (BMR-Com/softs--options-): late (latest 2026-12-18, limit 3 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-28",
-   "new": false,
-   "since": "2026-12-24"
   }
  ],
  "watch": [
@@ -251,7 +191,7 @@
   },
   {
    "market": "Cotton",
-   "text": "Certs weekly change beyond ±10,000 bales (latest +0, 2026-12-21)"
+   "text": "Certs weekly change beyond ±10,000 bales (latest −1,054, 2026-12-24)"
   },
   {
    "market": "Coffee C",
@@ -295,7 +235,7 @@
   },
   {
    "market": "Sugar No. 11",
-   "text": "Ethanol parity 16.30¢/lb: No. 11 Mar 27 now 17.09¢ (2026-12-28)"
+   "text": "Ethanol parity 16.31¢/lb: No. 11 Mar 27 now 17.09¢ (2026-12-28)"
   }
  ],
  "rules_checked": 190,
@@ -439,66 +379,6 @@
    "date": "2026-12-14",
    "new": true,
    "since": "2026-12-16"
-  },
-  {
-   "id": "data_ICE_options_settlements__uploaded_ICE_files_",
-   "market": "Data",
-   "text": "ICE options settlements (uploaded ICE files): late (latest 2026-12-18, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-23",
-   "new": true,
-   "since": "2026-12-23"
-  },
-  {
-   "id": "data_ICE_certs__stock_by_delivery_point__upload_",
-   "market": "Data",
-   "text": "ICE certs: stock by delivery point (upload): late (latest 2026-12-18, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-23",
-   "new": true,
-   "since": "2026-12-23"
-  },
-  {
-   "id": "data_ICE_certs_detail__pending__transition__passed_failed__rebagg",
-   "market": "Data",
-   "text": "ICE certs detail: pending, transition, passed/failed, rebagging (upload): late (latest 2026-12-21, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-24",
-   "new": true,
-   "since": "2026-12-24"
-  },
-  {
-   "id": "data_Certs_profile_and_delivery_economics__built_from_the_ICE_fil",
-   "market": "Data",
-   "text": "Certs profile and delivery economics (built from the ICE files): late (latest 2026-12-21, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-24",
-   "new": true,
-   "since": "2026-12-24"
-  },
-  {
-   "id": "data_Options_terminal__cotton__BMR_Com_softs__options__",
-   "market": "Data",
-   "text": "Options terminal, cotton (BMR-Com/softs--options-): late (latest 2026-12-18, limit 3 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-24",
-   "new": true,
-   "since": "2026-12-24"
-  },
-  {
-   "id": "data_Options_terminal__coffee__BMR_Com_softs__options__",
-   "market": "Data",
-   "text": "Options terminal, coffee (BMR-Com/softs--options-): late (latest 2026-12-18, limit 3 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-24",
-   "new": true,
-   "since": "2026-12-24"
   },
   {
    "id": "data_Centre_South_crush__MAPA_fortnightly_",

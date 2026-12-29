@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 23:53 UTC",
+ "generated": "2026-12-29 03:25 UTC",
  "now": {
   "date": "2026-12-28",
   "contract": "SBH2027",
@@ -8,17 +8,17 @@
   "eth": 3117.5,
   "eth_date": "2026-12-23",
   "eth_src": "CEPEA/ESALQ: Indicador Semanal Do Etanol Hidratado Combustível Cepea/Esalq - São Paulo (R$/m³; week ending on the date shown)",
-  "fx": 5.6805,
+  "fx": 5.678,
   "fx_date": "2026-12-28",
-  "parity": 16.3,
-  "gap": 0.79,
+  "parity": 16.31,
+  "gap": 0.78,
   "sugar_pays": true,
-  "sb_level_ethanol_equal": 16.3,
-  "eth_level_sugar_equal": 3283.0,
+  "sb_level_ethanol_equal": 16.31,
+  "eth_level_sugar_equal": 3281.0,
   "eth_age_bd": 2,
-  "b3_eth": 3240.0,
-  "b3_date": "2026-12-22",
-  "b3_parity": 16.89
+  "b3_eth": 3250.5,
+  "b3_date": "2026-12-23",
+  "b3_parity": 16.94
  },
  "mix": {
   "unica": {
