@@ -4,49 +4,56 @@
   "markets": {
     "cotton": {
       "date": "2026-12-29",
-      "by": "claude",
-      "time": "07:50 CT",
-      "fundamental": "Monday's limit-down move was about export demand, not the crop: the President's remark that farm trade with China is finished put old-crop Mar/May sales at risk. Tuesday's report that China is still booking US soybeans softens that read, and no export cancellations have shown up yet, so the commitments lead over last year stands for now.",
+      "by": "bot",
+      "time": "13:49 CT",
+      "claude_date": "2026-12-29",
+      "fundamental": "3 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 2 down by keyword).",
       "events": [
-        "Cotton hits the daily limit lower on Trump's China trade comments (Barchart, Nasdaq)",
-        "China still buying US soybeans, close to its 25 Mt target, which eases fears of a total trade freeze (Reuters)",
-        "Push in Congress for more US cotton demand to resume in 2027 (Brownfield)"
+        "Cotton hits daily loss limit as corn, soybeans and wheat slide on trade fears (AgroLatam, 2026-12-28)",
+        "Cotton Falling the Limit on Trump Comments (Nasdaq, 2026-12-28)",
+        "Grain, Cotton Futures Hit Hard as Trump Says U.S. Ag Trade with China Is ‘Dead’ (Barchart.com, 2026-12-28)"
       ]
     },
     "sugar": {
       "date": "2026-12-29",
-      "by": "claude",
-      "time": "07:50 CT",
-      "fundamental": "Brazil first: Monday's weaker real encouraged Centre-South mills to price sugar, but that is a currency effect, not a bigger crop. Overnight India widened duty-free raw imports after the slump in world prices, which adds a buyer for Brazilian raws while drought trims Indian cane, and Mar is back above its 200-day average.",
+      "by": "bot",
+      "time": "13:49 CT",
+      "claude_date": "2026-12-29",
+      "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 2 down by keyword).",
       "events": [
-        "India widens duty-free sugar import access after world prices fall (Bloomberg)",
-        "Weaker Brazilian real pressures raw sugar on Monday (Barchart, Nasdaq)"
+        "India Boosts Duty-Free Sugar Imports After Global Prices Slump (Bloomberg, 2026-12-29)",
+        "Brazilian Real Weakness Knocks Sugar Prices Lower (Barchart.com, 2026-12-28)"
       ],
+      "claude_fund_score": 0.2,
       "fund_score": 0.2
     },
     "coffee": {
       "date": "2026-12-29",
-      "by": "claude",
-      "time": "07:50 CT",
-      "fundamental": "Rain over Brazil's arabica belt has eased the dryness worry behind the December rally, and the weaker real encourages farmer selling. The bigger point for Ma's view is deliverability: ICE certified arabica is near 452k bags, up about 59% in a month with more bags waiting for grading, so nearby supply is less tight than European port stocks suggest.",
+      "by": "bot",
+      "time": "13:49 CT",
+      "claude_date": "2026-12-29",
+      "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 1 up, 0 down by keyword).",
       "events": [
-        "Brazil rains cool the coffee rally (ADMIS)",
-        "Arabica falls with the Brazilian real (Barchart, Nasdaq)",
-        "ICE certified arabica stocks keep climbing, with bags still in grading (ICE)"
+        "Brazil Rains Temper Coffee Rally (ADMIS, 2026-12-28)",
+        "Arabica Coffee Declines with the Brazilian Real (Nasdaq, 2026-12-28)"
       ],
+      "claude_fund_score": -0.25,
       "fund_score": -0.25
     },
     "cocoa": {
       "date": "2026-12-29",
-      "by": "claude",
-      "time": "07:50 CT",
-      "fundamental": "Nothing changes the short-crop picture: Ivory Coast arrivals remain far behind last season after the El Niño dry spell, and the exporters' body wants a ministry hearing over its dispute with the regulator, which risks slowing contracting and shipments further. Monday's dip came from the dollar rather than from supply.",
+      "by": "bot",
+      "time": "13:49 CT",
+      "claude_date": "2026-12-29",
+      "fundamental": "4 headlines in the last 30 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
       "events": [
-        "Ivory Coast exporters seek ministry hearing in dispute with cocoa regulator (Reuters)",
-        "Stronger dollar weighs on cocoa (Barchart, Nasdaq)",
-        "Ivory Coast port arrivals still sharply down on El Niño drought (Reuters, ESM)"
+        "Ivory Coast's trade body calls for ministry hearing over dispute with cocoa regulator (Reuters, 2026-12-28)",
+        "Strong Arrivals Deepen Cocoa Selloff (ADMIS, 2026-12-29)",
+        "Dollar Strength Undercuts Cocoa Prices (Barchart.com, 2026-12-28)"
       ],
+      "claude_fund_score": 0.2,
       "fund_score": 0.2
     }
-  }
+  },
+  "bot_note": "Automatic backup read (GitHub Actions) at 2026-12-29 13:49 CT: Claude's desk read had not run for 5+ hours."
 }
