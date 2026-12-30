@@ -566,7 +566,13 @@ def arrivals_section(page):
     """Season-to-date arrivals as a share of each season's final CAI crop, and what the current season's arrivals imply."""
     import pandas as pd
     notes = page.get("notes") or {}; fins = notes.get("arrivals_finals") or {}
-    f = D / "arrivals_daily.csv"
+    f = D / "arrivals_daily.csv"; fn = D / "arrivals_news.csv"
+    news = pd.read_csv(fn) if fn.exists() else pd.DataFrame(columns=["season", "date", "lakh", "ly_lakh", "source"])
+    ap = [{"season": r.season, "date": r.date, "lakh": float(r.lakh), "source": r.source} for r in news.itertuples()]
+    ap += [{"season": f"{int(r.season[:4]) - 1}-{r.season[2:4]}", "date": f"{int(r.date[:4]) - 1}{r.date[4:]}", "lakh": float(r.ly_lakh), "source": "same report, last year's figure"}
+           for r in news.itertuples() if r.ly_lakh == r.ly_lakh]
+    got = {(x["season"], x["date"]) for x in ap}
+    ap += [x for x in notes.get("arrivals_points") or [] if (x["season"], x["date"]) not in got]
     pts = []
     if f.exists():
         d = pd.read_csv(f, parse_dates=["date"]); t = d.groupby("date").cum_adj_bales.sum() / 1e5
@@ -582,15 +588,23 @@ def arrivals_section(page):
     for x in notes.get("arrivals_hist_extra") or []:
         if x.get("lakh") and fins.get(x["season"]):
             pts.append({"season": x["season"], "md": x["date"][5:], "lakh": x["lakh"], "share": round(x["lakh"] / fins[x["season"]], 3)})
-    for x in notes.get("arrivals_points") or []:
+    for x in ap:
         if fins.get(x["season"]):
             pts.append({"season": x["season"], "md": x["date"][5:], "lakh": x["lakh"], "share": round(x["lakh"] / fins[x["season"]], 3), "source": x["source"]})
     cur = page["projection"]["season"]
-    now = sorted([x for x in notes.get("arrivals_points") or [] if x["season"] == cur], key=lambda x: x["date"])
+    now = sorted([x for x in ap if x["season"] == cur], key=lambda x: x["date"])
     implied = None
     if now:
         last = now[-1]; md = last["date"][5:]
-        sh = sorted(p["share"] for p in pts if p["md"] == md and p["season"] != cur)
+        def at(s):      # season s's share on the same calendar day, read between its two nearest dates (at most 35 days apart)
+            y0 = int(s[:4]); day = lambda q: pd.Timestamp(f"{y0 if int(q[:2]) >= 10 else y0 + 1}-{q}")
+            g = sorted({day(p["md"]): p["share"] for p in pts if p["season"] == s}.items()); t0 = day(md)
+            lo = [x for x in g if x[0] <= t0]; hi = [x for x in g if x[0] >= t0]
+            if not lo or not hi or (hi[0][0] - lo[-1][0]).days > 35:
+                return None
+            n = (hi[0][0] - lo[-1][0]).days
+            return round(lo[-1][1] + (hi[0][1] - lo[-1][1]) * ((t0 - lo[-1][0]).days / n if n else 0), 3)
+        sh = sorted(v for v in (at(s) for s in {p["season"] for p in pts} - {cur}) if v)
         if sh:
             implied = {"date": last["date"], "lakh": last["lakh"], "source": last["source"], "shares": sh,
                        "crop_range": [round(last["lakh"] / max(sh)), round(last["lakh"] / min(sh))],

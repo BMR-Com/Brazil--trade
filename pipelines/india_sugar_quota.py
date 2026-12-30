@@ -48,6 +48,12 @@ def parse(post):
     tl = title.lower()
     if "quota" not in tl or "sugar" not in tl or any(w in tl for w in ("export", "import", "ethanol", "trq")):
         return None
+    ex = re.search(r"additional\s+" + NUM + r"\s*(?:lmt|lakh)", tl)      # "Centre allots additional 1 LMT December sugar quota ..."
+    if ex:
+        nm = re.search("|".join(MONTHS), tl)
+        y, mo = int(post["date"][:4]), int(post["date"][5:7])
+        k = MONTHS[nm.group(0)] if nm else mo
+        return {"month": f"{y + (k < mo - 6)}-{k:02d}", "extra": ex.group(1), "announced": post["date"][:10], "source": "ChiniMandi", "url": post["link"]}
     mon = month_of(title)
     if not mon:
         return None
@@ -65,13 +71,19 @@ def parse(post):
     # state-wise tables / sentences: "Maharashtra ... 8.66 LMT" or tonnes figures
     if "state" in tl:
         for name, key in STATE_KEYS.items():
-            m = re.search(name + r"[^0-9]{0,40}?" + NUM + r"\s*(lmt|lakh|tonnes|mt)?", body, re.I)
+            m = re.search(name + r"[^0-9]{0,40}?(\d[\d,]*(?:\.\d+)?)", body, re.I)      # Indian commas: 8,66,368 tonnes
             if m:
-                v = float(m.group(1))
+                v = float(m.group(1).replace(",", ""))
+                if 20 < v <= 1000:      # neither lakh tonnes nor tonnes: a mill count or a date
+                    continue
                 if v > 1000:  # tonnes
                     v = v / 1e5
                 row[key] = f"{v:.2f}"
         row.pop("quota_lmt", None)   # state tables: headline total comes from the main report, not the table
+        name = next(k for k, i in MONTHS.items() if i == int(mon[5:]))
+        t = re.search(NUM + r"\s*(?:lakh metric tonnes?(?: \(lmt\))?|lmt)\s+(?:monthly |domestic )*sugar quota for " + name + " " + mon[:4], body, re.I)
+        if t and not fort:
+            row["quota_lmt"] = t.group(1)
     if not any(k in row for k in ("quota_lmt", "first_half", "second_half", "mh")):
         return None
     return row
@@ -111,7 +123,7 @@ def main(pages=3):
     for x in sorted(found, key=lambda r: r["announced"]):
         m = merged.setdefault(x["month"], {f: "" for f in FIELDS} | {"month": x["month"]})
         for k, v in x.items():
-            if k in ("first_half", "second_half") or not m.get(k):
+            if k in ("first_half", "second_half", *STATE_KEYS.values()) or not m.get(k):
                 m[k] = v
         if not m.get("announced") or x["announced"] < m["announced"]:
             m["announced"] = x["announced"]

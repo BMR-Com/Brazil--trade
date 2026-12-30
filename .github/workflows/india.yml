@@ -34,7 +34,7 @@ jobs:
       - name: CAI daily and monthly arrivals, history backfill
         continue-on-error: true
         timeout-minutes: 30
-        env: {ARR_START: '2016-10-01', ARR_MAX: '1500', ARR_SECS: '1500'}
+        env: {ARR_START: '2026-10-01', ARR_MAX: '14', ARR_SECS: '240'}   # history is stored; CAI's table has been empty since Oct 2025, so only look for it coming back
         run: python pipelines/india_arrivals.py
       - name: CAI monthly reports (arrivals to month-end)
         continue-on-error: true
@@ -49,6 +49,10 @@ jobs:
         timeout-minutes: 45
         env: {NEWS_MAX: '200', NEWS_SECS: '600'}
         run: python pipelines/india_cai_news.py
+      - name: Season-to-date arrivals from trade reports
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python pipelines/india_arrivals_news.py
       - name: India crop model and page data
         run: '[ -f models/india_cotton.py ] && python -W ignore models/india_cotton.py || true'
       - name: commit

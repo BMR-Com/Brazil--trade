@@ -76,8 +76,8 @@ def season_of(d):
 def parse_date(t, ref):
     """'till December 15', 'up to 15th December 2025', 'as of Nov 30' -> date in the season of ref."""
     t = t.lower()
-    m = re.search(r"(?:till|until|up ?to|as on|as of|by|ending)\s+(\d{1,2})(?:st|nd|rd|th)?\s+" + MON_RE + r"(?:,?\s+(\d{4}))?", t) or \
-        re.search(r"(?:till|until|up ?to|as on|as of|by|ending)\s+" + MON_RE + r"\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?", t)
+    m = re.search(r"(?:till|until|up ?to|as on|as of|by|ending|released on)\s+(\d{1,2})(?:st|nd|rd|th)?\s+" + MON_RE + r"(?:,?\s+(\d{4}))?", t) or \
+        re.search(r"(?:till|until|up ?to|as on|as of|by|ending|released on)\s+" + MON_RE + r"\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?", t)
     if not m:
         return None
     g = m.groups()
@@ -93,7 +93,8 @@ def parse_date(t, ref):
     return d if d <= ref and (ref - d).days < 60 else None
 
 
-NUM = r"(\d{1,3}(?:\.\d{1,2})?)"
+NUM = r"(?<![\d.,])(\d{1,3}(?:\.\d{1,3})?)"
+LT = r"\s*(?:lakh\s*(?:metric\s*)?(?:ton\w*|mt)|lmt)(?:\s*\((?:lmt|mt)\))?"      # lakh tonnes, lakh MT, LMT, lakh tonnes (LMT)
 
 
 def parse_isma(t, ref):
@@ -122,20 +123,21 @@ def parse_isma(t, ref):
 
 
 def parse_mh(t, ref):
-    """Maharashtra Sugar Commissionerate report as reported: cane crushed (lakh t), sugar (lakh quintals), recovery, mills."""
+    """Maharashtra crushing report (Sugar Commissionerate or WISMA): cane crushed (lakh t), sugar (lakh quintals or lakh t), recovery, mills."""
     d = parse_date(t, ref)
     q = re.search(NUM + r"\s*lakh\s*quintals?", t, re.I)
-    if not d or not q:
+    m = None if q else re.search(NUM + LT + r"\s*(?:of\s*)?sugar(?!\s*cane)\b", t, re.I) or re.search(r"sugar production\s*(?:has\s*)?reache[sd]\s*" + NUM + LT, t, re.I)
+    cane = re.search(NUM + LT + r"\s*(?:of\s*)?(?:sugar)?cane", t, re.I) or re.search(r"crush\w*\s*" + NUM + LT, t, re.I)
+    if not d or not (q or m) or not cane:
         return []
-    cane = re.search(NUM + r"\s*lakh\s*(?:metric\s*)?ton\w*\s*(?:of\s*)?(?:sugar)?cane", t, re.I) or \
-        re.search(r"crush\w*\s*" + NUM + r"\s*lakh\s*(?:metric\s*)?ton", t, re.I)
+    sugar, c = float(q.group(1)) / 10 if q else float(m.group(1)), float(cane.group(1))
     rec = re.search(r"recovery[^.]{0,60}?" + NUM + r"\s*(?:%|per\s*cent|percent)", t, re.I)
-    mills = re.search(r"(\d{2,3})\s+(?:sugar\s+)?(?:mills|factories)", t, re.I)
-    if not cane:
+    rec = float(rec.group(1)) if rec else ""
+    if not 6 < 100 * sugar / c < 13 or (rec and abs(100 * sugar / c - rec) > .6):   # sugar, cane and recovery must agree, or a division's figure was read
         return []
-    return [{"season": season_of(d), "as_of": str(d), "region": "MH", "sugar_lakh_t": round(float(q.group(1)) / 10, 3),
-             "cane_lakh_t": float(cane.group(1)), "recovery_pct": float(rec.group(1)) if rec else "", "mills": int(mills.group(1)) if mills else "",
-             "note": f"{q.group(1)} lakh quintals"}]
+    mills = re.search(r"(\d{2,3})\s+(?:sugar\s+)?(?:mills|factories)", t, re.I)
+    return [{"season": season_of(d), "as_of": str(d), "region": "MH", "sugar_lakh_t": round(sugar, 3), "cane_lakh_t": c, "recovery_pct": rec,
+             "mills": int(mills.group(1)) if mills else "", "note": f"{q.group(1)} lakh quintals" if q else ""}]
 
 
 def sane(rows, known):
@@ -247,8 +249,6 @@ def main():
     since = today - timedelta(days=21)
     posts, via = chinimandi_posts(log, since)
     for title, link, pdate, body in posts:
-        if link in seen:
-            continue
         ref = datetime.strptime(pdate, "%Y-%m-%d").date()
         t = text_of(body) if body else ""
         tl = title.lower()
@@ -262,13 +262,12 @@ def main():
         if ("isma" in tl or re.search(r"(india.s|all.india) sugar (production|output)", tl)) and ("production" in tl or "output" in tl):  # titles without "ISMA" (15 Dec 2026)
             got = parse_isma(title + ". " + t, ref)
             src = "ISMA via ChiniMandi (auto)"
-        elif "maharashtra" in tl and ("quintal" in tl or "sugar production" in tl or "crush" in tl):
+        elif "maharashtra" in tl and "sugar" in tl and re.search(r"produc|crush|quintal|output", tl):
             got = parse_mh(title + ". " + t, ref)
             src = "Maharashtra Sugar Commissionerate via ChiniMandi (auto)"
         for x in got:
             x.update({"source": src, "url": link})
             rows.append(x)
-        seen.add(link)
 
     rows = sane(rows, known)
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")

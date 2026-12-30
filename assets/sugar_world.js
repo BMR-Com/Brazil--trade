@@ -391,6 +391,7 @@ const SugarWorld = (() => {
         ${kpi('Against monthly consumption', L.vs_cons_pct != null ? sgn(L.vs_cons_pct, 1, '%') : '–', `consumption about ${f2(L.cons_month)} lakh t a month (season estimate ÷ 12)`)}
         ${kpi('Same month, previous 3 years', L.avg3 != null ? f2(L.avg3) + ' lakh t' : '–', L.avg3 != null ? sgn(L.quota - L.avg3, 2) + ' lakh t this year' : '')}
         ${kpi('Selling rule this month', L.h1 ? `${f2(L.h1)} + ${f2(L.h2)}` : 'monthly', esc(L.rule || ''))}</div>
+      ${Q.next ? `<p><b>${mname(Q.next.month)}, first half:</b> ${f2(Q.next.h1)} lakh t may be sold from the 1st to the 15th (announced ${Q.next.announced}, ${link(Q.next.source, Q.next.url)}). The second half is set separately.${Q.next.ly_month ? ` The whole of ${mname(`${+Q.next.month.slice(0, 4) - 1}${Q.next.month.slice(4)}`)} was ${f2(Q.next.ly_month)}.` : ''}</p>` : ''}
       ${qRead(Q)}
       <details style="margin-top:10px"><summary><b>What the quota is, how it is set and why it moves prices</b></summary>${QEXPLAIN}</details>
       <div class="grid g2" style="margin-top:10px">

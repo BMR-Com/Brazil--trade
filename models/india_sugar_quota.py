@@ -121,6 +121,14 @@ def build(cons_default=278.0):
         up = [b for a, b in pairs if a > 0.5]; dn = [b for a, b in pairs if a < -0.5]
         stats = {"n": len(pairs), "corr": rd(x.corr(y), 2), "bigger_n": len(up), "bigger_med": rd(pd.Series(up).median(), 2) if up else None,
                  "smaller_n": len(dn), "smaller_med": rd(pd.Series(dn).median(), 2) if dn else None}
+    nxt = None      # a fortnight already released for a month whose total is not set yet
+    if AUTO.exists():
+        a = pd.read_csv(AUTO, dtype=str).fillna("")
+        a = a[(a.quota_lmt == "") & (a.first_half != "") & (a.month > rows[-1]["month"])]
+        if len(a):
+            r = a.iloc[-1]; y0 = f"{int(r.month[:4]) - 1}{r.month[4:]}"
+            nxt = {"month": r.month, "h1": rd(r.first_half, 2), "announced": r.announced, "source": r.source, "url": r.url,
+                   "ly_month": rd(by[y0].quota_lmt, 2) if y0 in by else None}
     last = rows[-1]
     cur_s = last["season"]
     ms = [r["month"] for r in rows if r["season"] == cur_s]
@@ -128,7 +136,7 @@ def build(cons_default=278.0):
     lyq = [r["quota"] for r in rows if r["month"] in ly]
     std = {"season": cur_s, "months": len(ms), "now": rd(sum(r["quota"] for r in rows if r["season"] == cur_s), 1),
            "ly": rd(sum(lyq), 1) if len(lyq) == len(ms) else None}
-    return {"rows": rows, "latest": last, "grid": {"months": ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"], "seasons": grid, "totals": totals},
+    return {"rows": rows, "latest": last, "next": nxt, "grid": {"months": ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"], "seasons": grid, "totals": totals},
             "price_stats": stats, "std": std, "first": rows[0]["month"], "n": len(rows),
             "collector": json.loads((ROOT / "data/sugar/india_quota_status.json").read_text()) if (ROOT / "data/sugar/india_quota_status.json").exists() else None}
 

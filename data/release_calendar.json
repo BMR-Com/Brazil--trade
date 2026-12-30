@@ -1635,6 +1635,54 @@
    "season": null
   },
   {
+   "id": "india_arrivals",
+   "status_source": "India season-to-date arrivals (trade reports)",
+   "age_limit": 24,
+   "age_unit": "days",
+   "tab": "Cotton > India",
+   "report": "India cotton arrivals, season to date",
+   "publisher": "trade reports / CAI daily news",
+   "release_et": "about weekly",
+   "release": {
+    "type": "age"
+   },
+   "late_after_hours": 0,
+   "manual": false,
+   "workflow": {
+    "repo": "BMR-Com/Brazil--trade",
+    "file": "india.yml"
+   },
+   "season": {
+    "from": "11-01",
+    "to": "04-30",
+    "note": "arrivals are reported mainly November to April"
+   }
+  },
+  {
+   "id": "india_crush",
+   "status_source": "India sugar production to date (ISMA / Maharashtra reports)",
+   "age_limit": 17,
+   "age_unit": "days",
+   "tab": "Sugar > India detail",
+   "report": "ISMA and Maharashtra production to date",
+   "publisher": "ISMA / WISMA / Sugar Commissionerate via ChiniMandi",
+   "release_et": "weekly to fortnightly",
+   "release": {
+    "type": "age"
+   },
+   "late_after_hours": 0,
+   "manual": false,
+   "workflow": {
+    "repo": "BMR-Com/Brazil--trade",
+    "file": "sugar_world.yml"
+   },
+   "season": {
+    "from": "11-15",
+    "to": "04-15",
+    "note": "crushing season"
+   }
+  },
+  {
    "id": "chinimandi",
    "status_source": "India ex-mill prices (ChiniMandi daily update)",
    "age_limit": 4,
