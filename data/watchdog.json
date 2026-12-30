@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29 02:45 UTC",
+ "checked": "2026-12-30 02:46 UTC",
  "repo": "BMR-Com/Brazil--trade",
  "mode": "wait+recheck",
  "late_or_failed_at_start": [
@@ -44,6 +44,48 @@
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
    "action": "rerun dispatched"
+  },
+  {
+   "id": "cot_dashboard",
+   "report": "CFTC COT (disaggregated, CIT)",
+   "tab": "Cotton > Futures, options & COT (COT desk link)",
+   "latest": "2026-12-21",
+   "expected": "2026-12-22",
+   "late": true,
+   "failed": false,
+   "reason": "data 2026-12-21; release of 2026-12-28 15:30 ET (data 2026-12-22) should be in since 2026-12-28 23:30 ET",
+   "workflow": "BMR-Com/cftc-cot-full/cot_data_update.yml",
+   "manual": false,
+   "owner": "BMR-Com/cftc-cot-full",
+   "action": "rerun by BMR-Com/cftc-cot-full's own catch-up job"
+  },
+  {
+   "id": "ams_weekly_review",
+   "report": "USDA AMS Cotton Market News weekly review",
+   "tab": "Cotton > AMS market review",
+   "latest": "2026-12-18",
+   "expected": "2026-12-25",
+   "late": true,
+   "failed": false,
+   "reason": "data 2026-12-18; release of 2026-12-28 14:00 ET (data 2026-12-25) should be in since 2026-12-29 14:00 ET",
+   "workflow": "BMR-Com/Brazil--trade/cotton_review.yml",
+   "manual": false,
+   "owner": "BMR-Com/Brazil--trade",
+   "action": "rerun dispatched"
+  },
+  {
+   "id": "wasde_dashboard",
+   "report": "USDA WASDE",
+   "tab": "Cotton > WASDE (full dashboard)",
+   "latest": null,
+   "expected": "2026-12-10",
+   "late": true,
+   "failed": false,
+   "reason": "data missing; release of 2026-12-10 12:00 ET (data 2026-12-10) should be in since 2026-12-10 22:00 ET",
+   "workflow": "BMR-Com/wasde-analytics/update.yml",
+   "manual": false,
+   "owner": "BMR-Com/wasde-analytics",
+   "action": "rerun by BMR-Com/wasde-analytics's own catch-up job"
   },
   {
    "id": "ct_ice_strength",
@@ -163,20 +205,6 @@
    "owner": "Ma (upload / manual entry)"
   },
   {
-   "id": "mapa",
-   "report": "MAPA/SAPCANA fortnightly crush",
-   "tab": "Sugar > Crush",
-   "latest": "2026-11-30",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-11-30 is older than the 25 days limit",
-   "workflow": "BMR-Com/Brazil--trade/sugar.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
-  },
-  {
    "id": "ec_sugar",
    "report": "EC balance sheet and EU price",
    "tab": "Sugar > Europe",
@@ -222,51 +250,51 @@
    "workflow": "BMR-Com/Brazil--trade/softs_data.yml",
    "file": "softs_data.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-29T02:45+00:00",
+   "at": "2026-12-30T02:46+00:00",
    "ok": true,
    "for": "cftc_cot",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52435605501"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52665609019"
   },
   {
    "workflow": "BMR-Com/Brazil--trade/cot_full.yml",
    "file": "cot_full.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-29T02:45+00:00",
+   "at": "2026-12-30T02:46+00:00",
    "ok": true,
    "for": "cot_full_tab",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52435607530"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52665611338"
   },
   {
    "workflow": "BMR-Com/Brazil--trade/index_flows.yml",
    "file": "index_flows.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-29T02:45+00:00",
+   "at": "2026-12-30T02:46+00:00",
    "ok": true,
    "for": "index_flows_positions",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52435609568"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52665613813"
   },
   {
-   "workflow": "BMR-Com/Brazil--trade/sugar.yml",
-   "file": "sugar.yml",
+   "workflow": "BMR-Com/Brazil--trade/cotton_review.yml",
+   "file": "cotton_review.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-29T02:45+00:00",
+   "at": "2026-12-30T02:46+00:00",
    "ok": true,
-   "for": "mapa",
+   "for": "ams_weekly_review",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52435611935"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52665616172"
   },
   {
    "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
    "file": "coffee_diffs.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-29T02:45+00:00",
+   "at": "2026-12-30T02:46+00:00",
    "ok": true,
    "for": "safras_en",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52435614076"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52665618390"
   }
  ],
  "still_late": [
@@ -313,18 +341,46 @@
    "action": "rerun dispatched"
   },
   {
-   "id": "mapa",
-   "report": "MAPA/SAPCANA fortnightly crush",
-   "tab": "Sugar > Crush",
-   "latest": "2026-11-30",
-   "expected": null,
+   "id": "cot_dashboard",
+   "report": "CFTC COT (disaggregated, CIT)",
+   "tab": "Cotton > Futures, options & COT (COT desk link)",
+   "latest": "2026-12-21",
+   "expected": "2026-12-22",
    "late": true,
    "failed": false,
-   "reason": "data 2026-11-30 is older than the 25 days limit",
-   "workflow": "BMR-Com/Brazil--trade/sugar.yml",
+   "reason": "data 2026-12-21; release of 2026-12-28 15:30 ET (data 2026-12-22) should be in since 2026-12-28 23:30 ET",
+   "workflow": "BMR-Com/cftc-cot-full/cot_data_update.yml",
+   "manual": false,
+   "owner": "BMR-Com/cftc-cot-full",
+   "action": "rerun by BMR-Com/cftc-cot-full's own catch-up job"
+  },
+  {
+   "id": "ams_weekly_review",
+   "report": "USDA AMS Cotton Market News weekly review",
+   "tab": "Cotton > AMS market review",
+   "latest": "2026-12-18",
+   "expected": "2026-12-25",
+   "late": true,
+   "failed": false,
+   "reason": "data 2026-12-18; release of 2026-12-28 14:00 ET (data 2026-12-25) should be in since 2026-12-29 14:00 ET",
+   "workflow": "BMR-Com/Brazil--trade/cotton_review.yml",
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
    "action": "rerun dispatched"
+  },
+  {
+   "id": "wasde_dashboard",
+   "report": "USDA WASDE",
+   "tab": "Cotton > WASDE (full dashboard)",
+   "latest": null,
+   "expected": "2026-12-10",
+   "late": true,
+   "failed": false,
+   "reason": "data missing; release of 2026-12-10 12:00 ET (data 2026-12-10) should be in since 2026-12-10 22:00 ET",
+   "workflow": "BMR-Com/wasde-analytics/update.yml",
+   "manual": false,
+   "owner": "BMR-Com/wasde-analytics",
+   "action": "rerun by BMR-Com/wasde-analytics's own catch-up job"
   },
   {
    "id": "safras_en",
@@ -505,16 +561,6 @@
  ],
  "result": "red",
  "dispatch_log": [
-  {
-   "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
-   "file": "coffee_diffs.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-23T02:45+00:00",
-   "ok": true,
-   "for": "safras_en",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/51231136644"
-  },
   {
    "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
    "file": "coffee_diffs.yml",
@@ -724,6 +770,56 @@
    "for": "safras_en",
    "result": "success",
    "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52435614076"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/softs_data.yml",
+   "file": "softs_data.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-30T02:46+00:00",
+   "ok": true,
+   "for": "cftc_cot",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52665609019"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/cot_full.yml",
+   "file": "cot_full.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-30T02:46+00:00",
+   "ok": true,
+   "for": "cot_full_tab",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52665611338"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/index_flows.yml",
+   "file": "index_flows.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-30T02:46+00:00",
+   "ok": true,
+   "for": "index_flows_positions",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52665613813"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/cotton_review.yml",
+   "file": "cotton_review.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-30T02:46+00:00",
+   "ok": true,
+   "for": "ams_weekly_review",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52665616172"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
+   "file": "coffee_diffs.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-30T02:46+00:00",
+   "ok": true,
+   "for": "safras_en",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52665618390"
   }
  ],
  "last_email": null
