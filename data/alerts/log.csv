@@ -260,3 +260,7 @@ date,id,market,event,text
 2026-12-29,data_London_robusta__cocoa_and_white_sugar__daily_closes,Data,cleared,"London robusta, cocoa and white sugar: daily closes: late (latest 2026-12-24, limit 3 days)"
 2026-12-29,data_Centre_South_crush__MAPA_fortnightly_,Data,cleared,"Centre-South crush (MAPA fortnightly): late (latest 2026-11-30, limit 25 days)"
 2026-12-29,data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat,Data,triggered,"WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)"
+2026-12-30,data_India_sugar_production_to_date__ISMA___Maharashtra_reports_,Data,triggered,"India sugar production to date (ISMA / Maharashtra reports): late (latest 2026-11-30, limit 17 days)"
+2026-12-30,data_Reports__Sucden_coffee_outlook__balance_sheet_and_revisions_,Data,triggered,"Reports: Sucden coffee outlook (balance sheet and revisions): late (latest 2026-06-12, limit 200 days)"
+2026-12-30,data_Ethanol_price_used_for_parity__CEPEA__else_B3_futures_,Data,triggered,"Ethanol price used for parity (CEPEA, else B3 futures): late (latest 2026-12-23, limit 3 business days)"
+2026-12-30,data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat,Data,cleared,"WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)"
