@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-29 22:46 UTC",
- "by": "bot",
+ "updated": "2026-12-30 13:44 UTC",
+ "by": "claude",
  "views": {
   "cotton": {
    "view": "mildly bullish",
@@ -10,22 +10,29 @@
   "sugar": {
    "view": "bullish",
    "shade": "bull2",
-   "score": 0.27
+   "score": 0.25
   },
   "coffee": {
    "view": "bullish",
    "shade": "bull2",
-   "score": 0.36
+   "score": 0.27
   },
   "cocoa": {
    "view": "bullish",
    "shade": "bull2",
-   "score": 0.42
+   "score": 0.32
   }
  },
  "alerts": {
-  "cotton": [],
-  "sugar": [],
+  "cotton": [
+   "Broke above resistance at 83.38",
+   "Broke above resistance at 83.45",
+   "Broke above the fund buy trigger (200-day average) 83.12"
+  ],
+  "sugar": [
+   "Broke above resistance at 17.26",
+   "Broke above the fund buy trigger (200-day average) 17.21"
+  ],
   "coffee": [],
   "cocoa": []
  },
@@ -72,6 +79,7 @@
   "2026-12-17 07:50 CT: sugar Mar ~17.76 (+1.2%) through R1/R2 17.53/17.56 on crude and a firmer real; cotton Mar ~90.2 (+0.9%) just under 90.52; natgas Jan ~3.75 (-3.8%) below 3.863 on mild forecasts; WTI ~80.6 (+2.9%) on tanker attacks",
   "2026-12-28 07:45 CT: softs quotes stale since Dec 24 close; views cotton strongly bullish -> mildly bullish (0.19) and cocoa strongly bullish -> bullish (0.43) from the new rule that strong views need fundamentals, technicals and flows to agree; cocoa at 8-week high on slumping Ivory Coast arrivals; ICE arabica certs ~450k",
   "2026-12-28 08:00 CT: softs selloff on the Monday open (TradingView, 10-min delayed): cotton Mar ~84.37 (-4.3%) below 85.99 fund trigger; sugar Mar ~17.13 (-2.1%) below 17.22/17.23 and the 200-day; coffee Mar ~286.6 (-2.2%) below 291.95/289.3; cocoa Mar ~5,595 (-1.7%) below 5,634. The intraday feed (markets.json) was still on Dec 24 quotes.",
-  "2026-12-29 07:50 CT: sugar Mar ~17.45 (+2.1%) back above 17.26/17.27 and the 200-day 17.21 as India widens duty-free imports (Bloomberg); cotton Mar ~83.6 holding S1 83.40 after Monday's limit-down; Reuters says China near 25 Mt US soybean target. No softs view changes."
+  "2026-12-29 07:50 CT: sugar Mar ~17.45 (+2.1%) back above 17.26/17.27 and the 200-day 17.21 as India widens duty-free imports (Bloomberg); cotton Mar ~83.6 holding S1 83.40 after Monday's limit-down; Reuters says China near 25 Mt US soybean target. No softs view changes.",
+  "2026-12-30 07:45 CT: cotton Mar ~83.7 (+0.8%) back above 83.38/83.45 and the 200-day 83.12; sugar Mar ~17.27 (+0.6%) above 17.26 and the 200-day 17.21 on India's wider duty-free imports. Coffee/cocoa no live quote. No softs view changes."
  ]
 }

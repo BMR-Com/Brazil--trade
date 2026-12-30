@@ -1,57 +1,60 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
   "markets": {
     "cotton": {
-      "date": "2026-12-29",
-      "by": "bot",
-      "time": "16:46 CT",
-      "claude_date": "2026-12-29",
-      "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 2 down by keyword).",
+      "date": "2026-12-30",
+      "by": "claude",
+      "time": "07:45 CT",
+      "claude_date": "2026-12-30",
+      "fundamental": "Nothing new on old-crop supply: Tuesday's slide was outside pressure (trade-policy worries, a firm dollar) rather than cotton news, and South Texas yield reports are mixed, which leaves the desk's below-USDA crop view intact. Mar is bouncing back above 83.4 this morning; for Mar/May longs, watch whether any rebound draws high-grade certificated stock before reading it as tightness.",
       "events": [
-        "Cotton hits daily loss limit as corn, soybeans and wheat slide on trade fears (AgroLatam, 2026-12-28)",
-        "Cotton Falling the Limit on Trump Comments (Nasdaq, 2026-12-28)"
+        "Cotton extends losses Tuesday on outside-market pressure after Monday's limit-down (Nasdaq)",
+        "South Texas growers report a mixed bag on yields (Farm Progress)",
+        "Grains bounce on Chinese soybean buying, but tariff headlines still hang over US ag exports (AgroLatam, Successful Farming)"
       ]
     },
     "sugar": {
-      "date": "2026-12-29",
-      "by": "bot",
-      "time": "16:46 CT",
-      "claude_date": "2026-12-29",
-      "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 2 down by keyword).",
+      "date": "2026-12-30",
+      "by": "claude",
+      "time": "07:45 CT",
+      "claude_date": "2026-12-30",
+      "fundamental": "Brazil first: the Centre-South is wrapping up a smaller crush than last season and the weak real is the main headwind, encouraging mill hedging. The new item is demand-side: India widening duty-free import quotas confirms it will need to buy after its drought-hit crop, and Tuesday's rebound came largely from short covering. Net supportive near the 17¢ area.",
       "events": [
-        "India Boosts Duty-Free Sugar Imports After Global Prices Slump (Bloomberg, 2026-12-29)",
-        "Brazilian Real Weakness Knocks Sugar Prices Lower (Barchart.com, 2026-12-28)"
+        "India expands duty-free sugar imports after the slide in world prices (Bloomberg)",
+        "NY sugar rebounds as funds cover shorts on India import news (Nasdaq)",
+        "Weak Brazilian real keeps mill selling pressure on (Barchart)"
       ],
-      "claude_fund_score": 0.2,
-      "fund_score": 0.2
+      "claude_fund_score": 0.25,
+      "fund_score": 0.25
     },
     "coffee": {
-      "date": "2026-12-29",
-      "by": "bot",
-      "time": "16:46 CT",
-      "claude_date": "2026-12-29",
-      "fundamental": "1 headline in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 1 down by keyword).",
+      "date": "2026-12-30",
+      "by": "claude",
+      "time": "07:45 CT",
+      "claude_date": "2026-12-30",
+      "fundamental": "Deliverability is the story: ICE certified arabica keeps climbing and a Brazil blend tendered in Antwerp still pays, so more Brazilian coffee should reach exchange warehouses and ease nearby tightness. A weaker real adds to producer selling. Next-crop damage reports from Minas Gerais are the main offset, but they matter for 2027/28, not the nearby spread.",
       "events": [
-        "Coffee Prices Fall as the Brazilian Real Weakens (Barchart.com, 2026-12-29)"
+        "Coffee falls as the Brazilian real weakens (Barchart)",
+        "ICE certified arabica up sharply over the past month as Brazilian lots move toward exchange warehouses (ICE via desk data, Finimize)",
+        "Trader reports of rain damage and pruning in Minas Gerais keep 2027/28 Brazil estimates under pressure (Trading Economics)"
       ],
-      "claude_fund_score": -0.25,
-      "fund_score": -0.25
+      "claude_fund_score": -0.2,
+      "fund_score": -0.2
     },
     "cocoa": {
-      "date": "2026-12-29",
-      "by": "bot",
-      "time": "16:46 CT",
-      "claude_date": "2026-12-29",
-      "fundamental": "4 headlines in the last 30 hours; the news flow leans bearish (bigger supplies or weaker demand outnumber supply risks), price reports mixed (0 supply-tight, 1 supply-loose, 1 up, 1 down by keyword).",
+      "date": "2026-12-30",
+      "by": "claude",
+      "time": "07:45 CT",
+      "claude_date": "2026-12-30",
+      "fundamental": "Mixed signals: trade reports say Ivory Coast arrivals picked up in the latest weeks and ICE inventories look ample, which drove this week's selloff alongside a firmer dollar. The season-to-date gap to last year is still very large and December rain remains well below normal in Ivory Coast and Ghana, so the mid-crop risk has not gone away; we would need sustained strong weekly arrivals to turn bearish.",
       "events": [
-        "Strong Arrivals Deepen Cocoa Selloff (ADMIS, 2026-12-29)",
-        "Dollar Strength and Ample ICE Inventories Hammer Cocoa Prices (Barchart.com, 2026-12-29)",
-        "Cocoa Prices Retreat as the Dollar Rallies (Barchart.com, 2026-12-29)"
+        "Stronger weekly port arrivals extend the cocoa selloff (ADMIS)",
+        "Dollar strength and ample ICE stocks weigh on cocoa (Barchart, Nasdaq)",
+        "El Niño dryness keeps the 2027 West African mid-crop at risk (UkrAgroConsult, Reuters)"
       ],
-      "claude_fund_score": 0.2,
-      "fund_score": -0.05
+      "claude_fund_score": 0.1,
+      "fund_score": 0.1
     }
-  },
-  "bot_note": "Automatic backup read (GitHub Actions) at 2026-12-29 16:46 CT: Claude's desk read had not run for 5+ hours."
+  }
 }
