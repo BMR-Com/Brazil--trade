@@ -1,25 +1,25 @@
 {
- "generated": "2026-12-30 14:38 UTC",
- "asof": "2026-12-29",
+ "generated": "2026-12-30 20:40 UTC",
+ "asof": "2026-12-30",
  "today": "2026-12-30",
  "active": [
   {
    "id": "CT_mm_hi",
    "market": "Cotton",
-   "text": "Managed money net +87,739 lots (2026-12-21) above its 3-year 90th percentile (+73,559)",
+   "text": "Managed money net +85,983 lots (2026-12-28) above its 3-year 90th percentile (+76,223)",
    "on": true,
-   "level": "+73,559",
-   "date": "2026-12-21",
+   "level": "+76,223",
+   "date": "2026-12-28",
    "new": false,
    "since": "2026-12-16"
   },
   {
    "id": "KC_mm_lo",
    "market": "Coffee C",
-   "text": "Managed money net +6,048 lots (2026-12-21) below its 3-year 10th percentile (+13,508)",
+   "text": "Managed money net +5,670 lots (2026-12-28) below its 3-year 10th percentile (+12,671)",
    "on": true,
-   "level": "+13,508",
-   "date": "2026-12-21",
+   "level": "+12,671",
+   "date": "2026-12-28",
    "new": false,
    "since": "2026-11-17"
   },
@@ -124,16 +124,6 @@
    "since": "2026-11-17"
   },
   {
-   "id": "data_India_sugar_production_to_date__ISMA___Maharashtra_reports_",
-   "market": "Data",
-   "text": "India sugar production to date (ISMA / Maharashtra reports): late (latest 2026-11-30, limit 17 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-30",
-   "new": true,
-   "since": "2026-12-30"
-  },
-  {
    "id": "data_ICE_cocoa_grading_results_with_discounts__upload_",
    "market": "Data",
    "text": "ICE cocoa grading results with discounts (upload): late (latest 2026-10-30, limit 40 days)",
@@ -150,7 +140,7 @@
    "on": true,
    "level": null,
    "date": "2026-12-30",
-   "new": true,
+   "new": false,
    "since": "2026-12-30"
   },
   {
@@ -180,7 +170,7 @@
    "on": true,
    "level": null,
    "date": "2026-12-30",
-   "new": true,
+   "new": false,
    "since": "2026-12-30"
   },
   {
@@ -192,12 +182,22 @@
    "date": "2026-12-30",
    "new": false,
    "since": "2026-12-09"
+  },
+  {
+   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
+   "market": "Data",
+   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
+   "on": true,
+   "level": null,
+   "date": "2026-12-30",
+   "new": true,
+   "since": "2026-12-30"
   }
  ],
  "watch": [
   {
    "market": "Cotton",
-   "text": "Mar 27/May 27 80% of full carry at 3.21¢ May 27 over Mar 27 (now +1.22¢, 2026-12-29)"
+   "text": "Mar 27/May 27 80% of full carry at 3.23¢ May 27 over Mar 27 (now +1.29¢, 2026-12-30)"
   },
   {
    "market": "Cotton",
@@ -209,7 +209,7 @@
   },
   {
    "market": "Cotton",
-   "text": "Mar 27: 55-day high 92.39, 55-day low 78.88 ¢/lb (settle 83.03 on 2026-12-29)"
+   "text": "Mar 27: 55-day high 92.39, 55-day low 78.88 ¢/lb (settle 83.46 on 2026-12-30)"
   },
   {
    "market": "Sugar No. 11",
@@ -225,19 +225,19 @@
   },
   {
    "market": "Cotton",
-   "text": "Managed money net +87,739 lots (2026-12-21); 3-year band -66,475 to +73,559"
+   "text": "Managed money net +85,983 lots (2026-12-28); 3-year band -66,475 to +76,223"
   },
   {
    "market": "Sugar No. 11",
-   "text": "Managed money net +124,027 lots (2026-12-21); 3-year band -172,123 to +143,546"
+   "text": "Managed money net +111,563 lots (2026-12-28); 3-year band -172,123 to +143,546"
   },
   {
    "market": "Coffee C",
-   "text": "Managed money net +6,048 lots (2026-12-21); 3-year band +13,508 to +60,564"
+   "text": "Managed money net +5,670 lots (2026-12-28); 3-year band +12,671 to +60,564"
   },
   {
    "market": "Cocoa",
-   "text": "Managed money net -11,023 lots (2026-12-21); 3-year band -16,510 to +37,359"
+   "text": "Managed money net -10,016 lots (2026-12-28); 3-year band -16,510 to +37,181"
   },
   {
    "market": "Coffee C",
@@ -411,16 +411,6 @@
    "since": "2026-12-28"
   },
   {
-   "id": "data_India_sugar_production_to_date__ISMA___Maharashtra_reports_",
-   "market": "Data",
-   "text": "India sugar production to date (ISMA / Maharashtra reports): late (latest 2026-11-30, limit 17 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-30",
-   "new": true,
-   "since": "2026-12-30"
-  },
-  {
    "id": "data_Reports__Sucden_coffee_outlook__balance_sheet_and_revisions_",
    "market": "Data",
    "text": "Reports: Sucden coffee outlook (balance sheet and revisions): late (latest 2026-06-12, limit 200 days)",
@@ -434,6 +424,16 @@
    "id": "data_Ethanol_price_used_for_parity__CEPEA__else_B3_futures_",
    "market": "Data",
    "text": "Ethanol price used for parity (CEPEA, else B3 futures): late (latest 2026-12-23, limit 3 business days)",
+   "on": true,
+   "level": null,
+   "date": "2026-12-30",
+   "new": true,
+   "since": "2026-12-30"
+  },
+  {
+   "id": "data_WASDE_dashboard__BMR_Com_wasde_analytics___last_cotton_updat",
+   "market": "Data",
+   "text": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update: missing (latest –, limit 40 days)",
    "on": true,
    "level": null,
    "date": "2026-12-30",
