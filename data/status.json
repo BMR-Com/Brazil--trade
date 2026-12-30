@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30 14:22 UTC",
+ "generated": "2026-12-30 14:34 UTC",
  "today": "2026-12-30",
  "sources": [
   {
@@ -472,6 +472,18 @@
   },
   {
    "group": "Cotton",
+   "source": "India season-to-date arrivals (trade reports)",
+   "latest": "2026-12-27",
+   "cadence": "about weekly, Oct-Apr",
+   "age": 3,
+   "age_unit": "days",
+   "limit": 24,
+   "state": "ok",
+   "manual": false,
+   "used_in": "India tab"
+  },
+  {
+   "group": "Cotton",
    "source": "Australia (synced from US desk)",
    "latest": "2026-12-29",
    "cadence": "daily",
@@ -928,6 +940,18 @@
   },
   {
    "group": "Sugar",
+   "source": "India sugar production to date (ISMA / Maharashtra reports)",
+   "latest": "2026-11-30",
+   "cadence": "weekly to fortnightly in the crush",
+   "age": 30,
+   "age_unit": "days",
+   "limit": 17,
+   "state": "late",
+   "manual": false,
+   "used_in": "sugar India detail tab"
+  },
+  {
+   "group": "Sugar",
    "source": "India ex-mill prices (ChiniMandi daily update)",
    "latest": "2026-12-29",
    "cadence": "daily",
@@ -1373,12 +1397,12 @@
   {
    "group": "Embedded dashboards",
    "source": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update",
-   "latest": null,
+   "latest": "2026-12-30",
    "cadence": "monthly",
-   "age": null,
+   "age": 0,
    "age_unit": "days",
    "limit": 40,
-   "state": "missing",
+   "state": "ok",
    "manual": false,
    "used_in": "Cotton: WASDE tab (full dashboard)"
   },
