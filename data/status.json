@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-30 20:54 UTC",
+ "generated": "2026-12-30 21:17 UTC",
  "today": "2026-12-30",
  "sources": [
   {
    "group": "London",
    "source": "London robusta, cocoa and white sugar: daily closes",
-   "latest": "2026-12-29",
+   "latest": "2026-12-30",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "days",
    "limit": 3,
    "state": "ok",
@@ -89,9 +89,9 @@
   {
    "group": "Positions",
    "source": "Index flows: CFTC index trader positions",
-   "latest": "2026-12-21",
+   "latest": "2026-12-28",
    "cadence": "twice weekly (Mon out Wed, Wed out Fri)",
-   "age": 9,
+   "age": 2,
    "age_unit": "days",
    "limit": 9,
    "state": "ok",
