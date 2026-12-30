@@ -69,7 +69,7 @@ def parse(post):
     elif q:
         row["quota_lmt"] = q.group(1)
     # state-wise tables / sentences: "Maharashtra ... 8.66 LMT" or tonnes figures
-    if "state" in tl:
+    if "state" in tl and "fortnight" not in tl:      # half-month tables are not comparable with monthly ones
         for name, key in STATE_KEYS.items():
             m = re.search(name + r"[^0-9]{0,40}?(\d[\d,]*(?:\.\d+)?)", body, re.I)      # Indian commas: 8,66,368 tonnes
             if m:
@@ -78,6 +78,8 @@ def parse(post):
                     continue
                 if v > 1000:  # tonnes
                     v = v / 1e5
+                if key in ("mh", "up", "ka") and v < .5:
+                    continue      # misread
                 row[key] = f"{v:.2f}"
         row.pop("quota_lmt", None)   # state tables: headline total comes from the main report, not the table
         name = next(k for k, i in MONTHS.items() if i == int(mon[5:]))

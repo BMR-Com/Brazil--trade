@@ -126,7 +126,7 @@ def parse_mh(t, ref):
     """Maharashtra crushing report (Sugar Commissionerate or WISMA): cane crushed (lakh t), sugar (lakh quintals or lakh t), recovery, mills."""
     d = parse_date(t, ref)
     q = re.search(NUM + r"\s*lakh\s*quintals?", t, re.I)
-    m = None if q else re.search(NUM + LT + r"\s*(?:of\s*)?sugar(?!\s*cane)\b", t, re.I) or re.search(r"sugar production\s*(?:has\s*)?reache[sd]\s*" + NUM + LT, t, re.I)
+    m = None if q else re.search(r"sugar production\s*(?:has\s*)?reache[sd]\s*" + NUM + LT, t, re.I) or re.search(NUM + LT + r"\s*(?:of\s*)?sugar(?!\s*cane)\b", t, re.I)
     cane = re.search(NUM + LT + r"\s*(?:of\s*)?(?:sugar)?cane", t, re.I) or re.search(r"crush\w*\s*" + NUM + LT, t, re.I)
     if not d or not (q or m) or not cane:
         return []
