@@ -5,5 +5,12 @@
   "received": 811,
   "since": "2026-12-30",
   "why": "short"
+ },
+ "data/weather/weather.json": {
+  "good": 26855,
+  "last": "2026-12-30",
+  "received": 49,
+  "since": "2026-12-30",
+  "why": "empty"
  }
 }
