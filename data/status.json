@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30 23:43 UTC",
+ "generated": "2026-12-30 23:44 UTC",
  "today": "2026-12-30",
  "sources": [
   {
@@ -1025,9 +1025,9 @@
   {
    "group": "Cocoa",
    "source": "ICE cocoa certs and grading (upload)",
-   "latest": "2026-12-29",
+   "latest": "2026-12-30",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1049,9 +1049,9 @@
   {
    "group": "Cocoa",
    "source": "Certs profile and delivery value (built from the ICE files)",
-   "latest": "2026-12-29",
+   "latest": "2026-12-30",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -1073,9 +1073,9 @@
   {
    "group": "Coffee",
    "source": "KC spread model: fair front spread from certified stocks",
-   "latest": "2026-12-29",
+   "latest": "2026-12-30",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 3,
    "state": "ok",
@@ -1433,7 +1433,7 @@
  ],
  "late": 14,
  "inbox": {
-  "updated": "2026-12-30 19:43 UTC",
+  "updated": "2026-12-30 23:43 UTC",
   "last": [
    {
     "type": "CT_options",
@@ -1581,10 +1581,10 @@
    },
    {
     "type": "cc_certs",
-    "received": "2026-12-29 23:42 UTC",
-    "file": "cocoa_cert_stock_20261229.xls",
+    "received": "2026-12-30 23:43 UTC",
+    "file": "cocoa_cert_stock_20261230.xls",
     "label": "Cocoa certs: certified stock and grading (daily)",
-    "report_date": "2026-12-29",
+    "report_date": "2026-12-30",
     "stored": "data/cocoa/ice_certs_daily.csv"
    },
    {
