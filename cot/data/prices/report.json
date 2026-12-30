@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-30 20:36 UTC",
+ "fetched_at": "2026-12-30 20:46 UTC",
  "source": "Yahoo Finance via yfinance (front-month continuous)",
  "markets": {
   "CO": {
@@ -299,10 +299,10 @@
   }
  },
  "regime": {
-  "spx": 7326.83,
+  "spx": 7327.49,
   "spx_200d": 7402.01,
   "spx_above_200d": false,
-  "vix": 17.11,
+  "vix": 17.02,
   "date": "2026-12-30",
   "risk_off": false
  },
