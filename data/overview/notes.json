@@ -4,50 +4,56 @@
   "markets": {
     "cotton": {
       "date": "2026-12-31",
-      "by": "claude",
-      "time": "07:50 CT",
-      "fundamental": "Nothing new on old-crop supply overnight; Wednesday's bounce after Monday's limit-down was mostly short covering into year-end. Thursday's export sales are the next real read on Mar/May demand, and a firmer crude tape helps polyester-competing fibre at the margin only.",
+      "by": "bot",
+      "time": "13:47 CT",
+      "claude_date": "2026-12-31",
+      "fundamental": "3 headlines in the last 30 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 1 up, 1 down by keyword).",
       "events": [
-        "Mar rebounded Wednesday after the limit-down session as funds trimmed shorts (Nasdaq, Barchart)",
-        "South Texas yields reported as uneven, keeping the Texas crop question open (Farm Progress)",
-        "Crude up ~6% Thursday on a report the US is weighing new Iran strikes (Reuters, WSJ)"
+        "Cotton Starting New Years Eve with Mixed Trade (Nasdaq, 2026-12-31)",
+        "Cotton Rallying Back on Wednesday (Nasdaq, 2026-12-30)",
+        "Big Fund Traders Get Caught on the Wrong Foot as Cotton Prices Plunge (Barchart.com, 2026-12-30)"
       ]
     },
     "sugar": {
       "date": "2026-12-31",
-      "by": "claude",
-      "time": "07:50 CT",
-      "fundamental": "Brazil still sets the tone: a weak real encouraged Centre-South selling on Wednesday, but crude's jump today lifts the ethanol parity and gives mills less reason to max sugar. India's wider duty-free import window and drought-hit cane remain the main support under the 200-day.",
+      "by": "bot",
+      "time": "13:47 CT",
+      "claude_date": "2026-12-31",
+      "fundamental": "2 headlines in the last 30 hours; the news flow is mixed on supply and demand, prices mostly reported lower (1 supply-tight, 1 supply-loose, 0 up, 1 down by keyword).",
       "events": [
-        "Real weakness and softer crude weighed on raw sugar Wednesday (Nasdaq)",
-        "India's drought-hit cane raises 2027 supply concern (AgroLatam)",
-        "Oil jumps ~6% on Iran strike report, supportive for Brazil ethanol parity (Reuters, OilPrice)"
+        "Sugar Prices Fall on Weakness in the Brazilian Real and Crude Oil (Nasdaq, 2026-12-30)",
+        "India's Sugarcane Drought Raises Global Supply Concerns Heading Into 2027 (AgroLatam, 2026-12-30)"
       ],
-      "fund_score": 0.2
+      "claude_fund_score": 0.2,
+      "fund_score": 0.1
     },
     "coffee": {
       "date": "2026-12-31",
-      "by": "claude",
-      "time": "07:50 CT",
-      "fundamental": "The deliverability picture is what matters: ICE certified arabica keeps climbing and the grading queue is thinning, so more Brazil coffee is reaching the exchange while Brazil rains help the 2027 crop. That caps rallies near term even with low European port stocks.",
+      "by": "bot",
+      "time": "13:47 CT",
+      "claude_date": "2026-12-31",
+      "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 1 up, 2 down by keyword).",
       "events": [
-        "Pending Brazil gradings fell as certified stocks keep building (Barchart, Nasdaq)",
-        "Brazil rains weigh on arabica (ADMIS)",
-        "Weak real encourages Brazil producer selling (Barchart)"
+        "Arabica Coffee Rebounds as Pending Brazil Coffee Gradings Fall (Nasdaq, 2026-12-30)",
+        "Coffee Prices Pressured by Brazilian Real Weakness (Barchart.com, 2026-12-30)"
       ],
+      "claude_fund_score": -0.25,
       "fund_score": -0.25
     },
     "cocoa": {
       "date": "2026-12-31",
-      "by": "claude",
-      "time": "07:50 CT",
-      "fundamental": "No new arrivals figure since the slump reported this month; West Africa remains dry for the mid-crop, which keeps supply risk alive. Against that, ICE certified stocks are rising and the dollar is firm, so the market is leaning on demand recovery rather than a fresh supply shock. No new ICCO bulletin since November.",
+      "by": "bot",
+      "time": "13:47 CT",
+      "claude_date": "2026-12-31",
+      "fundamental": "3 headlines in the last 30 hours; the news flow leans bearish (bigger supplies or weaker demand outnumber supply risks), prices mostly reported lower (0 supply-tight, 1 supply-loose, 0 up, 1 down by keyword).",
       "events": [
-        "Rising ICE inventories and a stronger dollar pushed cocoa lower (Nasdaq)",
-        "Ivory Coast farmers weigh EU deforestation rules ahead of rollout (Reuters)",
-        "Earlier reports of slumping Ivory Coast arrivals on El Niño drought (Reuters via ESM)"
+        "In Ivory Coast, cocoa farmers hope EU deforestation rules will sow seeds for brighter future (Reuters, 2026-12-31)",
+        "Cocoa Faces New EU Rules (ADMIS, 2026-12-31)",
+        "Cocoa Prices Retreat on Dollar Strength and Rising ICE Inventories (Nasdaq, 2026-12-30)"
       ],
-      "fund_score": 0.15
+      "claude_fund_score": 0.15,
+      "fund_score": -0.07
     }
-  }
+  },
+  "bot_note": "Automatic backup read (GitHub Actions) at 2026-12-31 13:47 CT: Claude's desk read had not run for 5+ hours."
 }
