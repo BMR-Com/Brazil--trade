@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-31 21:26 UTC",
+ "generated": "2026-12-31 21:46 UTC",
  "today": "2026-12-31",
  "sources": [
   {
    "group": "London",
    "source": "London robusta, cocoa and white sugar: daily closes",
-   "latest": "2026-12-30",
+   "latest": "2026-12-31",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "days",
    "limit": 3,
    "state": "ok",
