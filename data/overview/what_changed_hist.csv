@@ -1259,3 +1259,48 @@ asof,sym,item,value,d1,d5,flag
 2026-12-30,CC,wx:ci_dl,near normal,,,0
 2026-12-30,CC,wx:gh_ku,near normal,,,0
 2026-12-30,CC,cot_date,2026-12-28,,,0
+2026-12-31,CT,Flat price (Mar 27),84.23,-0.28,-5.22,1
+2026-12-31,CT,Front spread (Mar 27/May 27),-1.25,0.01,-0.15,0
+2026-12-31,CT,ICE certificated cotton,25098.0,,-23111.0,0
+2026-12-31,CT,Spot basis (US average),-414.0,-11.0,-11.0,1
+2026-12-31,CT,Managed money net,85983.0,,-1756.0,0
+2026-12-31,CT,Front implied vol (MAR27),23.1,0.7,-2.1,0
+2026-12-31,CT,"On-call sales, old crop",66681.0,,-1316.0,0
+2026-12-31,CT,wx:us_tx,near normal,,,0
+2026-12-31,CT,wx:br_mt,near normal,,,0
+2026-12-31,CT,wx:br_ba,near normal,,,0
+2026-12-31,CT,wx:in_gj,near normal,,,0
+2026-12-31,CT,wx:au_nsw,near normal,,,0
+2026-12-31,CT,cot_date,2026-12-28,,,0
+2026-12-31,SB,Flat price (Mar 27),17.0,0.03,-0.67,0
+2026-12-31,SB,Front spread (Mar 27/May 27),0.52,0.02,-0.0,0
+2026-12-31,SB,Certified stocks,,,,0
+2026-12-31,SB,Managed money net,111563.0,,-12464.0,0
+2026-12-31,SB,Front implied vol (MAR27),22.7,-0.7,-1.1,0
+2026-12-31,SB,wx:br_sp,split,,,0
+2026-12-31,SB,wx:br_spw,near normal,,,0
+2026-12-31,SB,wx:br_gos,near normal,,,0
+2026-12-31,SB,wx:br_mgc,near normal,,,0
+2026-12-31,SB,wx:in_sl,wet,,,0
+2026-12-31,SB,wx:th_kk,near normal,,,0
+2026-12-31,SB,cot_date,2026-12-28,,,0
+2026-12-31,KC,Flat price (Mar 27),281.45,-2.3,-14.0,0
+2026-12-31,KC,Front spread (Mar 27/May 27),7.9,-0.6,-1.85,0
+2026-12-31,KC,ICE certified arabica,457876.0,-1250.0,7461.0,0
+2026-12-31,KC,Managed money net,5670.0,,-378.0,0
+2026-12-31,KC,Front implied vol (MAR27),35.3,-0.4,-1.1,0
+2026-12-31,KC,wx:br_mg,near normal,,,0
+2026-12-31,KC,wx:br_cer,near normal,,,0
+2026-12-31,KC,wx:br_zm,wet,,,0
+2026-12-31,KC,wx:br_es,near normal,,,0
+2026-12-31,KC,wx:vn_dl,near normal,,,0
+2026-12-31,KC,cot_date,2026-12-28,,,0
+2026-12-31,CC,Flat price (Mar 27),5167.0,-154.0,-563.0,1
+2026-12-31,CC,Front spread (Mar 27/May 27),-55.0,2.0,15.0,0
+2026-12-31,CC,Certified stocks,,,,0
+2026-12-31,CC,Managed money net,-10016.0,,1007.0,0
+2026-12-31,CC,Front implied vol (MAR27),41.7,-1.5,,0
+2026-12-31,CC,wx:ci_sb,near normal,,,0
+2026-12-31,CC,wx:ci_dl,near normal,,,0
+2026-12-31,CC,wx:gh_ku,near normal,,,0
+2026-12-31,CC,cot_date,2026-12-28,,,0

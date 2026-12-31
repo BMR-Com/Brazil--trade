@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-31 18:33 UTC",
- "asof": "2026-12-30",
+ "generated": "2026-12-31 23:53 UTC",
+ "asof": "2026-12-31",
  "today": "2026-12-31",
  "active": [
   {
-   "id": "SB_55lo",
-   "market": "Sugar No. 11",
-   "text": "Mar 27 settled 16.97 ¢/lb, a new 55-day low (below 17.03)",
+   "id": "CT_certs_week",
+   "market": "Cotton",
+   "text": "ICE certificated cotton −23,111 bales in a week to 2026-12-30 (threshold ±10,000 bales)",
    "on": true,
-   "level": "17.03",
+   "level": "±10,000 bales",
    "date": "2026-12-30",
-   "new": false,
-   "since": "2026-12-30"
+   "new": true,
+   "since": "2026-12-31"
   },
   {
    "id": "CT_mm_hi",
@@ -34,16 +34,6 @@
    "since": "2026-11-17"
   },
   {
-   "id": "data_ICE_options_settlements__uploaded_ICE_files_",
-   "market": "Data",
-   "text": "ICE options settlements (uploaded ICE files): late (latest 2026-12-28, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-31",
-   "new": false,
-   "since": "2026-12-31"
-  },
-  {
    "id": "data_ICE_certs__strength__upload_",
    "market": "Data",
    "text": "ICE certs: strength (upload): late (latest 2026-11-16, limit 9 days)",
@@ -52,16 +42,6 @@
    "date": "2026-12-31",
    "new": false,
    "since": "2026-11-26"
-  },
-  {
-   "id": "data_ICE_certs__stock_by_delivery_point__upload_",
-   "market": "Data",
-   "text": "ICE certs: stock by delivery point (upload): late (latest 2026-12-28, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-31",
-   "new": false,
-   "since": "2026-12-31"
   },
   {
    "id": "data_ICE_certs__four_months_and_older__upload_",
@@ -124,16 +104,6 @@
    "since": "2026-12-31"
   },
   {
-   "id": "data_ICE_certs_detail__pending__transition__passed_failed__rebagg",
-   "market": "Data",
-   "text": "ICE certs detail: pending, transition, passed/failed, rebagging (upload): late (latest 2026-12-28, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-31",
-   "new": false,
-   "since": "2026-12-31"
-  },
-  {
    "id": "data_ICE_end_of_month_certs_by_port_since_1996__upload_",
    "market": "Data",
    "text": "ICE end-of-month certs by port since 1996 (upload): late (latest 2026-10-30, limit 40 days)",
@@ -142,16 +112,6 @@
    "date": "2026-12-31",
    "new": false,
    "since": "2026-12-10"
-  },
-  {
-   "id": "data_Certs_profile_and_delivery_economics__built_from_the_ICE_fil",
-   "market": "Data",
-   "text": "Certs profile and delivery economics (built from the ICE files): late (latest 2026-12-28, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-31",
-   "new": false,
-   "since": "2026-12-31"
   },
   {
    "id": "data_Brazil_export_differentials__public_quotes__manual__data_cof",
@@ -247,31 +207,31 @@
  "watch": [
   {
    "market": "Cotton",
-   "text": "Mar 27/May 27 80% of full carry at 3.23¢ May 27 over Mar 27 (now +1.26¢, 2026-12-30)"
+   "text": "Mar 27/May 27 80% of full carry at 3.22¢ May 27 over Mar 27 (now +1.25¢, 2026-12-31)"
   },
   {
    "market": "Cotton",
-   "text": "Certs weekly change beyond ±10,000 bales (latest +0, 2026-12-28)"
+   "text": "Certs weekly change beyond ±10,000 bales (latest −23,111, 2026-12-30)"
   },
   {
    "market": "Coffee C",
-   "text": "Certs weekly change beyond ±40,000 bags (latest +8,711, 2026-12-30)"
+   "text": "Certs weekly change beyond ±40,000 bags (latest +7,461, 2026-12-31)"
   },
   {
    "market": "Cotton",
-   "text": "Mar 27: 55-day high 92.39, 55-day low 78.88 ¢/lb (settle 84.51 on 2026-12-30)"
+   "text": "Mar 27: 55-day high 92.39, 55-day low 78.88 ¢/lb (settle 84.23 on 2026-12-31)"
   },
   {
    "market": "Sugar No. 11",
-   "text": "Mar 27: 55-day high 21.13, 55-day low 16.97 ¢/lb (settle 16.97 on 2026-12-30)"
+   "text": "Mar 27: 55-day high 21.13, 55-day low 16.97 ¢/lb (settle 17.00 on 2026-12-31)"
   },
   {
    "market": "Coffee C",
-   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 283.75 on 2026-12-30)"
+   "text": "Mar 27: 55-day high 302.25, 55-day low 262.60 ¢/lb (settle 281.45 on 2026-12-31)"
   },
   {
    "market": "Cocoa",
-   "text": "Mar 27: 55-day high 5,954, 55-day low 4,871 $/t (settle 5,321 on 2026-12-30)"
+   "text": "Mar 27: 55-day high 5,954, 55-day low 4,871 $/t (settle 5,167 on 2026-12-31)"
   },
   {
    "market": "Cotton",
@@ -295,7 +255,7 @@
   },
   {
    "market": "Sugar No. 11",
-   "text": "Ethanol parity 16.30¢/lb: No. 11 Mar 27 now 16.97¢ (2026-12-30)"
+   "text": "Ethanol parity 16.30¢/lb: No. 11 Mar 27 now 17.00¢ (2026-12-31)"
   }
  ],
  "rules_checked": 192,
@@ -471,59 +431,9 @@
    "since": "2026-12-30"
   },
   {
-   "id": "SB_55lo",
-   "market": "Sugar No. 11",
-   "text": "Mar 27 settled 16.95 ¢/lb, a new 55-day low (below 17.03)",
-   "on": true,
-   "level": "17.03",
-   "date": "2026-12-30",
-   "new": true,
-   "since": "2026-12-30"
-  },
-  {
-   "id": "data_ICE_options_settlements__uploaded_ICE_files_",
-   "market": "Data",
-   "text": "ICE options settlements (uploaded ICE files): late (latest 2026-12-28, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-31",
-   "new": true,
-   "since": "2026-12-31"
-  },
-  {
-   "id": "data_ICE_certs__stock_by_delivery_point__upload_",
-   "market": "Data",
-   "text": "ICE certs: stock by delivery point (upload): late (latest 2026-12-28, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-31",
-   "new": true,
-   "since": "2026-12-31"
-  },
-  {
    "id": "data_Cotton_loan__FSA_",
    "market": "Data",
    "text": "Cotton loan (FSA): late (latest 2026-12-21, limit 9 days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-31",
-   "new": true,
-   "since": "2026-12-31"
-  },
-  {
-   "id": "data_ICE_certs_detail__pending__transition__passed_failed__rebagg",
-   "market": "Data",
-   "text": "ICE certs detail: pending, transition, passed/failed, rebagging (upload): late (latest 2026-12-28, limit 2 business days)",
-   "on": true,
-   "level": null,
-   "date": "2026-12-31",
-   "new": true,
-   "since": "2026-12-31"
-  },
-  {
-   "id": "data_Certs_profile_and_delivery_economics__built_from_the_ICE_fil",
-   "market": "Data",
-   "text": "Certs profile and delivery economics (built from the ICE files): late (latest 2026-12-28, limit 2 business days)",
    "on": true,
    "level": null,
    "date": "2026-12-31",
@@ -537,6 +447,16 @@
    "on": true,
    "level": null,
    "date": "2026-12-31",
+   "new": true,
+   "since": "2026-12-31"
+  },
+  {
+   "id": "CT_certs_week",
+   "market": "Cotton",
+   "text": "ICE certificated cotton −23,111 bales in a week to 2026-12-30 (threshold ±10,000 bales)",
+   "on": true,
+   "level": "±10,000 bales",
+   "date": "2026-12-30",
    "new": true,
    "since": "2026-12-31"
   }

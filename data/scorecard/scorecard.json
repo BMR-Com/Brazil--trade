@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-31 18:33 UTC",
- "asof": "2026-12-30",
+ "generated": "2026-12-31 23:53 UTC",
+ "asof": "2026-12-31",
  "min_n": 10,
  "open": [
   {
@@ -100,6 +100,23 @@
    "entry": "17.17",
    "horizon": "2027-01-28",
    "text": "Overview bullish (2026-12-29); measured on Mar 27",
+   "status": "open",
+   "exit_date": "",
+   "exit": "",
+   "move": ""
+  },
+  {
+   "id": "2026-12-31-Delivery-CT",
+   "logged": "2026-12-31",
+   "source": "Delivery read",
+   "market": "CT",
+   "kind": "spread",
+   "leg1": "CTH2027",
+   "leg2": "CTK2027",
+   "direction": "down",
+   "entry": "-1.25",
+   "horizon": "2027-02-22",
+   "text": "Delivery does not pay: Mar 27/May 27 under pressure into first notice",
    "status": "open",
    "exit_date": "",
    "exit": "",
