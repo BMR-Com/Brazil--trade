@@ -1,64 +1,8 @@
 {
- "checked": "2026-12-30 02:46 UTC",
+ "checked": "2026-12-31 02:44 UTC",
  "repo": "BMR-Com/Brazil--trade",
  "mode": "wait+recheck",
  "late_or_failed_at_start": [
-  {
-   "id": "cftc_cot",
-   "report": "CFTC Commitments of Traders (Tuesday positions)",
-   "tab": "COT sections, Overview, Cotton > Futures, options & COT",
-   "latest": "2026-12-21",
-   "expected": "2026-12-22",
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-12-21; release of 2026-12-28 15:30 ET (data 2026-12-22) should be in since 2026-12-28 21:30 ET",
-   "workflow": "BMR-Com/Brazil--trade/softs_data.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
-  },
-  {
-   "id": "cot_full_tab",
-   "report": "CFTC COT (disaggregated, CIT) for the COT (full) tab",
-   "tab": "COT (full) tab",
-   "latest": "2026-12-21",
-   "expected": "2026-12-22",
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-12-21; release of 2026-12-28 15:30 ET (data 2026-12-22) should be in since 2026-12-28 21:30 ET",
-   "workflow": "BMR-Com/Brazil--trade/cot_full.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
-  },
-  {
-   "id": "index_flows_positions",
-   "report": "CFTC index trader positions (supplemental report) for the Index flows tab",
-   "tab": "Index flows",
-   "latest": "2026-12-21",
-   "expected": "2026-12-22",
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-12-21; release of 2026-12-28 15:30 ET (data 2026-12-22) should be in since 2026-12-28 21:30 ET",
-   "workflow": "BMR-Com/Brazil--trade/index_flows.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
-  },
-  {
-   "id": "cot_dashboard",
-   "report": "CFTC COT (disaggregated, CIT)",
-   "tab": "Cotton > Futures, options & COT (COT desk link)",
-   "latest": "2026-12-21",
-   "expected": "2026-12-22",
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-12-21; release of 2026-12-28 15:30 ET (data 2026-12-22) should be in since 2026-12-28 23:30 ET",
-   "workflow": "BMR-Com/cftc-cot-full/cot_data_update.yml",
-   "manual": false,
-   "owner": "BMR-Com/cftc-cot-full",
-   "action": "rerun by BMR-Com/cftc-cot-full's own catch-up job"
-  },
   {
    "id": "ams_weekly_review",
    "report": "USDA AMS Cotton Market News weekly review",
@@ -72,20 +16,6 @@
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
    "action": "rerun dispatched"
-  },
-  {
-   "id": "wasde_dashboard",
-   "report": "USDA WASDE",
-   "tab": "Cotton > WASDE (full dashboard)",
-   "latest": null,
-   "expected": "2026-12-10",
-   "late": true,
-   "failed": false,
-   "reason": "data missing; release of 2026-12-10 12:00 ET (data 2026-12-10) should be in since 2026-12-10 22:00 ET",
-   "workflow": "BMR-Com/wasde-analytics/update.yml",
-   "manual": false,
-   "owner": "BMR-Com/wasde-analytics",
-   "action": "rerun by BMR-Com/wasde-analytics's own catch-up job"
   },
   {
    "id": "ct_ice_strength",
@@ -179,6 +109,19 @@
    "owner": "Ma (upload / manual entry)"
   },
   {
+   "id": "sucden_coffee",
+   "report": "Sucden Financial coffee outlook",
+   "tab": "Coffee > Reports",
+   "latest": "2026-06-12",
+   "expected": null,
+   "late": true,
+   "failed": false,
+   "reason": "data 2026-06-12 is older than the 200 days limit",
+   "workflow": null,
+   "manual": true,
+   "owner": "Ma (upload / manual entry)"
+  },
+  {
    "id": "cic_png",
    "report": "CIC PNG weekly market report",
    "tab": "Coffee > Reports",
@@ -247,113 +190,27 @@
  ],
  "reruns": [
   {
-   "workflow": "BMR-Com/Brazil--trade/softs_data.yml",
-   "file": "softs_data.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-30T02:46+00:00",
-   "ok": true,
-   "for": "cftc_cot",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52665609019"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/cot_full.yml",
-   "file": "cot_full.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-30T02:46+00:00",
-   "ok": true,
-   "for": "cot_full_tab",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52665611338"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/index_flows.yml",
-   "file": "index_flows.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-30T02:46+00:00",
-   "ok": true,
-   "for": "index_flows_positions",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52665613813"
-  },
-  {
    "workflow": "BMR-Com/Brazil--trade/cotton_review.yml",
    "file": "cotton_review.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-30T02:46+00:00",
+   "at": "2026-12-31T02:44+00:00",
    "ok": true,
    "for": "ams_weekly_review",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52665616172"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52888535856"
   },
   {
    "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
    "file": "coffee_diffs.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-30T02:46+00:00",
+   "at": "2026-12-31T02:44+00:00",
    "ok": true,
    "for": "safras_en",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52665618390"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52888537847"
   }
  ],
  "still_late": [
-  {
-   "id": "cftc_cot",
-   "report": "CFTC Commitments of Traders (Tuesday positions)",
-   "tab": "COT sections, Overview, Cotton > Futures, options & COT",
-   "latest": "2026-12-21",
-   "expected": "2026-12-22",
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-12-21; release of 2026-12-28 15:30 ET (data 2026-12-22) should be in since 2026-12-28 21:30 ET",
-   "workflow": "BMR-Com/Brazil--trade/softs_data.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
-  },
-  {
-   "id": "cot_full_tab",
-   "report": "CFTC COT (disaggregated, CIT) for the COT (full) tab",
-   "tab": "COT (full) tab",
-   "latest": "2026-12-21",
-   "expected": "2026-12-22",
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-12-21; release of 2026-12-28 15:30 ET (data 2026-12-22) should be in since 2026-12-28 21:30 ET",
-   "workflow": "BMR-Com/Brazil--trade/cot_full.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
-  },
-  {
-   "id": "index_flows_positions",
-   "report": "CFTC index trader positions (supplemental report) for the Index flows tab",
-   "tab": "Index flows",
-   "latest": "2026-12-21",
-   "expected": "2026-12-22",
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-12-21; release of 2026-12-28 15:30 ET (data 2026-12-22) should be in since 2026-12-28 21:30 ET",
-   "workflow": "BMR-Com/Brazil--trade/index_flows.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
-  },
-  {
-   "id": "cot_dashboard",
-   "report": "CFTC COT (disaggregated, CIT)",
-   "tab": "Cotton > Futures, options & COT (COT desk link)",
-   "latest": "2026-12-21",
-   "expected": "2026-12-22",
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-12-21; release of 2026-12-28 15:30 ET (data 2026-12-22) should be in since 2026-12-28 23:30 ET",
-   "workflow": "BMR-Com/cftc-cot-full/cot_data_update.yml",
-   "manual": false,
-   "owner": "BMR-Com/cftc-cot-full",
-   "action": "rerun by BMR-Com/cftc-cot-full's own catch-up job"
-  },
   {
    "id": "ams_weekly_review",
    "report": "USDA AMS Cotton Market News weekly review",
@@ -367,20 +224,6 @@
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
    "action": "rerun dispatched"
-  },
-  {
-   "id": "wasde_dashboard",
-   "report": "USDA WASDE",
-   "tab": "Cotton > WASDE (full dashboard)",
-   "latest": null,
-   "expected": "2026-12-10",
-   "late": true,
-   "failed": false,
-   "reason": "data missing; release of 2026-12-10 12:00 ET (data 2026-12-10) should be in since 2026-12-10 22:00 ET",
-   "workflow": "BMR-Com/wasde-analytics/update.yml",
-   "manual": false,
-   "owner": "BMR-Com/wasde-analytics",
-   "action": "rerun by BMR-Com/wasde-analytics's own catch-up job"
   },
   {
    "id": "safras_en",
@@ -493,6 +336,20 @@
    "failed": false,
    "reason": "data 2026-04-07 is older than the 120 days limit",
    "workflow": "BMR-Com/Brazil--trade/coffee.yml",
+   "manual": true,
+   "owner": "Ma (upload / manual entry)",
+   "action": null
+  },
+  {
+   "id": "sucden_coffee",
+   "report": "Sucden Financial coffee outlook",
+   "tab": "Coffee > Reports",
+   "latest": "2026-06-12",
+   "expected": null,
+   "late": true,
+   "failed": false,
+   "reason": "data 2026-06-12 is older than the 200 days limit",
+   "workflow": null,
    "manual": true,
    "owner": "Ma (upload / manual entry)",
    "action": null
@@ -820,6 +677,26 @@
    "for": "safras_en",
    "result": "success",
    "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52665618390"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/cotton_review.yml",
+   "file": "cotton_review.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-31T02:44+00:00",
+   "ok": true,
+   "for": "ams_weekly_review",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52888535856"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
+   "file": "coffee_diffs.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2026-12-31T02:44+00:00",
+   "ok": true,
+   "for": "safras_en",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/52888537847"
   }
  ],
  "last_email": null
