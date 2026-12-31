@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-31 03:23 UTC",
+ "generated": "2026-12-31 15:14 UTC",
  "asof": "2026-12-30",
  "rule": "A move is flagged when it is larger than the 80th percentile of the same series' absolute changes over the past year (same horizon: one business day or one week).",
  "weather": {
-  "generated": "2026-12-30 22:10 UTC",
+  "generated": "2026-12-31 09:48 UTC",
   "prev_generated": null
  },
  "markets": [
@@ -15,9 +15,9 @@
      "item": "Flat price (Mar 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 84.55,
-     "d1": 1.52,
-     "d5": -5.55,
+     "now": 84.51,
+     "d1": 1.48,
+     "d5": -5.59,
      "norm1": 1.26,
      "norm5": 3.55,
      "flag1": true,
@@ -30,9 +30,9 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": -1.29,
-     "d1": -0.07,
-     "d5": -0.31,
+     "now": -1.26,
+     "d1": -0.04,
+     "d5": -0.28,
      "norm1": 0.16,
      "norm5": 0.36,
      "flag1": false,
@@ -119,8 +119,8 @@
     }
    ],
    "flags": [
-    "Flat price (Mar 27) +1.52 ¢/lb on the day (normal within ±1.26)",
-    "Flat price (Mar 27) −5.55 ¢/lb on the week (normal within ±3.55)"
+    "Flat price (Mar 27) +1.48 ¢/lb on the day (normal within ±1.26)",
+    "Flat price (Mar 27) −5.59 ¢/lb on the week (normal within ±3.55)"
    ],
    "errors": [],
    "weather": [
@@ -131,10 +131,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 4.3,
-     "rain_normal": 8.2,
+     "rain_p50": 3.7,
+     "rain_normal": 9.1,
      "frost": 1.0,
-     "window": "2026-12-30 to 2027-01-13"
+     "window": "2026-12-31 to 2027-01-14"
     },
     {
      "region": "br_mt",
@@ -143,10 +143,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 108.3,
-     "rain_normal": 113.7,
+     "rain_p50": 107.5,
+     "rain_normal": 110.4,
      "frost": 0.0,
-     "window": "2026-12-30 to 2027-01-13"
+     "window": "2026-12-31 to 2027-01-14"
     },
     {
      "region": "br_ba",
@@ -155,10 +155,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 83.2,
-     "rain_normal": 95.8,
+     "rain_p50": 82.5,
+     "rain_normal": 97.1,
      "frost": 0.0,
-     "window": "2026-12-30 to 2027-01-13"
+     "window": "2026-12-31 to 2027-01-14"
     },
     {
      "region": "in_gj",
@@ -170,7 +170,7 @@
      "rain_p50": 0.0,
      "rain_normal": 1.1,
      "frost": 0.0,
-     "window": "2026-12-31 to 2027-01-13"
+     "window": "2026-12-31 to 2027-01-14"
     },
     {
      "region": "au_nsw",
@@ -179,13 +179,13 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 4.4,
-     "rain_normal": 18.1,
+     "rain_p50": 7.5,
+     "rain_normal": 19.5,
      "frost": 0.0,
-     "window": "2026-12-31 to 2027-01-13"
+     "window": "2026-12-31 to 2027-01-14"
     }
    ],
-   "summary": "Flat price (Mar 27) +1.52 ¢/lb on the day (normal within ±1.26); Flat price (Mar 27) −5.55 ¢/lb on the week (normal within ±3.55)"
+   "summary": "Flat price (Mar 27) +1.48 ¢/lb on the day (normal within ±1.26); Flat price (Mar 27) −5.59 ¢/lb on the week (normal within ±3.55)"
   },
   {
    "sym": "SB",
@@ -195,9 +195,9 @@
      "item": "Flat price (Mar 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 16.95,
-     "d1": -0.22,
-     "d5": -0.47,
+     "now": 16.97,
+     "d1": -0.2,
+     "d5": -0.45,
      "norm1": 0.34,
      "norm5": 0.84,
      "flag1": false,
@@ -210,9 +210,9 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 0.48,
-     "d1": -0.04,
-     "d5": -0.04,
+     "now": 0.5,
+     "d1": -0.02,
+     "d5": -0.02,
      "norm1": 0.05,
      "norm5": 0.09,
      "flag1": false,
@@ -278,10 +278,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 119.2,
-     "rain_normal": 116.3,
+     "rain_p50": 121.1,
+     "rain_normal": 111.7,
      "frost": 0.0,
-     "window": "2026-12-30 to 2027-01-13"
+     "window": "2026-12-31 to 2027-01-14"
     },
     {
      "region": "br_spw",
@@ -290,22 +290,22 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 105.7,
-     "rain_normal": 116.6,
+     "rain_p50": 105.6,
+     "rain_normal": 113.7,
      "frost": 0.0,
-     "window": "2026-12-30 to 2027-01-13"
+     "window": "2026-12-31 to 2027-01-14"
     },
     {
      "region": "br_gos",
      "name": "Rio Verde, Goiás (cane)",
-     "read": "split",
+     "read": "near normal",
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 128.5,
-     "rain_normal": 107.2,
+     "rain_p50": 145.3,
+     "rain_normal": 108.9,
      "frost": 0.0,
-     "window": "2026-12-30 to 2027-01-13"
+     "window": "2026-12-31 to 2027-01-14"
     },
     {
      "region": "br_mgc",
@@ -314,10 +314,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 138.4,
-     "rain_normal": 138.1,
+     "rain_p50": 151.8,
+     "rain_normal": 136.7,
      "frost": 0.0,
-     "window": "2026-12-30 to 2027-01-13"
+     "window": "2026-12-31 to 2027-01-14"
     },
     {
      "region": "in_sl",
@@ -326,10 +326,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 4.2,
+     "rain_p50": 1.2,
      "rain_normal": 0.9,
      "frost": 0.0,
-     "window": "2026-12-31 to 2027-01-13"
+     "window": "2026-12-31 to 2027-01-14"
     },
     {
      "region": "th_kk",
@@ -338,10 +338,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 0.0,
+     "rain_p50": 0.6,
      "rain_normal": 3.0,
      "frost": 0.0,
-     "window": "2026-12-31 to 2027-01-13"
+     "window": "2026-12-31 to 2027-01-14"
     }
    ],
    "summary": "No notable change."
@@ -354,9 +354,9 @@
      "item": "Flat price (Mar 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 283.6,
-     "d1": 0.75,
-     "d5": 3.2,
+     "now": 283.75,
+     "d1": 0.9,
+     "d5": 3.35,
      "norm1": 8.0,
      "norm5": 18.3,
      "flag1": false,
@@ -369,9 +369,9 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "¢/lb",
      "dp": 2,
-     "now": 8.25,
-     "d1": -0.2,
-     "d5": 0.1,
+     "now": 8.5,
+     "d1": 0.05,
+     "d5": 0.35,
      "norm1": 1.45,
      "norm5": 3.7,
      "flag1": false,
@@ -437,10 +437,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 122.4,
-     "rain_normal": 146.2,
+     "rain_p50": 129.6,
+     "rain_normal": 147.1,
      "frost": 0.0,
-     "window": "2026-12-30 to 2027-01-13"
+     "window": "2026-12-31 to 2027-01-14"
     },
     {
      "region": "br_cer",
@@ -449,10 +449,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 120.4,
+     "rain_p50": 126.0,
      "rain_normal": 131.9,
      "frost": 0.0,
-     "window": "2026-12-30 to 2027-01-13"
+     "window": "2026-12-31 to 2027-01-14"
     },
     {
      "region": "br_zm",
@@ -461,10 +461,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 133.0,
-     "rain_normal": 85.1,
+     "rain_p50": 148.2,
+     "rain_normal": 85.2,
      "frost": 0.0,
-     "window": "2026-12-30 to 2027-01-13"
+     "window": "2026-12-31 to 2027-01-14"
     },
     {
      "region": "br_es",
@@ -473,10 +473,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 80.4,
-     "rain_normal": 72.9,
+     "rain_p50": 82.5,
+     "rain_normal": 69.1,
      "frost": 0.0,
-     "window": "2026-12-30 to 2027-01-13"
+     "window": "2026-12-31 to 2027-01-14"
     },
     {
      "region": "vn_dl",
@@ -485,10 +485,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 1.8,
-     "rain_normal": 7.1,
+     "rain_p50": 3.6,
+     "rain_normal": 8.2,
      "frost": 0.0,
-     "window": "2026-12-31 to 2027-01-13"
+     "window": "2026-12-31 to 2027-01-14"
     }
    ],
    "summary": "No notable change."
@@ -501,9 +501,9 @@
      "item": "Flat price (Mar 27)",
      "unit": "$/t",
      "dp": 0,
-     "now": 5251.0,
-     "d1": -275.0,
-     "d5": -501.0,
+     "now": 5321.0,
+     "d1": -205.0,
+     "d5": -431.0,
      "norm1": 203.0,
      "norm5": 535.0,
      "flag1": true,
@@ -516,9 +516,9 @@
      "item": "Front spread (Mar 27/May 27)",
      "unit": "$/t",
      "dp": 0,
-     "now": -54.0,
-     "d1": 17.0,
-     "d5": 13.0,
+     "now": -57.0,
+     "d1": 14.0,
+     "d5": 10.0,
      "norm1": 8.0,
      "norm5": 18.0,
      "flag1": true,
@@ -575,8 +575,8 @@
     }
    ],
    "flags": [
-    "Flat price (Mar 27) −275 $/t on the day (normal within ±203)",
-    "Front spread (Mar 27/May 27) +17 $/t on the day (normal within ±8)"
+    "Flat price (Mar 27) −205 $/t on the day (normal within ±203)",
+    "Front spread (Mar 27/May 27) +14 $/t on the day (normal within ±8)"
    ],
    "errors": [],
    "weather": [
@@ -587,10 +587,10 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 4.9,
+     "rain_p50": 3.7,
      "rain_normal": 6.9,
      "frost": 0.0,
-     "window": "2026-12-30 to 2027-01-13"
+     "window": "2026-12-31 to 2027-01-14"
     },
     {
      "region": "ci_dl",
@@ -600,9 +600,9 @@
      "flip": false,
      "src": "ECMWF ENS + AIFS",
      "rain_p50": 0.4,
-     "rain_normal": 3.0,
+     "rain_normal": 2.8,
      "frost": 0.0,
-     "window": "2026-12-30 to 2027-01-13"
+     "window": "2026-12-31 to 2027-01-14"
     },
     {
      "region": "gh_ku",
@@ -611,13 +611,13 @@
      "prev": null,
      "flip": false,
      "src": "ECMWF ENS + AIFS",
-     "rain_p50": 1.1,
-     "rain_normal": 4.9,
+     "rain_p50": 1.0,
+     "rain_normal": 4.8,
      "frost": 0.0,
-     "window": "2026-12-30 to 2027-01-13"
+     "window": "2026-12-31 to 2027-01-14"
     }
    ],
-   "summary": "Flat price (Mar 27) −275 $/t on the day (normal within ±203); Front spread (Mar 27/May 27) +17 $/t on the day (normal within ±8)"
+   "summary": "Flat price (Mar 27) −205 $/t on the day (normal within ±203); Front spread (Mar 27/May 27) +14 $/t on the day (normal within ±8)"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31 03:24 UTC",
+ "generated": "2026-12-31 15:15 UTC",
  "asof": "2026-12-30",
  "markets": [
   {
@@ -38,25 +38,25 @@
    },
    "spread": {
     "pair": "Mar 27/May 27",
-    "now": -1.29,
+    "now": -1.26,
     "date": "2026-12-30",
-    "chg_1w": -0.31,
-    "front": 84.55,
-    "next": 85.84,
+    "chg_1w": -0.28,
+    "front": 84.51,
+    "next": 85.77,
     "unit": "¢/lb",
     "sign": "front minus next; negative = carry",
     "carry": {
      "date": "2026-12-30",
-     "next_over_front": 1.29,
+     "next_over_front": 1.26,
      "full_carry": 4.04,
-     "pct_of_full_carry": 31.9,
+     "pct_of_full_carry": 31.2,
      "pct_1w_ago": 26.5,
      "storage": 2.03,
      "financing": 0.74,
      "penalties": 1.26,
      "cert_premium_pts": 452.0,
      "basis": "certs on board",
-     "shortfall": 2.75,
+     "shortfall": 2.78,
      "src": "data/cotton/carry_history.csv (certs tab)"
     }
    },
@@ -159,7 +159,7 @@
    },
    "index_roll_past": false,
    "read": [
-    "Mar 27/May 27 pays +1.29¢, 31.9% of full carry (4.04¢) on 2026-12-30, up from 26.5% a week earlier. Taking certs and redelivering does not cover storage, financing and penalties (2.75¢ short), and the certs on board carry an average ICE premium of +452 pts that a taker pays.",
+    "Mar 27/May 27 pays +1.26¢, 31.2% of full carry (4.04¢) on 2026-12-30, up from 26.5% a week earlier. Taking certs and redelivering does not cover storage, financing and penalties (2.78¢ short), and the certs on board carry an average ICE premium of +452 pts that a taker pays.",
     "On-call against March 2027 (2026-12-18): 33,262 lots unfixed sales (mills still to buy futures to fix) and 15,322 lots unfixed purchases (sellers still to fix by selling); net +17,940 lots."
    ]
   },
@@ -199,11 +199,11 @@
    },
    "spread": {
     "pair": "Mar 27/May 27",
-    "now": 8.25,
+    "now": 8.5,
     "date": "2026-12-30",
-    "chg_1w": 0.1,
-    "front": 283.6,
-    "next": 275.35,
+    "chg_1w": 0.35,
+    "front": 283.75,
+    "next": 275.25,
     "unit": "¢/lb",
     "sign": "front minus next; negative = carry"
    },
@@ -297,7 +297,7 @@
    },
    "index_roll_past": false,
    "read": [
-    "Mar 27/May 27 +8.25¢ (inverted) on 2026-12-30; certified stock 459,126 bags on 2026-12-30, +8,711 on the week.",
+    "Mar 27/May 27 +8.50¢ (inverted) on 2026-12-30; certified stock 459,126 bags on 2026-12-30, +8,711 on the week.",
     "Read: front premium with certs not falling: the inversion depends on who holds the certs, not on stock size alone."
    ]
   },
@@ -337,11 +337,11 @@
    },
    "spread": {
     "pair": "Mar 27/May 27",
-    "now": -54.0,
+    "now": -57.0,
     "date": "2026-12-30",
-    "chg_1w": 13.0,
-    "front": 5251.0,
-    "next": 5305.0,
+    "chg_1w": 10.0,
+    "front": 5321.0,
+    "next": 5378.0,
     "unit": "$/t",
     "sign": "front minus next; negative = carry"
    },
@@ -428,7 +428,7 @@
    },
    "index_roll_past": false,
    "read": [
-    "Mar 27/May 27 -54 $/t on 2026-12-30 (carry). Certified stock 69.5 kt (6,953 lots) on 2026-12-30, against 2,854 lots on 2026-10-02. Rising certs with the front in carry: sellers have cocoa to deliver, so the front needs new buying to gain on May."
+    "Mar 27/May 27 -57 $/t on 2026-12-30 (carry). Certified stock 69.5 kt (6,953 lots) on 2026-12-30, against 2,854 lots on 2026-10-02. Rising certs with the front in carry: sellers have cocoa to deliver, so the front needs new buying to gain on May."
    ]
   },
   {
@@ -457,10 +457,10 @@
    },
    "spread": {
     "pair": "Mar 27/May 27",
-    "now": 0.48,
+    "now": 0.5,
     "date": "2026-12-30",
-    "chg_1w": -0.04,
-    "front": 16.95,
+    "chg_1w": -0.02,
+    "front": 16.97,
     "next": 16.47,
     "unit": "¢/lb",
     "sign": "front minus next; negative = carry"
@@ -548,7 +548,7 @@
    },
    "index_roll_past": false,
    "read": [
-    "Mar 27 expires 2027-02-26 (39 business days); No. 11 has no notice period and delivers FOB origin. Mar 27/May 27 +0.48¢ on 2026-12-30 (front premium). Index roll out of Mar 27: GSCI 2027-02-05 to 2027-02-11."
+    "Mar 27 expires 2027-02-26 (39 business days); No. 11 has no notice period and delivers FOB origin. Mar 27/May 27 +0.50¢ on 2026-12-30 (front premium). Index roll out of Mar 27: GSCI 2027-02-05 to 2027-02-11."
    ]
   }
  ]

@@ -1214,8 +1214,8 @@ asof,sym,item,value,d1,d5,flag
 2026-12-29,CC,wx:ci_dl,near normal,,,0
 2026-12-29,CC,wx:gh_ku,near normal,,,0
 2026-12-29,CC,cot_date,2026-12-21,,,0
-2026-12-30,CT,Flat price (Mar 27),84.55,1.52,-5.55,1
-2026-12-30,CT,Front spread (Mar 27/May 27),-1.29,-0.07,-0.31,0
+2026-12-30,CT,Flat price (Mar 27),84.51,1.48,-5.59,1
+2026-12-30,CT,Front spread (Mar 27/May 27),-1.26,-0.04,-0.28,0
 2026-12-30,CT,ICE certificated cotton,48209.0,,0.0,0
 2026-12-30,CT,Spot basis (US average),-403.0,0.0,0.0,0
 2026-12-30,CT,Managed money net,85983.0,,-1756.0,0
@@ -1227,20 +1227,20 @@ asof,sym,item,value,d1,d5,flag
 2026-12-30,CT,wx:in_gj,near normal,,,0
 2026-12-30,CT,wx:au_nsw,near normal,,,0
 2026-12-30,CT,cot_date,2026-12-28,,,0
-2026-12-30,SB,Flat price (Mar 27),16.95,-0.22,-0.47,0
-2026-12-30,SB,Front spread (Mar 27/May 27),0.48,-0.04,-0.04,0
+2026-12-30,SB,Flat price (Mar 27),16.97,-0.2,-0.45,0
+2026-12-30,SB,Front spread (Mar 27/May 27),0.5,-0.02,-0.02,0
 2026-12-30,SB,Certified stocks,,,,0
 2026-12-30,SB,Managed money net,111563.0,,-12464.0,0
 2026-12-30,SB,Front implied vol (MAR27),23.5,,,0
 2026-12-30,SB,wx:br_sp,near normal,,,0
 2026-12-30,SB,wx:br_spw,near normal,,,0
-2026-12-30,SB,wx:br_gos,split,,,0
+2026-12-30,SB,wx:br_gos,near normal,,,0
 2026-12-30,SB,wx:br_mgc,near normal,,,0
 2026-12-30,SB,wx:in_sl,near normal,,,0
 2026-12-30,SB,wx:th_kk,near normal,,,0
 2026-12-30,SB,cot_date,2026-12-28,,,0
-2026-12-30,KC,Flat price (Mar 27),283.6,0.75,3.2,0
-2026-12-30,KC,Front spread (Mar 27/May 27),8.25,-0.2,0.1,0
+2026-12-30,KC,Flat price (Mar 27),283.75,0.9,3.35,0
+2026-12-30,KC,Front spread (Mar 27/May 27),8.5,0.05,0.35,0
 2026-12-30,KC,ICE certified arabica,459126.0,6871.0,8711.0,0
 2026-12-30,KC,Managed money net,5670.0,,-378.0,0
 2026-12-30,KC,Front implied vol (MAR27),37.5,,,0
@@ -1250,8 +1250,8 @@ asof,sym,item,value,d1,d5,flag
 2026-12-30,KC,wx:br_es,near normal,,,0
 2026-12-30,KC,wx:vn_dl,near normal,,,0
 2026-12-30,KC,cot_date,2026-12-28,,,0
-2026-12-30,CC,Flat price (Mar 27),5251.0,-275.0,-501.0,1
-2026-12-30,CC,Front spread (Mar 27/May 27),-54.0,17.0,13.0,1
+2026-12-30,CC,Flat price (Mar 27),5321.0,-205.0,-431.0,1
+2026-12-30,CC,Front spread (Mar 27/May 27),-57.0,14.0,10.0,1
 2026-12-30,CC,Certified stocks,,,,0
 2026-12-30,CC,Managed money net,-10016.0,,1007.0,0
 2026-12-30,CC,Front implied vol (MAR27),43.5,,,0
