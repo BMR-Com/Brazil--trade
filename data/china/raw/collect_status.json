@@ -1,12 +1,12 @@
 {
  "gacc": {
-  "ok": true,
-  "at": "2026-12-30 23:19 UTC",
-  "note": "0 rows; ['M 2026 Jan 0', 'X 2026 Jan 0']"
+  "ok": false,
+  "at": "2026-12-31 08:42 UTC",
+  "note": "HTTPConnectionPool(host='english.customs.gov.cn', port=80): Read timed out. (read timeout=60)"
  },
  "cca": {
   "ok": true,
-  "at": "2026-12-30 23:20 UTC",
-  "note": "cca: 10 CCIndex rows read, 10 Cotlook rows, 11 new articles; quotes [15795.0, '2026-12-30']; errors []"
+  "at": "2026-12-31 08:43 UTC",
+  "note": "cca: 10 CCIndex rows read, 10 Cotlook rows, 21 new articles; quotes [15911.0, '2026-12-31']; errors []"
  }
 }
