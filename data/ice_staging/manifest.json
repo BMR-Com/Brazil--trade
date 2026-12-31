@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 13:43 UTC",
+ "updated": "2026-12-31 18:46 UTC",
  "files": [
   {
    "file": "CC_2026_12_17-2.pdf",
@@ -129,7 +129,7 @@
    "date": "2026-12-28",
    "bytes": 10694,
    "sha256": "e347bcc216011376a1e71351ca1f50aaf3d91ed07ab957d8745c68f8b0d80814",
-   "staged": "2026-12-29"
+   "staged": "2026-12-31"
   },
   {
    "file": "CC_2026_12_28.pdf",
@@ -139,7 +139,47 @@
    "date": "2026-12-28",
    "bytes": 286593,
    "sha256": "b03f55c5474cbf6e9955cf4f2403caf14aa85f4dac1144751c3c1fb3ef2eded4",
-   "staged": "2026-12-29"
+   "staged": "2026-12-31"
+  },
+  {
+   "file": "CC_2026_12_29-2.pdf",
+   "path": "data/ice_staging/pdfs/CC_2026_12_29-2.pdf",
+   "sym": "CC",
+   "kind": "futures",
+   "date": "2026-12-29",
+   "bytes": 10695,
+   "sha256": "d03dfdcbaba058e97d225159793cfab931b1e1a439fda3db34dc7d268b01622e",
+   "staged": "2026-12-31"
+  },
+  {
+   "file": "CC_2026_12_29.pdf",
+   "path": "data/ice_staging/pdfs/CC_2026_12_29.pdf",
+   "sym": "CC",
+   "kind": "options",
+   "date": "2026-12-29",
+   "bytes": 286969,
+   "sha256": "60fd60831727d7d96f02ab68c9c784b3ee1928ed668f575bbc043b021f55e20f",
+   "staged": "2026-12-31"
+  },
+  {
+   "file": "CC_2026_12_30-2.pdf",
+   "path": "data/ice_staging/pdfs/CC_2026_12_30-2.pdf",
+   "sym": "CC",
+   "kind": "futures",
+   "date": "2026-12-30",
+   "bytes": 10708,
+   "sha256": "2f03678453f10b6d38de84ba5e6afc037fad6865ceedb8b89a45a61924098577",
+   "staged": "2026-12-31"
+  },
+  {
+   "file": "CC_2026_12_30.pdf",
+   "path": "data/ice_staging/pdfs/CC_2026_12_30.pdf",
+   "sym": "CC",
+   "kind": "options",
+   "date": "2026-12-30",
+   "bytes": 291186,
+   "sha256": "8bbf154fcef755806bad1f121f00ee890c1c6631c69c53cb7b7638f785f2eabd",
+   "staged": "2026-12-31"
   },
   {
    "file": "CT_2026_12_17-2.pdf",
@@ -269,7 +309,7 @@
    "date": "2026-12-28",
    "bytes": 13320,
    "sha256": "12e1961e83ff4973e45d15c237f9b3b22d1ddaf4630add000b02f3b55c227197",
-   "staged": "2026-12-29"
+   "staged": "2026-12-31"
   },
   {
    "file": "CT_2026_12_28.pdf",
@@ -279,7 +319,47 @@
    "date": "2026-12-28",
    "bytes": 281330,
    "sha256": "332798ded2261d172d22beb200a18ec6c59926364bf4e8cda2e801c33f7babe0",
-   "staged": "2026-12-29"
+   "staged": "2026-12-31"
+  },
+  {
+   "file": "CT_2026_12_29-2.pdf",
+   "path": "data/ice_staging/pdfs/CT_2026_12_29-2.pdf",
+   "sym": "CT",
+   "kind": "futures",
+   "date": "2026-12-29",
+   "bytes": 13314,
+   "sha256": "711e07b3a3c7fe5ca109c4c0da89f46d816e7b01ceee24661187e77ffbe97599",
+   "staged": "2026-12-31"
+  },
+  {
+   "file": "CT_2026_12_29.pdf",
+   "path": "data/ice_staging/pdfs/CT_2026_12_29.pdf",
+   "sym": "CT",
+   "kind": "options",
+   "date": "2026-12-29",
+   "bytes": 280354,
+   "sha256": "6e1d63310b8f02c6d88fdcf2423d3657112d43a67987e9eeaaadc24955bc7f98",
+   "staged": "2026-12-31"
+  },
+  {
+   "file": "CT_2026_12_30-2.pdf",
+   "path": "data/ice_staging/pdfs/CT_2026_12_30-2.pdf",
+   "sym": "CT",
+   "kind": "futures",
+   "date": "2026-12-30",
+   "bytes": 13246,
+   "sha256": "20c046d0f7ee2aeb0bd57f038e08fc103e499710615d23bba038ae033e8a6e14",
+   "staged": "2026-12-31"
+  },
+  {
+   "file": "CT_2026_12_30.pdf",
+   "path": "data/ice_staging/pdfs/CT_2026_12_30.pdf",
+   "sym": "CT",
+   "kind": "options",
+   "date": "2026-12-30",
+   "bytes": 280322,
+   "sha256": "fbe7ad9e14bbf505d8745fa0662b9feec13bfe9e7b2d47c831ccf3730a215fb7",
+   "staged": "2026-12-31"
   },
   {
    "file": "KC_2026_12_17-2.pdf",
@@ -409,7 +489,7 @@
    "date": "2026-12-28",
    "bytes": 8975,
    "sha256": "5212fc1b989dfd8e8348912c3264ec13c94b0e265a9c24421c1ebbf361e6f9f3",
-   "staged": "2026-12-29"
+   "staged": "2026-12-31"
   },
   {
    "file": "KC_2026_12_28.pdf",
@@ -419,7 +499,47 @@
    "date": "2026-12-28",
    "bytes": 401293,
    "sha256": "32219949ff0696cfcb7264cbdd685d466d7b54a926d4632a3edc381b8d47cc44",
-   "staged": "2026-12-29"
+   "staged": "2026-12-31"
+  },
+  {
+   "file": "KC_2026_12_29-2.pdf",
+   "path": "data/ice_staging/pdfs/KC_2026_12_29-2.pdf",
+   "sym": "KC",
+   "kind": "futures",
+   "date": "2026-12-29",
+   "bytes": 8983,
+   "sha256": "f83c6b57b1ca84d750ae8f2929779aa88bf20668b0e4183805bcd83fac155c75",
+   "staged": "2026-12-31"
+  },
+  {
+   "file": "KC_2026_12_29.pdf",
+   "path": "data/ice_staging/pdfs/KC_2026_12_29.pdf",
+   "sym": "KC",
+   "kind": "options",
+   "date": "2026-12-29",
+   "bytes": 403808,
+   "sha256": "2d313564c62fee1f70a923cfd1e416955ea3865373fcd2b94a041fe72216ac48",
+   "staged": "2026-12-31"
+  },
+  {
+   "file": "KC_2026_12_30-2.pdf",
+   "path": "data/ice_staging/pdfs/KC_2026_12_30-2.pdf",
+   "sym": "KC",
+   "kind": "futures",
+   "date": "2026-12-30",
+   "bytes": 8954,
+   "sha256": "1c58a19a299480d6c8ccb1e6b3a77b458500ab484281bb170417720b0997f66d",
+   "staged": "2026-12-31"
+  },
+  {
+   "file": "KC_2026_12_30.pdf",
+   "path": "data/ice_staging/pdfs/KC_2026_12_30.pdf",
+   "sym": "KC",
+   "kind": "options",
+   "date": "2026-12-30",
+   "bytes": 405252,
+   "sha256": "75ca5b86aefe9deedc91e817055595c833baa26cd17d1ce69b43cb80906c230e",
+   "staged": "2026-12-31"
   },
   {
    "file": "SB_2026_12_17-2.pdf",
@@ -549,7 +669,7 @@
    "date": "2026-12-28",
    "bytes": 12469,
    "sha256": "7a74a8bac4321e53b858477809417fa6be51cdb2b58632f6705ed14d64ca61c5",
-   "staged": "2026-12-29"
+   "staged": "2026-12-31"
   },
   {
    "file": "SB_2026_12_28.pdf",
@@ -559,7 +679,47 @@
    "date": "2026-12-28",
    "bytes": 417597,
    "sha256": "2c15cb3eab391a4bac241d013d3d99fd1e53f044e6ecac871c8341e8a75298ca",
-   "staged": "2026-12-29"
+   "staged": "2026-12-31"
+  },
+  {
+   "file": "SB_2026_12_29-2.pdf",
+   "path": "data/ice_staging/pdfs/SB_2026_12_29-2.pdf",
+   "sym": "SB",
+   "kind": "futures",
+   "date": "2026-12-29",
+   "bytes": 12418,
+   "sha256": "dc98a579b230f8386993124a22874c340cc32be69b9faa5f85421405da5d2bcc",
+   "staged": "2026-12-31"
+  },
+  {
+   "file": "SB_2026_12_29.pdf",
+   "path": "data/ice_staging/pdfs/SB_2026_12_29.pdf",
+   "sym": "SB",
+   "kind": "options",
+   "date": "2026-12-29",
+   "bytes": 418110,
+   "sha256": "8c28738f820fb567380a30fc7ed189c6f567b1b80ee328462320d971bb09e6ed",
+   "staged": "2026-12-31"
+  },
+  {
+   "file": "SB_2026_12_30-2.pdf",
+   "path": "data/ice_staging/pdfs/SB_2026_12_30-2.pdf",
+   "sym": "SB",
+   "kind": "futures",
+   "date": "2026-12-30",
+   "bytes": 12466,
+   "sha256": "63ce9c02bc895296879f2813224a64ecae50de67bedfe141a3cda6150dc5e5d3",
+   "staged": "2026-12-31"
+  },
+  {
+   "file": "SB_2026_12_30.pdf",
+   "path": "data/ice_staging/pdfs/SB_2026_12_30.pdf",
+   "sym": "SB",
+   "kind": "options",
+   "date": "2026-12-30",
+   "bytes": 420114,
+   "sha256": "a0377be55b5de4ffae2d8e9befa5e85807a049bbf58678e39275c777c3f04ce0",
+   "staged": "2026-12-31"
   }
  ]
 }

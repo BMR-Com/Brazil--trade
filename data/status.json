@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31 18:32 UTC",
+ "generated": "2026-12-31 18:47 UTC",
  "today": "2026-12-31",
  "sources": [
   {
@@ -185,12 +185,12 @@
   {
    "group": "Cotton",
    "source": "ICE certs: stock by delivery point (upload)",
-   "latest": "2026-12-28",
+   "latest": "2026-12-30",
    "cadence": "daily",
-   "age": 3,
+   "age": 1,
    "age_unit": "business days",
    "limit": 2,
-   "state": "late",
+   "state": "ok",
    "manual": true,
    "used_in": "certs tab"
   },
@@ -485,9 +485,9 @@
   {
    "group": "Cotton",
    "source": "Australia (synced from US desk)",
-   "latest": "2026-12-30",
+   "latest": "2026-12-31",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -509,12 +509,12 @@
   {
    "group": "Coffee",
    "source": "ICE certs detail: pending, transition, passed/failed, rebagging (upload)",
-   "latest": "2026-12-28",
+   "latest": "2026-12-30",
    "cadence": "daily",
-   "age": 3,
+   "age": 1,
    "age_unit": "business days",
    "limit": 2,
-   "state": "late",
+   "state": "ok",
    "manual": true,
    "used_in": "Certs profile tab"
   },
@@ -593,12 +593,12 @@
   {
    "group": "Coffee",
    "source": "Certs profile and delivery economics (built from the ICE files)",
-   "latest": "2026-12-28",
+   "latest": "2026-12-30",
    "cadence": "daily",
-   "age": 3,
+   "age": 1,
    "age_unit": "business days",
    "limit": 2,
-   "state": "late",
+   "state": "ok",
    "manual": false,
    "used_in": "Certs profile tab"
   },
@@ -1397,12 +1397,12 @@
   {
    "group": "Embedded dashboards",
    "source": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update",
-   "latest": "2026-12-31",
+   "latest": null,
    "cadence": "monthly",
-   "age": 0,
+   "age": null,
    "age_unit": "days",
    "limit": 40,
-   "state": "ok",
+   "state": "missing",
    "manual": false,
    "used_in": "Cotton: WASDE tab (full dashboard)"
   },
@@ -1431,85 +1431,85 @@
    "used_in": "options terminal"
   }
  ],
- "late": 19,
+ "late": 17,
  "inbox": {
-  "updated": "2026-12-31 13:43 UTC",
+  "updated": "2026-12-31 18:46 UTC",
   "last": [
    {
     "type": "CT_options",
-    "received": "2026-12-29 15:54 UTC",
-    "file": "CT_Options_2026-12-28.pdf",
+    "received": "2026-12-31 18:46 UTC",
+    "file": "CT_Options_2026-12-30.pdf",
     "label": "Cotton options settlement (ICE daily market report)",
-    "report_date": "2026-12-28",
-    "stored": "data/ice_staging/pdfs/CT_2026_12_28.pdf"
+    "report_date": "2026-12-30",
+    "stored": "data/ice_staging/pdfs/CT_2026_12_30.pdf"
    },
    {
     "type": "CT_futures",
-    "received": "2026-12-29 15:54 UTC",
-    "file": "CT_Futures_2026-12-28.pdf",
+    "received": "2026-12-31 18:46 UTC",
+    "file": "CT_Futures_2026-12-30.pdf",
     "label": "Cotton futures settlement (ICE daily market report)",
-    "report_date": "2026-12-28",
-    "stored": "data/ice_staging/pdfs/CT_2026_12_28-2.pdf"
+    "report_date": "2026-12-30",
+    "stored": "data/ice_staging/pdfs/CT_2026_12_30-2.pdf"
    },
    {
     "type": "KC_options",
-    "received": "2026-12-29 15:54 UTC",
-    "file": "KC_Options_2026-12-28.pdf",
+    "received": "2026-12-31 18:46 UTC",
+    "file": "KC_Options_2026-12-30.pdf",
     "label": "Coffee options settlement (ICE daily market report)",
-    "report_date": "2026-12-28",
-    "stored": "data/ice_staging/pdfs/KC_2026_12_28.pdf"
+    "report_date": "2026-12-30",
+    "stored": "data/ice_staging/pdfs/KC_2026_12_30.pdf"
    },
    {
     "type": "KC_futures",
-    "received": "2026-12-29 15:54 UTC",
-    "file": "KC_Futures_2026-12-28.pdf",
+    "received": "2026-12-31 18:46 UTC",
+    "file": "KC_Futures_2026-12-30.pdf",
     "label": "Coffee futures settlement (ICE daily market report)",
-    "report_date": "2026-12-28",
-    "stored": "data/ice_staging/pdfs/KC_2026_12_28-2.pdf"
+    "report_date": "2026-12-30",
+    "stored": "data/ice_staging/pdfs/KC_2026_12_30-2.pdf"
    },
    {
     "type": "SB_options",
-    "received": "2026-12-29 15:54 UTC",
-    "file": "SB_Options_2026-12-28.pdf",
+    "received": "2026-12-31 18:46 UTC",
+    "file": "SB_Options_2026-12-30.pdf",
     "label": "Sugar No 11 options settlement (ICE daily market report)",
-    "report_date": "2026-12-28",
-    "stored": "data/ice_staging/pdfs/SB_2026_12_28.pdf"
+    "report_date": "2026-12-30",
+    "stored": "data/ice_staging/pdfs/SB_2026_12_30.pdf"
    },
    {
     "type": "SB_futures",
-    "received": "2026-12-29 15:54 UTC",
-    "file": "SB_Futures_2026-12-28.pdf",
+    "received": "2026-12-31 18:46 UTC",
+    "file": "SB_Futures_2026-12-30.pdf",
     "label": "Sugar No 11 futures settlement (ICE daily market report)",
-    "report_date": "2026-12-28",
-    "stored": "data/ice_staging/pdfs/SB_2026_12_28-2.pdf"
+    "report_date": "2026-12-30",
+    "stored": "data/ice_staging/pdfs/SB_2026_12_30-2.pdf"
    },
    {
     "type": "CC_options",
-    "received": "2026-12-29 15:54 UTC",
-    "file": "CC_Options_2026-12-28.pdf",
+    "received": "2026-12-31 18:46 UTC",
+    "file": "CC_Options_2026-12-30.pdf",
     "label": "Cocoa options settlement (ICE daily market report)",
-    "report_date": "2026-12-28",
-    "stored": "data/ice_staging/pdfs/CC_2026_12_28.pdf"
+    "report_date": "2026-12-30",
+    "stored": "data/ice_staging/pdfs/CC_2026_12_30.pdf"
    },
    {
     "type": "CC_futures",
-    "received": "2026-12-29 15:54 UTC",
-    "file": "CC_Futures_2026-12-28.pdf",
+    "received": "2026-12-31 18:46 UTC",
+    "file": "CC_Futures_2026-12-30.pdf",
     "label": "Cocoa futures settlement (ICE daily market report)",
-    "report_date": "2026-12-28",
-    "stored": "data/ice_staging/pdfs/CC_2026_12_28-2.pdf"
+    "report_date": "2026-12-30",
+    "stored": "data/ice_staging/pdfs/CC_2026_12_30-2.pdf"
    },
    {
     "type": "ct_stock",
-    "received": "2026-12-29 15:54 UTC",
-    "file": "cotton_cert_stock_20261228.csv",
+    "received": "2026-12-31 18:46 UTC",
+    "file": "cotton_cert_stock_20261230.csv",
     "label": "Cotton certs: stock by delivery point",
-    "report_date": "2026-12-28",
-    "stored": "data/cotton/ice/stock_2026-12-28.csv"
+    "report_date": "2026-12-30",
+    "stored": "data/cotton/ice/stock_2026-12-30.csv"
    },
    {
     "type": "ct_grade",
-    "received": "2026-12-29 15:54 UTC",
+    "received": "2026-12-31 18:46 UTC",
     "file": "cotton_grade_staple_20261228.csv",
     "label": "Cotton certs: grade / staple",
     "report_date": "2026-12-28",
@@ -1517,7 +1517,7 @@
    },
    {
     "type": "ct_warehouse",
-    "received": "2026-12-29 15:54 UTC",
+    "received": "2026-12-31 18:46 UTC",
     "file": "cotton_warehouse_20261228.csv",
     "label": "Cotton certs: stock by warehouse",
     "report_date": "2026-12-28",
@@ -1525,7 +1525,7 @@
    },
    {
     "type": "ct_yog",
-    "received": "2026-12-29 15:54 UTC",
+    "received": "2026-12-31 18:46 UTC",
     "file": "cotton_crop_year_20261228.csv",
     "label": "Cotton certs: year of growth",
     "report_date": "2026-12-28",
@@ -1549,10 +1549,10 @@
    },
    {
     "type": "kc_certs",
-    "received": "2026-12-29 15:54 UTC",
-    "file": "coffee_cert_stock_20261228.xls",
+    "received": "2026-12-31 18:46 UTC",
+    "file": "coffee_cert_stock_20261230.xls",
     "label": "Coffee certs: certified warehouse stock",
-    "report_date": "2026-12-28",
+    "report_date": "2026-12-30",
     "stored": "data/coffee/ice_certs_inbox.csv, data/coffee/ice_certs_daily_detail.csv"
    },
    {
@@ -1581,7 +1581,7 @@
    },
    {
     "type": "cc_certs",
-    "received": "2026-12-30 23:43 UTC",
+    "received": "2026-12-31 18:46 UTC",
     "file": "cocoa_cert_stock_20261230.xls",
     "label": "Cocoa certs: certified stock and grading (daily)",
     "report_date": "2026-12-30",
