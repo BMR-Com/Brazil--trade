@@ -296,6 +296,12 @@ def season_trade(T, key, start=10):
 DUTY_FREE = [("2000-01-01", "2021-02-01"), ("2022-04-14", "2022-10-31"), ("2025-08-19", "2025-12-31"), ("2026-06-01", "2026-10-31")]   # 11% duty otherwise (notified)
 
 
+def until_label(notes):
+    """Month the current duty waiver runs to, for text."""
+    e = notes.get("duty_expected_until", "2026-12-31")
+    return ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][int(e[5:7]) - 1]
+
+
 def is_free(ym, extra_until=None):
     d = f"{ym}-15"
     if any(a <= d <= b for a, b in DUTY_FREE):
@@ -333,11 +339,21 @@ def import_scenarios(T, season, notes):
         return round(tot, 2), out
     ext = (notes or {}).get("duty_expected_until", "2026-12-31")
     sc = {"notified": {"label": f"Duty back after {DUTY_FREE[-1][1]} (original notification), no rush"},
-          "expected": {"label": f"Duty-free to {ext} ({(notes or {}).get('duty_status', 'expected')}), year-end rush, then duty"},
+          "expected": {"label": f"Duty-free to {ext} ({(notes or {}).get('duty_status', 'expected')}), a rush before the deadline, then duty"},
           "all_year": {"label": "Duty-free all season (short crop keeps the waiver going)"}}
     sc["notified"]["m480"], sc["notified"]["path"] = path(None, False)
     sc["expected"]["m480"], sc["expected"]["path"] = path(ext, True)
     sc["all_year"]["m480"], sc["all_year"]["path"] = path(f"{y0 + 1}-07-31", False)
+    # a waiver that runs nearly the whole season: the deadline rush only borrows from the months left, so it cannot beat the all-season case;
+    # when the official committee has an import figure, the months not yet reported are scaled to it (kept between the duty and all-season totals)
+    if ext >= f"{y0 + 1}-03-01":
+        done = sum(mon[m] for m in months if m in mon); hi = sc["all_year"]["m480"]
+        off_ = (notes or {}).get("expected_imports_lakh")
+        tgt = min(hi, max(sc["notified"]["m480"], off_ * LAKH170_TO_M480)) if off_ else hi
+        base_p = sc["all_year"]["path"]; k_ = (tgt - done) / max(hi - done, 1e-9)
+        sc["expected"]["path"] = [round(v if m in mon else v * k_, 2) for m, v in zip(months, base_p)]
+        sc["expected"]["m480"] = round(tgt, 2)
+        sc["expected"]["label"] = f"Duty-free to {ext} ({(notes or {}).get('duty_status', 'expected')})" + (f", at the official committee's {off_} lakh bales" if off_ else "")
     return {"months": months, "free_pace": round(fp, 2), "duty_pace": round(dp, 2), "reported": [m for m in months if m in mon], "scenarios": sc}
 
 
@@ -511,7 +527,7 @@ def desk_balance(page):
 # ---------------------------------------------------------------- outlook: official crop, import scenarios, price check
 # Average import duty over each October-September season (%, 11% = full duty; waivers counted by month).
 DUTY_AVG = {"2019-20": 3.3, "2020-21": 9.0, "2021-22": 5.6, "2022-23": 10.1, "2023-24": 11.0, "2024-25": 9.6, "2025-26": 4.6}
-DUTY_CASES = [("dec", "Duty back on January 1", 8.25), ("mar", "Duty-free to March 31", 5.5), ("all", "Duty-free all season", 0.0)]
+DUTY_CASES = [("jun", "Duty-free to June 30", 2.75), ("all", "Duty-free all season", 0.0), ("dec", "Had the duty returned January 1", 8.25)]
 USE_CASES = [(-0.03, "Use −3%"), (0.0, "Use flat"), (0.03, "Use +3%"), (0.06, "Use +6%")]
 
 
@@ -673,7 +689,7 @@ def outlook(page):
                 u = use0 * (1 + du); i = f_imp(open_, c, u, d); cl_ = open_ + c + i - u - exp_
                 vals.append({"imports_lakh": round(i, 0), "imports_m480": round(i * k, 2), "closing_lakh": round(cl_, 0), "stocks_use": round(100 * cl_ / (u + exp_), 1)})
             grid[key]["rows"].append({"crop_label": cl, "crop_lakh": round(c, 1), "crop_m480": round(c * k, 2), "cases": vals})
-    central = f_imp(open_, off["lakh"], use0 * 1.03, 8.25)
+    central = f_imp(open_, off["lakh"], use0 * 1.03, 2.75)
     # price check: Shankar-6 against landed import cost
     X = (page.get("prices") or {}).get("latest") or {}; O = page.get("origins") or {}; cost = O.get("cost") or {}
     par = {o: {"free": c.get("free"), "duty": c.get("duty")} for o, c in cost.items() if o in ("Brazil", "USA", "Africa")}
@@ -701,9 +717,8 @@ def outlook(page):
     def ushare(key):
         v = S.get(key) or {}; tot = sum(v.values())
         return v.get("USA", 0) / tot if tot else None
-    shares = {"dec": ushare("expected"), "all": ushare("all_year")}
-    if shares["dec"] and shares["all"]:
-        shares["mar"] = (shares["dec"] + shares["all"]) / 2
+    shares = {"jun": ushare("expected"), "all": ushare("all_year"), "dec": ushare("notified")}
+    if all(shares.values()):
         usda_imp = (base and (DB.get("cases") or {}).get("usda", {}).get("usda_imports")) or None
         hist = us_india_history()
         rows = []
@@ -799,9 +814,9 @@ def brief(page, F):
         S = DB["import_scenarios"]["scenarios"]
         out.append({"h": "Imports and the duty", "t": f"Customs data show imports run at about {DB['import_scenarios']['free_pace']:.2f} m bales a month duty-free and {DB['import_scenarios']['duty_pace']:.2f} m with the 11% duty, "
                     f"with a rush before each deadline (December 2025 was double the months before, then imports fell to 0.08 m in February). Keeping USDA's {DB['prev']} and its {DB['season']} use ({u['m480']['consumption']:.1f} m), "
-                    f"with the desk crop ({u['m480']['crop']:.1f} m): if the duty returns in November as notified, imports are **{S['notified']['m480']:.1f} m** (about USDA's {u['usda_imports']:.1f} m, so that is the floor) and ending stocks {S['notified']['closing_m480']:.1f} m; "
-                    f"duty-free to December as expected, **{S['expected']['m480']:.1f} m** and {S['expected']['closing_m480']:.1f} m; duty-free all season, **{S['all_year']['m480']:.1f} m** and {S['all_year']['closing_m480']:.1f} m (USDA {u['usda_closing']:.1f} m). "
-                    f"So imports rise a lot only if the waiver runs well past December; each extra duty-free month adds roughly {DB['import_scenarios']['free_pace'] - DB['import_scenarios']['duty_pace']:.2f} m."})
+                    f"with the desk crop ({u['m480']['crop']:.1f} m): had the duty returned in November, imports would be **{S['notified']['m480']:.1f} m** (about USDA's {u['usda_imports']:.1f} m, so that is the floor) and ending stocks {S['notified']['closing_m480']:.1f} m; "
+                    f"duty-free to {until_label((page.get('notes') or {}))}, **{S['expected']['m480']:.1f} m** and {S['expected']['closing_m480']:.1f} m; duty-free all season, **{S['all_year']['m480']:.1f} m** and {S['all_year']['closing_m480']:.1f} m (USDA {u['usda_closing']:.1f} m). "
+                    f"Each extra duty-free month adds roughly {DB['import_scenarios']['free_pace'] - DB['import_scenarios']['duty_pace']:.2f} m."})
     O = page.get("origins") or {}
     if O.get("split"):
         sp, w = O["split"], {x["window"]: x for x in O["windows"]}
@@ -811,7 +826,7 @@ def brief(page, F):
                     + (f"in the Sep–Dec 2025 duty-free window the US got only {w25['share']['USA']:.0f}% (Brazil, Australia and Africa have new crop then), " if w25 else "")
                     + (f"in the Apr–Oct 2022 window {w22['share']['USA']:.0f}% (US shipping season, Brazil out of cotton). " if w22 else "")
                     + f"With each origin's 2026/27 exportable supply (Australia {O['supply'].get('Australia', {}).get('index', 1) * 100 - 100:+.0f}%, the US {O['supply'].get('USA', {}).get('index', 1) * 100 - 100:+.0f}% on the desk crop), "
-                    f"US cotton to India is about {sp['notified']['USA']:.1f} m bales if the duty returns in November, **{sp['expected']['USA']:.1f} m** with the waiver to December (+{O['extra_expected']['USA']:.2f} m; Brazil +{O['extra_expected']['Brazil']:.2f}, Africa +{O['extra_expected']['Africa']:.2f}) "
+                    f"US cotton to India is about {sp['notified']['USA']:.1f} m bales had the duty returned in November, **{sp['expected']['USA']:.1f} m** with the waiver to {until_label((page.get('notes') or {}))} (+{O['extra_expected']['USA']:.2f} m; Brazil +{O['extra_expected']['Brazil']:.2f}, Africa +{O['extra_expected']['Africa']:.2f}) "
                     f"and {sp['all_year']['USA']:.1f} m if it runs all season (+{O['extra_all_year']['USA']:.2f} m, most of it March–July)."
                     + (f" US commitments to India are {O['us_commit']['commit_m']:.2f} m (week of {O['us_commit']['week']}), so new US sales still to come are about {O['us_commit']['to_book']['notified']:.1f} m, "
                        f"**{O['us_commit']['to_book']['expected']:.1f} m** and **{O['us_commit']['to_book']['all_year']:.1f} m** in the three cases." if O.get("us_commit") else "")})

@@ -4,8 +4,8 @@
  "area_note": "Kharif cotton sown area 109.17 lakh ha vs 109.86 a year earlier (Ministry of Agriculture, as of Sep 4, 2026)",
  "policy": [
   {
-   "until": "2027-01-15",
-   "t": "Import duty: India waived its 11% cotton import duty from June 1, 2026; the waiver has been extended to December 31, 2026 (confirmed Oct 30). The duty returns on January 1 unless extended again."
+   "until": "2027-07-15",
+   "t": "Import duty: India is reported (Dec 31) to have extended its waiver of the 11% cotton import duty to June 30, 2027; the customs notification is still to be seen. The waiver has run since June 1, 2026 and the last published notification ended it on December 31, 2026."
   }
  ],
  "cci": {
@@ -30,8 +30,8 @@
    }
   ]
  },
- "duty_expected_until": "2026-12-31",
- "duty_status": "confirmed",
+ "duty_expected_until": "2027-06-30",
+ "duty_status": "reported, notification pending",
  "official": {
   "source": "Ministry of Agriculture and Farmers Welfare, first advance estimates",
   "date": "2026-11-26",
@@ -155,5 +155,9 @@
    "Timing: about 5 pm IST Monday–Saturday (not 2nd/4th Saturdays or CAI holidays), after the RBI's FX reference rate, in the CAI rate sheet, on caionline.in and in CAI's weekly publication.",
    "What it adds: until now the trade's Indian reference was Shankar-6 (Gujarat ICS-105 29 mm) alone. A crop-weighted index is a better read of India's price against ICE and other origins, and a cleaner basis for import/export parity — and a possible base for future Indian cotton derivatives."
   ]
- }
+ },
+ "expected_imports_lakh": 95,
+ "expected_imports_source": "Textile commissioner's committee, 2026-27 imports",
+ "us_share_realised_pct": 18.0,
+ "us_share_realised_source": "India customs, 2025-26"
 }
