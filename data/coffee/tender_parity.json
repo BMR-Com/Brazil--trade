@@ -1,5 +1,5 @@
 {
- "built": "2026-12-30 23:44 UTC",
+ "built": "2026-12-31 13:43 UTC",
  "now": {
   "date": "2026-11-11",
   "sw": 236.5,
@@ -881,7 +881,7 @@
  "live_cepea": {
   "date": "2026-12-30",
   "cepea": 225.1,
-  "kc2": 275.35,
+  "kc2": 275.25,
   "kc2_contract": "KCK2027",
   "sw_proxy_note": "semi-washed modelled at CEPEA + 18.1¢ (nowcast from B3 good cup vs CEPEA; typical error ±2¢)",
   "sw_model": {
@@ -900,18 +900,18 @@
    "w15": {
     "blend": 227.8,
     "cost_total": 249.0,
-    "exchange_value": 268.1,
-    "margin": 19.1,
-    "margin_low_cost": 27.0,
-    "margin_high_cost": -3.9
+    "exchange_value": 268.0,
+    "margin": 19.0,
+    "margin_low_cost": 26.9,
+    "margin_high_cost": -4.0
    },
    "w30": {
     "blend": 230.5,
     "cost_total": 251.0,
-    "exchange_value": 268.1,
-    "margin": 17.1,
-    "margin_low_cost": 24.2,
-    "margin_high_cost": -4.0
+    "exchange_value": 268.0,
+    "margin": 17.0,
+    "margin_low_cost": 24.1,
+    "margin_high_cost": -4.1
    }
   }
  },
