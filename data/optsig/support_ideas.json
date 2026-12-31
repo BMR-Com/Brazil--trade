@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31 15:38 UTC",
+ "generated": "2026-12-31 17:31 UTC",
  "note": "Support tests in tight markets: a selloff down to the active contract's own 200-day average while the market still looks tight. Research only, not investment advice; option prices are model values from settlement vols, check live prices.",
  "markets": {
   "SB": {
@@ -57,7 +57,7 @@
      "credit": 0.293,
      "max_loss": 0.957,
      "usd_credit_per_lot": 328,
-     "why": "implied vol 23.5% is at or above 20-day realized 19.1%, so selling the downside under support collects the premium",
+     "why": "implied vol 23.5% is at or above 20-day realized 18.7%, so selling the downside under support collects the premium",
      "vol_date": "2026-12-28",
      "dte": 50
     }
@@ -143,7 +143,7 @@
      "credit": 5.847,
      "max_loss": 24.153,
      "usd_credit_per_lot": 2193,
-     "why": "implied vol 37.5% is at or above 20-day realized 28.4%, so selling the downside under support collects the premium",
+     "why": "implied vol 37.5% is at or above 20-day realized 28.5%, so selling the downside under support collects the premium",
      "vol_date": "2026-12-28",
      "dte": 44
     }
@@ -200,7 +200,7 @@
      "credit": 141.9,
      "max_loss": 508.1,
      "usd_credit_per_lot": 1419,
-     "why": "implied vol 43.5% is at or above 20-day realized 35.0%, so selling the downside under support collects the premium",
+     "why": "implied vol 43.5% is at or above 20-day realized 34.9%, so selling the downside under support collects the premium",
      "vol_date": "2026-12-28",
      "dte": 46
     }
@@ -219,26 +219,26 @@
    "structure": "Sell the May 27 87/79 put spread",
    "sell": true,
    "value": 4.07,
-   "value_now": 4.14,
-   "F_now": 84.94,
+   "value_now": 3.99,
+   "F_now": 85.49,
    "date_now": "2026-12-31",
-   "most_lost": 3.86,
-   "usd": 2068,
-   "usd_lost": 1932,
-   "breakeven": 82.86,
+   "most_lost": 4.01,
+   "usd": 1993,
+   "usd_lost": 2007,
+   "breakeven": 83.01,
    "vol_date": "2026-12-28"
   },
   "KC": {
    "structure": "Sell the Mar 27 262.5/230 put spread",
    "sell": true,
    "value": 3.87,
-   "value_now": 4.33,
-   "F_now": 283.9,
+   "value_now": 4.53,
+   "F_now": 282.85,
    "date_now": "2026-12-31",
-   "most_lost": 28.17,
-   "usd": 1623,
-   "usd_lost": 10565,
-   "breakeven": 258.17,
+   "most_lost": 27.97,
+   "usd": 1699,
+   "usd_lost": 10488,
+   "breakeven": 257.97,
    "vol_date": "2026-12-28"
   }
  }
