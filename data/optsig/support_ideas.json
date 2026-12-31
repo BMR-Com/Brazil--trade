@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30 23:31 UTC",
+ "generated": "2026-12-31 11:30 UTC",
  "note": "Support tests in tight markets: a selloff down to the active contract's own 200-day average while the market still looks tight. Research only, not investment advice; option prices are model values from settlement vols, check live prices.",
  "markets": {
   "SB": {
@@ -8,24 +8,24 @@
    "asof": "2026-12-30",
    "contract": "Mar 27",
    "ticker": "SBH2027",
-   "px": 16.95,
+   "px": 16.97,
    "ma200": 17.22,
-   "dist_pct": -1.6,
-   "off_60d_high_pct": -19.8,
+   "dist_pct": -1.5,
+   "off_60d_high_pct": -19.7,
    "spread": {
     "label": "Mar 27/May 27",
-    "now": 0.48,
-    "pct_1y": 69.0,
-    "chg_5d": -0.04
+    "now": 0.5,
+    "pct_1y": 73.0,
+    "chg_5d": -0.02
    },
    "confirm_kind": "parity",
    "brazil": {
     "ethanol_parity": 17.06,
-    "cushion": -0.11,
-    "sp_cristal_over_ny": 5.13,
+    "cushion": -0.09,
+    "sp_cristal_over_ny": 5.11,
     "sp_cristal_over_ny_pct_1y": 99.0,
-    "santos_fob_over_ny": 4.11,
-    "santos_fob_over_ny_pct_1y": 35.0
+    "santos_fob_over_ny": 4.09,
+    "santos_fob_over_ny_pct_1y": 34.0
    },
    "state": "fired",
    "fired": "2026-12-08",
@@ -42,7 +42,7 @@
     "side": "Long",
     "instrument": "Mar 27 (SBH2027)",
     "entry": 17.58,
-    "now": 16.95,
+    "now": 16.97,
     "stop": 16.54,
     "target": 19.09,
     "horizon": "4 weeks",
@@ -54,9 +54,9 @@
       16.5,
       15.25
      ],
-     "credit": 0.299,
-     "max_loss": 0.951,
-     "usd_credit_per_lot": 334,
+     "credit": 0.293,
+     "max_loss": 0.957,
+     "usd_credit_per_lot": 328,
      "why": "implied vol 23.5% is at or above 20-day realized 18.7%, so selling the downside under support collects the premium",
      "vol_date": "2026-12-28",
      "dte": 50
@@ -66,10 +66,10 @@
    "why": [
     "Fired 8 Dec: Mar 27 closed 17.58, +3.1% from its 200-day average 17.05, spread +0.57 (90th pct of the year), 0.98 c/lb over ethanol parity, São Paulo crystal premium 90th pct of the year",
     "Mar 27 is 20% off its 60-day high",
-    "200-day average 17.22 (-1.6% from price)",
-    "Mar 27/May 27 spread +0.48 (69th percentile of the past year, -0.04 over 5 sessions)",
-    "No. 11 is -0.11 c/lb over Brazil hydrous-ethanol parity (17.06)",
-    "CEPEA São Paulo crystal sugar +5.13 c/lb over No. 11 (99th percentile of the year; rich, which has backed the better selloff buys); Santos FOB +4.11 (35th pct)"
+    "200-day average 17.22 (-1.5% from price)",
+    "Mar 27/May 27 spread +0.50 (73rd percentile of the past year, -0.02 over 5 sessions)",
+    "No. 11 is -0.09 c/lb over Brazil hydrous-ethanol parity (17.06)",
+    "CEPEA São Paulo crystal sugar +5.11 c/lb over No. 11 (99th percentile of the year; rich, which has backed the better selloff buys); Santos FOB +4.09 (34th pct)"
    ]
   },
   "CT": {
@@ -78,24 +78,24 @@
    "asof": "2026-12-30",
    "contract": "Mar 27",
    "ticker": "CTH2027",
-   "px": 84.55,
+   "px": 84.51,
    "ma200": 83.18,
-   "dist_pct": 1.7,
+   "dist_pct": 1.6,
    "off_60d_high_pct": -8.5,
    "spread": {
     "label": "Mar 27/May 27",
-    "now": -1.29,
+    "now": -1.26,
     "pct_1y": 84.0,
-    "chg_5d": -0.31
+    "chg_5d": -0.28
    },
    "confirm_kind": "spread",
    "state": "unconfirmed",
    "fired": "2026-12-28",
    "evidence": "Price tested the 200-day average after a selloff, but the confirming input did not hold, so no trade.",
    "why": [
-    "Mar 27 is 8% off its 60-day high",
-    "200-day average 83.18 (+1.7% from price)",
-    "Mar 27/May 27 spread -1.29 (84th percentile of the past year, -0.31 over 5 sessions)"
+    "Mar 27 is 9% off its 60-day high",
+    "200-day average 83.18 (+1.6% from price)",
+    "Mar 27/May 27 spread -1.26 (84th percentile of the past year, -0.28 over 5 sessions)"
    ]
   },
   "KC": {
@@ -104,15 +104,15 @@
    "asof": "2026-12-30",
    "contract": "Mar 27",
    "ticker": "KCH2027",
-   "px": 283.6,
+   "px": 283.75,
    "ma200": 277.19,
-   "dist_pct": 2.3,
-   "off_60d_high_pct": -6.2,
+   "dist_pct": 2.4,
+   "off_60d_high_pct": -6.1,
    "spread": {
     "label": "Mar 27/May 27",
-    "now": 8.25,
-    "pct_1y": 48.0,
-    "chg_5d": 0.1
+    "now": 8.5,
+    "pct_1y": 54.0,
+    "chg_5d": 0.35
    },
    "confirm_kind": null,
    "state": "target",
@@ -128,7 +128,7 @@
     "side": "Long",
     "instrument": "Mar 27 (KCH2027)",
     "entry": 269.95,
-    "now": 283.6,
+    "now": 283.75,
     "stop": 268.01,
     "target": 289.27,
     "horizon": "4 weeks",
@@ -140,9 +140,9 @@
       267.5,
       237.5
      ],
-     "credit": 5.88,
-     "max_loss": 24.12,
-     "usd_credit_per_lot": 2205,
+     "credit": 5.847,
+     "max_loss": 24.153,
+     "usd_credit_per_lot": 2193,
      "why": "implied vol 37.5% is at or above 20-day realized 28.5%, so selling the downside under support collects the premium",
      "vol_date": "2026-12-28",
      "dte": 44
@@ -151,8 +151,8 @@
    "evidence": "Watch only: no confirming input has separated good and bad 200-day tests in this market, so this is not a tested trade.",
    "why": [
     "Fired 8 Dec: Mar 27 closed 269.95, -2.3% from its 200-day average 276.30, spread +6.25 (24th pct of the year)",
-    "200-day average 277.19 (+2.3% from price)",
-    "Mar 27/May 27 spread +8.25 (48th percentile of the past year, +0.10 over 5 sessions)"
+    "200-day average 277.19 (+2.4% from price)",
+    "Mar 27/May 27 spread +8.50 (54th percentile of the past year, +0.35 over 5 sessions)"
    ]
   },
   "CC": {
@@ -161,15 +161,15 @@
    "asof": "2026-12-30",
    "contract": "Mar 27",
    "ticker": "CCH2027",
-   "px": 5251.0,
-   "ma200": 5095.0,
-   "dist_pct": 3.1,
-   "off_60d_high_pct": -11.8,
+   "px": 5321.0,
+   "ma200": 5096.0,
+   "dist_pct": 4.4,
+   "off_60d_high_pct": -10.6,
    "spread": {
     "label": "Mar 27/May 27",
-    "now": -54.0,
-    "pct_1y": 90.0,
-    "chg_5d": 13.0
+    "now": -57.0,
+    "pct_1y": 88.0,
+    "chg_5d": 10.0
    },
    "confirm_kind": null,
    "state": "target",
@@ -185,22 +185,22 @@
     "side": "Long",
     "instrument": "Mar 27 (CCH2027)",
     "entry": 5164.0,
-    "now": 5251.0,
+    "now": 5321.0,
     "stop": 4823.0,
     "target": 5481.0,
     "horizon": "4 weeks",
     "rr": 0.9,
     "options": {
-     "structure": "Sell the Mar 27 4900/4250 put spread",
+     "structure": "Sell the Mar 27 5000/4350 put spread",
      "option_month": "Mar 27",
      "strikes": [
-      4900,
-      4250
+      5000,
+      4350
      ],
-     "credit": 126.8,
-     "max_loss": 523.2,
-     "usd_credit_per_lot": 1268,
-     "why": "implied vol 43.5% is at or above 20-day realized 39.1%, so selling the downside under support collects the premium",
+     "credit": 141.9,
+     "max_loss": 508.1,
+     "usd_credit_per_lot": 1419,
+     "why": "implied vol 43.5% is at or above 20-day realized 37.0%, so selling the downside under support collects the premium",
      "vol_date": "2026-12-28",
      "dte": 46
     }
@@ -208,9 +208,9 @@
    "evidence": "Watch only: no confirming input has separated good and bad 200-day tests in this market, so this is not a tested trade.",
    "why": [
     "Fired 11 Dec: Mar 27 closed 5,164, +3.9% from its 200-day average 4,973, spread -46 (93rd pct of the year)",
-    "Mar 27 is 12% off its 60-day high",
-    "200-day average 5,095 (+3.1% from price)",
-    "Mar 27/May 27 spread -54 (90th percentile of the past year, +13 over 5 sessions)"
+    "Mar 27 is 11% off its 60-day high",
+    "200-day average 5,096 (+4.4% from price)",
+    "Mar 27/May 27 spread -57 (88th percentile of the past year, +10 over 5 sessions)"
    ]
   }
  },
@@ -219,26 +219,26 @@
    "structure": "Sell the May 27 87/79 put spread",
    "sell": true,
    "value": 4.07,
-   "value_now": 3.9,
-   "F_now": 85.84,
+   "value_now": 3.92,
+   "F_now": 85.77,
    "date_now": "2026-12-30",
-   "most_lost": 4.1,
-   "usd": 1949,
-   "usd_lost": 2051,
-   "breakeven": 83.1,
+   "most_lost": 4.08,
+   "usd": 1958,
+   "usd_lost": 2042,
+   "breakeven": 83.08,
    "vol_date": "2026-12-28"
   },
   "KC": {
    "structure": "Sell the Mar 27 262.5/230 put spread",
    "sell": true,
    "value": 3.87,
-   "value_now": 4.47,
-   "F_now": 283.6,
+   "value_now": 4.44,
+   "F_now": 283.75,
    "date_now": "2026-12-30",
-   "most_lost": 28.03,
-   "usd": 1676,
-   "usd_lost": 10512,
-   "breakeven": 258.03,
+   "most_lost": 28.06,
+   "usd": 1665,
+   "usd_lost": 10523,
+   "breakeven": 258.06,
    "vol_date": "2026-12-28"
   }
  }
