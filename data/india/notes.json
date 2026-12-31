@@ -5,7 +5,7 @@
  "policy": [
   {
    "until": "2027-07-15",
-   "t": "Import duty: India is reported (Dec 31) to have extended its waiver of the 11% cotton import duty to June 30, 2027; the customs notification is still to be seen. The waiver has run since June 1, 2026 and the last published notification ended it on December 31, 2026."
+   "t": "Import duty: India extended its waiver of the 11% cotton import duty to June 30, 2027 (Notification 48/2026-Customs, December 31, 2026). The waiver has run since June 1, 2026; the duty returns on July 1 unless extended again."
   }
  ],
  "cci": {
@@ -31,7 +31,7 @@
   ]
  },
  "duty_expected_until": "2027-06-30",
- "duty_status": "reported, notification pending",
+ "duty_status": "confirmed, Notification 48/2026-Customs",
  "official": {
   "source": "Ministry of Agriculture and Farmers Welfare, first advance estimates",
   "date": "2026-11-26",
@@ -87,7 +87,7 @@
   },
   {
    "h": "Import duty",
-   "t": "The 11% duty waiver ends December 31. The mills (SIMA) want it removed for five years and the textile industry (CITI) until domestic supply meets demand; no decision yet. SIMA expects 15–20 lakh bales of duty-free imports in October–December."
+   "t": "The 11% duty waiver now runs to June 30, 2027 (Notification 48/2026-Customs, December 31). The mills (SIMA) had asked for five years without duty and the textile industry (CITI) for a waiver until domestic supply meets demand. SIMA expected 15–20 lakh bales of duty-free imports in October–December."
   },
   {
    "h": "Arrivals and CCI",
