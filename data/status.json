@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31 21:59 UTC",
+ "generated": "2026-12-31 22:35 UTC",
  "today": "2026-12-31",
  "sources": [
   {
@@ -809,9 +809,9 @@
   {
    "group": "Sugar",
    "source": "Sugar desk",
-   "latest": "2026-12-30",
+   "latest": "2026-12-31",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
