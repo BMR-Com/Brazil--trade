@@ -1,12 +1,12 @@
 {
  "gacc": {
   "ok": false,
-  "at": "2026-12-31 08:42 UTC",
-  "note": "HTTPConnectionPool(host='english.customs.gov.cn', port=80): Read timed out. (read timeout=60)"
+  "at": "2026-12-31 21:35 UTC",
+  "note": "HTTPConnectionPool(host='english.customs.gov.cn', port=80): Max retries exceeded with url: /statics/report/monthly2025.html (Caused by NewConnectionError(\"HTTPConnection(host='english.customs.gov.cn', port=80): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
  },
  "cca": {
   "ok": true,
-  "at": "2026-12-31 08:43 UTC",
+  "at": "2026-12-31 21:36 UTC",
   "note": "cca: 10 CCIndex rows read, 10 Cotlook rows, 21 new articles; quotes [15911.0, '2026-12-31']; errors []"
  }
 }
