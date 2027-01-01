@@ -1,5 +1,5 @@
 {
- "run": "2026-12-31 11:38 UTC",
+ "run": "2027-01-01 11:38 UTC",
  "http": {
   "200": 127
  },
@@ -26,10 +26,10 @@
   },
   "gujarat_pressing": {
    "rows": 742,
-   "updated": 14
+   "updated": 7
   },
   "spot_daily": {
-   "rows": 2094,
+   "rows": 2095,
    "updated": 2073,
    "pdftotext": true
   },
@@ -39,5 +39,5 @@
  },
  "robots_disallowed": 0,
  "mode": "incremental",
- "secs": 268
+ "secs": 355
 }
