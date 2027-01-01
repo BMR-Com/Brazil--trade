@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01 21:49 UTC",
+ "built": "2027-01-01 23:41 UTC",
  "asof": "2026-12-31",
  "coffee": [
   {
@@ -133,7 +133,7 @@
    "value": 56.0,
    "pct_of_deferred": 2.01,
    "chg": 27.0,
-   "pctile_1y": 55.0,
+   "pctile_1y": 100.0,
    "date": "2026-12-31"
   },
   {
@@ -148,7 +148,7 @@
    "value": 31.0,
    "pct_of_deferred": 1.12,
    "chg": 13.0,
-   "pctile_1y": 43.0,
+   "pctile_1y": 95.0,
    "date": "2026-12-31"
   },
   {
@@ -163,7 +163,7 @@
    "value": 15.0,
    "pct_of_deferred": 0.55,
    "chg": 4.0,
-   "pctile_1y": 28.0,
+   "pctile_1y": 38.0,
    "date": "2026-12-31"
   },
   {
@@ -178,7 +178,7 @@
    "value": 19.0,
    "pct_of_deferred": 0.7,
    "chg": 2.0,
-   "pctile_1y": 33.0,
+   "pctile_1y": 89.0,
    "date": "2026-12-31"
   },
   {
@@ -191,7 +191,7 @@
    "unit": "c/lb",
    "value": 152.77,
    "chg": -2.43,
-   "pctile_1y": 80.0,
+   "pctile_1y": 94.0,
    "date": "2026-12-31",
    "ratio": 2.182,
    "ratio_pctile_1y": 95.0
@@ -206,7 +206,7 @@
    "unit": "c/lb",
    "value": 147.26,
    "chg": -0.76,
-   "pctile_1y": 85.0,
+   "pctile_1y": 96.0,
    "date": "2026-12-31",
    "ratio": 2.162,
    "ratio_pctile_1y": 95.0
