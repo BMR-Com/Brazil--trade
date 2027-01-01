@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01 22:44 UTC",
+ "generated": "2027-01-01 23:10 UTC",
  "today": "2027-01-01",
  "sources": [
   {
@@ -485,9 +485,9 @@
   {
    "group": "Cotton",
    "source": "Australia (synced from US desk)",
-   "latest": "2026-12-31",
+   "latest": "2027-01-01",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -497,9 +497,9 @@
   {
    "group": "Coffee",
    "source": "Coffee desk (ICE certs, basis, origins)",
-   "latest": "2026-12-31",
+   "latest": "2027-01-01",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 2,
    "state": "ok",
@@ -857,9 +857,9 @@
   {
    "group": "Sugar",
    "source": "India releases: ISMA, DGFT, quotas, prices (manual)",
-   "latest": "2026-12-15",
+   "latest": "2026-12-31",
    "cadence": "fortnightly",
-   "age": 17,
+   "age": 1,
    "age_unit": "days",
    "limit": 20,
    "state": "ok",
@@ -929,7 +929,7 @@
   {
    "group": "Sugar",
    "source": "Brazil fuel-policy log (manual)",
-   "latest": "2027-01-01",
+   "latest": "2027-02-01",
    "cadence": "as announced",
    "age": 0,
    "age_unit": "days",
@@ -953,9 +953,9 @@
   {
    "group": "Sugar",
    "source": "India ex-mill prices (ChiniMandi daily update)",
-   "latest": "2026-12-31",
+   "latest": "2027-01-01",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 4,
    "state": "ok",
@@ -1397,12 +1397,12 @@
   {
    "group": "Embedded dashboards",
    "source": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update",
-   "latest": null,
+   "latest": "2027-01-01",
    "cadence": "monthly",
-   "age": null,
+   "age": 0,
    "age_unit": "days",
    "limit": 40,
-   "state": "missing",
+   "state": "ok",
    "manual": false,
    "used_in": "Cotton: WASDE tab (full dashboard)"
   },
@@ -1431,7 +1431,7 @@
    "used_in": "options terminal"
   }
  ],
- "late": 14,
+ "late": 13,
  "inbox": {
   "updated": "2027-01-01 14:23 UTC",
   "last": [
