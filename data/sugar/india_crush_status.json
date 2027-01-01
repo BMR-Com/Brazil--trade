@@ -1,13 +1,13 @@
 {
- "run": "2026-12-31 11:29 UTC",
+ "run": "2027-01-01 11:30 UTC",
  "direct_sources": {
   "ISMA": 200,
   "Maharashtra Sugar Commissionerate": 200
  },
  "news_via": "wp-json",
  "news_posts_checked": 40,
- "rows_parsed": 20,
- "rows_added": 8,
+ "rows_parsed": 17,
+ "rows_added": 0,
  "rows_total": 22,
  "http": {
   "200": 4
@@ -143,5 +143,5 @@
    "robots": "read"
   }
  ],
- "last_run_date": "2026-12-31"
+ "last_run_date": "2027-01-01"
 }
