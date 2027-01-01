@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01 03:01 UTC",
+ "generated": "2027-01-01 03:26 UTC",
  "today": "2026-12-31",
  "sources": [
   {
@@ -269,12 +269,12 @@
   {
    "group": "Cotton",
    "source": "AMS weekly cotton market review",
-   "latest": "2026-12-18",
+   "latest": "2026-12-31",
    "cadence": "weekly (Fri)",
-   "age": 13,
+   "age": 0,
    "age_unit": "days",
    "limit": 9,
-   "state": "late",
+   "state": "ok",
    "manual": false,
    "used_in": "AMS review tab"
   },
@@ -365,12 +365,12 @@
   {
    "group": "Cotton",
    "source": "Cotton loan (FSA)",
-   "latest": "2026-12-21",
+   "latest": "2026-12-28",
    "cadence": "weekly",
-   "age": 10,
+   "age": 3,
    "age_unit": "days",
    "limit": 9,
-   "state": "late",
+   "state": "ok",
    "manual": false,
    "used_in": "loan tab"
   },
@@ -1241,7 +1241,7 @@
   {
    "group": "Desk watch",
    "source": "Alerts check",
-   "latest": "2026-12-31",
+   "latest": "2027-01-01",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -1397,12 +1397,12 @@
   {
    "group": "Embedded dashboards",
    "source": "WASDE dashboard (BMR-Com/wasde-analytics), last cotton update",
-   "latest": "2027-01-01",
+   "latest": null,
    "cadence": "monthly",
-   "age": 0,
+   "age": null,
    "age_unit": "days",
    "limit": 40,
-   "state": "ok",
+   "state": "missing",
    "manual": false,
    "used_in": "Cotton: WASDE tab (full dashboard)"
   },
@@ -1431,7 +1431,7 @@
    "used_in": "options terminal"
   }
  ],
- "late": 15,
+ "late": 14,
  "inbox": {
   "updated": "2026-12-31 23:45 UTC",
   "last": [
