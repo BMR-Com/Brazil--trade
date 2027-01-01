@@ -1,56 +1,44 @@
 {
- "built": "2026-12-25 23:57 UTC",
+ "built": "2027-01-01 23:59 UTC",
  "region": "Brazil Centre-South",
  "unica_last_position": "2026-10-01",
  "current_season": {
   "season": "2026/2027",
-  "mapa_last": "2026-11-30",
-  "weather_to": "2026-12-24",
+  "mapa_last": "2026-12-15",
+  "weather_to": "2026-12-30",
   "to_date": {
-   "cane_mt": 602.81,
-   "sugar_mt": 36.53
+   "cane_mt": 614.03,
+   "sugar_mt": 37.05
   },
   "to_date_last_year_same_date": {
-   "cane_mt": 591.58,
-   "sugar_mt": 39.87
+   "cane_mt": 598.46,
+   "sugar_mt": 40.13
   },
   "last_year_final": {
    "cane_mt": 608.2,
    "sugar_mt": 40.31
   },
-  "sepoct_crush_lost_to_rain_mt": 15.7,
-  "sugar_premium_30d_c_lb": 1.27,
+  "sepoct_crush_lost_to_rain_mt": 13.4,
+  "sugar_premium_30d_c_lb": 0.78,
   "fortnights": [
-   {
-    "start": "2026-12-01",
-    "end": "2026-12-15",
-    "fn": 17,
-    "weather": "observed",
-    "stop_days": 10.9,
-    "cane_mt": 5.31,
-    "mix": 37.3,
-    "kgt": 43.9,
-    "atr": 124.6,
-    "sugar_mt": 0.233
-   },
    {
     "start": "2026-12-16",
     "end": "2026-12-31",
     "fn": 18,
-    "weather": "observed + forecast",
-    "stop_days": 3.6,
-    "cane_mt": 1.19,
+    "weather": "observed + normal",
+    "stop_days": 4.9,
+    "cane_mt": 1.14,
     "mix": 31.2,
     "kgt": 43.0,
     "atr": 145.5,
-    "sugar_mt": 0.051
+    "sugar_mt": 0.049
    },
    {
     "start": "2027-01-01",
     "end": "2027-01-15",
     "fn": 19,
     "weather": "forecast",
-    "stop_days": 8.0,
+    "stop_days": 11.0,
     "cane_mt": 2.43,
     "mix": 28.7,
     "kgt": 37.4,
@@ -120,29 +108,29 @@
   ],
   "season_total": {
    "catchup_30": {
-    "cane_mt": 622.8,
-    "sugar_mt": 37.33,
-    "cane_yoy_pct": 2.4,
-    "sugar_yoy_pct": -7.4
+    "cane_mt": 628.0,
+    "sugar_mt": 37.58,
+    "cane_yoy_pct": 3.3,
+    "sugar_yoy_pct": -6.8
    },
    "catchup_50": {
-    "cane_mt": 626.0,
-    "sugar_mt": 37.46,
-    "cane_yoy_pct": 2.9,
-    "sugar_yoy_pct": -7.1
+    "cane_mt": 630.7,
+    "sugar_mt": 37.68,
+    "cane_yoy_pct": 3.7,
+    "sugar_yoy_pct": -6.5
    },
    "catchup_70": {
-    "cane_mt": 629.1,
-    "sugar_mt": 37.58,
-    "cane_yoy_pct": 3.4,
-    "sugar_yoy_pct": -6.8
+    "cane_mt": 633.3,
+    "sugar_mt": 37.79,
+    "cane_yoy_pct": 4.1,
+    "sugar_yoy_pct": -6.2
    }
   }
  },
  "next_season_signals": {
   "oni_latest": 2.73,
   "el_nino_analogs": 5,
-  "cs_rain_since_1_oct_pct_normal": 104.0
+  "cs_rain_since_1_oct_pct_normal": 97.0
  },
  "variables_used": [
   "MAPA fortnightly cane, sugar and ethanol by state",
