@@ -1,30 +1,6 @@
 {
-"generated": "2026-12-31 15:37 UTC",
+"generated": "2027-01-01 12:19 UTC",
 "events": [
-{
-"date": "2026-12-24",
-"time": "7:30 AM CT",
-"event": "USDA weekly export sales",
-"cat": "USDA",
-"markets": [
-"CT"
-],
-"importance": 2,
-"link": null,
-"estimated": false
-},
-{
-"date": "2026-12-24",
-"time": "2:30 PM CT",
-"event": "CFTC cotton on-call report",
-"cat": "CFTC",
-"markets": [
-"CT"
-],
-"importance": 2,
-"link": null,
-"estimated": false
-},
 {
 "date": "2026-12-25",
 "time": "",
@@ -989,6 +965,30 @@
 "ALL"
 ],
 "importance": 1,
+"link": null,
+"estimated": false
+},
+{
+"date": "2027-04-01",
+"time": "7:30 AM CT",
+"event": "USDA weekly export sales",
+"cat": "USDA",
+"markets": [
+"CT"
+],
+"importance": 2,
+"link": null,
+"estimated": false
+},
+{
+"date": "2027-04-01",
+"time": "2:30 PM CT",
+"event": "CFTC cotton on-call report",
+"cat": "CFTC",
+"markets": [
+"CT"
+],
+"importance": 2,
 "link": null,
 "estimated": false
 }
