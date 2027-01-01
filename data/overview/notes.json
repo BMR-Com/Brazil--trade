@@ -5,7 +5,7 @@
     "cotton": {
       "date": "2027-01-01",
       "by": "bot",
-      "time": "13:48 CT",
+      "time": "16:45 CT",
       "claude_date": "2027-01-01",
       "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
       "events": [
@@ -16,7 +16,7 @@
     "sugar": {
       "date": "2027-01-01",
       "by": "bot",
-      "time": "13:48 CT",
+      "time": "16:45 CT",
       "claude_date": "2027-01-01",
       "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 1 up, 0 down by keyword).",
       "events": [
@@ -29,7 +29,7 @@
     "coffee": {
       "date": "2027-01-01",
       "by": "bot",
-      "time": "13:48 CT",
+      "time": "16:45 CT",
       "claude_date": "2027-01-01",
       "fundamental": "1 headline in the last 30 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 1 up, 1 down by keyword).",
       "events": [
@@ -41,7 +41,7 @@
     "cocoa": {
       "date": "2027-01-01",
       "by": "bot",
-      "time": "13:48 CT",
+      "time": "16:45 CT",
       "claude_date": "2027-01-01",
       "fundamental": "1 headline in the last 30 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
       "events": [
@@ -51,5 +51,5 @@
       "fund_score": -0.05
     }
   },
-  "bot_note": "Automatic backup read (GitHub Actions) at 2027-01-01 13:48 CT: Claude's desk read had not run for 5+ hours."
+  "bot_note": "Automatic backup read (GitHub Actions) at 2027-01-01 16:45 CT: Claude's desk read had not run for 5+ hours."
 }
