@@ -4,47 +4,52 @@
   "markets": {
     "cotton": {
       "date": "2027-01-01",
-      "by": "claude",
-      "time": "07:45 CT",
-      "fundamental": "Old-crop Mar closed 2026 little changed near 84.3 on thin holiday trade, with no new supply or demand data; ICE is shut today. Nothing in the flow shifts the export-pace read, and any rise in high-grade certificates would still be a headwind for old-crop longs.",
+      "by": "bot",
+      "time": "13:48 CT",
+      "claude_date": "2027-01-01",
+      "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
       "events": [
-        "Mar cotton ends the year mixed in quiet trade (Barchart, Nasdaq)",
-        "Exchanges closed for New Year's Day; next data is Friday's delayed export sales (desk data)"
+        "Cotton Posts Mixed Trade to Close the Year (Barchart.com, 2026-12-31)",
+        "Cotton Holding Mixed on New Years Eve Trade (Nasdaq, 2026-12-31)"
       ]
     },
     "sugar": {
       "date": "2027-01-01",
-      "by": "claude",
-      "time": "07:45 CT",
-      "fundamental": "Brazil remains the driver and the flow had nothing new from the Centre-South; the year-end lift came from crude, which firms ethanol parity and nudges Brazilian mills away from sugar. A proposed US tariff increase worries domestic buyers but is a US-only issue, not a world-balance change.",
+      "by": "bot",
+      "time": "13:48 CT",
+      "claude_date": "2027-01-01",
+      "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 1 up, 0 down by keyword).",
       "events": [
-        "Crude's jump on Iran strike talk supports raw sugar into year-end (Barchart, Nasdaq)",
-        "US sugar users warn of higher costs from a proposed tariff rise (Reuters)"
+        "US sugar consumers worry about higher prices from proposed tariff increase (Reuters, 2026-12-31)",
+        "Sugar Prices Supported by Strength in Crude Oil (Barchart.com, 2026-12-31)"
       ],
+      "claude_fund_score": 0.15,
       "fund_score": 0.15
     },
     "coffee": {
       "date": "2027-01-01",
-      "by": "claude",
-      "time": "07:45 CT",
-      "fundamental": "Robusta found support as ICE robusta stocks fell, while in arabica the backlog of Brazilian beans awaiting grading shrank, easing the near-term flow into certified stocks; Brazil rains still look adequate for the 2027 crop, so deliverability rather than weather is the swing factor.",
+      "by": "bot",
+      "time": "13:48 CT",
+      "claude_date": "2027-01-01",
+      "fundamental": "1 headline in the last 30 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 1 up, 1 down by keyword).",
       "events": [
-        "Robusta rebounds as ICE inventories drop (Nasdaq)",
-        "Arabica firms as pending Brazil gradings fall (Nasdaq)"
+        "Robusta Coffee Rebounds as ICE Inventories Fall (Nasdaq, 2026-12-31)"
       ],
+      "claude_fund_score": -0.1,
       "fund_score": -0.1
     },
     "cocoa": {
       "date": "2027-01-01",
-      "by": "claude",
-      "time": "07:45 CT",
-      "fundamental": "Prices eased into year-end as the dollar firmed and supply worries faded, though Ivory Coast arrivals were sharply behind last season in December on El Niño dryness. Farmers and exporters are preparing for the EU deforestation rules taking effect, which could slow port flows early in 2027.",
+      "by": "bot",
+      "time": "13:48 CT",
+      "claude_date": "2027-01-01",
+      "fundamental": "1 headline in the last 30 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
       "events": [
-        "Firm dollar and easing supply concerns weigh on cocoa (Nasdaq)",
-        "Ivory Coast growers weigh EU deforestation rules (Reuters, ADMIS)",
-        "December Ivory Coast port arrivals reported down on drought (Reuters via TimesLive)"
+        "Easing Supply Concerns Undercut Cocoa Prices (Nasdaq, 2026-12-31)"
       ],
+      "claude_fund_score": -0.05,
       "fund_score": -0.05
     }
-  }
+  },
+  "bot_note": "Automatic backup read (GitHub Actions) at 2027-01-01 13:48 CT: Claude's desk read had not run for 5+ hours."
 }
