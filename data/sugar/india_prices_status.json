@@ -1,11 +1,9 @@
 {
- "run": "2027-01-01 22:48 UTC",
- "from": "2027-01-01",
- "tried": 1,
- "pages_with_prices": 1,
- "http": {
-  "200": 1
- },
+ "run": "2027-01-01 23:08 UTC",
+ "from": "2027-01-02",
+ "tried": 0,
+ "pages_with_prices": 0,
+ "http": {},
  "latest": "2027-01-01",
  "earliest": "2023-02-27",
  "rows": 12743,
