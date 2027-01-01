@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01 00:36 UTC",
+ "generated": "2027-01-01 02:16 UTC",
  "today": "2026-12-31",
  "sources": [
   {
@@ -989,7 +989,7 @@
   {
    "group": "Sugar",
    "source": "Brazil sugar export line-up (weekly)",
-   "latest": "2026-12-31",
+   "latest": "2027-01-01",
    "cadence": "weekly",
    "age": 0,
    "age_unit": "days",
@@ -1313,7 +1313,7 @@
   {
    "group": "Macro",
    "source": "Contract calendar (notice and roll dates)",
-   "latest": "2026-12-31",
+   "latest": "2027-01-01",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -1385,9 +1385,9 @@
   {
    "group": "Embedded dashboards",
    "source": "Spot basis dashboard (BMR-Com/cotton-crop-progress)",
-   "latest": "2026-12-30",
+   "latest": "2026-12-31",
    "cadence": "daily",
-   "age": 1,
+   "age": 0,
    "age_unit": "business days",
    "limit": 3,
    "state": "ok",
