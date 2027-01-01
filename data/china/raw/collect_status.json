@@ -1,12 +1,12 @@
 {
  "gacc": {
-  "ok": true,
-  "at": "2026-12-31 23:17 UTC",
-  "note": "0 rows; ['M 2026 Jan 0', 'X 2026 Jan 0']"
+  "ok": false,
+  "at": "2027-01-01 08:41 UTC",
+  "note": "404 Client Error: Not Found for url: http://english.customs.gov.cn/statics/report/monthly2026.html"
  },
  "cca": {
   "ok": true,
-  "at": "2026-12-31 23:18 UTC",
-  "note": "cca: 10 CCIndex rows read, 10 Cotlook rows, 21 new articles; quotes [15911.0, '2026-12-31']; errors []"
+  "at": "2027-01-01 08:42 UTC",
+  "note": "cca: 10 CCIndex rows read, 10 Cotlook rows, 11 new articles; quotes [15911.0, '2026-12-31']; errors []"
  }
 }
