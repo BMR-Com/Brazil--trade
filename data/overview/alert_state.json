@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-31 22:48 UTC",
- "by": "bot",
+ "updated": "2027-01-01 13:50 UTC",
+ "by": "claude",
  "views": {
   "cotton": {
    "view": "mildly bullish",
    "shade": "bull1",
-   "score": 0.19
+   "score": 0.09
   },
   "sugar": {
-   "view": "bullish",
-   "shade": "bull2",
-   "score": 0.27
-  },
-  "coffee": {
    "view": "mildly bullish",
    "shade": "bull1",
-   "score": 0.1
+   "score": 0.2
   },
-  "cocoa": {
+  "coffee": {
    "view": "neutral",
    "shade": "neutral",
-   "score": 0.05
+   "score": 0.06
+  },
+  "cocoa": {
+   "view": "mildly bearish",
+   "shade": "bear1",
+   "score": -0.11
   }
  },
  "alerts": {
@@ -74,6 +74,7 @@
   "2026-12-28 08:00 CT: softs selloff on the Monday open (TradingView, 10-min delayed): cotton Mar ~84.37 (-4.3%) below 85.99 fund trigger; sugar Mar ~17.13 (-2.1%) below 17.22/17.23 and the 200-day; coffee Mar ~286.6 (-2.2%) below 291.95/289.3; cocoa Mar ~5,595 (-1.7%) below 5,634. The intraday feed (markets.json) was still on Dec 24 quotes.",
   "2026-12-29 07:50 CT: sugar Mar ~17.45 (+2.1%) back above 17.26/17.27 and the 200-day 17.21 as India widens duty-free imports (Bloomberg); cotton Mar ~83.6 holding S1 83.40 after Monday's limit-down; Reuters says China near 25 Mt US soybean target. No softs view changes.",
   "2026-12-30 07:45 CT: cotton Mar ~83.7 (+0.8%) back above 83.38/83.45 and the 200-day 83.12; sugar Mar ~17.27 (+0.6%) above 17.26 and the 200-day 17.21 on India's wider duty-free imports. Coffee/cocoa no live quote. No softs view changes.",
-  "2026-12-31 07:50 CT: coffee view bullish -> neutral (0.06) as ICE certs build and Brazil rains weigh; cocoa mildly bullish -> neutral (0.03) on rising ICE stocks and a firm dollar despite dry West Africa; sugar Mar ~17.16 (+1.1%) with crude up ~6% on Iran strike report; cotton Mar ~84.4 flat."
+  "2026-12-31 07:50 CT: coffee view bullish -> neutral (0.06) as ICE certs build and Brazil rains weigh; cocoa mildly bullish -> neutral (0.03) on rising ICE stocks and a firm dollar despite dry West Africa; sugar Mar ~17.16 (+1.1%) with crude up ~6% on Iran strike report; cotton Mar ~84.4 flat.",
+  "2027-01-01 07:45 CT: markets shut for New Year's Day, prices are Dec 31 settlements. Views: sugar bullish -> mildly bullish (0.20, Mar ~17.00), coffee mildly bullish -> neutral (0.06, Mar ~282.0), cocoa neutral -> mildly bearish (-0.11, Mar ~5,161) on firm dollar and easing supply worries. No level breaks."
  ]
 }
