@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01 02:45 UTC",
+ "checked": "2027-01-02 02:47 UTC",
  "repo": "BMR-Com/Brazil--trade",
  "mode": "wait+recheck",
  "late_or_failed_at_start": [
@@ -10,51 +10,9 @@
    "latest": "2026-12-24",
    "expected": "2026-12-25",
    "late": true,
-   "failed": false,
-   "reason": "data 2026-12-24; release of 2026-12-31 15:30 ET (data 2026-12-25) should be in since 2026-12-31 21:30 ET",
+   "failed": true,
+   "reason": "data 2026-12-24; release of 2026-12-31 15:30 ET (data 2026-12-25) should be in since 2026-12-31 21:30 ET; last run of oncall.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/53225906065)",
    "workflow": "BMR-Com/Brazil--trade/oncall.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
-  },
-  {
-   "id": "ams_weekly_review",
-   "report": "USDA AMS Cotton Market News weekly review",
-   "tab": "Cotton > AMS market review",
-   "latest": "2026-12-18",
-   "expected": "2026-12-25",
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-12-18; release of 2026-12-28 14:00 ET (data 2026-12-25) should be in since 2026-12-29 14:00 ET",
-   "workflow": "BMR-Com/Brazil--trade/cotton_review.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
-  },
-  {
-   "id": "wasde_dashboard",
-   "report": "USDA WASDE",
-   "tab": "Cotton > WASDE (full dashboard)",
-   "latest": null,
-   "expected": "2026-12-10",
-   "late": true,
-   "failed": false,
-   "reason": "data missing; release of 2026-12-10 12:00 ET (data 2026-12-10) should be in since 2026-12-10 22:00 ET",
-   "workflow": "BMR-Com/wasde-analytics/update.yml",
-   "manual": false,
-   "owner": "BMR-Com/wasde-analytics",
-   "action": "rerun by BMR-Com/wasde-analytics's own catch-up job"
-  },
-  {
-   "id": "fsa_loan",
-   "report": "USDA FSA cotton loan reports (weekly, as of Monday)",
-   "tab": "Cotton > Loan",
-   "latest": "2026-12-21",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-12-21 is older than the 9 days limit",
-   "workflow": "BMR-Com/Brazil--trade/cotton_loan.yml",
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
    "action": "rerun dispatched"
@@ -151,20 +109,6 @@
    "owner": "Ma (upload / manual entry)"
   },
   {
-   "id": "cecafe",
-   "report": "Cecafé daily export registrations",
-   "tab": "Coffee > Cecafé",
-   "latest": "2026-12-28",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-12-28 is older than the 2 business days limit",
-   "workflow": "BMR-Com/Brazil--trade/softs_coffee.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
-  },
-  {
    "id": "sucden_coffee",
    "report": "Sucden Financial coffee outlook",
    "tab": "Coffee > Reports",
@@ -249,50 +193,21 @@
    "workflow": "BMR-Com/Brazil--trade/oncall.yml",
    "file": "oncall.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2027-01-01T02:45+00:00",
+   "at": "2027-01-02T02:47+00:00",
    "ok": true,
    "for": "cftc_oncall",
    "result": "failure",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/53077821174"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/cotton_review.yml",
-   "file": "cotton_review.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2027-01-01T02:45+00:00",
-   "ok": true,
-   "for": "ams_weekly_review",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/53077823005"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/cotton_loan.yml",
-   "file": "cotton_loan.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2027-01-01T02:45+00:00",
-   "ok": true,
-   "for": "fsa_loan",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/53077824801"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/softs_coffee.yml",
-   "file": "softs_coffee.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2027-01-01T02:45+00:00",
-   "ok": true,
-   "for": "cecafe",
-   "result": "still running after wait"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/53237875877"
   },
   {
    "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
    "file": "coffee_diffs.yml",
    "repo": "BMR-Com/Brazil--trade",
-   "at": "2027-01-01T02:45+00:00",
+   "at": "2027-01-02T02:47+00:00",
    "ok": true,
    "for": "safras_en",
    "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/53077828367"
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/53237877524"
   }
  ],
  "still_late": [
@@ -304,36 +219,8 @@
    "expected": "2026-12-25",
    "late": true,
    "failed": true,
-   "reason": "data 2026-12-24; release of 2026-12-31 15:30 ET (data 2026-12-25) should be in since 2026-12-31 21:30 ET; last run of oncall.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/53077821174)",
+   "reason": "data 2026-12-24; release of 2026-12-31 15:30 ET (data 2026-12-25) should be in since 2026-12-31 21:30 ET; last run of oncall.yml failure (https://github.com/BMR-Com/Brazil--trade/actions/runs/53237875877)",
    "workflow": "BMR-Com/Brazil--trade/oncall.yml",
-   "manual": false,
-   "owner": "BMR-Com/Brazil--trade",
-   "action": "rerun dispatched"
-  },
-  {
-   "id": "wasde_dashboard",
-   "report": "USDA WASDE",
-   "tab": "Cotton > WASDE (full dashboard)",
-   "latest": null,
-   "expected": "2026-12-10",
-   "late": true,
-   "failed": false,
-   "reason": "data missing; release of 2026-12-10 12:00 ET (data 2026-12-10) should be in since 2026-12-10 22:00 ET",
-   "workflow": "BMR-Com/wasde-analytics/update.yml",
-   "manual": false,
-   "owner": "BMR-Com/wasde-analytics",
-   "action": "rerun by BMR-Com/wasde-analytics's own catch-up job"
-  },
-  {
-   "id": "cecafe",
-   "report": "Cecafé daily export registrations",
-   "tab": "Coffee > Cecafé",
-   "latest": "2026-12-28",
-   "expected": null,
-   "late": true,
-   "failed": false,
-   "reason": "data 2026-12-28 is older than the 2 business days limit",
-   "workflow": "BMR-Com/Brazil--trade/softs_coffee.yml",
    "manual": false,
    "owner": "BMR-Com/Brazil--trade",
    "action": "rerun dispatched"
@@ -527,40 +414,12 @@
  "lost_data": [],
  "off_season": [
   "nass_crop_progress",
-  "crop_progress_dashboard"
+  "crop_progress_dashboard",
+  "mapa",
+  "unica"
  ],
  "result": "red",
  "dispatch_log": [
-  {
-   "workflow": "BMR-Com/Brazil--trade/oncall.yml",
-   "file": "oncall.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-26T02:45+00:00",
-   "ok": true,
-   "for": "cftc_oncall",
-   "result": "failure",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/51885929851"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/coffee.yml",
-   "file": "coffee.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-26T02:45+00:00",
-   "ok": true,
-   "for": "coffee_certs_profile",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/51885931779"
-  },
-  {
-   "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
-   "file": "coffee_diffs.yml",
-   "repo": "BMR-Com/Brazil--trade",
-   "at": "2026-12-26T02:45+00:00",
-   "ok": true,
-   "for": "safras_en",
-   "result": "success",
-   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/51885933485"
-  },
   {
    "workflow": "BMR-Com/Brazil--trade/oncall.yml",
    "file": "oncall.yml",
@@ -809,6 +668,26 @@
    "for": "safras_en",
    "result": "success",
    "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/53077828367"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/oncall.yml",
+   "file": "oncall.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2027-01-02T02:47+00:00",
+   "ok": true,
+   "for": "cftc_oncall",
+   "result": "failure",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/53237875877"
+  },
+  {
+   "workflow": "BMR-Com/Brazil--trade/coffee_diffs.yml",
+   "file": "coffee_diffs.yml",
+   "repo": "BMR-Com/Brazil--trade",
+   "at": "2027-01-02T02:47+00:00",
+   "ok": true,
+   "for": "safras_en",
+   "result": "success",
+   "run": "https://github.com/BMR-Com/Brazil--trade/actions/runs/53237877524"
   }
  ],
  "last_email": null
