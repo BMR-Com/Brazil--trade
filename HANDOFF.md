@@ -200,3 +200,6 @@ Key takeaways box (6-8 bullets: what changed and why it matters for price and sp
 - Windows: coffee from 1 Jan, sugar from 1 Apr, cotton from 1 Apr before the August MY start (`reports_store.window_start`).
 - Harvest calendar: `data/geo/harvest_calendar.json` (coffee, sugar, cotton; months, peak, note, sources), rendered by `harvestCard()` in `assets/geo.js` below the crop-calendar card. Hand-kept. The coffee primer's origin notes no longer repeat harvest months (they link to it). The Sucafina "Origin pages" Reports entry (crop schedules only) was removed.
 - Known, not changed: the geo tabs are ~20 px wider than a 390 px screen because of the world-map block (was so before).
+
+## Widow-maker notes (2027-01-01)
+- `data/specs/traps.json` (hand-written, public history only) + `assets/traps.js`: full table on every primer (`Traps.slot`, added by `Specs.slot`), the ones in season on every Outlook page (`Traps.now` in `assets/overview.js`). `m` = months when it bites; empty = any time. Same two files in both desk repos. Tests and trade findings stay in the private Lab.
