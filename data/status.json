@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01 23:53 UTC",
+ "generated": "2027-01-02 00:24 UTC",
  "today": "2027-01-01",
  "sources": [
   {
@@ -353,7 +353,7 @@
   {
    "group": "Cotton",
    "source": "WASDE brief, latest-data section",
-   "latest": "2027-01-01",
+   "latest": "2027-01-02",
    "cadence": "daily",
    "age": 0,
    "age_unit": "business days",
@@ -1433,7 +1433,7 @@
  ],
  "late": 13,
  "inbox": {
-  "updated": "2027-01-01 14:23 UTC",
+  "updated": "2027-01-02 00:23 UTC",
   "last": [
    {
     "type": "CT_options",
