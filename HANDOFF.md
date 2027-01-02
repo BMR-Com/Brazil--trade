@@ -203,3 +203,4 @@ Key takeaways box (6-8 bullets: what changed and why it matters for price and sp
 
 ## Widow-maker notes (2027-01-01)
 - `data/specs/traps.json` (hand-written, public history only) + `assets/traps.js`: full table on every primer (`Traps.slot`, added by `Specs.slot`), the ones in season on every Outlook page (`Traps.now` in `assets/overview.js`). `m` = months when it bites; empty = any time. Same two files in both desk repos. Tests and trade findings stay in the private Lab.
+- **London history back to 1992 (2 Jan 2027).** `data/london/contracts_C_pre2008.csv`, `contracts_RC_pre2008.csv`, `contracts_W_pre2008.csv`: every London cocoa, robusta and white sugar contract that expired before 2008 (TradingView, one-off fetch, same columns as the live files, decimal slips removed). No job writes them and no page reads them yet. The live files still run from 2008 through `pipelines/london.py`. Yahoo has no London softs (checked 2 Jan 2027).
