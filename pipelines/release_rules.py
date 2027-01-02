@@ -6,6 +6,8 @@ Rule types (times are US Eastern):
                   shift: on_day (holiday on the day -> next business day), week_to_friday (a holiday Mon..release day ->
                   one business day later), week_to_monday (a holiday Mon..Fri of the release week -> following Monday),
                   optional months (release months only, e.g. crop progress Apr-Nov)
+                  optional data_holiday "ice" or "federal": a data date on a holiday moves back to the business day before
+                  (cotton on-call: dated Thursday when the exchange is shut on the Friday, every time since 2004)
   dates           explicit release dates from the publisher's calendar: {"dates": [...], "time": "12:00"}; each item a date
                   (data date = release date) or {"release": date, "data": as-of date}
   business_daily  every business day at time; data_offset_bd (0 = same day, -1 = previous business day);
@@ -81,7 +83,10 @@ def releases(rule, cal, now, back_days=70):
                         rel = monday + timedelta(days=7)
                         while not cal.is_bd(rel):
                             rel = cal.next_bd(rel)
-                out.append((_at(rel, rule["time"]), d + timedelta(days=rule.get("data_offset_days", 0))))
+                dd = d + timedelta(days=rule.get("data_offset_days", 0))
+                while rule.get("data_holiday") and not cal.is_bd(dd, rule["data_holiday"]):
+                    dd -= timedelta(days=1)
+                out.append((_at(rel, rule["time"]), dd))
             d += timedelta(days=7)
     elif t == "dates":
         for s in rule["dates"]:                 # "YYYY-MM-DD" (data date = release date) or {"release": ..., "data": ...}

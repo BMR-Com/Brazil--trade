@@ -127,7 +127,7 @@ def check(entries, args, root, cal, now, prev):
                           "expected": exp["data_date"] if exp else None, "late": bool(reason), "failed": failed,
                           "reason": "; ".join(x for x in [reason, f"last run of {wf['file']} {ws['last']['conclusion']} ({ws['last']['html_url']})" if failed else None,
                                                           f"no run of {wf['file']} since the release" if no_run else None] if x),
-                          "workflow": key, "manual": e.get("manual", False),
+                          "workflow": key, "manual": e.get("manual", False), "irregular": e.get("irregular", False),
                           "owner": "Ma (upload / manual entry)" if e.get("manual") else (wf["repo"] if wf else "Ma")})
     return items, wf_state
 
@@ -137,7 +137,7 @@ def dispatch(items, args, prev, now, cooldown_h):
     last = {d["workflow"]: d["at"] for d in (prev.get("dispatch_log") or [])}
     for it in items:
         k = it["workflow"]
-        if not k or (it["manual"] and not it.get("failed")):
+        if not k or ((it["manual"] or it.get("irregular")) and not it.get("failed")):
             continue
         if k in seen:
             it["action"] = seen[k]
@@ -261,7 +261,8 @@ def main():
         acts = {i["id"]: i.get("action") for i in items}
         for i in after:
             i.setdefault("action", acts.get(i["id"]))
-    still = [i for i in after if not i["manual"] and i["late"]]
+    still = [i for i in after if not i["manual"] and not i.get("irregular") and i["late"]]
+    quiet = [i for i in after if i.get("irregular") and i["late"]]          # the publisher keeps no schedule: note it, never red
     failed_now = [i for i in after if i.get("failed") and i not in still]   # last run of its workflow failed
     bad_reruns = [d for d in done if d.get("result") not in (None, "success")]
     needs_ma = [i for i in after if i["manual"] and i["late"]]
@@ -290,6 +291,8 @@ def main():
         print(f"::error::{x['repo']} {x['file']} lost data: {x['was']} to {x['now']} bytes in commit {x['commit']}")
     for i in needs_ma:
         print(f"::warning::needs Ma: {i['report']}: {i['reason']}")
+    for i in quiet:
+        print(f"::notice::nothing new from the publisher: {i['report']}: {i['reason']}")
     print("RESULT:", J["result"])
     if args.strict and red:
         sys.exit(1)
