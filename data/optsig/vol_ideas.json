@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26",
+ "generated": "2027-01-02",
  "ideas": [
   {
    "sym": "CT",
@@ -7,172 +7,134 @@
    "conviction": "high",
    "title": "Sell May 27 vol, buy Jul 27 vol (vega-neutral)",
    "legs": [
-    "Sell 4 May 27 93 straddle(s)",
-    "Buy 3 Jul 27 92 straddle(s)",
+    "Sell 4 May 27 86 straddle(s)",
+    "Buy 3 Jul 27 86 straddle(s)",
     "Delta-hedge with futures; hold about a month or until the 3m–6m gap normalises"
    ],
    "why": [
-    "3-month implied vol is +2.2 pts over 6-month: 80th percentile since 2005, front unusually rich",
-    "Legs: May 27 (119 days, on May 27 futures 92.68, ATM vol 29.1%) vs Jul 27 (175 days, on Jul 27 futures 91.97, ATM vol 28.1%)",
-    "Dec is in cotton's upside-tail window: if short anything, be short puts rather than calls"
+    "3-month implied vol is +2.3 pts over 6-month: 82th percentile since 2005, front unusually rich",
+    "Legs: May 27 (107 days, on May 27 futures 85.77, ATM vol 25.9%) vs Jul 27 (163 days, on Jul 27 futures 85.85, ATM vol 26.0%)"
    ],
    "risk": "A spike in front-month vol (weather, a squeeze, inversion) hurts the short leg first; keep it vega-neutral and delta-hedged.",
-   "data_date": "2026-12-18",
+   "data_date": "2026-12-30",
    "name": "Cotton"
   },
   {
-   "sym": "KC",
-   "kind": "calendar",
-   "conviction": "high",
-   "title": "Sell May 27 vol, buy Jul 27 vol (vega-neutral)",
-   "legs": [
-    "Sell 4 May 27 277.5 straddle(s)",
-    "Buy 3 Jul 27 272.5 straddle(s)",
-    "Delta-hedge with futures; hold about a month or until the 3m–6m gap normalises"
-   ],
-   "why": [
-    "3-month implied vol is +2.4 pts over 6-month: 87th percentile since 2005, front unusually rich",
-    "Legs: May 27 (112 days, on May 27 futures 278.55, ATM vol 36.0%) vs Jul 27 (175 days, on Jul 27 futures 272.75, ATM vol 35.3%)",
-    "Dec is in coffee's upside-tail window: if short anything, be short puts rather than calls"
-   ],
-   "risk": "A spike in front-month vol (weather, a squeeze, inversion) hurts the short leg first; keep it vega-neutral and delta-hedged.",
-   "data_date": "2026-12-18",
-   "name": "Coffee"
-  },
-  {
-   "sym": "KC",
-   "kind": "seasonal",
+   "sym": "CT",
+   "kind": "skew",
    "conviction": "medium",
-   "title": "Seasonal short front vol: sell Mar 27 strangle, delta-hedged",
+   "title": "Sell rich call skew: sell May 27 97 calls, buy 79 puts",
    "legs": [
-    "Sell Mar 27 262.5 put / 320 call (≈25-delta)",
-    "Delta-hedge; cut if realized vol runs above the sold vol"
+    "Sell May 27 97 call (≈25-delta, vol 30.0%)",
+    "Buy May 27 79 put (≈25-delta, vol 23.6%)",
+    "Delta-hedge with futures (it is a skew trade, not a bearish bet)"
    ],
    "why": [
-    "Dec has been one of the better months to sell one-month coffee options",
-    "Mar 27 (54 days, on Mar 27 futures 286.3, ATM vol 37.4%)"
+    "1-month 25-delta risk reversal +3.2: 87th percentile, calls very rich vs puts"
    ],
-   "risk": "Short-vol tail risk; a report or weather shock can cost several months of premium.",
-   "data_date": "2026-12-18",
-   "name": "Coffee"
+   "risk": "A real upside breakout makes calls richer still; never run it un-hedged.",
+   "data_date": "2026-12-30",
+   "name": "Cotton"
   },
   {
    "sym": "SB",
    "kind": "structural",
    "conviction": "medium",
-   "title": "Own long-dated vol: Jul 27 17 straddle, delta-hedged",
+   "title": "Own long-dated vol: Jul 27 16.25 straddle, delta-hedged",
    "legs": [
-    "Buy Jul 27 17 straddle",
+    "Buy Jul 27 16.25 straddle",
     "Delta-hedge weekly; fund part of the theta by selling the front month only when it is rich vs 3-month"
    ],
    "why": [
     "Long-dated sugar no. 11 options have usually been priced below the volatility that followed",
-    "Jul 27 (179 days, on Jul 27 futures 16.95, ATM vol 25.2%)"
+    "Jul 27 (167 days, on Jul 27 futures 16.32, ATM vol 23.2%)"
    ],
    "risk": "Bleeds theta in quiet markets; this is a position held through the season, not a quick trade.",
-   "data_date": "2026-12-18",
+   "data_date": "2026-12-30",
    "name": "Sugar No. 11"
-  },
-  {
-   "sym": "CT",
-   "kind": "skew",
-   "conviction": "low",
-   "title": "Sell rich call skew: sell May 27 107 calls, buy 85 puts",
-   "legs": [
-    "Sell May 27 107 call (≈25-delta, vol 33.2%)",
-    "Buy May 27 85 put (≈25-delta, vol 26.5%)",
-    "Delta-hedge with futures (it is a skew trade, not a bearish bet)"
-   ],
-   "why": [
-    "1-month 25-delta risk reversal +5.8: 98th percentile, calls very rich vs puts",
-    "Caution: Dec is in the window where cotton upside has paid in big years — keep it small"
-   ],
-   "risk": "A real upside breakout makes calls richer still; never run it un-hedged.",
-   "data_date": "2026-12-18",
-   "name": "Cotton"
   },
   {
    "sym": "CC",
    "kind": "skew",
    "conviction": "low",
-   "title": "Sell rich call skew: sell May 27 7,000 calls, buy 5,000 puts",
+   "title": "Sell rich call skew: sell May 27 6,500 calls, buy 4,800 puts",
    "legs": [
-    "Sell May 27 7,000 call (≈25-delta, vol 48.9%)",
-    "Buy May 27 5,000 put (≈25-delta, vol 41.2%)",
+    "Sell May 27 6,500 call (≈25-delta, vol 47.0%)",
+    "Buy May 27 4,800 put (≈25-delta, vol 39.9%)",
     "Delta-hedge with futures (it is a skew trade, not a bearish bet)"
    ],
    "why": [
-    "1-month 25-delta risk reversal +5.0: 97th percentile, calls very rich vs puts",
-    "Caution: Dec is in the window where cocoa upside has paid in big years — keep it small"
+    "1-month 25-delta risk reversal +4.4: 95th percentile, calls very rich vs puts",
+    "Caution: Jan is in the window where cocoa upside has paid in big years — keep it small"
    ],
    "risk": "A real upside breakout makes calls richer still; never run it un-hedged.",
-   "data_date": "2026-12-18",
+   "data_date": "2026-12-30",
    "name": "Cocoa"
   }
  ],
  "readings": {
   "CT": {
-   "date": "2026-12-18",
-   "atm_1m": 28.15,
-   "atm_3m": 28.62,
-   "atm_6m": 26.41,
-   "atm_1m_pct": 70,
-   "atm_3m_pct": 75,
-   "rv20": 21.77,
-   "rr25": 5.78,
-   "rr_pct": 98,
-   "s13": -0.47,
-   "s13_pct": 26,
-   "s36": 2.2,
-   "s36_pct": 80,
-   "spr": -0.93
+   "date": "2026-12-30",
+   "atm_1m": 22.58,
+   "atm_3m": 25.27,
+   "atm_6m": 22.93,
+   "atm_1m_pct": 43,
+   "atm_3m_pct": 63,
+   "rv20": 25.37,
+   "rr25": 3.16,
+   "rr_pct": 87,
+   "s13": -2.68,
+   "s13_pct": 4,
+   "s36": 2.34,
+   "s36_pct": 82,
+   "spr": -1.47
   },
   "KC": {
-   "date": "2026-12-18",
-   "atm_1m": 37.47,
-   "atm_3m": 36.14,
-   "atm_6m": 33.77,
-   "atm_1m_pct": 71,
-   "atm_3m_pct": 65,
-   "rv20": 27.64,
-   "rr25": 3.39,
-   "rr_pct": 46,
-   "s13": 1.33,
-   "s13_pct": 72,
-   "s36": 2.36,
-   "s36_pct": 87,
-   "spr": 2.78
+   "date": "2026-12-30",
+   "atm_1m": 35.4,
+   "atm_3m": 34.35,
+   "atm_6m": 32.65,
+   "atm_1m_pct": 60,
+   "atm_3m_pct": 52,
+   "rv20": 28.88,
+   "rr25": 3.0,
+   "rr_pct": 41,
+   "s13": 1.05,
+   "s13_pct": 67,
+   "s36": 1.7,
+   "s36_pct": 77,
+   "spr": 3.09
   },
   "SB": {
-   "date": "2026-12-18",
-   "atm_1m": 25.04,
-   "atm_3m": 25.5,
-   "atm_6m": 23.31,
-   "atm_1m_pct": 35,
-   "atm_3m_pct": 46,
-   "rv20": 26.56,
-   "rr25": 3.29,
-   "rr_pct": 79,
-   "s13": -0.46,
-   "s13_pct": 16,
-   "s36": 2.19,
-   "s36_pct": 67,
-   "spr": 3.2
+   "date": "2026-12-30",
+   "atm_1m": 22.8,
+   "atm_3m": 23.16,
+   "atm_6m": 21.29,
+   "atm_1m_pct": 20,
+   "atm_3m_pct": 28,
+   "rv20": 18.57,
+   "rr25": 2.73,
+   "rr_pct": 72,
+   "s13": -0.37,
+   "s13_pct": 18,
+   "s36": 1.88,
+   "s36_pct": 60,
+   "spr": 3.04
   },
   "CC": {
-   "date": "2026-12-18",
-   "atm_1m": 42.5,
-   "atm_3m": 43.8,
-   "atm_6m": 42.76,
-   "atm_1m_pct": 84,
-   "atm_3m_pct": 87,
-   "rv20": 39.12,
-   "rr25": 5.03,
-   "rr_pct": 97,
-   "s13": -1.31,
-   "s13_pct": 12,
-   "s36": 1.04,
-   "s36_pct": 56,
+   "date": "2026-12-30",
+   "atm_1m": 41.72,
+   "atm_3m": 42.14,
+   "atm_6m": 41.22,
+   "atm_1m_pct": 83,
+   "atm_3m_pct": 85,
+   "rv20": 37.18,
+   "rr25": 4.38,
+   "rr_pct": 95,
+   "s13": -0.42,
+   "s13_pct": 27,
+   "s36": 0.91,
+   "s36_pct": 51,
    "spr": -1.06
   }
  },
